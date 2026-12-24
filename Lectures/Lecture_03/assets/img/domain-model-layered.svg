@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" font-family="Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs>
+<rect width="1000" height="520" fill="#fff"/>
+<g stroke="#333" stroke-width="2"><rect x="5" y="5" width="670" height="510" rx="14" fill="#fff3e0"/><rect x="725" y="5" width="270" height="510" rx="14" fill="#fff3e0"/>
+<g fill="#cdeb8b"><rect x="25" y="55" width="300" height="440"/><rect x="385" y="55" width="270" height="205"/><rect x="385" y="325" width="270" height="170"/><rect x="745" y="55" width="230" height="290"/></g>
+<path d="M25 95H325M25 300H325M385 95H655M385 365H655M745 95H975M745 235H975"/></g>
+<g font-size="21" font-weight="bold" text-anchor="middle"><text x="340" y="36">Recipe aggregate</text><text x="860" y="36">Ingredient aggregate</text><text x="175" y="83">Recipe (root)</text><text x="520" y="83">RecipeIngredient</text><text x="520" y="353">RecipeReview</text><text x="860" y="83">Ingredient (root)</text></g>
+<g font-size="17"><text x="35" y="122">Id: Guid</text><text x="35" y="148">Name: RecipeName</text><text x="35" y="174">Description: string?</text><text x="35" y="200">ImageUrl: ImageUrl?</text><text x="35" y="226">Duration: RecipeDuration</text><text x="35" y="252">Type: RecipeType</text><text x="35" y="278">Ingredients, Reviews</text>
+<text x="35" y="327">Create()</text><text x="35" y="353">UpdateName()</text><text x="35" y="379">AddIngredient()</text><text x="35" y="405">UpdateIngredientEntry()</text><text x="35" y="431">RemoveIngredientByEntryId()</text><text x="35" y="457">AddReview()</text><text x="35" y="483">RemoveReview()</text>
+<text x="395" y="122">Id: Guid</text><text x="395" y="150">IngredientId: Guid</text><text x="395" y="178">Amount: IngredientAmount</text><text x="395" y="206">Unit: MeasurementUnit</text>
+<text x="395" y="392">Id: Guid</text><text x="395" y="420">Mark: int</text><text x="395" y="448">Description: string</text>
+<text x="755" y="122">Id: Guid</text><text x="755" y="150">Name: string</text><text x="755" y="178">Description: string?</text><text x="755" y="206">ImageUrl: ImageUrl?</text><text x="755" y="262">Create()</text><text x="755" y="288">UpdateName()</text><text x="755" y="314">UpdateImageUrl()</text></g>
+<g stroke="#333" stroke-width="2.5" fill="none"><path d="M325 145H385M325 410H385"/><path d="M655 145H741" stroke-dasharray="8 6" marker-end="url(#a)"/></g>
+<g fill="#333"><path d="M325 145l12-7 12 7-12 7zM325 410l12-7 12 7-12 7z"/></g>
+<g font-size="16"><text x="332" y="132">1..10</text><text x="352" y="397">0..*</text><text x="700" y="132" text-anchor="middle">by id</text></g>
+</svg>

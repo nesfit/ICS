@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs>
+<rect width="1000" height="560" fill="#fff"/>
+<g stroke="#333" stroke-width="2">
+<rect x="310" y="15" width="380" height="110" rx="10" fill="#b5dcee"/>
+<rect x="310" y="215" width="380" height="110" rx="10" fill="#fdcccc"/>
+<rect x="310" y="415" width="380" height="110" rx="10" fill="#fefe88"/>
+<rect x="765" y="215" width="225" height="110" rx="10" fill="#cde98a"/>
+<path d="M800 420v65c0 12 35 20 77 20s77-8 77-20v-65" fill="#eee"/><ellipse cx="877" cy="420" rx="77" ry="18" fill="#eee"/>
+</g>
+<g text-anchor="middle" fill="#111">
+<g font-size="26" font-weight="bold"><text x="500" y="50">Presentation</text><text x="500" y="250">Application</text><text x="500" y="450">Domain</text><text x="877" y="250">Infrastructure</text></g>
+<g font-size="20"><text x="500" y="82">MAUI views and view models</text><text x="500" y="108">RecipeEditViewModel</text><text x="500" y="282">services, requests and responses</text><text x="500" y="308">RecipeService, IRecipeRepository</text><text x="500" y="482">entities, value objects, rules</text><text x="500" y="508">Recipe, RecipeName</text><text x="877" y="282">EF Core</text><text x="877" y="308">EfRecipeRepository</text><text x="877" y="475">SQLite</text></g>
+</g>
+<g stroke="#333" stroke-width="3" fill="none" marker-end="url(#a)">
+<path d="M500 125V211"/><path d="M500 325V411"/><path d="M765 270H695"/><path d="M790 325L695 420"/>
+<path d="M690 70H877V211" stroke-dasharray="9 7"/><path d="M877 325V398" stroke-dasharray="2 6"/>
+</g>
+<g font-size="18" fill="#333"><text x="512" y="175">uses</text><text x="512" y="375">uses</text><text x="705" y="58">registers services at start</text><text x="889" y="370">SQL</text>
+<text x="10" y="190" font-weight="bold">Arrows</text><path d="M10 215H60" stroke="#333" stroke-width="3" marker-end="url(#a)"/><text x="72" y="221">project reference</text><path d="M10 250H60" stroke="#333" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#a)"/><text x="72" y="256">reference for setup only</text><path d="M10 285H60" stroke="#333" stroke-width="3" stroke-dasharray="2 6" marker-end="url(#a)"/><text x="72" y="291">communication</text></g>
+</svg>

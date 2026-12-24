@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" font-family="Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs>
+<rect width="1000" height="520" fill="#fff"/>
+<g stroke="#333" stroke-width="2"><rect x="5" y="10" width="170" height="75" rx="8" fill="#b5dcee"/><rect x="205" y="10" width="180" height="75" rx="8" fill="#b5dcee"/><rect x="415" y="10" width="170" height="75" rx="8" fill="#fdcccc"/><rect x="615" y="10" width="170" height="75" rx="8" fill="#fefe88"/><rect x="815" y="10" width="180" height="75" rx="8" fill="#cde98a"/></g>
+<g text-anchor="middle" fill="#111"><g font-size="20" font-weight="bold"><text x="90" y="42">View</text><text x="295" y="42">View model</text><text x="500" y="42">Service</text><text x="700" y="42">Domain</text><text x="905" y="42">Infrastructure</text></g>
+<g font-size="15"><text x="90" y="68">RecipeEditView</text><text x="295" y="68">RecipeEditViewModel</text><text x="500" y="68">RecipeService</text><text x="700" y="68">Recipe</text><text x="905" y="68">repository, DbContext</text></g></g>
+<g stroke="#999" stroke-dasharray="4 6"><path d="M90 85V515M295 85V515M500 85V515M700 85V515M905 85V515"/></g>
+<g stroke="#333" stroke-width="3" marker-end="url(#a)" fill="none"><path d="M90 135H291"/><path d="M295 185H496"/><path d="M500 235H901"/><path d="M500 335H696"/><path d="M500 435H901"/></g>
+<g stroke="#333" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#a)" fill="none"><path d="M905 285H504"/><path d="M700 385H504"/><path d="M500 485H299"/><path d="M295 510H94"/></g>
+<g font-size="18" fill="#111" text-anchor="middle"><text x="192" y="126">1. click on Save</text><text x="397" y="176">2. UpdateAsync</text><text x="605" y="226">3. GetByIdAsync</text><text x="800" y="276">Recipe</text><text x="600" y="326">4. UpdateName</text><text x="600" y="376">Result</text><text x="605" y="426">5. SaveChangesAsync</text><text x="397" y="476">6. Result</text><text x="192" y="501">7. go back</text></g>
+</svg>
