@@ -11,6 +11,7 @@ const { isPrintMode } = useNav()
 const { $clicks } = useSlideContext()
 const element = ref<HTMLElement>()
 let player: any
+let active = false
 
 const transcript = computed(() => props.cast.trim().split('\n').slice(1)
   .map(line => JSON.parse(line))
@@ -40,10 +41,20 @@ async function show(step: number) {
 }
 
 async function open() {
+  active = true
   if (isPrintMode.value || player || !element.value)
     return
   const { create } = await import('asciinema-player')
-  player = create({ data: props.cast }, element.value, {
+  // The player measures the letters when it is created.
+  await document.fonts.load('16px "JetBrains Mono Variable"')
+  // The slide could be left, or entered again, in the meantime.
+  if (!active || player || !element.value)
+    return
+  const { width, height } = JSON.parse(props.cast.slice(0, props.cast.indexOf('\n')))
+  const created = player = create({ data: props.cast }, element.value, {
+    // Without the size the player first draws itself for 80x24.
+    cols: width,
+    rows: height,
     controls: true,
     fit: 'both',
     pauseOnMarkers: true,
@@ -53,9 +64,9 @@ async function open() {
     terminalFontFamily: '"JetBrains Mono Variable", monospace',
   })
   // The player loses the first output when it only seeks forward, so the prompt would be missing. Going back restores it.
-  await player.seek('100%')
-  await player.seek(0.3)
-  if ($clicks.value > 0)
+  await created.seek('100%')
+  await created.seek(0.3)
+  if (player === created && $clicks.value > 0)
     await show($clicks.value)
 }
 
@@ -88,14 +99,21 @@ function returnKeys() {
 }
 
 function close() {
+  active = false
   player?.dispose()
   player = undefined
 }
 
-onSlideEnter(open)
+// The player rejects a running command when the slide is left.
+function ignoreAfterClose(error: unknown) {
+  if (active)
+    throw error
+}
+
+onSlideEnter(() => open().catch(ignoreAfterClose))
 onSlideLeave(close)
 onUnmounted(close)
-watch($clicks, show)
+watch($clicks, step => show(step).catch(ignoreAfterClose))
 </script>
 
 <template>

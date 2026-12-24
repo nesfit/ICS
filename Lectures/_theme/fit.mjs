@@ -33,8 +33,8 @@ export async function checkFit(entry, directory, base, executablePath) {
       await page.waitForFunction(() => [...document.images].every(image => image.complete))
       // The player of a terminal recording changes its size after it loads.
       await page.waitForFunction(current => [...document.querySelectorAll(`[data-slidev-no="${current}"] .terminal`)].every((terminal) => {
-        const player = terminal.querySelector('.ap-player')
-        return player && player.getBoundingClientRect().bottom <= terminal.getBoundingClientRect().bottom + 1
+        const parts = [...terminal.querySelectorAll('.ap-player, .ap-term pre, .ap-term svg')]
+        return parts.length > 0 && parts.every(part => part.getBoundingClientRect().bottom <= terminal.getBoundingClientRect().bottom + 1)
       }), number, { timeout: 5000 }).catch(() => problems.push(`slide ${number}: the terminal recording did not load or does not fit`))
 
       const result = await page.evaluate((current) => {
