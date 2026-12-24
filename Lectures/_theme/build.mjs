@@ -4,6 +4,7 @@
 //   npm run slides -- Lecture_03      only this one
 //   npm run slides -- --pdf           also creates slides.pdf and checks that every slide fits
 //
+// SLIDES_BASE is the address of the web, by default /ICS/.
 // The PDF needs a browser: `npx playwright install chromium`, or set SLIDES_CHROMIUM to an installed one.
 import { spawnSync } from 'node:child_process'
 import { existsSync, readdirSync } from 'node:fs'
@@ -37,7 +38,7 @@ for (const name of selected.length > 0 ? selected : lectures) {
   const out = path.join(root, 'out/Lectures', name, '_site')
 
   // Notes are for the lecturer, students get the slides without them.
-  const base = `/ICS/Lectures/${name}/_site/`
+  const base = `${process.env.SLIDES_BASE ?? '/ICS/'}Lectures/${name}/_site/`
   slidev('build', slides, '--base', base, '--out', out, '--without-notes')
   if (pdf) {
     const browser = process.env.SLIDES_CHROMIUM ? ['--executable-path', process.env.SLIDES_CHROMIUM] : []

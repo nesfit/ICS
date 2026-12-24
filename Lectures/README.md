@@ -23,7 +23,7 @@ The view for the lecturer with notes is at `/presenter`. Notes are a comment at 
 | `_theme/` | common appearance, layouts and the build script |
 | `_snippets/` | code from CookBook used on the slides |
 
-`out/` is generated and does not belong to git.
+`out/` is generated and does not belong to git. CI publishes `master` to <https://nesfit.github.io/ICS/> and the integration branch as a preview to <https://nesfit.github.io/ICS/next/>.
 
 ## Code on the slides
 

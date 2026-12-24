@@ -77,42 +77,69 @@ jobs:
         run: npm run slides -- --pdf
         env:
           SLIDES_CHROMIUM: /usr/bin/google-chrome
+          SLIDES_BASE: ${{ github.ref == 'refs/heads/master' && '/ICS/' || '/ICS/next/' }}
       - uses: actions/upload-artifact@v4
         with:
           name: slides
           path: out
           include-hidden-files: false
 
-  # The whole web as it will be on GitHub Pages: the files from git and the slides built above.
+  # The whole web for GitHub Pages: the files from git and the slides built above.
+  # Other branches than master are only a preview in next/, next to the unchanged web from master.
   site:
     name: Web
     needs: [slides, links]
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      preview: ${{ github.ref != 'refs/heads/master' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: current
       - uses: actions/jekyll-build-pages@v1
         with:
-          destination: ./web
+          source: ./current
+          destination: ./web-current
       - uses: actions/download-artifact@v4
         with:
           name: slides
           path: slides
       - name: Add the built slides
+        run: sudo cp -r slides/. web-current/
+      - uses: actions/checkout@v4
+        if: env.preview == 'true'
+        with:
+          ref: master
+          path: published
+      - uses: actions/jekyll-build-pages@v1
+        if: env.preview == 'true'
+        with:
+          source: ./published
+          destination: ./web
+      - name: Put the preview into next/
+        if: env.preview == 'true'
         run: |
-          sudo cp -r slides/. web/
-          ls web/Lectures/*/_site/index.html
+          sudo sed -i 's#https://nesfit.github.io/ICS/Lectures#/ICS/next/Lectures#g' web-current/index.html
+          sudo mv web-current web/next
+      - name: Use the current version as the web
+        if: env.preview != 'true'
+        run: sudo mv web-current web
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web
 
-  # Runs after the source of GitHub Pages is switched to GitHub Actions and the variable PAGES_FROM_ACTIONS is set to true.
+  # Runs when the source of GitHub Pages is GitHub Actions and the variable PAGES_FROM_ACTIONS is true.
   deploy:
     name: Publish the web
-    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request' && vars.PAGES_FROM_ACTIONS == 'true'
+    if: >-
+      github.event_name != 'pull_request' && vars.PAGES_FROM_ACTIONS == 'true' &&
+      (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/integration/2026_2027')
     needs: [samples, site]
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    concurrency:
+      group: pages
     permissions:
       pages: write
       id-token: write
