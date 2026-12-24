@@ -1,22 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-
-    <title>ICS 03 - .NET Standard and Language Integrated Query (LINQ)</title>
-    <link rel="shortcut icon" href="./favicon.ico" />
-    <link rel="stylesheet" href="./dist/reset.css" />
-    <link rel="stylesheet" href="./dist/reveal.css" />
-    <link rel="stylesheet" href="./dist/theme/simple.css" id="theme" />
-    <link rel="stylesheet" href="./css/highlight/vs.css" />
-
-    <link rel="stylesheet" href="./_assets/_reveal-md/theme.css" />
-
-  </head>
-  <body>
-    <div class="reveal">
-      <div class="slides"><section  data-markdown><script type="text/template">
+---
+title: ICS 06 - .NET Standard and Language Integrated Query (LINQ)
+css: _reveal-md/theme.css
+theme: simple
+separator: "^---$"
+verticalSeparator: "^\\+\\+\\+$"
+highlightTheme: "vs"
+---
 
 # .NET Standard and Language Integrated Query (LINQ)
 
@@ -24,7 +13,7 @@
 
 <div class="right">[Tibor Jašek, Patrik Švikruha]</div>
 
-</script></section><section ><section data-markdown><script type="text/template">
+---
 ## .NET Standard
 * Formal specification of .NET APIs
 * Intended to be available on all .NET implementations
@@ -33,30 +22,30 @@
 * [Introduction to .NET Standard](https://blogs.msdn.microsoft.com/dotnet/2016/09/26/introducing-net-standard/)
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### .NET Standard enables
 * Uniform **set of APIs** for all .NET implementations to implement, independent of workload
 * Produce **portable libraries** that are *usable across .NET implementations*, using same set of APIs
 * **Reduces conditional compilation** of *shared source* due to .NET APIs
 
-</script></section><section data-markdown><script type="text/template">
++++
 #### .NET Long time ago
 
 ![](assets/img/NetLongAgo.png)
 
-</script></section><section data-markdown><script type="text/template">
++++
 #### .NET "Yesterday"
 
 ![](assets/img/NetYesterday.png)
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 #### .NET Today (.NET 8+)
 
 ![.NET 7](assets/img/dotnet-platform2.png)
 <!-- ![](assets/img/DotnetUnifiedPlatform.png) -->
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### .NET Standard vs .NET (.NET 5+)
 * **.NET Standard**
   * *specification* that *covers which APIs a .NET platform has to implement*
@@ -64,7 +53,7 @@
   * **concrete .NET platform**
   * *implements the .NET Standard*
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### .NET Standard versions
 * Higher versions **incorporate** all APIs from previous versions
 * Once shipped, **versions are frozen**
@@ -74,20 +63,20 @@
   * The higher the version, the more APIs are available to you
   * The lower the version, the more platforms you can run on
 
-</script></section><section data-markdown><script type="text/template">
++++
 #### .NET Standard Versions
 
 ![](assets/img/NetStandardVersions.png)
 
 [Interactive Table](https://dotnet.microsoft.com/platform/dotnet-standard)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### Why .NET Standard 2.0 instead of 1.7?
 * More than **doubled the API surface**
   * Added a compatibility shim that allows **referencing of existing binaries**
     * Even if they weren't built against *.NET Standard*
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### .NET Standard Version Growing
 
 | Version |  #APIs | Growth % |
@@ -102,7 +91,7 @@
 | 2.0     | 32,638 |    +142% |
 | 2.1     | 37,118 |     +14% |
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### .NET API
 * [.NET Standard API](https://docs.microsoft.com/sk-sk/dotnet/api/?view=netstandard-2.0)
 * **API** (Application programming interface):
@@ -112,7 +101,7 @@
     * Application
     * Other service..
 
-</script></section></section><section ><section data-markdown><script type="text/template">
+---
 ## `System` Namespace
 * `using System`
 * [Documentation](https://docs.microsoft.com/sk-sk/dotnet/api/system?view=netstandard-2.0)
@@ -128,7 +117,7 @@
 
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Data types
 * `class Object` - ultimate base class of all classes in the .NET
 * `class String` - represents a String
@@ -137,7 +126,7 @@
 * `class Enum` - base class for enumerations
 * `class Tuple` - provides methods for creating tuple objects
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Struct types
 * `struct Boolean`
 * `struct Byte`, `struct SByte`
@@ -151,7 +140,7 @@
 * `struct void`
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Type
 * `class Type`
 * Represents **type declarations**
@@ -173,7 +162,7 @@ Object result = methodInfo.Invoke("Hello, World!", new Object[] { 7, 5 });
 Console.WriteLine("{0} returned \"{1}\".", methodInfo, result);
 ```
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## ValueType
 * `class ValueType`
 * Provides the **base class for value types**
@@ -185,7 +174,7 @@ public static bool IsFloat(ValueType value)
 }
 ```
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Convert
 * `class Convert`
 * Converts a **base data type to another base data type**
@@ -200,7 +189,7 @@ catch (System.OverflowException) {
 }
 ```
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/ConvertTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[9-21]
 @[12,17]
@@ -210,7 +199,7 @@ catch (System.OverflowException) {
 @[9-21] -->
 [Code sample](assets/sln/Tests/ConvertTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Bit Converter
 * `class BitConverter`
 * **Converts:**
@@ -225,7 +214,7 @@ byte[] sampleByteArray = BitConverter.ToString(BitConverter.GetBytes(sample);
 Console.WriteLine(BitConverter.ToString(sampleByteArray)); //01
 ```
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/BitConverterTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[9-16]
 @[11]
@@ -235,7 +224,7 @@ Console.WriteLine(BitConverter.ToString(sampleByteArray)); //01
 @[9-16] -->
 [Code sample](assets/sln/Tests/BitConverterTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## URI
 * **Uniform Resource Identifier**
   * String that **identifies a particular resource**
@@ -243,7 +232,7 @@ Console.WriteLine(BitConverter.ToString(sampleByteArray)); //01
 
 ![](assets/img/UriSyntax.png)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### URI examples
 
 ```URI
@@ -270,7 +259,7 @@ scheme     path
   scheme    authority  path
 ```
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### URI Standard
 * `class Uri`- representation of URI
 * `UriBuilder` - custom URI constructors
@@ -284,7 +273,7 @@ var uri = new Uri("http://www.contoso.com/");
 WebRequest webRequest = WebRequest.Create(uri);
 ```
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/UriTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[9-15]
 @[11,12]
@@ -292,7 +281,7 @@ WebRequest webRequest = WebRequest.Create(uri);
 @[9-15] -->
 [Code sample](assets/sln/Tests/UriTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Console
 * `class Console` - **standard input, output, and error streams** for console applications
 * Struct:
@@ -310,7 +299,7 @@ Console.Write("Same line");
 Console.ReadLine();
 ```
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Examples/ConsoleSample.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[7-20]
 @[9]
@@ -321,7 +310,7 @@ Console.ReadLine();
 @[7-20] -->
 [Code sample](assets/sln/Examples/ConsoleSample.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Garbage Collector
 * `class GC`
 * **Controls garbage collector**
@@ -340,7 +329,7 @@ MakeSomeGarbage();
 GC.Collect();
 ```
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Math
 * `class Math`
 * Provides constants and static methods for
@@ -354,7 +343,7 @@ double circlePerimeter = ((2 * Math.PI) * circleRadius);
 double circleArea = Math.PI * (Math.Pow(circleRadius, 2));
 ```
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Random
 * `class Random`
 * Represents a **pseudo-random number generator**
@@ -377,7 +366,7 @@ for (var i = 1; i <= 10; i++)
 //         1,532,939,448
 ```
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Version
 * `class Version`
 * Represents the **version number** of
@@ -398,7 +387,7 @@ Version version = Environment.Version;
 Console.WriteLine("CLR Version {0}", version.ToString());
 ```
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Other important classes
 * `class Buffer` - manipulates arrays of primitive types
 * `class Environment` - information about the current environment and platform
@@ -409,14 +398,14 @@ Console.WriteLine("CLR Version {0}", version.ToString());
 * `class Nullable` - supports a value type that can be assigned null e.g. `int?`
 * `class WeakReference` - references an object while still allowing that object to be reclaimed by GC
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## `System` Namespace Exceptions
 * **50+ basic exceptions**
   * `class Exception` - base class for all exceptions
   * `class SystemException` - base class for system exceptions
   * ⋮
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Action and Func delegates
 * **Action** -  method that **does not return a value**
 ```C#
@@ -434,7 +423,7 @@ delegate TResult Func<in T1,in T2,out TResult>(T1 arg1, T2 arg2); //has two para
 ⋮
 ```
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Event handlers
 * Methods that will handle an *event*
   * `delegate void EventHandler(object sender, EventArgs e)`
@@ -446,7 +435,7 @@ delegate TResult Func<in T1,in T2,out TResult>(T1 arg1, T2 arg2); //has two para
   * `delegate void UnhandledExceptionEventHandler(object sender, UnhandledExceptionEventArgs e)`
   * ⋮
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Other important delegates
 * `delegate int Comparison<in T>(T x, T y)`
   * Method that **compares** two objects of the same type
@@ -455,7 +444,7 @@ delegate TResult Func<in T1,in T2,out TResult>(T1 arg1, T2 arg2); //has two para
 * `delegate TOutput Converter<in TInput,out TOutput>(TInput input)`
   * Method that **converts** an object from one type to another type
 
-</script></section></section><section ><section data-markdown><script type="text/template">
+---
 ## Collections
 * **List**
   * Stores values in list
@@ -473,7 +462,7 @@ delegate TResult Func<in T1,in T2,out TResult>(T1 arg1, T2 arg2); //has two para
 
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Generic vs non-generic collections
 * **Recommended to use generic collections**
   * **Type safety**
@@ -491,11 +480,11 @@ delegate TResult Func<in T1,in T2,out TResult>(T1 arg1, T2 arg2); //has two para
 
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### Interfaces Hierarchy
 ![](assets/img/CollectionHierarchy.png)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## `System.Collections` Namespace
 * `using System.Collections`
 * [Documentation](https://docs.microsoft.com/en-us/dotnet/api/system.collections?view=netstandard-2.0)
@@ -511,7 +500,7 @@ delegate TResult Func<in T1,in T2,out TResult>(T1 arg1, T2 arg2); //has two para
 
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## ArrayList
 * `class ArrayList`
 * Using an array whose **size is dynamically increased** as required
@@ -519,7 +508,7 @@ delegate TResult Func<in T1,in T2,out TResult>(T1 arg1, T2 arg2); //has two para
   * `interface IList`
   * Defines **non-generic collection** of objects that can be individually accessed by index
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Examples/ArrayListSample.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[8-25]
 @[11-14]
@@ -528,7 +517,7 @@ delegate TResult Func<in T1,in T2,out TResult>(T1 arg1, T2 arg2); //has two para
 @[8-25] -->
 [Code sample](assets/sln/Examples/ArrayListSample.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Stack
 * `class Stack`
 * Simple **last-in-first-out non-generic collection** of objects
@@ -539,7 +528,7 @@ delegate TResult Func<in T1,in T2,out TResult>(T1 arg1, T2 arg2); //has two para
   * `interface IEnumerable`
   * Exposes an *enumerator*, which supports a simple iteration over a non-generic collection
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Examples/StackSample.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[8-24]
 @[11-14]
@@ -548,14 +537,14 @@ delegate TResult Func<in T1,in T2,out TResult>(T1 arg1, T2 arg2); //has two para
 @[8-24] -->
 [Code sample](assets/sln/Examples/StackSample.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Queue
 * `class Queue`
 * **First-in, first-out collection** of objects
 * Implements the `ICollection` interface
 * Implements the `IEnumerable` interface
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Examples/QueueSample.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[8-24]
 @[11-14]
@@ -564,7 +553,7 @@ delegate TResult Func<in T1,in T2,out TResult>(T1 arg1, T2 arg2); //has two para
 @[8-24] -->
 [Code sample](assets/sln/Examples/QueueSample.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Hashtable
 * `class Hashtable`
 * **Collection of key/value pairs** that are organized by the hash code of the key
@@ -572,7 +561,7 @@ delegate TResult Func<in T1,in T2,out TResult>(T1 arg1, T2 arg2); //has two para
   * `interface IDictionary`
   * Nongeneric collection of key/value pairs
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/HashtableTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[10-24]
 @[13, 17-21]
@@ -581,7 +570,7 @@ delegate TResult Func<in T1,in T2,out TResult>(T1 arg1, T2 arg2); //has two para
 @[10-24] -->
 [Code sample](assets/sln/Tests/HashtableTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Other Collections
 * `class BitArray`
   * Compact **array of bit values**, which are represented as Booleans
@@ -604,14 +593,14 @@ sortedList.Add("Second", "World");
 sortedList.Add("First", "Hello");
 ```
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Base classes
 * collection `abstract` **base classes**:
   * `class CollectionBase` - for a strongly typed collection
   * `class DictionaryBase` - for a strongly typed collection of key/value pairs
   * `class ReadOnlyCollectionBase` - for a strongly typed non-generic read-only collection
 
-</script></section></section><section ><section data-markdown><script type="text/template">
+---
 ## `System.Collections.Generic` Namespace
 * `using System.Collections.Generic`
 * [Documentation](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic?view=netstandard-2.0)
@@ -620,7 +609,7 @@ sortedList.Add("First", "Hello");
   * Provide *better type safety and performance*
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Generic List
 * `class List<T>`
 * **Strongly typed** list of objects that can be accessed by index
@@ -634,7 +623,7 @@ sortedList.Add("First", "Hello");
   * Key/value pairs that are sorted by key based on the associated `IComparer<T>` implementation
   * `class IComparer<T>`
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/GenericListTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[9-18]
 @[21-27]
@@ -643,14 +632,14 @@ sortedList.Add("First", "Hello");
 @[47-54] -->
 [Code sample](assets/sln/Tests/GenericListTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Generic Stack
 * `class Stack<T>`
 * Variable size
 * **Last-in-first-out** collection
   * Instances of the **same specified type**
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/GenericStackTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[9-19]
 @[11-16]
@@ -658,14 +647,14 @@ sortedList.Add("First", "Hello");
 @[9-19] -->
 [Code sample](assets/sln/Tests/GenericStackTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Generic Queue
 * `class Queue<T>`
 * Variable size
 * **First-in, first-out** collection
 * Collection of instances of the **same specified type**
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/GenericQueueTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[9-19]
 @[11-16]
@@ -673,7 +662,7 @@ sortedList.Add("First", "Hello");
 @[9-19] -->
 [Code sample](assets/sln/Tests/GenericQueueTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Generic Dictionary
 * `class Dictionary<TKey,TValue>`
 * Variable size
@@ -689,7 +678,7 @@ sortedList.Add("First", "Hello");
   * `TKey` - the type of the keys in the dictionary
   * `TValue` - the type of the values in the dictionary
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/GenericDictionaryTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[9-20]
 @[11-16]
@@ -697,7 +686,7 @@ sortedList.Add("First", "Hello");
 @[9-20] -->
 [Code sample](assets/sln/Tests/GenericDictionaryTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## HashSet
 * `class HashSet<T>`
 * **Set** of values
@@ -712,7 +701,7 @@ sortedList.Add("First", "Hello");
 |          `IEnumerable<T>`          | Exposes the enumerator, which supports a simple iteration over a collection of a specified type |
 
 
-</script></section></section><section ><section data-markdown><script type="text/template">
+---
 ## `System.IO` Namespace
 * `using System.IO`
 * [Documentation](https://docs.microsoft.com/en-us/dotnet/api/system.io?view=netstandard-2.0)
@@ -724,7 +713,7 @@ sortedList.Add("First", "Hello");
 
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Path
   * `class Path`
   * *Operations* on `string` instances that contain file or directory path information
@@ -750,7 +739,7 @@ Console.WriteLine($"{Path.GetTempPath()} is the location for temporary files.");
 Console.WriteLine($"{Path.GetTempFileName()} is a file available for use.");
 ```
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Static vs Instance
 * Classes that provides static methods
   * **Directory**
@@ -763,7 +752,7 @@ Console.WriteLine($"{Path.GetTempFileName()} is a file available for use.");
 * For **one action** a **static variant** is better than an instance one
 * For **reuse** an **instance one** is better, because the security check will not always be necessary
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Directory and File
 * `class Directory` and `class File`
 * `static` methods
@@ -775,7 +764,7 @@ Console.WriteLine($"{Path.GetTempFileName()} is a file available for use.");
   * *Opening* and *appending* to a file
   * Creation of `FileStream` objects
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Examples/DirectorySample.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[8-21]
 @[10-11]
@@ -783,7 +772,7 @@ Console.WriteLine($"{Path.GetTempFileName()} is a file available for use.");
 @[8-21] -->
 [Code sample](assets/sln/Examples/DirectorySample.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Examples/FileSample.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[8-16]
 @[10]
@@ -792,7 +781,7 @@ Console.WriteLine($"{Path.GetTempFileName()} is a file available for use.");
 @[8-16] -->
 [Code sample](assets/sln/Examples/FileSample.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## DirectoryInfo and FileInfo
 * `class DirectoryInfo` and `class FileInfo`
 * Properties and instance methods
@@ -804,7 +793,7 @@ Console.WriteLine($"{Path.GetTempFileName()} is a file available for use.");
   * *Opening* and *appending* to a file
   * Creation of `FileStream` objects
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Examples/DirectoryInfoSample.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[8-34]
 @[10-11]
@@ -815,7 +804,7 @@ Console.WriteLine($"{Path.GetTempFileName()} is a file available for use.");
 @[8-34] -->
 [Code sample](assets/sln/Examples/DirectoryInfoSample.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Examples/FileInfoSample.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[8-20]
 @[10]
@@ -825,7 +814,7 @@ Console.WriteLine($"{Path.GetTempFileName()} is a file available for use.");
 @[8-20] -->
 [Code sample](assets/sln/Examples/FileInfoSample.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Data Streams
 * `Stream Class`
 * Abstract base class of all streams
@@ -840,7 +829,7 @@ Console.WriteLine($"{Path.GetTempFileName()} is a file available for use.");
   * *Writing* - transfer of data from a data structure into a stream.
   * *Seeking*(optional) - querying and modifying the current position within a stream
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## File Stream
 * `class FileStream`
 * Stream for a file
@@ -859,14 +848,14 @@ using (FileStream fileStream = File.OpenRead(@"c:\test.txt"))
 }
 ```
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Stream Writer and Stream Reader
 * `class StreamWriter` and `class StreamReader`
 * Reads characters from a byte stream
 * Writes characters to a stream
 * In a **particular encoding**
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Examples/StreamWriterSample.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[8-30]
 @[10-11, 23-29]
@@ -875,7 +864,7 @@ using (FileStream fileStream = File.OpenRead(@"c:\test.txt"))
 @[8-30] -->
 [Code sample](assets/sln/Examples/StreamWriterSample.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Examples/StreamReaderSample.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[8-31]
 @[10-11, 24-30]
@@ -884,7 +873,7 @@ using (FileStream fileStream = File.OpenRead(@"c:\test.txt"))
 @[8-31] -->
 [Code sample](assets/sln/Examples/StreamReaderSample.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Other readers and writers
 |     Class      | Description                                                                                      |
 | :------------: | :----------------------------------------------------------------------------------------------- |
@@ -895,7 +884,7 @@ using (FileStream fileStream = File.OpenRead(@"c:\test.txt"))
 | `BinaryReader` | Reads primitive data types as binary values in a specific encoding                               |
 | `BinaryWriter` | Writes primitive types in binary to a stream and supports writing strings in a specific encoding |
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## `System.IO.Pipes` Namespace
 * `using System.IO.Pipes`
 * [Documentation](https://docs.microsoft.com/en-us/dotnet/api/system.io.pipes?view=netstandard-2.0)
@@ -907,7 +896,7 @@ using (FileStream fileStream = File.OpenRead(@"c:\test.txt"))
   * `class AnonymousPipeServerStream` - server side of an anonymous pipe stream
   * `class AnonymousPipeClientStream` - client side of an anonymous pipe stream
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Examples/PipeServerSample.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[9-38]
 @[11-12]
@@ -918,7 +907,7 @@ using (FileStream fileStream = File.OpenRead(@"c:\test.txt"))
 @[9-38] -->
 [Code sample](assets/sln/Examples/PipeServerSample.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Examples/PipeClientSample.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[9-34]
 @[11-12]
@@ -928,14 +917,14 @@ using (FileStream fileStream = File.OpenRead(@"c:\test.txt"))
 @[9-34] -->
 [Code sample](assets/sln/Examples/PipeClientSample.cs)
 
-</script></section></section><section ><section data-markdown><script type="text/template">
+---
 ## `System.Numerics` Namespace
 * `using System.Numerics`
 * [Documentation](https://docs.microsoft.com/en-us/dotnet/api/system.numerics?view=netstandard-2.0)
 * **Numeric types** that complement the numeric primitives
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## BigInteger
 * `struct BigInteger`
 * Nonprimitive integral type that supports **arbitrarily large integers**
@@ -950,7 +939,7 @@ Console.WriteLine(number);
 // 6277101735386680762814942322444851025767571854389858533375
 ```
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Complex
 * `struct Complex`
 * Represents a **complex number**
@@ -976,14 +965,14 @@ Console.WriteLine(c5);
 // (2, 0)
 ```
 
-</script></section></section><section ><section data-markdown><script type="text/template">
+---
 ## `System.Reflection` Namespace
 * `using System.Reflection`
 * [Documentation](https://docs.microsoft.com/en-us/dotnet/api/system.reflection?view=netstandard-2.0)
 * Contains types that **retrieve information** about *assemblies*, *modules*, *members*, *parameters*, and other entities in managed code by examining their metadata
 * **Manipulate instances of loaded types**
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/ReflectionTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[8-14]
 @[19-25]
@@ -1000,7 +989,7 @@ Console.WriteLine(c5);
 @[41-48] -->
 [Code sample](assets/sln/Tests/ReflectionTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Dynamic type
 * **Escapes type checking at compile time**
 * It **resolves type at run time**
@@ -1014,7 +1003,7 @@ x.FakeMethod();
 ```
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Examples/DynamicParameter.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[5-27]
 @[7-10]
@@ -1023,7 +1012,7 @@ x.FakeMethod();
 @[5-27] -->
 [Code sample](assets/sln/Examples/DynamicParameter.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Reflection vs. Dynamic
 * Both used when we want **operate on an object during runtime**
 * *dynamic* uses *reflection* internally
@@ -1039,7 +1028,7 @@ x.FakeMethod();
 
 ![ReflectionVSDynamic](assets/img/ReflectionVSDynamic.jpg)
 
-</script></section></section><section ><section data-markdown><script type="text/template">
+---
 ## `System.Text` Namespace
 * `using System.Text`
 * [Documentation](https://docs.microsoft.com/en-us/dotnet/api/system.text?view=netstandard-2.0)
@@ -1051,7 +1040,7 @@ x.FakeMethod();
 
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Encoding
 * `class Encoding`
 * `abstract`
@@ -1068,7 +1057,7 @@ x.FakeMethod();
   * Converts a *sequence of encoded bytes into a set of characters*
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Examples/EncodingSample.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[10]
 @[12-14]
@@ -1078,14 +1067,14 @@ x.FakeMethod();
 @[27-29, 31-33] -->
 [Code sample](assets/sln/Examples/EncodingSample.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## StringBuilder
 * `class StringBuilder`
 * **String-like object** whose value is a **mutable** sequence of characters
   * Maintains a *buffer* to accommodate expansions to the string
   * New data is appended to the *buffer* if room is available; otherwise, a new, larger *buffer* is allocated
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### String vs. StringBuilder
 * *Each operation that appears to modify a `String` object actually creates a new string*
 * **`String` is better when**
@@ -1100,7 +1089,7 @@ x.FakeMethod();
   * When you expect your app to make a **significant number of changes** to a string
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/StringBuilderTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[9-28]
 @[11-13]
@@ -1112,7 +1101,7 @@ x.FakeMethod();
 @[9-28] -->
 [Code sample](assets/sln/Tests/StringBuilderTest.cs)
 
-</script></section></section><section ><section data-markdown><script type="text/template">
+---
 ## `System.Text.RegularExpressions` Namespace
 * `using System.Text.RegularExpressions`
 * [Documentation](https://docs.microsoft.com/en-us/dotnet/api/system.text.regularexpressions?view=netstandard-2.0)
@@ -1123,7 +1112,7 @@ x.FakeMethod();
   * Represents an immutable regular expression
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Regex Sample
 * **For example`\b(?<word>\w+)\s+(\k<word>)\b`**
   * Regular expression to check for repeated occurrences of words in a string
@@ -1138,7 +1127,7 @@ x.FakeMethod();
 |      `\b`      | Match a word boundary                                                                    |
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/RegexTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[10-27]
 @[12-14]
@@ -1148,7 +1137,7 @@ x.FakeMethod();
 @[10-27] -->
 [Code sample](assets/sln/Tests/RegexTest.cs)
 
-</script></section></section><section ><section data-markdown><script type="text/template">
+---
 ## `System.Linq` Namespace
 * `using System.Linq`
 * [Documentation](https://docs.microsoft.com/en-us/dotnet/api/system.linq?view=netstandard-2.0)
@@ -1157,7 +1146,7 @@ x.FakeMethod();
 * The `Queryable` class contains LINQ standard query operators that operate on objects that implement `IQueryable<T>`
 * `AsEnumerable()` creates a boundary where the rest of the query runs in-memory
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Language integrated query
 * **Type safety**
 * **Lazy Evaluation**
@@ -1165,7 +1154,7 @@ x.FakeMethod();
   * **Fluent** - using extension methods
   * **Query** - using keywords
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### Fluent syntax
 ```C#
 string[] names = { "Tom", "Dick", "Harry", "Mary", "Jay" };
@@ -1179,7 +1168,7 @@ foreach (string name in query) Console.WriteLine(name);
 
 ![LinqFluentSyntax](assets/img/LINQ/LinqFluentSyntax.png)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### Query syntax diagram
 
 ```C#
@@ -1192,11 +1181,11 @@ IEnumerable<string> query =
     select n.ToUpper(); // Translate each element (project)
 ```
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### Query syntax diagram
 ![Query syntax diagram](assets/img/LINQ/LinqQuerySyntax.png)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### Fluent vs Query syntax
 * Each has its own benefits
 * Can be combined
@@ -1207,7 +1196,7 @@ IEnumerable<string> query =
 * **Fluent syntax** is better
   * When using just one operator
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### Subqueries
 * It is possible to use LINQ query inside LINQ query
 
@@ -1229,7 +1218,7 @@ var query = from m in musos
 ```
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/LinqMaterializationTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[10-20]
 @[12]
@@ -1239,7 +1228,7 @@ var query = from m in musos
 @[10-20] -->
 [Code sample](assets/sln/Tests/Linq/LinqMaterializationTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### LINQ Operators
 * Can be split by **input and output** into three categories
 
@@ -1249,7 +1238,7 @@ var query = from m in musos
 | Sequence in |  ->   | Single element or scalar value out |
 |  Nothing in |  ->   | Sequence out                       |
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### LINQ Filtering Operators
 Filtering is an operation to restrict the result set to the point where it shows only selected elements satisfying a particular condition.
 
@@ -1261,7 +1250,7 @@ Filtering is an operation to restrict the result set to the point where it shows
 ![](assets/img/LINQ/LINQ_Where.png)
 ![](assets/img/LINQ/LINQ_OfType.png)
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/LinqFilteringOperatorsTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[10-16]
 @[12-13]
@@ -1273,7 +1262,7 @@ Filtering is an operation to restrict the result set to the point where it shows
 @[19-25] -->
 [Code sample](assets/sln/Tests/Linq/LinqFilteringOperatorsTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### LINQ Join Operators
 Joining combines two sequences based on matching keys and is useful for traversing related data.
 <!-- Toto je dosť nezrozumiteľné. -->
@@ -1285,7 +1274,7 @@ Joining combines two sequences based on matching keys and is useful for traversi
 
 ![](assets/img/LINQ/LINQ_Join.png)
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/LinqJoinOperatorsTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[11-34]
 @[13-18]
@@ -1304,7 +1293,7 @@ Joining combines two sequences based on matching keys and is useful for traversi
 @[49-69] -->
 [Code sample](assets/sln/Tests/Linq/LinqJoinOperatorsTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### LINQ Projection Operators
 Projection is an operation in which an object is transformed into an altogether new form with only specific properties.
 
@@ -1316,7 +1305,7 @@ Projection is an operation in which an object is transformed into an altogether 
 ![](assets/img/LINQ/LINQ_Select.png)
 ![](assets/img/LINQ/LINQ_SelectMany.png)
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/LinqProjectionOperatorsTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[10-23]
 @[12]
@@ -1331,7 +1320,7 @@ Projection is an operation in which an object is transformed into an altogether 
 @[26-44] -->
 [Code sample](assets/sln/Tests/Linq/LinqProjectionOperatorsTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### LINQ Sorting Operators
 A sorting operation allows ordering the elements of a sequence on basis of a single or more attributes.
 
@@ -1344,7 +1333,7 @@ A sorting operation allows ordering the elements of a sequence on basis of a sin
 |      `Reverse`      | Performs a reversal of the order of the elements in a collection |
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/LinqSortingOperatorsTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[9-16]
 @[11-12]
@@ -1365,7 +1354,7 @@ A sorting operation allows ordering the elements of a sequence on basis of a sin
 @[39-49] -->
 [Code sample](assets/sln/Tests/Linq/LinqSortingOperatorsTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### LINQ Grouping Operators
 The operators put data into some groups based on a common shared attribute.
 
@@ -1379,7 +1368,7 @@ The operators put data into some groups based on a common shared attribute.
 ![GroupBy](assets/img/LINQ/LINQ_GroupBy.png)
 ![ToLookup](assets/img/LINQ/LINQ_ToLookup.png)
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/LinqGroupingOperatorsTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[9-29]
 @[11]
@@ -1394,7 +1383,7 @@ The operators put data into some groups based on a common shared attribute.
 @[38-42] -->
 [Code sample](assets/sln/Tests/Linq/LinqGroupingOperatorsTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### LINQ Conversion Operators
 The operators change the type of input objects and are used in a diverse range of applications.
 
@@ -1410,7 +1399,7 @@ The operators change the type of input objects and are used in a diverse range o
 
 `Cast<T>` throws on incompatible elements; `OfType<T>` skips them.
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/LinqConversionsOperatorsTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[13-20]
 @[15]
@@ -1449,7 +1438,7 @@ The operators change the type of input objects and are used in a diverse range o
 @[80-87] -->
 [Code sample](assets/sln/Tests/Linq/LinqConversionsOperatorsTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### LINQ Concatenation Operators
 Performs concatenation of two sequences and is quite similar to the Union operator in terms of its operation except for the fact that this does not remove duplicates.
 
@@ -1458,7 +1447,7 @@ Performs concatenation of two sequences and is quite similar to the Union operat
 | `Concat` | Two sequences are concatenated into a single one. |
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/LinqConcatenationOperatorTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[9-19]
 @[11-12]
@@ -1467,7 +1456,7 @@ Performs concatenation of two sequences and is quite similar to the Union operat
 @[9-19] -->
 [Code sample](assets/sln/Tests/Linq/LinqConcatenationOperatorTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### LINQ Aggregation Operators
 Performs any type of desired aggregation and allows creating custom aggregations in LINQ.
 
@@ -1482,7 +1471,7 @@ Performs any type of desired aggregation and allows creating custom aggregations
 |    `Sum`    | Calculate the sum of values within a collection                                |
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/LinqAggregationOperatorsTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[10-17]
 @[12]
@@ -1521,7 +1510,7 @@ Performs any type of desired aggregation and allows creating custom aggregations
 @[71-78] -->
 [Code sample](assets/sln/Tests/Linq/LinqAggregationOperatorsTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### LINQ Quantifier Operators
 These operators return a Boolean value when some or all elements within a sequence satisfy a specific condition.
 
@@ -1535,7 +1524,7 @@ These operators return a Boolean value when some or all elements within a sequen
 Use `Any()` for existence checks; avoid `Count() > 0` if you only need a Boolean.
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/LinqQuantifierOperationsTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[9-14]
 @[11]
@@ -1551,7 +1540,7 @@ Use `Any()` for existence checks; avoid `Count() > 0` if you only need a Boolean
 @[25-30] -->
 [Code sample](assets/sln/Tests/Linq/LinqQuantifierOperationsTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### LINQ Partition Operators
 Divide an input sequence into two parts without rearranging the elements of the sequence and then return one of them.
 
@@ -1564,7 +1553,7 @@ Divide an input sequence into two parts without rearranging the elements of the 
 
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/LinqPartitionOperatorsTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[9-19]
 @[11]
@@ -1588,7 +1577,7 @@ Divide an input sequence into two parts without rearranging the elements of the 
 @[48-58] -->
 [Code sample](assets/sln/Tests/Linq/LinqPartitionOperatorsTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### LINQ Generation Operators
 A new sequence of values is created by generation operators.
 
@@ -1600,7 +1589,7 @@ A new sequence of values is created by generation operators.
 |     `Repeat`     | Generates a sequence of a specific length containing repeated values            |
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/LinqGenerationOperationsTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[9-18]
 @[11-13]
@@ -1621,7 +1610,7 @@ A new sequence of values is created by generation operators.
 @[40-51] -->
 [Code sample](assets/sln/Tests/Linq/LinqGenerationOperationsTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### LINQ Set Operators
 There are four operators for the set operations, each yielding a result based on different criteria.
 <!-- Toto prakticky nič nehovorí -->
@@ -1634,7 +1623,7 @@ There are four operators for the set operations, each yielding a result based on
 | `Union` | Combines content of two different collections into a single list without any duplicate content |
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/LinqSetOperationsTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[9-16]
 @[11]
@@ -1658,7 +1647,7 @@ There are four operators for the set operations, each yielding a result based on
 @[44-52] -->
 [Code sample](assets/sln/Tests/Linq/LinqSetOperationsTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### LINQ Equality
 Compares two sequences (enumerable) and determines if they are an exact match or not.
 
@@ -1667,7 +1656,7 @@ Compares two sequences (enumerable) and determines if they are an exact match or
 | `SequenceEqual` | Returns a Boolean value if two sequences are found to be identical to each other |
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/LinqEqualityOperatorsTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[10-26]
 @[12-15]
@@ -1676,7 +1665,7 @@ Compares two sequences (enumerable) and determines if they are an exact match or
 @[10-26] -->
 [Code sample](assets/sln/Tests/Linq/LinqEqualityOperatorsTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### LINQ Element Operators
 #### Part 1
 All standard query element operators return a single element from a collection.
@@ -1688,7 +1677,7 @@ All standard query element operators return a single element from a collection.
 |       `First`        | Retrieves the first element of a collection or the first element satisfying a specific condition           |
 |   `FirstOrDefault`   | Same as `First` except that it also returns a default value in case there is no existence of such elements |
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### LINQ Element Operators
 #### Part 2
 
@@ -1700,7 +1689,7 @@ All standard query element operators return a single element from a collection.
 | `SingleOrDefault` | Same as `Single` except that it also returns a default value if there is no such element                     |
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/LinqElementOperatorsTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[10-17]
 @[12]
@@ -1738,11 +1727,11 @@ All standard query element operators return a single element from a collection.
 @[80-89] -->
 [Code sample](assets/sln/Tests/Linq/LinqElementOperatorsTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### LINQ mind map
 ![LINQ mind map](assets/img/LINQ/LINQ_MindMap.png)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### How to implement LINQ?
 * [TUTORIAL - Create your own LINQ implementation](http://codeblog.jonskeet.uk/category/edulinq/)
 * E.g. `Where`:
@@ -1762,84 +1751,84 @@ public static IEnumerable<TSource> Where<TSource>(
 }
 ```
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## LINQ Gotchas in Practice
 * Deferred execution runs queries at enumeration time.
 * Materialization (`ToList`, `ToArray`, `ToDictionary`) creates snapshots.
 * Re-enumerating a query can repeat work and side effects.
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/Gotchas/LinqExecutionModelTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[7-40]
 @[9-22]
 @[25-38] -->
 [Code sample](assets/sln/Tests/Linq/Gotchas/LinqExecutionModelTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### Provider Boundary (`IQueryable` vs `IEnumerable`)
 * `IQueryable<T>` stores expression trees for a provider.
 * `AsEnumerable()` switches the rest of the pipeline to LINQ to Objects.
 * Use this boundary intentionally.
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/Gotchas/LinqProviderBoundaryTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[6-32]
 @[8-16]
 @[19-29] -->
 [Code sample](assets/sln/Tests/Linq/Gotchas/LinqProviderBoundaryTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### Performance Pattern: `Any()` vs `Count() > 0`
 * `Any()` stops as soon as it finds the first match.
 * `Count()` needs to process all matching elements.
 * Prefer `Any()` for existence checks.
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/Gotchas/LinqPerformancePatternsTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[7-34]
 @[9-23]
 @[25-32] -->
 [Code sample](assets/sln/Tests/Linq/Gotchas/LinqPerformancePatternsTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### Grouping and Join Semantics
 * `GroupBy` is deferred; `ToLookup` is an immediate snapshot.
 * Left join in LINQ uses `GroupJoin` + `DefaultIfEmpty()`.
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/Gotchas/LinqGroupingSemanticsTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[7-28]
 @[9-17]
 @[20-27] -->
 [Code sample](assets/sln/Tests/Linq/Gotchas/LinqGroupingSemanticsTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/Gotchas/LinqJoinAdvancedTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[6-39]
 @[8-34] -->
 [Code sample](assets/sln/Tests/Linq/Gotchas/LinqJoinAdvancedTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### Equality and Casting Pitfalls
 * `Distinct`/set operators need equality rules for custom types.
 * Use custom comparers where needed.
 * `Cast<T>` throws, `OfType<T>` filters.
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/Gotchas/LinqComparerPitfallsTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[7-64]
 @[9-31]
 @[42-61] -->
 [Code sample](assets/sln/Tests/Linq/Gotchas/LinqComparerPitfallsTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/Gotchas/LinqCastingPitfallsTest.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[7-24]
 @[9-14]
 @[17-23] -->
 [Code sample](assets/sln/Tests/Linq/Gotchas/LinqCastingPitfallsTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### Modern LINQ Operators (.NET 6+)
 * Key-based selection and set operations:
   * `MinBy`, `MaxBy`, `DistinctBy`, `ExceptBy`, `IntersectBy`, `UnionBy`
@@ -1848,15 +1837,15 @@ public static IEnumerable<TSource> Where<TSource>(
 * Utility:
   * `ToHashSet`, `TryGetNonEnumeratedCount`
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/Modern/LinqModernOperatorsTest.cs#1-60' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 [Code sample](assets/sln/Tests/Linq/Modern/LinqModernOperatorsTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Tests/Linq/Modern/LinqModernOperatorsTest.cs#62-97' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 [Code sample](assets/sln/Tests/Linq/Modern/LinqModernOperatorsTest.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## LINQ to SQL
 * *ORM* - Object Relational Mapper
 * *LINQ* query to *SQL* query
@@ -1882,7 +1871,7 @@ Console.WriteLine("\nCommand Type: {0}",dc.CommandType);
 Console.WriteLine("\nConnection: {0}",dc.Connection);
 ```
 
-</script></section><section data-markdown><script type="text/template">
++++
 ### Output
 ```SQL
 Customers from London:
@@ -1907,7 +1896,7 @@ Command Type: Text
 Connection: System.Data.SqlClient.SqlConnection
 ```
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## LINQ to...
 * LINQ to **Entity Framework** - next lecture
 * LINQ to Parallel LINQ (PLINQ)
@@ -1920,7 +1909,7 @@ Connection: System.Data.SqlClient.SqlConnection
 * LINQ to Twitter
 * LINQ to FQL (Facebook Query Language)
 
-</script></section></section><section ><section data-markdown><script type="text/template">
+---
 ## Extensible Markup Language (XML)
 * Readable for both humans and machines
 * Stricter version of *HTML*
@@ -1939,7 +1928,7 @@ Connection: System.Data.SqlClient.SqlConnection
     <Cube currency="GBP" rate="0.87803"/>
 ```
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## XML namespaces
 * `System.Xml` Namespace
   * `using System.Xml`
@@ -1959,7 +1948,7 @@ Connection: System.Data.SqlClient.SqlConnection
 * `System.Xml.Xsl` Namespace
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## XmlDocument vs XmlReader/Writer
 * `class XmlDocument`
  *  Represents an **XML document**
@@ -1971,7 +1960,7 @@ Connection: System.Data.SqlClient.SqlConnection
   * Reader provides **access** to XML data
   * Writer provides way to **generate streams or files** that contain XML data
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Examples/XmlReaderSample.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[8-20]
 @[10]
@@ -1982,7 +1971,7 @@ Connection: System.Data.SqlClient.SqlConnection
 [Code sample](assets/sln/Examples/XmlReaderSample.cs)
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Examples/XmlDocumentReadSample.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[8-15]
 @[10]
@@ -1992,7 +1981,7 @@ Connection: System.Data.SqlClient.SqlConnection
 [Code sample](assets/sln/Examples/XmlDocumentReadSample.cs)
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Examples/XmlWriterSample.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[7-25]
 @[9]
@@ -2004,7 +1993,7 @@ Connection: System.Data.SqlClient.SqlConnection
 [Code sample](assets/sln/Examples/XmlWriterSample.cs)
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Examples/XmlDocumentWriteSample.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[8-29]
 @[10]
@@ -2015,7 +2004,7 @@ Connection: System.Data.SqlClient.SqlConnection
 @[8-29] -->
 [Code sample](assets/sln/Examples/XmlDocumentWriteSample.cs)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Reading XML with XPath
 ```XML
 <bookstore>
@@ -2046,7 +2035,7 @@ Connection: System.Data.SqlClient.SqlConnection
 ```
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Examples/XPathSample.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[8-23]
 @[10-11]
@@ -2057,7 +2046,7 @@ Connection: System.Data.SqlClient.SqlConnection
 [Code sample](assets/sln/Examples/XPathSample.cs)
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## XML Serialization
 * `System.Xml.Serialization` Namespace
 * Classes that are **used to serialize objects into XML and back**
@@ -2077,7 +2066,7 @@ Connection: System.Data.SqlClient.SqlConnection
 ```
 
 
-</script></section><section data-markdown><script type="text/template">
++++
 <pre><code class="language-csharp" data-sample='assets/sln/Examples/XmlSerialization.cs' data-sample-line-numbers="true" data-sample-indent="remove"></code></pre>
 <!-- @[7-12]
 @[14-20]
@@ -2088,26 +2077,26 @@ Connection: System.Data.SqlClient.SqlConnection
 @[24-42] -->
 [Code sample](assets/sln/Examples/XmlSerialization.cs)
 
-</script></section></section><section  data-markdown><script type="text/template">
+---
 
 <img src="assets/img/130-02-25-M-brno-feed-topic.png" alt="MeetUpdate topic" style="display: block; margin: 0 auto; padding: 10px 0; max-width: 100%; max-height: 60vh; width: auto; height: auto; object-fit: contain;">
 
-</script></section><section  data-markdown><script type="text/template">
+---
 
 <img src="assets/img/130-02-25-M-brno-feed-Rezac.png" alt="MeetUpdate Jan Řezáč" style="display: block; margin: 0 auto; padding: 10px 0; max-width: 100%; max-height: 60vh; width: auto; height: auto; object-fit: contain;">
 
-</script></section><section  data-markdown><script type="text/template">
+---
 
 <img src="assets/img/130-02-25-M-brno-feed-Marvan.png" alt="MeetUpdate BoB Marvan" style="display: block; margin: 0 auto; padding: 10px 0; max-width: 100%; max-height: 60vh; width: auto; height: auto; object-fit: contain;">
 
-</script></section><section  data-markdown><script type="text/template">
+---
 
 <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; height:100%; text-align:center;">
   <div style="font-size:2.2em; font-weight:700;">Kód pro friends</div>
   <div style="font-size:2.8em; font-weight:700; margin-top:0.35em;">43135C73</div>
 </div>
 
-</script></section><section ><section data-markdown><script type="text/template">
+---
 ## References:
 [C# 7.0 in a Nutshell: The Definitive Reference](https://www.amazon.com/C-7-0-Nutshell-Definitive-Reference/dp/1491987650)
 
@@ -2125,7 +2114,7 @@ Connection: System.Data.SqlClient.SqlConnection
 
 [Wikipedia](https://en.wikipedia.org)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## References to used images:
 [.NET Standard Versions](https://github.com/dotnet/standard/blob/master/docs/versions.md#net-standard-versions)
 
@@ -2137,67 +2126,13 @@ Connection: System.Data.SqlClient.SqlConnection
 
 [LINQ explained with sketches - the eBook](https://steven-giesel.com/blogPost/8d12d9ef-c4e6-439c-9f88-46825cf35576)
 
-</script></section><section data-markdown><script type="text/template">
++++
 ## Credits
 * Michal Orlíček - for slides preparation
 
-</script></section></section><section ><section data-markdown><script type="text/template">
+---
 
 <!-- Has to stay, because otherwise static build would not contain logo resources referenced in CSS theme -->
 ![](_reveal-md/img/logo-ics.svg)
-</script></section><section data-markdown><script type="text/template">
++++
 ![](_reveal-md/img/logo.png)
-</script></section></section></div>
-    </div>
-
-    <script src="./dist/reveal.js"></script>
-
-    <script src="./plugin/markdown/markdown.js"></script>
-    <script src="./plugin/highlight/highlight.js"></script>
-    <script src="./plugin/zoom/zoom.js"></script>
-    <script src="./plugin/notes/notes.js"></script>
-    <script src="./plugin/math/math.js"></script>
-    <script>
-      function extend() {
-        var target = {};
-        for (var i = 0; i < arguments.length; i++) {
-          var source = arguments[i];
-          for (var key in source) {
-            if (source.hasOwnProperty(key)) {
-              target[key] = source[key];
-            }
-          }
-        }
-        return target;
-      }
-
-      // default options to init reveal.js
-      var defaultOptions = {
-        controls: true,
-        progress: true,
-        history: true,
-        center: true,
-        transition: 'default', // none/fade/slide/convex/concave/zoom
-        slideNumber: true,
-        plugins: [
-          RevealMarkdown,
-          RevealHighlight,
-          RevealZoom,
-          RevealNotes,
-          RevealMath
-        ]
-      };
-
-      // options from URL query string
-      var queryOptions = Reveal().getQueryHash() || {};
-
-      var options = extend(defaultOptions, {"controls":true,"controlsTutorial":true,"controlsLayout":"bottom-right","progress":true,"showSlideNumber":"all","keyboard":true,"overview":true,"navigationMode":"linear","fragments":true,"fragmentInURL":false,"help":true,"mouseWheel":false,"transition":"slide","transitionSpeed":"fast","slideNumber":"c/t","enableMenu":true,"enableChalkboard":true,"enableTitleFooter":true}, queryOptions);
-    </script>
-
-    <script src="./_assets/_reveal-md/plugin/sampler.js"></script>
-
-    <script>
-      Reveal.initialize(options);
-    </script>
-  </body>
-</html>
