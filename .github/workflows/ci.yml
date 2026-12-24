@@ -28,6 +28,7 @@ jobs:
           - { name: Lecture 05, dir: Lectures/Lecture_05/assets/sln, target: Lecture05.slnx }
           - { name: Lecture 06, dir: Lectures/Lecture_06/assets/sln, target: Lecture06.sln }
           - { name: Exercise 01, dir: src/Exercise-01-ConsoleApp, target: Calculator.slnx }
+          - { name: Exercise 03, dir: src/Exercise-03-Domain, target: CookBook.slnx }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
