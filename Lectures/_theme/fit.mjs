@@ -27,7 +27,7 @@ export async function checkFit(entry, directory, base, executablePath) {
     const total = slides.filter(slide => !slide.frontmatter.disabled).length
     for (let number = 1; number <= total; number++) {
       // A high number of clicks shows the last step, where the slide is usually the fullest.
-      await page.goto(`${url}${number}?clicks=99`)
+      await page.goto(`${url}#/${number}?clicks=99`)
       await page.waitForSelector(`[data-slidev-no="${number}"] .slidev-layout`)
       await page.evaluate(() => document.fonts.ready)
       await page.waitForFunction(() => [...document.images].every(image => image.complete))

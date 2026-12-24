@@ -38,8 +38,9 @@ for (const name of selected.length > 0 ? selected : lectures) {
   const out = path.join(root, 'out/Lectures', name, '_site')
 
   // Notes are for the lecturer, students get the slides without them.
+  // GitHub Pages can not serve an address of one slide, unless it is after #.
   const base = `${process.env.SLIDES_BASE ?? '/ICS/'}Lectures/${name}/_site/`
-  slidev('build', slides, '--base', base, '--out', out, '--without-notes')
+  slidev('build', slides, '--base', base, '--out', out, '--without-notes', '--router-mode', 'hash')
   if (pdf) {
     const browser = process.env.SLIDES_CHROMIUM ? ['--executable-path', process.env.SLIDES_CHROMIUM] : []
     slidev('export', slides, '--output', path.join(out, 'slides.pdf'), '--timeout', '60000', ...browser)

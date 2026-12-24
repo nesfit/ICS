@@ -483,7 +483,7 @@ Too many layers that only pass calls to the next one:
 
 # Version 3 on one picture
 
-<img src="./assets/img/navrh_architektura-en.webp" alt="Clean Architecture in version 3" class="max-h-72">
+<img src="./assets/img/navrh_architektura-en.webp" alt="Clean Architecture in version 3" class="max-h-80">
 
 Commands, queries and event handlers replace the services. The arrows still point to the center.
 
@@ -700,7 +700,7 @@ recipe.Ingredients.Clear(); // does not compile
 
 <CodeSource name="L03/ingredients" />
 
-Nobody can remove an ingredient without asking the recipe.
+The compiler now protects the rule "a recipe has at least one ingredient".
 
 ---
 class: dense
