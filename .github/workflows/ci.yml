@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master, "integration/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  samples:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # Not included yet: samples of lecture 4 (to be replaced), lecture 10 and src/CookBook.
+        include:
+          - { name: Lecture 01, dir: Lectures/Lecture_01/assets/sln, target: Lecture01.slnx }
+          - { name: Lecture 02, dir: Lectures/Lecture_02/assets/sln, target: Lecture02.slnx }
+          - { name: Lecture 05, dir: Lectures/Lecture_05/assets/sln, target: Lecture05.slnx }
+          - { name: Lecture 06, dir: Lectures/Lecture_06/assets/sln, target: Lecture06.sln }
+          - { name: Exercise 01, dir: src/Exercise-01-ConsoleApp, target: Calculator.slnx }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            9.0.x
+            10.0.x
+      - name: Build and test
+        working-directory: ${{ matrix.dir }}
+        run: dotnet test ${{ matrix.target }}
+
+  links:
+    name: Links between files
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check symlinks and links to lectures
+        run: |
+          broken=$(find . -xtype l -not -path './.git/*')
+          for link in $(grep -oE 'nesfit\.github\.io/ICS/Lectures/[^)?]+' README.md | sed 's#nesfit.github.io/ICS/##' | sort -u); do
+            [ -e "$link" ] || broken="$broken $link"
+          done
+          if [ -n "$broken" ]; then echo "Broken: $broken"; exit 1; fi
