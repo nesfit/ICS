@@ -1,3 +1,4 @@
+using System.Text;
 using Xunit;
 
 namespace Tests;
@@ -31,6 +32,37 @@ public class Parameters
     static void Increment(ref int number) => number++;
     #endregion
 
+    #region in
+    static int Double(in int number)
+    {
+        // number = 19;          // error CS8331: read-only
+        return number * 2;
+    }
+    #endregion
+
+    [Fact]
+    public void In() => Assert.Equal(16, Double(8));
+
+    #region predict
+    static void Foo(StringBuilder? builder)
+    {
+        builder?.Append("test");
+        builder = null;
+    }
+    #endregion
+
+    [Fact]
+    public void Predict()
+    {
+        #region predict-call
+        var sb = new StringBuilder();
+        Foo(sb);
+        string result = sb.ToString();   // "test", "", or an exception?
+        #endregion
+
+        Assert.Equal("test", result);
+    }
+
     [Fact]
     public void Ref()
     {
@@ -42,12 +74,11 @@ public class Parameters
     }
 
     #region out
-    static bool TrySplit(string name, out string first, out string last)
+    static void Split(string name, out string firstNames, out string lastName)
     {
-        var parts = name.Split(' ');
-        first = parts[0];
-        last = parts[^1];
-        return parts.Length == 2;
+        var i = name.LastIndexOf(' ');
+        firstNames = name[..i];          // from the start to i
+        lastName = name[(i + 1)..];      // from i + 1 to the end
     }
     #endregion
 
@@ -55,8 +86,15 @@ public class Parameters
     public void Out()
     {
         #region out-call
-        if (TrySplit("Stevie Vaughan", out var first, out var last))
-            Assert.Equal("Vaughan, Stevie", $"{last}, {first}");
+        Split("Stevie Ray Vaughan", out var first, out var last);
+
+        Assert.Equal("Stevie Ray", first);
+        Assert.Equal("Vaughan", last);
+        #endregion
+
+        #region try-parse
+        if (int.TryParse("42", out var number))
+            Assert.Equal(42, number);
         #endregion
     }
 

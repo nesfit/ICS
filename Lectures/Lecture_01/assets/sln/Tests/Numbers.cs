@@ -49,6 +49,44 @@ public class Numbers
     }
 
     [Fact]
+    public void Decimals()
+    {
+        #region decimal
+        decimal sixth = 1m / 6m;                 // 0.1666666666666666666666666667
+        decimal whole = sixth * 6;
+
+        Assert.False(whole == 1m);               // decimal is limited too
+        #endregion
+    }
+
+    [Fact]
+    public void SmallTypes()
+    {
+        #region small
+        short x = 1, y = 1;
+
+        // short z = x + y;              // error CS0266: the result is int
+        short z = (short)(x + y);        // you have to say it
+        #endregion
+
+        Assert.Equal(2, z);
+    }
+
+    [Fact]
+    public void Characters()
+    {
+        #region char
+        char letter = 'a';
+        int code = letter;               // implicit: every char fits into int
+        char next = (char)(letter + 1);  // explicit: not every int is a char
+
+        Assert.Equal(97, code);
+        Assert.Equal('b', next);
+        Assert.True(char.IsDigit('7'));
+        #endregion
+    }
+
+    [Fact]
     public void Division()
     {
         #region division

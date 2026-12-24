@@ -34,30 +34,31 @@ public class Selection
         #endregion
     }
 
-    #region switch
     static string CardName(int number)
     {
+        #region switch
         switch (number)
         {
-            case 11:
-                return "Jack";
-            case 12:
-            case -1:                     // joker counts as a queen
-                return "Queen";
             case 13:
                 return "King";
+            case 12:
+                return "Queen";
+            case 11:
+                return "Jack";
+            case -1:                     // joker
+                goto case 12;            // counts as a queen in this game
             default:
                 return number.ToString();
         }
+        #endregion
     }
-    #endregion
 
     #region switch-expression
     static string CardNameShort(int number) => number switch
     {
-        11 => "Jack",
-        12 or -1 => "Queen",
         13 => "King",
+        12 or -1 => "Queen",
+        11 => "Jack",
         > 13 => throw new ArgumentOutOfRangeException(nameof(number)),
         _ => number.ToString()
     };

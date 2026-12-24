@@ -19,6 +19,18 @@ public class Texts
     }
 
     [Fact]
+    public void Predict()
+    {
+        #region predict
+        string name = "soup";
+        name.ToUpper();
+        // name is now...
+        #endregion
+
+        Assert.Equal("soup", name);
+    }
+
+    [Fact]
     public void Formatting()
     {
         #region formatting

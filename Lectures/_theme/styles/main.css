@@ -250,3 +250,13 @@
   color: #0077a8;
   font-weight: 600;
 }
+
+/* A recording has a still picture for the PDF, where a GIF would show only its first frame. */
+.pdf-only,
+#print-content .screen-only {
+  display: none !important;
+}
+
+#print-content .pdf-only {
+  display: block !important;
+}

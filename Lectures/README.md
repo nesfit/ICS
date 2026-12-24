@@ -83,5 +83,5 @@ The tool finds out that something has changed. Whether the highlighted lines sti
 - Diagrams are SVG with their source next to them, or Mermaid on the slide.
 - Photos and generated pictures are WebP with quality about 90. Screenshots are lossless WebP or optimised PNG.
 - At most 3840 × 2160 px for an image over the whole slide, proportionally less for a smaller one. Never upscale.
-- Aim for 300 kB, more than 1 MB needs a reason. No animated GIF, use a short video.
+- Aim for 300 kB, more than 1 MB needs a reason. An animated GIF only for a short recording of the terminal: below 300 kB, made by a script (see `Lecture_01/assets/tapes`), with a still picture for the PDF (classes `screen-only` and `pdf-only`).
 - Every image has a known author or source and may be used in a public repository.

@@ -30,6 +30,30 @@ public class ValuesAndReferences
     }
 
     [Fact]
+    public void PredictSharedList()
+    {
+        #region predict
+        List<string> shopping = ["Lemon"];
+        var copy = shopping;
+        copy.Add("Sugar");
+
+        int count = shopping.Count;      // 1, or 2?
+        #endregion
+
+        Assert.Equal(2, count);
+    }
+
+    // The compiler does not know that nobody assigns the field.
+#pragma warning disable CS0649
+    #region field
+    private int _field;                  // a field gets the default value
+    #endregion
+#pragma warning restore CS0649
+
+    [Fact]
+    public void FieldHasDefaultValue() => Assert.Equal(0, _field);
+
+    [Fact]
     public void DefaultValues()
     {
         #region default

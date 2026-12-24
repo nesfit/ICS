@@ -15,7 +15,6 @@
     "L03/v3-ingredient-id.cs": "3-clean/src/CookBook.Domain/Ingredients/ValueObjects/IngredientId.cs#IngredientId",
     "L03/v3-recipe-id.cs": "3-clean/src/CookBook.Domain/Recipes/ValueObjects/RecipeId.cs#RecipeId",
     "L03/v3-update-name.cs": "3-clean/src/CookBook.Domain/Recipes/Recipe.cs#Recipe.UpdateName",
-    "L01/program.cs": "1-simple/src/CookBook.ConsoleApp/Program.cs",
     "L01/measurement-unit.cs": "1-simple/src/CookBook.Domain/MeasurementUnit.cs#MeasurementUnit",
     "L02/ingredient.cs": "1-simple/src/CookBook.Domain/Ingredient.cs#Ingredient",
     "L02/recipe-list.cs": "1-simple/src/CookBook.Domain/Recipe.cs#Recipe._ingredients,Recipe.Ingredients",
@@ -34,7 +33,6 @@
     "L03/error": "2-layered/src/CookBook.Domain/Error.cs#Error",
     "L03/ingredients": "2-layered/src/CookBook.Domain/Recipes/Recipe.cs#Recipe._ingredients,Recipe.Ingredients",
     "L01/menu-start": "1-simple/src/CookBook.ConsoleApp/Menu.cs#Menu",
-    "L01/print-list": "1-simple/src/CookBook.ConsoleApp/Menu.cs#Menu.PrintList",
     "L02/menu-catch": "1-simple/src/CookBook.ConsoleApp/Menu.cs#Menu.Run",
     "L02/read-enum": "1-simple/src/CookBook.ConsoleApp/Menu.cs#Menu.ReadEnum"
   }

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" font-family="Arial, sans-serif">
+<g stroke="#333" stroke-width="2">
+<g fill="#cde98a"><rect x="10" y="10" width="236" height="84" rx="8"/><rect x="258" y="10" width="236" height="84" rx="8"/><rect x="506" y="10" width="236" height="84" rx="8"/><rect x="754" y="10" width="236" height="84" rx="8"/></g>
+<rect x="10" y="106" width="980" height="62" rx="8" fill="#b5dcee"/>
+<rect x="10" y="180" width="980" height="62" rx="8" fill="#e6dcf5"/>
+<rect x="10" y="254" width="980" height="80" rx="8" fill="#fefe88"/>
+<rect x="10" y="346" width="980" height="62" rx="8" fill="#dde3ea"/>
+</g>
+<g text-anchor="middle" fill="#111">
+<g font-size="22" font-weight="bold"><text x="128" y="46">Desktop, mobile</text><text x="376" y="46">Web, services</text><text x="624" y="46">Console, cloud</text><text x="872" y="46">Games</text></g>
+<g font-size="19"><text x="128" y="74">MAUI, WPF</text><text x="376" y="74">ASP.NET Core, Blazor</text><text x="624" y="74">tools, functions</text><text x="872" y="74">Unity, Godot</text></g>
+<g font-size="21"><text x="500" y="144"><tspan font-weight="bold">Languages</tspan>   C#, F#, Visual Basic</text>
+<text x="500" y="218"><tspan font-weight="bold">Base Class Library</tspan>   collections, files, network, JSON, LINQ</text>
+<text x="500" y="287"><tspan font-weight="bold">Common Language Runtime</tspan></text>
+<text x="500" y="384"><tspan font-weight="bold">Operating system</tspan>   Windows, Linux, macOS, Android, iOS</text></g>
+<text x="500" y="317" font-size="19">JIT compiler · garbage collector · exceptions · type safety</text>
+</g>
+</svg>
