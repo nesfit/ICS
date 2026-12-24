@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" font-family="Inter Variable, Inter, Arial, sans-serif" text-anchor="middle" fill="#1d2433">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#e4002b"/>
+    </marker>
+  </defs>
+  <circle cx="240" cy="240" r="230" fill="#e6f7fc" stroke="#00a3e0" stroke-width="3"/>
+  <circle cx="240" cy="240" r="155" fill="#fff3c4" stroke="#c99700" stroke-width="3"/>
+  <circle cx="240" cy="240" r="80" fill="#fff" stroke="#1d2433" stroke-width="3"/>
+  <text x="240" y="48" font-size="21" font-weight="700">Presentation</text>
+  <text x="240" y="70" font-size="14">UI, Web API, tests</text>
+  <text x="240" y="125" font-size="21" font-weight="700">Application</text>
+  <text x="240" y="147" font-size="14">use cases, interfaces</text>
+  <text x="240" y="236" font-size="21" font-weight="700">Domain</text>
+  <text x="240" y="260" font-size="21" font-weight="700">Model</text>
+  <text x="240" y="432" font-size="21" font-weight="700">Infrastructure</text>
+  <text x="240" y="453" font-size="14">database, files, services</text>
+  <g stroke="#e4002b" stroke-width="5" marker-end="url(#arrow)">
+    <path d="M38 240H92"/>
+    <path d="M108 240H154"/>
+    <path d="M442 240H388"/>
+    <path d="M372 240H326"/>
+  </g>
+</svg>
