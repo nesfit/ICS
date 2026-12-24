@@ -27,7 +27,7 @@ jobs:
           - { name: Lecture 02, dir: Lectures/Lecture_02/assets/sln, target: Lecture02.slnx }
           - { name: Lecture 05, dir: Lectures/Lecture_05/assets/sln, target: Lecture05.slnx }
           - { name: Lecture 06, dir: Lectures/Lecture_06/assets/sln, target: Lecture06.sln }
-          - { name: Exercise 01, dir: src/Exercise-01-ConsoleApp, target: Calculator.slnx }
+          - { name: Exercise 01, dir: src/Exercise-01-CookBookCli, target: CookBook.slnx }
           - { name: Exercise 03, dir: src/Exercise-03-Domain, target: CookBook.slnx }
     steps:
       - uses: actions/checkout@v4

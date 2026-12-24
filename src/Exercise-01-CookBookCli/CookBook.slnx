@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/App/">
+    <Project Path="src/CookBook.ConsoleApp/CookBook.ConsoleApp.csproj" />
+    <Project Path="src/CookBook.Domain/CookBook.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="tests/CookBook.Domain.UnitTests/CookBook.Domain.UnitTests.csproj" />
+  </Folder>
+</Solution>
