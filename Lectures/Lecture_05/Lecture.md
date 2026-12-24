@@ -432,7 +432,7 @@ highlightTheme: "vs"
   * open-source
   * Current stable version 10.0.x (released in November 2025, LTS)
   * Follows .NET release cadence (current supported releases: EF Core 8/9/10)
-  * EF Core 10 requires .NET 10 (does not run on .NET Framework)
+  * EF Core 11 requires .NET 11 (does not run on .NET Framework)
   * Used in this course
 
 ![](assets/img/EFversions.png)

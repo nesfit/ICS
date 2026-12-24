@@ -113,8 +113,8 @@ In the project you use the library for the user interface (MAUI), the database (
 | **.NET Core** 1.0–3.1 | 2016–2019, all platforms | replaced by .NET |
 | **.NET** 5 and newer | since 2020, a version every November | **use this one** |
 
-- Even versions are **LTS** with three years of support.
-- In this course we use **.NET 10** and **C# 14**.
+- Even versions are **LTS** with three years of support, odd versions **STS** with two.
+- In this course we use **.NET 11** and **C# 15**.
 
 When you search for advice, check which version it is for.
 
@@ -175,7 +175,7 @@ It does the same as the buttons in the IDE. The CI server in your project will u
 ```xml {all|3|4-5}
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>

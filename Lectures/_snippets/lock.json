@@ -287,13 +287,13 @@
       "deck": "Lectures/Lecture_01/slides.md",
       "slide": "Solution, project, assembly",
       "code": "inline 1",
-      "sha256": "f582ff098397d80d403dbf124a32cc24db96755995fecd9a192882784dec4666",
+      "sha256": "ed12a75891935041c04e86aee6fa27d72c51c1cf696146b0f257da2295548a96",
       "steps": [
         [
           "all"
         ],
         [
-          "3: <TargetFramework>net10.0</TargetFramework>"
+          "3: <TargetFramework>net11.0</TargetFramework>"
         ],
         [
           "4: <Nullable>enable</Nullable>",
