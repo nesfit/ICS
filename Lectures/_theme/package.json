@@ -1,0 +1,22 @@
+{
+  "name": "slidev-theme-ics",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "keywords": ["slidev-theme", "slidev"],
+  "slidev": {
+    "colorSchema": "light",
+    "defaults": {
+      "aspectRatio": "16/9",
+      "canvasWidth": 980,
+      "transition": "none",
+      "lineNumbers": true,
+      "drawings": { "persist": false },
+      "fonts": {
+        "sans": "Inter Variable",
+        "mono": "JetBrains Mono Variable",
+        "provider": "none"
+      }
+    }
+  }
+}

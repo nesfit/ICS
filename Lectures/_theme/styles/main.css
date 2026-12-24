@@ -1,0 +1,252 @@
+:root {
+  --vut-red: #e4002b;
+  --fit-blue: #00a3e0;
+  --ink: #1d2433;
+  --muted: #5b6577;
+  --line: #dde3ea;
+  --soft: #f3f6f9;
+  --slidev-theme-primary: var(--fit-blue);
+}
+
+.slidev-layout {
+  color: var(--ink);
+  padding: 2rem 3.2rem 2.6rem;
+  font-size: 1.3rem;
+  line-height: 1.45;
+}
+
+.slidev-layout h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  padding-left: 0.8rem;
+  border-left: 6px solid var(--vut-red);
+}
+
+.slidev-layout h1 + p {
+  opacity: 1;
+  margin-top: 0;
+}
+
+.slidev-layout p {
+  margin: 0.55rem 0;
+  line-height: 1.45;
+}
+
+.slidev-layout ul,
+.slidev-layout ol {
+  margin: 0.2rem 0;
+  padding-left: 1.2rem;
+}
+
+.slidev-layout li {
+  margin: 0.5rem 0;
+  line-height: 1.4;
+}
+
+.slidev-layout li::marker {
+  color: var(--fit-blue);
+}
+
+.slidev-layout a {
+  color: #0077a8;
+  border-bottom: 1px dotted currentColor;
+}
+
+.slidev-layout blockquote {
+  background: #eef9fd;
+  border-left: 4px solid var(--fit-blue);
+  color: var(--ink);
+  font-size: 1.3rem;
+}
+
+.slidev-layout table {
+  font-size: 1.1rem;
+}
+
+.slidev-layout th {
+  font-weight: 700;
+}
+
+/* :where() lets a slide set another height, for example `class="max-h-72"`. */
+:where(.slidev-layout img) {
+  margin: 0 auto;
+  max-height: 370px;
+  object-fit: contain;
+}
+
+/* --- code --- */
+.slidev-layout code:not(pre code) {
+  background: var(--soft);
+  border-radius: 4px;
+  padding: 0 0.2em;
+  font-size: 0.86em;
+}
+
+.slidev-layout pre.shiki,
+.slidev-code {
+  font-size: 0.82rem !important;
+  line-height: 1.45 !important;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+/* `class: large-code` for code with lines up to about 85 characters. */
+.large-code pre.shiki,
+.large-code .slidev-code {
+  font-size: 0.98rem !important;
+}
+
+/* `class: dense` for slides with a lot of text. */
+.slidev-layout.dense {
+  font-size: 1.1rem;
+}
+
+.slidev-layout.dense li {
+  margin: 0.3rem 0;
+}
+
+/* Show the code exactly as typed (no => and != ligatures). */
+.slidev-layout code,
+.slidev-layout pre {
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0, "liga" 0;
+}
+
+.slidev-code .slidev-code-dishonored {
+  opacity: 0.35 !important;
+}
+
+.slidev-code .line.slidev-code-highlighted {
+  background: #fff3c4;
+  box-shadow: -4px 0 0 var(--vut-red);
+}
+
+/* PDF for students: the whole code is readable, no step is highlighted. */
+#print-content .slidev-code .slidev-code-dishonored {
+  opacity: 1 !important;
+}
+
+#print-content .slidev-code .line.slidev-code-highlighted {
+  background: none;
+  box-shadow: none;
+}
+
+.code-source {
+  margin-top: 0.15rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* --- building blocks --- */
+.callout {
+  margin-top: 0.8rem;
+  padding: 0.55rem 1rem;
+  border-left: 4px solid var(--fit-blue);
+  border-radius: 0 6px 6px 0;
+  background: #eef9fd;
+}
+
+.callout.warning {
+  border-color: var(--vut-red);
+  background: #fff3f5;
+}
+
+.callout p {
+  margin: 0;
+}
+
+/* --- cover --- */
+.ics-cover {
+  display: flex;
+  flex-direction: column;
+  padding: 2.4rem 3.4rem;
+}
+
+.slidev-layout .ics-cover-logo {
+  height: 90px;
+  margin: 0;
+  align-self: flex-start;
+}
+
+.ics-cover-body {
+  margin: auto 0;
+}
+
+.ics-cover h1 {
+  border: 0;
+  padding: 0;
+  font-size: 3rem;
+  line-height: 1.1;
+  margin-bottom: 0.6rem;
+}
+
+.ics-cover h2 {
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: #0077a8;
+  margin-bottom: 2rem;
+}
+
+.ics-cover-bar {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 10px;
+  background: linear-gradient(90deg, var(--vut-red) 0 35%, var(--fit-blue) 35% 100%);
+}
+
+/* --- section --- */
+.ics-section {
+  display: grid;
+  align-items: center;
+  background: var(--ink);
+  color: #fff;
+}
+
+.ics-section h1 {
+  color: #fff;
+  font-size: 3rem;
+  border-left-width: 10px;
+  padding-left: 1.2rem;
+}
+
+.ics-section p {
+  color: #b8c2d0;
+  padding-left: calc(1.2rem + 10px);
+  font-size: 1.3rem;
+}
+
+.ics-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--fit-blue);
+  margin-bottom: 0.6rem;
+  padding-left: calc(1.2rem + 10px);
+}
+
+/* --- footer --- */
+.ics-footer {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 3.2rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+
+.ics-footer-right {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.ics-demo {
+  color: #0077a8;
+  font-weight: 600;
+}
