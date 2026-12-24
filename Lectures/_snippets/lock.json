@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/nesfit/ICS_IW5_CookBook",
-  "commit": "10829dbeb4e11380990798520a50d75329e30e13",
-  "linkToSource": false,
+  "commit": "de010d44e77f42bd46cfee835f7c952377334085",
+  "linkToSource": true,
   "imports": {
     "L03/add-ingredient.cs": {
       "source": "2-layered/src/CookBook.Domain/Recipes/Recipe.cs#Recipe.AddIngredient",

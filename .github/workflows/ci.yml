@@ -70,12 +70,8 @@ jobs:
           cache: npm
       - name: Check the code on the slides
         run: |
-          dotnet run Lectures/_snippets/snippets.cs -- check
-          # CookBook can be downloaded here only when it is public.
-          if jq -e .linkToSource Lectures/_snippets/sources.json > /dev/null; then
-            git clone --quiet "$(jq -r .repository Lectures/_snippets/sources.json)" "$RUNNER_TEMP/cookbook"
-            dotnet run Lectures/_snippets/snippets.cs -- check --cookbook "$RUNNER_TEMP/cookbook"
-          fi
+          git clone --quiet "$(jq -r .repository Lectures/_snippets/sources.json)" "$RUNNER_TEMP/cookbook"
+          dotnet run Lectures/_snippets/snippets.cs -- check --cookbook "$RUNNER_TEMP/cookbook"
       - run: npm ci --ignore-scripts
       - name: Build the slides and PDF, check that every slide fits
         run: npm run slides -- --pdf
