@@ -1,26 +1,14 @@
-﻿using System.Runtime.CompilerServices;
+namespace Examples;
 
-[assembly:InternalsVisibleTo("Tests")]
-
-namespace Examples
+#region dog
+public class Dog : Pet
 {
-    public class Dog: Pet
+    public Dog(string name) : base(name)
     {
-        private int _age; // Class member - field
-
-        internal Dog(): base(string.Empty) { }
-        public Dog(string name): base(name) { }
-
-        public int Age // Class member - property with backing field
-        {
-            get => _age;
-            set => _age = value;
-        }
-        // Class member - auto-generated property
-        public string Breed { get; protected set; } = "Akita";
-
-        public override string Cry()   // Class member - method
-            => "Woof!";
-        public void Bite() { /*...*/ } // Class member - method
     }
+
+    public override string Cry() => "Woof!";
+
+    public string Fetch() => $"{Name} brings the ball";
 }
+#endregion

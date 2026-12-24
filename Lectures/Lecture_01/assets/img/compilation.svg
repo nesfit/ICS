@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" font-family="Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs>
+<g stroke="#333" stroke-width="2">
+<rect x="10" y="60" width="190" height="110" rx="10" fill="#b5dcee"/>
+<rect x="290" y="60" width="190" height="110" rx="10" fill="#fefe88"/>
+<rect x="600" y="60" width="170" height="110" rx="10" fill="#fdcccc"/>
+<rect x="840" y="60" width="150" height="110" rx="10" fill="#cde98a"/>
+<rect x="560" y="10" width="435" height="230" rx="14" fill="none" stroke-dasharray="9 7"/>
+</g>
+<g text-anchor="middle" fill="#111">
+<g font-size="24" font-weight="bold"><text x="105" y="105">Source code</text><text x="385" y="105">Assembly</text><text x="685" y="105">CLR</text><text x="915" y="105">CPU</text></g>
+<g font-size="19"><text x="105" y="138">Program.cs</text><text x="385" y="138">IL in a .dll</text><text x="685" y="138">loads types</text><text x="915" y="138">native code</text>
+<text x="245" y="40">compiler</text><text x="245" y="200">dotnet build</text><text x="805" y="200">JIT</text><text x="105" y="225">F#, Visual Basic</text><text x="105" y="250">produce the same IL</text></g>
+<g font-size="20" font-weight="bold"><text x="245" y="300">Once, on your computer</text><text x="778" y="300">On every run, on the computer of the user</text></g>
+</g>
+<g stroke="#333" stroke-width="3" fill="none" marker-end="url(#a)"><path d="M200 115H286"/><path d="M480 115H596"/><path d="M770 115H836"/></g>
+</svg>

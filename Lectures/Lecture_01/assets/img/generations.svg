@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" font-family="Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs>
+<g stroke="#333" stroke-width="2">
+<rect x="10" y="50" width="260" height="130" rx="10" fill="#cde98a"/><rect x="370" y="50" width="260" height="130" rx="10" fill="#fefe88"/><rect x="730" y="50" width="260" height="130" rx="10" fill="#fdcccc"/>
+</g>
+<g text-anchor="middle" fill="#111">
+<g font-size="25" font-weight="bold"><text x="140" y="90">Generation 0</text><text x="500" y="90">Generation 1</text><text x="860" y="90">Generation 2</text></g>
+<g font-size="20"><text x="140" y="125">new objects</text><text x="140" y="153">collected often</text><text x="500" y="125">survived once</text><text x="500" y="153">collected less often</text><text x="860" y="125">long-lived objects</text><text x="860" y="153">collected rarely</text><text x="320" y="95">survives</text><text x="680" y="95">survives</text>
+<text x="500" y="230">Objects that nobody can reach are removed in each generation.</text></g>
+</g>
+<g stroke="#333" stroke-width="3" fill="none" marker-end="url(#a)"><path d="M270 115H366"/><path d="M630 115H726"/></g>
+</svg>

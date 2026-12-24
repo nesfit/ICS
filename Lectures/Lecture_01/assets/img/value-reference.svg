@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" font-family="Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs>
+<g fill="#111"><g font-size="26" font-weight="bold" text-anchor="middle"><text x="180" y="30">Value type</text><text x="690" y="30">Reference type</text></g>
+<g font-size="20" text-anchor="middle"><text x="180" y="60">int b = a;</text><text x="690" y="60">int[] b = a;</text></g></g>
+<path d="M400 10V340" stroke="#999" stroke-width="2" stroke-dasharray="6 6"/>
+<g stroke="#333" stroke-width="2">
+<rect x="140" y="100" width="140" height="70" rx="8" fill="#b5dcee"/><rect x="140" y="210" width="140" height="70" rx="8" fill="#b5dcee"/>
+<rect x="520" y="100" width="110" height="70" rx="8" fill="#b5dcee"/><rect x="520" y="210" width="110" height="70" rx="8" fill="#b5dcee"/>
+<rect x="770" y="145" width="70" height="90" fill="#fefe88"/><rect x="840" y="145" width="70" height="90" fill="#fefe88"/><rect x="910" y="145" width="70" height="90" fill="#fefe88"/>
+</g>
+<g font-size="26" text-anchor="middle" fill="#111"><text x="110" y="144">a</text><text x="110" y="254">b</text><text x="210" y="144">5</text><text x="210" y="254">5</text><text x="490" y="144">a</text><text x="490" y="254">b</text><text x="805" y="199">1</text><text x="875" y="199">2</text><text x="945" y="199">3</text></g>
+<g stroke="#333" stroke-width="3" fill="none" marker-end="url(#a)"><path d="M575 135L765 178"/><path d="M575 245L765 202"/></g>
+<g font-size="20" text-anchor="middle" fill="#333"><text x="180" y="330">two independent values</text><text x="575" y="330">two references</text><text x="875" y="330">one object on the heap</text></g>
+</svg>

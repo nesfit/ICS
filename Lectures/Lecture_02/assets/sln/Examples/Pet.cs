@@ -1,12 +1,15 @@
-﻿namespace Examples
+namespace Examples;
+
+#region pet
+public abstract class Pet : Animal
 {
-    public abstract class Pet : Animal
+    public string Name { get; }
+
+    protected Pet(string name)
     {
-        public string Name { get; private set; } = "PET";
-        
-        protected Pet(string name)
-        {
-            Name = name;
-        }
+        Name = name;
     }
+
+    public override string Describe() => $"{Name}: {base.Describe()}";
 }
+#endregion

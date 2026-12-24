@@ -1,16 +1,19 @@
-﻿namespace Examples
+namespace Examples;
+
+#region cat
+public class Cat : Pet
 {
-    public class Cat: WildCat
+    public int LivesLeft { get; }
+
+    public Cat(string name, int livesLeft) : base(name)
     {
-        public int LivesLeft { get; set; } = 9;
-
-        public Cat(string name) : base(name)
-        {
-        }
-
-        public Cat(string name, int livesLeft) : this(name)
-        {
-            LivesLeft = livesLeft;
-        }
+        LivesLeft = livesLeft;
     }
+
+    public Cat(string name) : this(name, 9)
+    {
+    }
+
+    public override string Cry() => "Meow!";
 }
+#endregion

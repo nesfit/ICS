@@ -1,0 +1,69 @@
+using Examples;
+using Xunit;
+
+namespace Lecture02.Tests;
+
+public class Classes
+{
+    [Fact]
+    public void Timers()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => new CookingTimer { Minutes = -1 });
+        Assert.Throws<ArgumentOutOfRangeException>(() => new ShorterTimer { Minutes = -1 });
+        Assert.Equal(5, new CookingTimer { Minutes = 5 }.Minutes);
+        Assert.Equal(5, new ShorterTimer { Minutes = 5 }.Minutes);
+    }
+
+    [Fact]
+    public void Properties()
+    {
+        #region order
+        var order = new Order(1) { Customer = "Alice", Note = "no sugar" };
+
+        order.Note = "less sugar";
+        order.Pay();
+        // order.IsPaid = false;      // error: the setter is private
+        // order.Customer = "Bob";    // error: only during initialization
+
+        Assert.True(order.IsPaid);
+        Assert.Equal("1: Alice", order.Label);
+        #endregion
+    }
+
+    [Fact]
+    public void Constructors()
+    {
+        #region constructors
+        var tom = new Cat("Tom");            // 9 lives by default
+        Cat betty = new("Betty", 7);         // the type is known from the left side
+
+        Assert.Equal(9, tom.LivesLeft);
+        Assert.Equal(7, betty.LivesLeft);
+        #endregion
+
+        Assert.Equal(4, new Table(4).Seats);
+    }
+
+    #region overloads
+    static double Area(double radius) => Math.PI * radius * radius;
+    static double Area(double width, double height) => width * height;
+    // static int Area(double radius) => 0;   // error: only the return type differs
+    #endregion
+
+    [Fact]
+    public void Methods()
+    {
+        Assert.Equal(6, Area(2, 3));
+        Assert.Equal(Math.PI, Area(1));
+        Assert.Equal(35, SumOfCubes(2, 3));
+    }
+
+    #region local
+    static int SumOfCubes(int a, int b)
+    {
+        return Cube(a) + Cube(b);
+
+        static int Cube(int value) => value * value * value;
+    }
+    #endregion
+}

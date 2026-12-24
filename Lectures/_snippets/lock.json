@@ -3,6 +3,70 @@
   "commit": "de010d44e77f42bd46cfee835f7c952377334085",
   "linkToSource": true,
   "imports": {
+    "L01/measurement-unit.cs": {
+      "source": "1-simple/src/CookBook.Domain/MeasurementUnit.cs#MeasurementUnit",
+      "path": "1-simple/src/CookBook.Domain/MeasurementUnit.cs",
+      "startLine": 3,
+      "endLine": 10,
+      "sha256": "16f92f98419b386553f0a8cc584991fe026ea392823260bf8c716f16caa4b8fb",
+      "reviewed": null
+    },
+    "L01/program.cs": {
+      "source": "1-simple/src/CookBook.ConsoleApp/Program.cs",
+      "path": "1-simple/src/CookBook.ConsoleApp/Program.cs",
+      "startLine": 1,
+      "endLine": 6,
+      "sha256": "a45b27b18ff80b43f235c054902085ac3525419cbcfe112791b7fa0ff85f549c",
+      "reviewed": null
+    },
+    "L02/add-ingredient.cs": {
+      "source": "1-simple/src/CookBook.Domain/Recipe.cs#Recipe.AddIngredient",
+      "path": "1-simple/src/CookBook.Domain/Recipe.cs",
+      "startLine": 48,
+      "endLine": 54,
+      "sha256": "d758f82cf9ba6550c7a53d0f879de1e26738ebb8f0d022ecba12c5de4feb28f3",
+      "reviewed": null
+    },
+    "L02/exception.cs": {
+      "source": "1-simple/src/CookBook.Domain/CookBookException.cs#CookBookException",
+      "path": "1-simple/src/CookBook.Domain/CookBookException.cs",
+      "startLine": 6,
+      "endLine": 6,
+      "sha256": "280a66e75205571afbf3e5f464bb6a5ff061caebd01402944d86615ab6cd0234",
+      "reviewed": null
+    },
+    "L02/find-by-name.cs": {
+      "source": "1-simple/src/CookBook.Domain/RecipeBook.cs#RecipeBook.FindByName",
+      "path": "1-simple/src/CookBook.Domain/RecipeBook.cs",
+      "startLine": 15,
+      "endLine": 19,
+      "sha256": "acacf248e7f862873b4cdada614646b11fd7886a302914bb99f715d9a898cba5",
+      "reviewed": null
+    },
+    "L02/ingredient.cs": {
+      "source": "1-simple/src/CookBook.Domain/Ingredient.cs#Ingredient",
+      "path": "1-simple/src/CookBook.Domain/Ingredient.cs",
+      "startLine": 3,
+      "endLine": 15,
+      "sha256": "243367d885e9d45672528fc0532517fd253185413ce054994bbe6fa9c9e3c836",
+      "reviewed": null
+    },
+    "L02/recipe-list.cs": {
+      "source": "1-simple/src/CookBook.Domain/Recipe.cs#Recipe._ingredients,Recipe.Ingredients",
+      "path": "1-simple/src/CookBook.Domain/Recipe.cs",
+      "startLine": 16,
+      "endLine": 22,
+      "sha256": "1350342c04bfac32d575486a50b85f6d4fc41b3e6f07c0d1ebff1d0fc5ccd18e",
+      "reviewed": null
+    },
+    "L02/rename.cs": {
+      "source": "1-simple/src/CookBook.Domain/Recipe.cs#Recipe.Rename,Recipe.CheckName",
+      "path": "1-simple/src/CookBook.Domain/Recipe.cs",
+      "startLine": 42,
+      "endLine": 71,
+      "sha256": "d69d7bb089d7af160f515e300b185afbb6126a11defb93a2b6612e3bc85f7d88",
+      "reviewed": null
+    },
     "L03/add-ingredient.cs": {
       "source": "2-layered/src/CookBook.Domain/Recipes/Recipe.cs#Recipe.AddIngredient",
       "path": "2-layered/src/CookBook.Domain/Recipes/Recipe.cs",
@@ -101,6 +165,38 @@
     }
   },
   "shortened": {
+    "L01/menu-start": {
+      "source": "1-simple/src/CookBook.ConsoleApp/Menu.cs#Menu",
+      "path": "1-simple/src/CookBook.ConsoleApp/Menu.cs",
+      "startLine": 8,
+      "endLine": 115,
+      "sha256": "0221cbe971f55cc060ee3ea84a01ecaae002f70089f958174ce57f60f25d9c27",
+      "reviewed": "0221cbe971f55cc060ee3ea84a01ecaae002f70089f958174ce57f60f25d9c27"
+    },
+    "L01/print-list": {
+      "source": "1-simple/src/CookBook.ConsoleApp/Menu.cs#Menu.PrintList",
+      "path": "1-simple/src/CookBook.ConsoleApp/Menu.cs",
+      "startLine": 50,
+      "endLine": 57,
+      "sha256": "8c909b3d0b1389bc61ba928ae6449377814aaca6ebe9ad3cf80f2f94ee380628",
+      "reviewed": "8c909b3d0b1389bc61ba928ae6449377814aaca6ebe9ad3cf80f2f94ee380628"
+    },
+    "L02/menu-catch": {
+      "source": "1-simple/src/CookBook.ConsoleApp/Menu.cs#Menu.Run",
+      "path": "1-simple/src/CookBook.ConsoleApp/Menu.cs",
+      "startLine": 10,
+      "endLine": 48,
+      "sha256": "68e4c3660f4d087610251e0389d65c02ca3784e31f5d8cd97998cc12113cb403",
+      "reviewed": "68e4c3660f4d087610251e0389d65c02ca3784e31f5d8cd97998cc12113cb403"
+    },
+    "L02/read-enum": {
+      "source": "1-simple/src/CookBook.ConsoleApp/Menu.cs#Menu.ReadEnum",
+      "path": "1-simple/src/CookBook.ConsoleApp/Menu.cs",
+      "startLine": 107,
+      "endLine": 114,
+      "sha256": "48bb9e55a399750043dc0ad2ad013c43723168aa78e2d8bc88f8797245e40b14",
+      "reviewed": "48bb9e55a399750043dc0ad2ad013c43723168aa78e2d8bc88f8797245e40b14"
+    },
     "L03/create-recipe": {
       "source": "2-layered/src/CookBook.Domain/Recipes/Recipe.cs#Recipe.Create",
       "path": "2-layered/src/CookBook.Domain/Recipes/Recipe.cs",
@@ -167,6 +263,2257 @@
     }
   },
   "uses": [
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "How to read the code on the slides",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/ValuesAndReferences.cs#value",
+      "sha256": "a52664eee68cfda68da8cdfebbf15a7b7af018050b43068126ff7ff8e51a3b9d",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: int a = 5;",
+          "2: int b = a;   // copies the number",
+          "3: b++;"
+        ],
+        [
+          "5: Assert.Equal(5, a);",
+          "6: Assert.Equal(6, b);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Solution, project, assembly",
+      "code": "inline 1",
+      "sha256": "f582ff098397d80d403dbf124a32cc24db96755995fecd9a192882784dec4666",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: <TargetFramework>net10.0</TargetFramework>"
+        ],
+        [
+          "4: <Nullable>enable</Nullable>",
+          "5: <ImplicitUsings>enable</ImplicitUsings>"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Hello World",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/HelloWorld.cs#classic",
+      "sha256": "28f598aaecd0d82aee9020c14cf896e635d0797d7b2d4761bba1dfbe53df09d7",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public class HelloWorld"
+        ],
+        [
+          "3: private static void Main(string[] args)"
+        ],
+        [
+          "5: Console.WriteLine(\"Hello World!\");"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Comments",
+      "code": "inline 1",
+      "sha256": "764a2e64fedc4306513c655b775118412d797ac5aae0e5e97708665c90d3dc38",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: // The oven has to be hot, so the timer starts later.",
+          "2: StartTimer(delay: TimeSpan.FromMinutes(10));"
+        ],
+        [
+          "4: /// <summary>Finds recipes whose name contains the text.</summary>",
+          "5: /// <param name=\"text\">Upper and lower case are the same.</param>",
+          "6: public IReadOnlyList<Recipe> FindByName(string text)"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Assignment copies the variable",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/ValuesAndReferences.cs#value",
+      "sha256": "a52664eee68cfda68da8cdfebbf15a7b7af018050b43068126ff7ff8e51a3b9d",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: int b = a;   // copies the number",
+          "3: b++;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Assignment copies the variable",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/ValuesAndReferences.cs#reference",
+      "sha256": "ccbed776c91b159f57516feee4ca244001a2b3a9f4e1291e1316f95f0a152371",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: int[] b = a;   // copies the reference",
+          "3: b[0] = 100;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Variables",
+      "code": "inline 1",
+      "sha256": "1e2e744555c9ad5d356e69f2b317bfc07703355ffd3775d5002060d29e60b9e7",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: int minutes = 5;",
+          "2: var name = \"Lemonade\";          // string, decided by the compiler"
+        ],
+        [
+          "3: const int MaxIngredients = 10;  // known at compile time, never changes"
+        ],
+        [
+          "5: int amount;                     // must be assigned before it is read"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Default values",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/ValuesAndReferences.cs#default",
+      "sha256": "f00a781a4a196e7f6cdde264720df3bd9762f0e671a471b4393edfb207e536cd",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: Assert.Equal(0, default(int));",
+          "2: Assert.False(default(bool));",
+          "3: Assert.Equal('\\0', default(char));"
+        ],
+        [
+          "4: Assert.Null(default(string));"
+        ],
+        [
+          "6: int[] numbers = new int[2];     // elements get the default value",
+          "7: Assert.Equal(0, numbers[0]);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Decimal numbers",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Numbers.cs#precision",
+      "sha256": "ab5f46c0f4c45240f5df898c10431549369fe77edac969490e41cc7cabb939e7",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: Assert.False(0.1 + 0.2 == 0.3);          // double: binary fractions"
+        ],
+        [
+          "2: Assert.True(0.1m + 0.2m == 0.3m);        // decimal: decimal fractions"
+        ],
+        [
+          "4: Assert.Equal(0.3, 0.1 + 0.2, tolerance: 1e-9);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Writing numbers",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Numbers.cs#suffixes",
+      "sha256": "83b5853f7469edf9288d65265919f9a2f91edc4965957fb826099a6e420f75e3",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var count = 42;               // int",
+          "2: var big = 42L;                // long",
+          "3: var ratio = 0.5;              // double",
+          "4: var single = 0.5f;            // float",
+          "5: var price = 19.90m;           // decimal"
+        ],
+        [
+          "7: var million = 1_000_000;      // separators for readability",
+          "8: var mask = 0b0010_0110;       // binary",
+          "9: var color = 0xFF;             // hexadecimal"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Conversions",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Numbers.cs#conversions",
+      "sha256": "f85420874b0d08e07935d1885a1d3fc8c22482f0be4ca5e442c7b2b56cf03799",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: long wider = number;             // implicit, always fits",
+          "3: double real = number;            // implicit"
+        ],
+        [
+          "5: int truncated = (int)3.99;       // explicit, drops the decimal part",
+          "6: byte small = (byte)number;       // explicit, may lose data"
+        ],
+        [
+          "8: Assert.Equal(3, truncated);",
+          "9: Assert.Equal(44, small);         // 300 - 256"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Division and overflow",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Numbers.cs#division",
+      "sha256": "552fd6ff532787e7bc7eb939f93494bfb5ac5cd66006a90acbe653a699ffe14d",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: Assert.Equal(3, 7 / 2);          // two integers: integer division"
+        ],
+        [
+          "2: Assert.Equal(3.5, 7 / 2.0);      // one double is enough"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Division and overflow",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Numbers.cs#overflow",
+      "sha256": "08fb7b764cf8bbe25c781dde772a6a7111faceb5c3b9f3eff1da249d6656de6b",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: int next = unchecked(max + 1);   // the default: no error",
+          "4: Assert.Equal(int.MinValue, next);"
+        ],
+        [
+          "6: Assert.Throws<OverflowException>(() => checked(max + 1));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Logical values",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Expressions.cs#umbrella",
+      "sha256": "a52be6ac8da806f2691bcb1f66bdfaf8f1cb6dfdbdd27b98231f210a1373f1fc",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: => !windy && (rainy || sunny);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Logical values",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Expressions.cs#short-circuit",
+      "sha256": "58e513c86eaf02174e34cfbc854f8cf5b5eaf76d6249ce16fb5d2a43d4806a03",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: var hasName = name is not null && name.Length > 0;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Enum",
+      "code": "Lectures/_snippets/L01/measurement-unit.cs",
+      "sha256": "16f92f98419b386553f0a8cc584991fe026ea392823260bf8c716f16caa4b8fb",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "`null` in value types",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Nulls.cs#nullable-value",
+      "sha256": "c11e349606d05e5ab3b2ad96c732875605d1fee710a899731bfc49fe475aafe3",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: int? rating = null;              // int can not be null, int? can"
+        ],
+        [
+          "3: Assert.False(rating.HasValue);",
+          "4: Assert.Equal(0, rating ?? 0);    // value to use instead of null"
+        ],
+        [
+          "6: rating = 5;",
+          "7: Assert.Equal(5, rating.Value);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "`null` in reference types",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Nulls.cs#nullable-reference",
+      "sha256": "2555c10a25dda53b6586efb629d73137282bcc9755e8961306d4f5cc233419a3",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: static int Length(string? text)      // the caller may pass null"
+        ],
+        [
+          "3: // return text.Length;           // warning CS8602: may be null here"
+        ],
+        [
+          "5: if (text is null)",
+          "6: return 0;",
+          "7: ",
+          "8: return text.Length;              // the compiler knows it is not null"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Operators for `null`",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Nulls.cs#operators",
+      "sha256": "ed539b2621acc5ff39a78a33220851fa1edee05e4172d1f81de84743b5846fd1",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: int? length = name?.Length;      // null instead of an exception"
+        ],
+        [
+          "4: string label = name ?? \"unnamed\";"
+        ],
+        [
+          "5: name ??= \"Soup\";                 // assigns only if name is null"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Strings can not be changed",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Texts.cs#immutable",
+      "sha256": "b00a20ebeb10c571de6653a98f5bf908c0b0cc3043ae4142cee1e5561fdba2db",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: name.ToUpper();                  // the result is lost",
+          "3: Assert.Equal(\"soup\", name);"
+        ],
+        [
+          "5: name = name.ToUpper();           // a new string",
+          "6: Assert.Equal(\"SOUP\", name);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Strings can not be changed",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Texts.cs#builder",
+      "sha256": "8c1ec7233e08254c43c76c6bea53802705958ff984ea80bb56c930c9cca9e121",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var builder = new StringBuilder();",
+          "2: ",
+          "3: for (var i = 1; i <= 3; i++)",
+          "4: builder.Append(i).Append(' ');"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Text with values",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Texts.cs#formatting",
+      "sha256": "7b8414270879e6fa925898b2c78b8fb49efc2c2877a70115eb3daada78f2f359",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: var text = $\"{name}: {minutes} min\";"
+        ],
+        [
+          "5: var path = @\"C:\\recipes\\new\";          // \\ has no special meaning"
+        ],
+        [
+          "6: var json = \"\"\"",
+          "7: { \"name\": \"Lemonade\" }",
+          "8: \"\"\";                               // quotes without escaping"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Array",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Collections.cs#array",
+      "sha256": "297264d4362107a1b1d645a81dcc8aea1e5fcccd6520a16b04ab2764d8b487b4",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: int[] amounts = [500, 200, 2];",
+          "2: int[,] matrix = new int[3, 4];           // 3 rows, 4 columns"
+        ],
+        [
+          "4: Assert.Equal(3, amounts.Length);",
+          "5: Assert.Equal(500, amounts[0]);"
+        ],
+        [
+          "6: Assert.Equal(2, amounts[^1]);            // the last one",
+          "7: Assert.Equal([200, 2], amounts[1..]);    // from index 1"
+        ],
+        [
+          "9: Assert.Throws<IndexOutOfRangeException>(() => amounts[3]);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "List",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Collections.cs#list",
+      "sha256": "a28710d18d1d59aab0b5c6bf28b0e0f38d3f807b9baa097b37afe764d77078e1",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: List<string> names = [\"Lemon\", \"Sugar\"];",
+          "2: names.Add(\"Water\");",
+          "3: names.Remove(\"Sugar\");"
+        ],
+        [
+          "5: Assert.Equal([\"Lemon\", \"Water\"], names);"
+        ],
+        [
+          "7: string[] more = [.. names, \"Ice\"];       // .. copies all items",
+          "8: Assert.Equal(3, more.Length);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Assignment is an expression",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Expressions.cs#assignment",
+      "sha256": "6e8c42bd6ce44d6cd58141a32f49cbd0964a166d533c794721fdccab62916ec1",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: int a, b;",
+          "2: a = b = 3;                       // right to left: a = (b = 3)",
+          "3: a += 2;                          // a = a + 2"
+        ],
+        [
+          "5: Assert.Equal(1, 8 / 4 / 2);      // left to right: (8 / 4) / 2"
+        ],
+        [
+          "6: Assert.Equal(3, b++);            // returns the old value",
+          "7: Assert.Equal(5, ++b);            // returns the new value"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Parameters are copied",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Parameters.cs#value",
+      "sha256": "150c2c9d102854d7bf59217c0168f3eca587b67099450b1e4bfbda76d5c6d0e9",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: number = 100;            // changes only the local copy"
+        ],
+        [
+          "4: names.Add(\"Sugar\");      // changes the shared object"
+        ],
+        [
+          "5: names = [];              // changes only the local reference"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Parameters are copied",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Parameters.cs#value-call",
+      "sha256": "3eb4a79ffcf73904ba0678dfff8efd6961abb2c648afdc853ede70f83215fda1",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: Change(number, names);"
+        ],
+        [
+          "6: Assert.Equal(1, number);"
+        ],
+        [
+          "7: Assert.Equal([\"Lemon\", \"Sugar\"], names);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "`ref`, `out`, `in`",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Parameters.cs#ref",
+      "sha256": "a360ca59a153da1973285159bcdb2ea4b7251340ec90140ecae1f7673e8f6cfd",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "`ref`, `out`, `in`",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Parameters.cs#ref-call",
+      "sha256": "ea4be4ba725dcc5616c873a336defee79834f0b7ef7969de8154199e78dcd23d",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: Increment(ref count);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "`out`: the pattern Try…",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Parameters.cs#out",
+      "sha256": "548713651f2b2f23754b0a2b1541a8aaf0e44632b04ecf8b6955ba74c8d6c7de",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: static bool TrySplit(string name, out string first, out string last)"
+        ],
+        [
+          "4: first = parts[0];",
+          "5: last = parts[^1];"
+        ],
+        [
+          "6: return parts.Length == 2;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "`out`: the pattern Try…",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Parameters.cs#out-call",
+      "sha256": "8503c64f9ba5458e4eed868d2d4c5b6cb98c81aa50b99e7c3e3e40cf64787871",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: if (TrySplit(\"Stevie Vaughan\", out var first, out var last))"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Optional and named parameters",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Parameters.cs#optional",
+      "sha256": "041cbd6eb683014598eb42afa6863862a3a5b0b76757c503144063534e3aa172",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: static string Describe(string name, int minutes = 10, bool vegan = false)"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Optional and named parameters",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Parameters.cs#optional-call",
+      "sha256": "6573283d47cf71bdfac28404f198e0f9beface3577759a729edab2ef50500f04",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: Assert.Equal(\"Tea, 10 min, vegan: False\", Describe(\"Tea\"));"
+        ],
+        [
+          "2: Assert.Equal(\"Tea, 5 min, vegan: False\", Describe(\"Tea\", 5));"
+        ],
+        [
+          "3: Assert.Equal(\"Tea, 10 min, vegan: True\", Describe(\"Tea\", vegan: true));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Any number of arguments",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Parameters.cs#params",
+      "sha256": "ac55fc1d8cb892837b90a0a2e2e5c0fea25df4f7a0972f4a20a4e77d6c258f48",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: static int Sum(params int[] numbers)"
+        ],
+        [
+          "4: foreach (var number in numbers)",
+          "5: sum += number;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Any number of arguments",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Parameters.cs#params-call",
+      "sha256": "00042608d7acd631b3e95b0397419f58e252ea710eccdd6751373e289fbb4711",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: Assert.Equal(6, Sum(1, 2, 3));",
+          "2: Assert.Equal(0, Sum());"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "`if`",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Selection.cs#if",
+      "sha256": "eea199ef60ade9ec8794368706d81661460a115ffa9eb9a46aba7e8f84aa7b69",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: if (minutes <= 15)",
+          "4: return \"easy\";"
+        ],
+        [
+          "5: else if (minutes <= 60)",
+          "6: return \"medium\";",
+          "7: else",
+          "8: return \"hard\";"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "`if`",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Selection.cs#ternary",
+      "sha256": "dad29bd1c6dbbb6dfbee5b03f0d19e5459e2da6cff64aae4cead2f48e52bc7e6",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: var label = minutes <= 15 ? \"quick\" : \"slow\";"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "`switch`",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Selection.cs#switch",
+      "sha256": "58a46abc00557b75070a9d7014613bf8cc675920e5ae628285236e5f4153a0e9",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: case 11:",
+          "6: return \"Jack\";"
+        ],
+        [
+          "7: case 12:",
+          "8: case -1:                     // joker counts as a queen",
+          "9: return \"Queen\";"
+        ],
+        [
+          "12: default:",
+          "13: return number.ToString();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "`switch` expression",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Selection.cs#switch-expression",
+      "sha256": "840d7777b8b3dc0ed0cfa451705850031606130c07fcd920dbd7afd22401e12f",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: 11 => \"Jack\","
+        ],
+        [
+          "4: 12 or -1 => \"Queen\","
+        ],
+        [
+          "6: > 13 => throw new ArgumentOutOfRangeException(nameof(number)),"
+        ],
+        [
+          "7: _ => number.ToString()"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Loops over items",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Loops.cs#foreach",
+      "sha256": "46287b7d9c24cc74bee9caf032f8d9a221dbcc6c5b5571aa040a2c9b8138d33d",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: foreach (var name in names)",
+          "4: Console.WriteLine($\"- {name}\");"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Loops over items",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Loops.cs#for",
+      "sha256": "67c86617b4ca448158e0dab369ccff0cd7ec69481a91e9901de79d33fe66984a",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: for (var i = 0; i < names.Length; i++)",
+          "4: Console.WriteLine($\"{i + 1}. {names[i]}\");"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Loops with a condition",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Loops.cs#while",
+      "sha256": "bab7fe52c79f53b08f050d7fdaf2caf5ab3fb970dd09297e2d13d3a04c4b33e6",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: while (i < 3)",
+          "3: i++;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Loops with a condition",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Loops.cs#do-while",
+      "sha256": "974d6950b2a0ebd8ce735f45b585bf9039f031c4d1b943a3f3e54089fe0767bf",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: do",
+          "3: {",
+          "4: attempts++;",
+          "5: } while (attempts < 0);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "`break` and `continue`",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Loops.cs#jumps",
+      "sha256": "58361a32f29df8e785320899ba1b662bac56c46e76457631eb025c13a631f501",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: if (number % 2 == 0)",
+          "6: continue;                // skips to the next item"
+        ],
+        [
+          "8: if (number > 4)",
+          "9: break;                   // ends the loop"
+        ],
+        [
+          "11: found.Add(number);",
+          "14: Assert.Equal([1, 3], found);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "`using`: close what you have opened",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Resources.cs#using",
+      "sha256": "93cced545c3ec8567f6ebe8430d30d4fcf9f77c73148fe43bcd0abc8cec2dc44",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: using (var writer = new StreamWriter(path))",
+          "2: {",
+          "3: writer.Write(\"Lemonade\");",
+          "4: }                                            // the file is closed here"
+        ],
+        [
+          "6: using var reader = new StreamReader(path);   // closed at the end of the method"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "`lock`: one thread at a time",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Resources.cs#lock",
+      "sha256": "31e76b31e2870f666a59c48931d1563e9a94300564b0e4ba8d55289b5b2c6a04",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: private readonly Lock _lock = new();"
+        ],
+        [
+          "6: lock (_lock)       // only one thread at a time",
+          "7: {",
+          "8: _count++;",
+          "9: }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "`lock`: one thread at a time",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Resources.cs#lock-test",
+      "sha256": "4eaaf3a39992fd5dcc7f3aea3f18ccf5c70a33f732d476cef12b635e3ba6af09",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: Parallel.For(0, 100_000, _ => Increment());",
+          "2: ",
+          "3: Assert.Equal(100_000, _count);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Namespaces group types",
+      "code": "inline 1",
+      "sha256": "b755fa4cc83ad998302c7689b68e5ccfda921729f1748977453ea6725cc412b7",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: using CookBook.Domain;"
+        ],
+        [
+          "3: namespace CookBook.ConsoleApp;"
+        ],
+        [
+          "5: internal class Menu(RecipeBook recipeBook)"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "The sample application",
+      "code": "Lectures/_snippets/L01/program.cs",
+      "sha256": "a45b27b18ff80b43f235c054902085ac3525419cbcfe112791b7fa0ff85f549c",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: using CookBook.ConsoleApp;"
+        ],
+        [
+          "3: var recipeBook = SampleData.CreateRecipeBook();"
+        ],
+        [
+          "4: var menu = new Menu(recipeBook);",
+          "5: ",
+          "6: menu.Run();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Everything together",
+      "code": "inline 1",
+      "sha256": "c1110b88030555e4979986a5bc266a1dceb8fa92be74fa6a8f6bb28e97a56a38",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: private static void PrintList(IReadOnlyList<Recipe> recipes)"
+        ],
+        [
+          "3: if (recipes.Count == 0)",
+          "4: Console.WriteLine(\"No recipes found.\");"
+        ],
+        [
+          "6: for (var i = 0; i < recipes.Count; i++)"
+        ],
+        [
+          "7: Console.WriteLine(",
+          "8: $\"{i + 1}. {recipes[i].Name} ({recipes[i].Type})\");"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "An object connects data and behaviour",
+      "code": "Lectures/_snippets/L02/ingredient.cs",
+      "sha256": "243367d885e9d45672528fc0532517fd253185413ce054994bbe6fa9c9e3c836",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: public Guid Id { get; } = Guid.NewGuid();",
+          "4: public string Name { get; }"
+        ],
+        [
+          "6: public Ingredient(string name)"
+        ],
+        [
+          "8: if (string.IsNullOrWhiteSpace(name))",
+          "9: throw new CookBookException(\"Ingredient must have a name.\");"
+        ],
+        [
+          "11: Name = name;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Encapsulation: hide the data",
+      "code": "Lectures/_snippets/L02/recipe-list.cs",
+      "sha256": "1350342c04bfac32d575486a50b85f6d4fc41b3e6f07c0d1ebff1d0fc5ccd18e",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: private readonly List<RecipeIngredient> _ingredients = [];"
+        ],
+        [
+          "2: public IReadOnlyList<RecipeIngredient> Ingredients => _ingredients.AsReadOnly();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Encapsulation: offer operations",
+      "code": "Lectures/_snippets/L02/add-ingredient.cs",
+      "sha256": "d758f82cf9ba6550c7a53d0f879de1e26738ebb8f0d022ecba12c5de4feb28f3",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public void AddIngredient(RecipeIngredient ingredient)"
+        ],
+        [
+          "3: if (_ingredients.Count >= MaxIngredients)",
+          "4: throw new CookBookException($\"Recipe can have at most {MaxIngredients} ingredients.\");"
+        ],
+        [
+          "6: _ingredients.Add(ingredient);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Property: a field with a guard",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Timer.cs#full",
+      "sha256": "d828593cfc0b2f20a406660a3e0d5a57423ca19fdf9edc0956dad854300d58cf",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: private int _minutes;"
+        ],
+        [
+          "5: public int Minutes",
+          "6: {",
+          "7: get { return _minutes; }"
+        ],
+        [
+          "8: set",
+          "9: {",
+          "10: if (value < 0)",
+          "11: throw new ArgumentOutOfRangeException(nameof(value));",
+          "12: _minutes = value;",
+          "13: }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Property without the field",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Timer.cs#field-keyword",
+      "sha256": "aeaaaa2a2544b4b04699a759b0029aa9ae20a8b10fb23239f770fe8204849aa6",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: get;"
+        ],
+        [
+          "6: set => field = value >= 0",
+          "7: ? value",
+          "8: : throw new ArgumentOutOfRangeException(nameof(value));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Who can set a property and when",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Properties.cs#kinds",
+      "sha256": "3b951fca511cec3716110428f27103fb05f7d7f71852f89d83b061d6be19c92f",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: public int Id { get; }                          // set only in the constructor"
+        ],
+        [
+          "4: public string Note { get; set; } = \"\";          // anyone can change it"
+        ],
+        [
+          "5: public bool IsPaid { get; private set; }        // changed only by this class"
+        ],
+        [
+          "6: public required string Customer { get; init; }  // must be set at creation, then fixed"
+        ],
+        [
+          "7: public string Label => $\"{Id}: {Customer}\";     // computed on every read"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Creating and changing an object",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Classes.cs#order",
+      "sha256": "d3a717c9e28e76ab8b061e78df4c3bfc26099652c112bc7e2462e47b0745ece7",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var order = new Order(1) { Customer = \"Alice\", Note = \"no sugar\" };"
+        ],
+        [
+          "3: order.Note = \"less sugar\";",
+          "4: order.Pay();"
+        ],
+        [
+          "5: // order.IsPaid = false;      // error: the setter is private",
+          "6: // order.Customer = \"Bob\";    // error: only during initialization"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Constructors",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Cat.cs#cat",
+      "sha256": "82b01f75f33a000289c78589172753c9eff1d35cbbd4324283b6154afaf15de4",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: public Cat(string name, int livesLeft) : base(name)",
+          "6: {",
+          "7: LivesLeft = livesLeft;",
+          "8: }"
+        ],
+        [
+          "10: public Cat(string name) : this(name, 9)",
+          "11: {",
+          "12: }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Calling a constructor",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Classes.cs#constructors",
+      "sha256": "a55db6c8285124849b5677f835eae8ea9308cf1012e78f7a45f4f62caf956f4f",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var tom = new Cat(\"Tom\");            // 9 lives by default"
+        ],
+        [
+          "2: Cat betty = new(\"Betty\", 7);         // the type is known from the left side"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "More about constructors",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Properties.cs#primary",
+      "sha256": "759de666f284b75d86f6dc42d79edd57ef4d80f678190d322a5b898622d99d3f",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public class Table(int seats)"
+        ],
+        [
+          "3: public int Seats { get; } = seats;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Methods",
+      "code": "Lectures/_snippets/L02/rename.cs",
+      "sha256": "d69d7bb089d7af160f515e300b185afbb6126a11defb93a2b6612e3bc85f7d88",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public void Rename(string newName)",
+          "2: {",
+          "3: CheckName(newName);",
+          "4: Name = newName;",
+          "5: }"
+        ],
+        [
+          "7: private static void CheckName(string name)",
+          "8: {",
+          "9: if (string.IsNullOrWhiteSpace(name) || name.Trim().Length < MinNameLength)",
+          "10: throw new CookBookException($\"Recipe name must have at least {MinNameLength} characters.\");",
+          "11: }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Overloading and local functions",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Classes.cs#overloads",
+      "sha256": "2f71be8be7fa4813a1d1e657e199a6a2caa0e0e4f1dc8b78bb6c00ba6cc378a8",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: static double Area(double radius) => Math.PI * radius * radius;",
+          "2: static double Area(double width, double height) => width * height;"
+        ],
+        [
+          "3: // static int Area(double radius) => 0;   // error: only the return type differs"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Overloading and local functions",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Classes.cs#local",
+      "sha256": "daf50f36eaed46ecf90a0ff94c48c35d9ba1b3071399cdf25ed200ccbc30fa3c",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: static int Cube(int value) => value * value * value;"
+        ],
+        [
+          "3: return Cube(a) + Cube(b);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Abstract class",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Animal.cs#animal",
+      "sha256": "39701e7b8af5072c5e689434c44f472ac27fe33c160c78d7f015024365b29bb9",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public abstract class Animal"
+        ],
+        [
+          "3: public abstract string Cry();"
+        ],
+        [
+          "5: public virtual string Describe() => $\"An animal that says {Cry()}\";"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Derived class",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Pet.cs#pet",
+      "sha256": "16f0d2f20254e325686a363f545dd3c9317f8de8c9a3a3e920a0f4725fa1adb3",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public abstract class Pet : Animal"
+        ],
+        [
+          "5: protected Pet(string name)",
+          "6: {",
+          "7: Name = name;",
+          "8: }"
+        ],
+        [
+          "10: public override string Describe() => $\"{Name}: {base.Describe()}\";"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "The final class",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Dog.cs#dog",
+      "sha256": "9073a0457d25126c34c9b5e80fda0a24b4e732c43bf117af278f8d5c7a329fbc",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: public Dog(string name) : base(name)"
+        ],
+        [
+          "7: public override string Cry() => \"Woof!\";"
+        ],
+        [
+          "9: public string Fetch() => $\"{Name} brings the ball\";"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Polymorphism",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Inheritance.cs#polymorphism",
+      "sha256": "b14905353474665220ef09925858700004a261d5782459365a4de27b3771da05",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: Animal[] animals = [new Dog(\"Rex\"), new Cat(\"Tom\"), new Duck()];"
+        ],
+        [
+          "4: foreach (var animal in animals)",
+          "5: cries.Add(animal.Cry());        // the object decides what runs"
+        ],
+        [
+          "7: Assert.Equal([\"Woof!\", \"Meow!\", \"Quack!\"], cries);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Changing the type of a reference",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Inheritance.cs#casts",
+      "sha256": "a555329b88c3b16fe83db3a1b0c75682c3190a4bce0f04800fa3f9b751a2709e",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: Dog dog = new Dog(\"Rex\");",
+          "2: Animal animal = dog;                // upcast: always safe, implicit"
+        ],
+        [
+          "3: // animal.Fetch();                  // error: Animal has no Fetch"
+        ],
+        [
+          "5: Dog again = (Dog)animal;            // downcast: must be explicit",
+          "6: Assert.Same(dog, again);            // still the same object"
+        ],
+        [
+          "8: Assert.Throws<InvalidCastException>(() => (Cat)animal);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Test the type safely",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Inheritance.cs#is-as",
+      "sha256": "68935f7291c1d5c146d24c071f3cf309e90ce6e755fbf0aa85243d9f637c710f",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: if (animal is Dog dog)              // tests the type and creates a variable",
+          "4: Assert.Equal(\"Rex brings the ball\", dog.Fetch());"
+        ],
+        [
+          "6: Cat? cat = animal as Cat;           // null if it is another type",
+          "7: Assert.Null(cat);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Pattern matching",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Inheritance.cs#patterns",
+      "sha256": "101a708f0cc4d266018eee7925a3d9b54e6bc475d7aee066b1fda7ee45f94a0f",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: null => \"nobody\","
+        ],
+        [
+          "4: Cat { LivesLeft: 1 } cat => $\"careful, {cat.Name}!\","
+        ],
+        [
+          "5: Pet pet => $\"hello, {pet.Name}\","
+        ],
+        [
+          "6: IFlying { MaxAltitude: > 1000 } => \"up there\","
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Interface",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Interfaces.cs#definitions",
+      "sha256": "0d4eb80b99ba5f3a2933ac0cc438b15ce08fb1f409c11d080ad6602cc19d7ef4",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public interface IFlying",
+          "2: {",
+          "3: int MaxAltitude { get; }",
+          "4: string Fly();",
+          "5: }"
+        ],
+        [
+          "7: public interface ISwimming",
+          "8: {",
+          "9: string Swim();",
+          "10: }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Implementing interfaces",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Interfaces.cs#duck",
+      "sha256": "405fce0249a47f61f3dcaef9a69db3eeed03d378a7a538d8f0b3040a389c926e",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public class Duck : Animal, IFlying, ISwimming"
+        ],
+        [
+          "5: public override string Cry() => \"Quack!\";"
+        ],
+        [
+          "3: public int MaxAltitude => 6000;",
+          "6: public string Fly() => \"flying south\";"
+        ],
+        [
+          "7: public string Swim() => \"swimming\";"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Unrelated types, the same ability",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Interfaces.cs#drone",
+      "sha256": "67d880887652096e3c512e50c364d35526eebb68d5b0e748d6e724fe9c54f19f",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public class Drone : IFlying       // not an animal, but it can fly"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Unrelated types, the same ability",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Inheritance.cs#interfaces",
+      "sha256": "7112e581bcd037f97d76865a5f30f3808f528437abd3d986b693670dee967238",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: IFlying[] flying = [new Duck(), new Drone()];"
+        ],
+        [
+          "3: foreach (var item in flying)",
+          "4: Console.WriteLine($\"{item.Fly()}, max. {item.MaxAltitude} m\");"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Record: data compared by value",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#record",
+      "sha256": "c17cc3b818cb907cd00e6bf640bf40a76e9c63adc1602180d33620e92d2272d6",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Record: data compared by value",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#record-use",
+      "sha256": "e060e44789f79eb488e7f197adef4caf0be950d5534800200e05323e4dd11e81",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var mads = new Person(\"Mads\", \"Nielsen\");"
+        ],
+        [
+          "2: var other = mads with { LastName = \"Torgersen\" };    // a changed copy"
+        ],
+        [
+          "3: var back = other with { LastName = \"Nielsen\" };",
+          "5: Assert.Equal(mads, back);                            // same values"
+        ],
+        [
+          "6: Assert.NotSame(mads, back);                          // two objects"
+        ],
+        [
+          "7: Assert.Equal(\"Person { FirstName = Mads, LastName = Nielsen }\", mads.ToString());"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "When to use a record",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#record-list",
+      "sha256": "6c33297586c57b579ed10c3f27294937814b37baaa912d2af6f5c18f3f8e72a3",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var a = new Menu(\"Monday\", [\"Soup\"]);",
+          "2: var b = new Menu(\"Monday\", [\"Soup\"]);"
+        ],
+        [
+          "4: Assert.NotEqual(a, b);      // lists are compared by reference"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Struct: your own value type",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#struct",
+      "sha256": "f06a7f12e40d1a3419e9905c82bf843ee76b90e3f23cf680e6aac331d81aeba2",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public readonly struct Point(int x, int y)"
+        ],
+        [
+          "3: public int X { get; } = x;",
+          "4: public int Y { get; } = y;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Struct: your own value type",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#struct-use",
+      "sha256": "51ac4bc4cfb463608efcbaecc6fc132029daba6c84f553f3d98388abcc3f8081",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: var b = a;                  // copies all the data"
+        ],
+        [
+          "3: Point zero = default;       // the constructor does not run"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Enum as a set of flags",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#flags",
+      "sha256": "5f4330c104a8d9ae136412b5eae55315a44b24b274f2d5a832181d49033809d8",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: [Flags]"
+        ],
+        [
+          "5: Vegan = 1,",
+          "6: GlutenFree = 2,",
+          "7: LactoseFree = 4"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Enum as a set of flags",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#flags-use",
+      "sha256": "fe604640fdd83098def20839060d6fb5fce64d81ddef828c16e31f21a838df3c",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var diet = Diet.Vegan | Diet.GlutenFree;"
+        ],
+        [
+          "3: Assert.True(diet.HasFlag(Diet.Vegan));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Tuples: several results",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#tuple",
+      "sha256": "9b69cd5c3038f023064434f9201b0972bd6f4452067f98367aea3c781c56dc5d",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: static (int Min, int Max) FindRange(int[] numbers)"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Tuples: several results",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#tuple-use",
+      "sha256": "5ec18083005c8582bd50ba319e50c2868b430020f205e6ec09c2317b3b7b7037",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var range = FindRange([3, 1, 2]);",
+          "2: Assert.Equal(1, range.Min);"
+        ],
+        [
+          "4: var (min, max) = FindRange([3, 1, 2]);     // deconstruction",
+          "5: Assert.Equal(3, max);"
+        ],
+        [
+          "7: var (x, y) = new Point(1, 2);              // works for any type with Deconstruct"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Extension members",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#extension",
+      "sha256": "59d6c4d5d8b5da411671998eef29050ba9874dfd79ce0cdf20bdc0b6c56dc71d",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: extension(string text)"
+        ],
+        [
+          "5: public bool IsBlank => string.IsNullOrWhiteSpace(text);"
+        ],
+        [
+          "7: public string Shorten(int length)",
+          "8: => text.Length <= length ? text : text[..length] + \"…\";"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Extension members",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#extension-use",
+      "sha256": "de4fe3d6e481dcb4d0804a0b9c9099bf1ba36ffd434fff9e35c37997309882a8",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: Assert.True(\"  \".IsBlank);",
+          "2: Assert.Equal(\"Lemon…\", \"Lemonade\".Shorten(5));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Extension methods, the older form",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#extension-classic",
+      "sha256": "9707cae481fd240a9a7b5f9e0527060f8fadc65121a55885d174eded04be2c9e",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: public static string Shout(this string text) => text.ToUpper() + \"!\";"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Partial types",
+      "code": "inline 1",
+      "sha256": "6290fca7ba59bbd59dce3cfe9c77e984e2c1346332915f6a9883761dc117b7e0",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public partial class RecipeEditViewModel"
+        ],
+        [
+          "3: [ObservableProperty]",
+          "4: public partial string Name { get; set; }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "A stack for anything",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Stacks.cs#object-stack",
+      "sha256": "32510a04209577f468a86d58485820beee5dbdde2bada05bc2862207bf2d338d",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: private readonly object[] _data = new object[100];"
+        ],
+        [
+          "6: public void Push(object item) => _data[_count++] = item;",
+          "7: public object Pop() => _data[--_count];"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "A stack for anything",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Generics.cs#object-use",
+      "sha256": "cb52ab39e56155205339d98d5bbb73918a43749dab708255e7b7f52ae9e142f8",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: stack.Push(\"text\");         // a mistake, but the compiler accepts it"
+        ],
+        [
+          "4: Assert.Throws<InvalidCastException>(() => (int)stack.Pop());"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "A generic stack",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Stacks.cs#generic-stack",
+      "sha256": "ecc7f0458410e6771a2094844dfcff555fe2b18a346c4b4b05ff0737a89d5a46",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public class SimpleStack<T>"
+        ],
+        [
+          "3: private readonly T[] _data = new T[100];"
+        ],
+        [
+          "6: public void Push(T item) => _data[_count++] = item;",
+          "7: public T Pop() => _data[--_count];"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "A generic stack",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Generics.cs#generic-use",
+      "sha256": "ed5b0a9bb0b77caf4e8d67416e7c88f86c601c1747cb897df79a85ba4bf7ef36",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var stack = new SimpleStack<int>();"
+        ],
+        [
+          "2: // stack.Push(\"text\");      // error: string is not int"
+        ],
+        [
+          "5: int number = stack.Pop();   // no cast"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Generic methods",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Generics.cs#method",
+      "sha256": "2352e18e39b42413f013bd51ad2de870da44506de61bc9aead8d04409c4c2538",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Generic methods",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Generics.cs#method-use",
+      "sha256": "ae6b553fce64284244d9297ca0f057c540eb3204d27fd4d66a169d062152e49c",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: Swap(ref a, ref b);         // the compiler infers Swap<string>"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Constraints",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Generics.cs#constraint",
+      "sha256": "3cbdc6895e256435876c8de7bfb71f1afd22165847237964c651a46cf5d07a69",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: static T Largest<T>(IEnumerable<T> items) where T : IComparable<T>"
+        ],
+        [
+          "5: if (item.CompareTo(largest) > 0)     // allowed by the constraint"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Generic method in CookBook",
+      "code": "inline 1",
+      "sha256": "9eb50c6fcad44382aeaa1a1dd85476718ed5b85a7eb30b747f55f87808bd5998",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: private static TEnum ReadEnum<TEnum>(string label)",
+          "2: where TEnum : struct, Enum"
+        ],
+        [
+          "4: return Enum.TryParse<TEnum>(Read(label), ignoreCase: true, out var value)"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Variance: is a list of dogs a list of animals?",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Generics.cs#variance",
+      "sha256": "045444161ec87306e531813dfc68e0db50584f7aedfc1cbb57f3b079ee8dd268",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: // Covariance (out T): a source of dogs is a source of animals.",
+          "2: IEnumerable<Dog> dogs = [new Dog(\"Rex\")];",
+          "3: IEnumerable<Animal> animals = dogs;"
+        ],
+        [
+          "5: // Contravariance (in T): who can handle any animal can handle a dog.",
+          "6: Action<Animal> feed = animal => Console.WriteLine($\"feeding {animal.Cry()}\");",
+          "7: Action<Dog> feedDog = feed;"
+        ],
+        [
+          "9: // Invariance: List<Dog> is not List<Animal>, somebody could add a cat.",
+          "10: // List<Animal> list = new List<Dog>();     // error"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Boxing",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Generics.cs#boxing",
+      "sha256": "27043a0871ceefbb865baf92371f95773d5464276656d9c02a932845fbceff88",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: int number = 123;",
+          "2: object box = number;        // boxing: a copy on the heap"
+        ],
+        [
+          "3: number = 456;",
+          "5: Assert.Equal(123, (int)box);    // unboxing: must be the exact type"
+        ],
+        [
+          "6: Assert.Throws<InvalidCastException>(() => (long)box);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Throwing an exception",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Exceptions.cs#throw",
+      "sha256": "e100ebc26c0fce39c45874bdb7e5ebff5379f7baf392b11fe04b819ad658295c",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: ArgumentNullException.ThrowIfNull(name);"
+        ],
+        [
+          "5: if (name.Length > 100)",
+          "6: throw new ArgumentException(\"The name is too long.\", nameof(name));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Catching an exception",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Exceptions.cs#catch",
+      "sha256": "c1637b00506e4488cc233f9367feae11e6e43283a09cfb0bd7187495c1383f0d",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: try",
+          "4: {",
+          "5: return $\"number {byte.Parse(text!)}\";",
+          "6: }"
+        ],
+        [
+          "7: catch (FormatException)",
+          "8: {",
+          "9: return \"not a number\";",
+          "10: }"
+        ],
+        [
+          "11: catch (OverflowException exception)",
+          "12: {",
+          "13: return $\"does not fit: {exception.Message}\";",
+          "14: }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "`finally` always runs",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Exceptions.cs#finally",
+      "sha256": "4d1f231e74c485fb72141c05cd9215bcbe260a8010510a4b072df3e752ce0277",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "6: log.Add(\"start\");",
+          "7: if (fail)",
+          "8: throw new InvalidOperationException();",
+          "9: log.Add(\"done\");"
+        ],
+        [
+          "11: catch (InvalidOperationException) { log.Add(\"failed\"); }"
+        ],
+        [
+          "12: finally { log.Add(\"clean up\"); }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "`finally` always runs",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Exceptions.cs#finally-use",
+      "sha256": "754557fcf1e2dbdd24ab959a7c9687aa156b24f4e05c5d9f4dd0b98bfa2210c1",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: Assert.Equal([\"start\", \"done\", \"clean up\"], Run(fail: false));"
+        ],
+        [
+          "2: Assert.Equal([\"start\", \"failed\", \"clean up\"], Run(fail: true));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Passing an exception on",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Exceptions.cs#wrap",
+      "sha256": "03088b8c31fae765a7eb76ed15a5c1ca9f228d466362991c56b57934dc173988",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "7: catch (FormatException exception)"
+        ],
+        [
+          "9: throw new InvalidDataException($\"Invalid date: {text}\", exception);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Exceptions in CookBook",
+      "code": "Lectures/_snippets/L02/exception.cs",
+      "sha256": "280a66e75205571afbf3e5f464bb6a5ff061caebd01402944d86615ab6cd0234",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Exceptions in CookBook",
+      "code": "inline 1",
+      "sha256": "6cf26403d6504db9d6a4040b8c535354684af322c3712ba568fd08554f295240",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: try",
+          "2: {",
+          "3: AddRecipe();",
+          "4: }"
+        ],
+        [
+          "5: catch (CookBookException exception)",
+          "6: {",
+          "7: Console.WriteLine($\"Error: {exception.Message}\");",
+          "8: }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Delegate: a method in a variable",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#transformer",
+      "sha256": "0ef437c1d9bb87416657e3010c958eb38741422c2fdec71c78649c602466c70e",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: delegate int Transformer(int x);"
+        ],
+        [
+          "3: static int Square(int x) => x * x;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Delegate: a method in a variable",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#transformer-use",
+      "sha256": "9f394e07795522233ac8a6ab0816d2fbd9343dbebb294b6cb50f6f7733b7445d",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: Transformer transform = Square;      // no parentheses: the method is not called"
+        ],
+        [
+          "2: int result = transform(3);           // now it is"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Lambda: a method without a name",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#lambdas",
+      "sha256": "688f778073dedeea318a1991de9030ab65f9a1367b6e8216a2ccc383314a8fa1",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: Func<int, int> square = x => x * x;"
+        ],
+        [
+          "2: Func<string, string, int> total = (a, b) => a.Length + b.Length;"
+        ],
+        [
+          "3: Func<int> answer = () => 42;"
+        ],
+        [
+          "4: Action<string> print = text =>",
+          "5: {",
+          "6: var line = $\"> {text}\";",
+          "7: Console.WriteLine(line);",
+          "8: };"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Behaviour as a parameter",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#higher-order",
+      "sha256": "c558355fb14584525597cb27d4c09944c7f02b03aeddcdcefb560dc4240e3d58",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: static int[] Apply(int[] numbers, Func<int, int> transform)"
+        ],
+        [
+          "5: result[i] = transform(numbers[i]);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Behaviour as a parameter",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#higher-order-use",
+      "sha256": "664be3b1c82aa14b9cb4c430abee12719efb6a472f2cf07fc7fd99041ef60751",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: Assert.Equal([1, 4, 9], Apply([1, 2, 3], Square));"
+        ],
+        [
+          "2: Assert.Equal([2, 4, 6], Apply([1, 2, 3], x => x * 2));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Lambda in CookBook",
+      "code": "Lectures/_snippets/L02/find-by-name.cs",
+      "sha256": "acacf248e7f862873b4cdada614646b11fd7886a302914bb99f715d9a898cba5",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: .Where(recipe => recipe.Name.Contains(text, StringComparison.OrdinalIgnoreCase))"
+        ],
+        [
+          "4: .OrderBy(recipe => recipe.Name)"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Closure: a lambda sees its surroundings",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#closure",
+      "sha256": "1cd012cd1d24cf4f6c3f47ed7d2caf562d247f77c3b307c9b76ee8c36be8fa7b",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: Func<int, int> multiply = n => n * factor;"
+        ],
+        [
+          "4: factor = 10;"
+        ],
+        [
+          "6: Assert.Equal(30, multiply(3));       // uses the current value"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "A captured variable lives longer",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#counter",
+      "sha256": "3348273a1dd3b2af63edbfce16551c7878472030222c7af7daede7d1ab20cc82",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: var count = 0;"
+        ],
+        [
+          "4: return () => ++count;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "A captured variable lives longer",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#counter-use",
+      "sha256": "d1e95d6bd3b14a98632679f3a48f55ca03577f63edec0be1a325b3477c26db99",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var next = CreateCounter();",
+          "2: Assert.Equal(1, next());",
+          "3: Assert.Equal(2, next());             // count still exists"
+        ],
+        [
+          "5: var another = CreateCounter();",
+          "6: Assert.Equal(1, another());          // and has its own count"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "A delegate can hold more methods",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#multicast",
+      "sha256": "d185c3ccaba52e1ac25fa880592bf0fe02eaf407fe5d561b6f35cf4cba668638",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: Action<int>? report = percent => log.Add($\"console {percent}\");",
+          "3: report += percent => log.Add($\"file {percent}\");"
+        ],
+        [
+          "5: report(50);                          // calls both, in this order"
+        ],
+        [
+          "7: Assert.Equal([\"console 50\", \"file 50\"], log);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Declaring and raising an event",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Stock.cs#stock",
+      "sha256": "7e2595f90927161c1861acfa59ea4aac6eb591d87a82806fc48122eb827b9d31",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: public event EventHandler<PriceChangedEventArgs>? PriceChanged;"
+        ],
+        [
+          "9: var args = new PriceChangedEventArgs(_price, newPrice);",
+          "10: _price = newPrice;"
+        ],
+        [
+          "11: PriceChanged?.Invoke(this, args);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Data of an event",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Stock.cs#args",
+      "sha256": "cb1278e1688d02e43909ea87d009fe0b9ea808c982f23d15855070d86ab9f0dd",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public class PriceChangedEventArgs(decimal oldPrice, decimal newPrice) : EventArgs"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Subscribing to an event",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#event-use",
+      "sha256": "5b1852710ad42e015205f0d81419835b5632ec7be8935ea9b75a91e10acddc56",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: void OnPriceChanged(object? sender, PriceChangedEventArgs e)",
+          "5: => prices.Add(e.NewPrice);"
+        ],
+        [
+          "7: stock.PriceChanged += OnPriceChanged;     // subscribe",
+          "8: stock.ChangePrice(10);"
+        ],
+        [
+          "9: stock.PriceChanged -= OnPriceChanged;     // unsubscribe",
+          "10: stock.ChangePrice(20);"
+        ],
+        [
+          "13: // stock.PriceChanged(stock, args);       // error: only Stock can raise it"
+        ]
+      ]
+    },
     {
       "deck": "Lectures/Lecture_03/slides.md",
       "slide": "Step 1: the view binds a button",
