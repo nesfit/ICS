@@ -37,16 +37,62 @@ layout: section
 # The First Program
 
 ---
+clicks: 5
+---
 
 # From nothing to a running program
 
-<img class="screen-only" src="./assets/gif/hello.gif" alt="Creating and running a console application in the terminal">
-<img class="pdf-only" src="./assets/gif/hello.png" alt="Creating and running a console application in the terminal">
+<script setup>
+import session from './assets/terminal/hello.cast?raw'
+</script>
 
-One command creates the project, one builds and runs it. The IDE does the same with a button.
+<Terminal :cast="session" />
+
+The IDE does the same with two buttons.
 
 <!--
-The GIF takes about 19 seconds and repeats. The last command shows the result of the build: a .dll. We come back to it in the part about the platform.
+One click plays one command. The last one shows the result of the build: a .dll. We come back to it in the part about the platform.
+-->
+
+---
+
+# C# as a script
+
+A useful tool can be **one file without a project**:
+
+<<< ./assets/terminal/biggest.cs {all|1|2|5|7-10|12-15}
+
+<div class="callout">
+<v-switch at="1">
+<template #0>It finds the five biggest files in a folder and draws a chart.</template>
+<template #1>On Linux and macOS the file can be started like any other command.</template>
+<template #2>A library from NuGet. It is downloaded on the first run.</template>
+<template #3>An argument from the command line, or the current folder.</template>
+<template #4>All files in all folders, from the biggest one, the first five. This is LINQ, the topic of lecture 6.</template>
+<template #5>The library draws the chart.</template>
+</v-switch>
+</div>
+
+<!--
+Do not explain the syntax yet. The point is how much a few lines can do. LINQ and lambda expressions come later.
+-->
+
+---
+clicks: 6
+---
+
+# From a script to a project
+
+<script setup>
+import session from './assets/terminal/script.cast?raw'
+</script>
+
+<Terminal :cast="session" />
+
+When the script grows, `dotnet project convert` makes a project of it.
+
+<!--
+One click plays one command. The arguments of the script are after --, so that dotnet does not take them as its own.
 -->
 
 ---
@@ -475,14 +521,19 @@ int to float is implicit, but a large int may lose digits. A cast from decimal t
 -->
 
 ---
+clicks: 4
+---
 
 # Habits from C
 
-<img class="screen-only" src="./assets/gif/compile-errors.gif" alt="The compiler refuses three habits from C, then the fixed program runs">
-<img class="pdf-only" src="./assets/gif/compile-errors.png" alt="The compiler refuses three habits from C, then the fixed program runs">
+<script setup>
+import session from './assets/terminal/compile-errors.cast?raw'
+</script>
+
+<Terminal :cast="session" />
 
 <!--
-The GIF takes about 26 seconds and repeats. Three errors: a number is not a condition, short + short is int, a local variable without a value.
+One click plays one command. Ask about the errors before the second one. Three errors: a number is not a condition, short + short is int, a local variable without a value.
 -->
 
 ---
@@ -1132,28 +1183,6 @@ dotnet add package xunit       # adds a library from NuGet
 ```
 
 It does the same as the buttons in the IDE. The CI server in your project will use it too.
-
----
-class: large-code
----
-
-# A program in one file
-
-Since .NET 10 a small program does not need a project:
-
-```csharp
-#:package Humanizer@2.14.1
-
-using Humanizer;
-
-Console.WriteLine(TimeSpan.FromMinutes(90).Humanize());
-```
-
-```sh
-dotnet run hello.cs
-```
-
-Good for scripts and for trying things out.
 
 ---
 class: dense

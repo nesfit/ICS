@@ -249,6 +249,38 @@
   "uses": [
     {
       "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "C# as a script",
+      "code": "Lectures/Lecture_01/assets/terminal/biggest.cs",
+      "sha256": "ceb81f59b2248caa48112b6ab90083c6a749c1d707a570acdc424168ee7576cd",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: #!/usr/bin/env dotnet"
+        ],
+        [
+          "2: #:package Spectre.Console@0.57.2"
+        ],
+        [
+          "5: string folder = args.Length > 0 ? args[0] : \".\";"
+        ],
+        [
+          "7: var files = new DirectoryInfo(folder)",
+          "8: .EnumerateFiles(\"*\", SearchOption.AllDirectories)",
+          "9: .OrderByDescending(file => file.Length)",
+          "10: .Take(5);"
+        ],
+        [
+          "12: var chart = new BarChart().Label(\"The biggest files (kB)\");",
+          "13: foreach (var file in files)",
+          "14: chart.AddItem(file.Name, file.Length / 1024, Color.Blue);",
+          "15: AnsiConsole.Write(chart);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
       "slide": "Hello World",
       "code": "Lectures/Lecture_01/assets/sln/Tests/HelloWorld.cs#classic",
       "sha256": "8de62e343eee24a2bbaea8d3b16872273f33ce97ddaf4047111ed9b793875784",

@@ -78,10 +78,26 @@ The tool finds out that something has changed. Whether the highlighted lines sti
 - For code with short lines use `class: large-code`, for slides with a lot of text `class: dense`.
 - To show how code changes, use [magic-move](https://sli.dev/features/shiki-magic-move).
 
+## Recordings of the terminal
+
+A recording is played on the slide by [asciinema-player](https://github.com/asciinema/asciinema-player): one click plays one command, it can be paused and its text can be copied. The PDF contains the whole session as text.
+
+1. Write the commands to `assets/terminal/name.session`. The format is described in `_theme/record.mjs`.
+2. Record it: `npm run record -- Lectures/Lecture_XX/assets/terminal/name.session`. The commands really run in a temporary folder. It works on Linux.
+3. Add it to a slide with `clicks: <number of commands>`:
+
+   ```html
+   <script setup>
+   import session from './assets/terminal/name.cast?raw'
+   </script>
+
+   <Terminal :cast="session" />
+   ```
+
 ## Images
 
 - Diagrams are SVG with their source next to them, or Mermaid on the slide.
 - Photos and generated pictures are WebP with quality about 90. Screenshots are lossless WebP or optimised PNG.
 - At most 3840 × 2160 px for an image over the whole slide, proportionally less for a smaller one. Never upscale.
-- Aim for 300 kB, more than 1 MB needs a reason. An animated GIF only for a short recording of the terminal: below 300 kB, made by a script (see `Lecture_01/assets/tapes`), with a still picture for the PDF (classes `screen-only` and `pdf-only`).
+- Aim for 300 kB, more than 1 MB needs a reason. No animated GIF: for a terminal use a recording (below), otherwise a short video.
 - Every image has a known author or source and may be used in a public repository.

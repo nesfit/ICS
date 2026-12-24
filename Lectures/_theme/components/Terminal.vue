@@ -1,0 +1,104 @@
+<script setup lang="ts">
+// Plays a recording of the terminal made by Lectures/_theme/record.mjs. One click of the slide plays one command.
+// The slide needs `clicks: <number of commands>`. The PDF contains the whole session as text.
+import { onSlideEnter, onSlideLeave, useNav, useSlideContext } from '@slidev/client'
+import { computed, onUnmounted, ref, watch } from 'vue'
+import 'asciinema-player/dist/bundle/asciinema-player.css'
+
+const props = defineProps<{ cast: string }>()
+
+const { isPrintMode } = useNav()
+const { $clicks } = useSlideContext()
+const element = ref<HTMLElement>()
+let player: any
+
+const transcript = computed(() => props.cast.trim().split('\n').slice(1)
+  .map(line => JSON.parse(line))
+  .filter(event => event[1] === 'o')
+  .map(event => event[2])
+  .join('')
+  .replace(/\x1B\[[0-9;]*m/g, '')
+  .replace(/> \x1B\[2J\x1B\[H/g, '')
+  .replace(/\x1B\[[0-9;?]*[A-Za-z]/g, '')
+  .replace(/\r/g, '')
+  .replace(/\n> $/, ''))
+
+// A long session gets smaller letters, so that it fits on the page. A page has about 115 characters in a line.
+const fontSize = computed(() => {
+  const lines = transcript.value.split('\n').reduce((sum, line) => sum + Math.max(1, Math.ceil(line.length / 115)), 0)
+  return `${Math.min(12, 345 / lines / 1.25)}px`
+})
+
+async function show(step: number) {
+  if (!player)
+    return
+  await player.pause()
+  if (step === 0)
+    return player.seek(0.3)
+  await player.seek({ marker: step - 1 })
+  return player.play()
+}
+
+async function open() {
+  if (isPrintMode.value || player || !element.value)
+    return
+  const { create } = await import('asciinema-player')
+  player = create({ data: props.cast }, element.value, {
+    controls: true,
+    fit: 'both',
+    pauseOnMarkers: true,
+    poster: 'npt:0.1',
+    preload: true,
+    theme: 'ics',
+    terminalFontFamily: '"JetBrains Mono Variable", monospace',
+  })
+  // The player loses the first output when it only seeks forward, so the prompt would be missing. Going back restores it.
+  await player.seek('100%')
+  await player.seek(0.3)
+  if ($clicks.value > 0)
+    await show($clicks.value)
+}
+
+// The player draws every line separately, so the browser would copy them without line ends and with padding.
+// The prompt is left out, so that a command can be pasted directly.
+function copy(event: ClipboardEvent) {
+  const selection = getSelection()
+  if (!selection?.rangeCount || selection.isCollapsed)
+    return
+  const selected = selection.getRangeAt(0)
+  const lines = [...element.value!.querySelectorAll('.ap-row')].filter(row => selected.intersectsNode(row)).map((row) => {
+    const part = document.createRange()
+    part.selectNodeContents(row)
+    if (selected.compareBoundaryPoints(Range.START_TO_START, part) > 0)
+      part.setStart(selected.startContainer, selected.startOffset)
+    if (selected.compareBoundaryPoints(Range.END_TO_END, part) < 0)
+      part.setEnd(selected.endContainer, selected.endOffset)
+    return part.toString().trimEnd().replace(/^> ?/, '')
+  })
+  event.clipboardData?.setData('text/plain', lines.join('\n').trimEnd())
+  event.preventDefault()
+}
+
+// After the mouse is used in the player, the keys have to control the slides again.
+function returnKeys() {
+  setTimeout(() => {
+    if (!document.fullscreenElement && element.value?.contains(document.activeElement))
+      (document.activeElement as HTMLElement).blur()
+  })
+}
+
+function close() {
+  player?.dispose()
+  player = undefined
+}
+
+onSlideEnter(open)
+onSlideLeave(close)
+onUnmounted(close)
+watch($clicks, show)
+</script>
+
+<template>
+  <pre v-if="isPrintMode" class="terminal-transcript" :style="{ fontSize }">{{ transcript }}</pre>
+  <div v-else ref="element" class="terminal" @copy="copy" @pointerup="returnKeys" @click="returnKeys" />
+</template>

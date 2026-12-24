@@ -1,0 +1,11 @@
+# A program in one file: run, start as a command, convert to a project
+@size 76x17
+! cp "$SESSION/biggest.cs" . && chmod -x biggest.cs
+! ln -s "$(dirname "$(dotnet --list-sdks | tail -1 | sed 's/.*\[\(.*\)\]/\1/')")/sdk/$(dotnet --version)" sdk
+> dotnet run biggest.cs -- sdk
+@clear
+> chmod +x biggest.cs
+> ./biggest.cs sdk
+> dotnet project convert biggest.cs --interactive false
+> ls biggest
+> grep PackageReference biggest/biggest.csproj

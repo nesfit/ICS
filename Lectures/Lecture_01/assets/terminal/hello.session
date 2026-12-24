@@ -1,0 +1,7 @@
+# From nothing to a running program
+@size 72x17
+> dotnet new console -o Hello
+> cd Hello
+> cat Program.cs
+> dotnet run
+> ls bin/Debug/net11.0

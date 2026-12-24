@@ -251,12 +251,40 @@
   font-weight: 600;
 }
 
-/* A recording has a still picture for the PDF, where a GIF would show only its first frame. */
-.pdf-only,
-#print-content .screen-only {
-  display: none !important;
+/* --- recordings of the terminal --- */
+.terminal {
+  height: 372px;
 }
 
-#print-content .pdf-only {
-  display: block !important;
+.terminal-transcript {
+  max-height: 372px;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+  font-family: "JetBrains Mono Variable", monospace;
+  line-height: 1.25;
+  white-space: pre-wrap;
+}
+
+/* Slidev and the player forbid to select the text. */
+.terminal .ap-term,
+.terminal .ap-term-text,
+.terminal .ap-term-text * {
+  pointer-events: auto;
+  user-select: text;
+  cursor: text;
+}
+
+.terminal .asciinema-player-theme-ics {
+  --term-color-foreground: #1d2433;
+  --term-color-background: #f3f6f9;
+  --term-color-0: #1d2433;
+  --term-color-1: #c5002a;
+  --term-color-2: #1a7f37;
+  --term-color-3: #8a5a00;
+  --term-color-4: #0077a8;
+  --term-color-5: #7a3db8;
+  --term-color-6: #0b7285;
+  --term-color-7: #5b6577;
 }

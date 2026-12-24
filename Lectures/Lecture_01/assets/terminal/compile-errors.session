@@ -1,0 +1,9 @@
+# C habits that the C# compiler refuses
+@size 80x18
+! cp "$SESSION/habits.cs" . && cp "$SESSION/habits-fixed.cs" fixed.cs
+> cat -n habits.cs
+@only error CS
+> dotnet build habits.cs
+@clear
+> cat -n fixed.cs
+> dotnet run fixed.cs
