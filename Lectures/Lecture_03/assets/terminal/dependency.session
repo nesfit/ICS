@@ -1,0 +1,12 @@
+# The domain can not use the database, not even when somebody adds the reference
+@size 96x24
+! for p in Domain Infrastructure; do mkdir $p && cp "$SESSION/dependency/CookBook.$p.csproj" $p/; done
+! cp "$SESSION/dependency/Recipe.cs" Domain/ && cp "$SESSION/dependency/CookBookDbContext.cs" Infrastructure/
+! sed -i 's#\.\./CookBook\.Domain/#../Domain/#' Infrastructure/*.csproj
+> cat -n Domain/Recipe.cs
+@only error CS
+@mark 1
+> dotnet build Domain
+> dotnet add Domain reference Infrastructure
+@only error MSB
+> dotnet build Domain

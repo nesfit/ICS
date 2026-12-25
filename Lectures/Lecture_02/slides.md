@@ -30,7 +30,7 @@ The first half (classes, inheritance, interfaces) is needed for the domain in le
 7. Delegates, events and lambda expressions
 8. Tuples
 
-The samples are tests in `Lectures/Lecture_02/assets/sln`, some code comes from CookBook, versions `1-simple` and `2-layered`.
+The samples are tests in `Lectures/Lecture_02/assets/sln`, some code comes from CookBook, versions `1-simple` and `2-clean-services`.
 
 <!--
 The first five points are about data and types, the rest is about behaviour. In the exercise after the lecture we use an interface, an exception and an event.

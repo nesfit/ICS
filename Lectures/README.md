@@ -40,7 +40,7 @@ Notes are a comment at the end of a slide, and they are **public**. Write what t
 
 Prefer exact code. Below code from CookBook add `<CodeSource name="L03/update-name.cs" />`, it shows the file and line.
 
-A source is a file and members, for example `2-layered/src/CookBook.Domain/Recipes/Recipe.cs#Recipe.Create`. Use `Recipe..ctor` for a constructor, `Recipe` for the whole type, and a comma between several members.
+A source is a file and members, for example `2-clean-services/src/CookBook.Domain/Recipes/Recipe.cs#Recipe.Create`. Use `Recipe..ctor` for a constructor, `Recipe` for the whole type, and a comma between several members.
 
 ### How the slides stay consistent
 

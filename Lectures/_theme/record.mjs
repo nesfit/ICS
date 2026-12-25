@@ -83,7 +83,7 @@ for (const session of process.argv.slice(2).map(file => path.resolve(file))) {
       throw error
     folder = readFileSync(path.join(work, '.folder'), 'utf8').trim()
     // Without the keypad mode and byte order marks, the player does not need them.
-    return { output: stdout.replaceAll(work, '~').replace(/\x1b[=>]|\uFEFF|\x1b\[\?1[hl]/g, ''), status }
+    return { output: stdout.replaceAll(work, '~').replace(/\S*\/sdk\/[\d.]+\//g, '').replace(/\x1b[=>]|\uFEFF|\x1b\[\?1[hl]/g, ''), status }
   }
 
   try {
@@ -113,7 +113,8 @@ for (const session of process.argv.slice(2).map(file => path.resolve(file))) {
         const command = line.slice(2)
         let { output } = run(command)
         if (only)
-          output = [...new Set(output.split('\r\n').filter(text => only.test(text)))].map(text => `${text}\r\n`).join('')
+          // eslint-disable-next-line no-control-regex
+          output = [...new Map(output.split('\r\n').filter(text => only.test(text)).map(text => [text.replace(/\x1b\[[0-9;]*[A-Za-z]/g, '').trim(), text])).values()].map(text => `${text}\r\n`).join('')
 
         add('m', command)
         if (clear) {

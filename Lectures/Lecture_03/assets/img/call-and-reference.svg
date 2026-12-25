@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" font-family="Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs>
+<rect width="1000" height="360" fill="#fff"/>
+<path d="M20 10H980V175H480V350H20Z" fill="#fff0f0" stroke="#d99" stroke-width="2" stroke-linejoin="round"/>
+<rect x="520" y="200" width="460" height="150" fill="#f3fae2" stroke="#9b6" stroke-width="2"/>
+<g font-size="20" font-weight="bold" fill="#555"><text x="38" y="42">Application</text><text x="965" y="335" text-anchor="end">Infrastructure</text></g>
+<g stroke="#333" stroke-width="2"><rect x="350" y="40" width="300" height="70" rx="8" fill="#fdcccc"/><rect x="90" y="225" width="290" height="70" rx="8" fill="#fdcccc"/><rect x="620" y="225" width="290" height="70" rx="8" fill="#cde98a"/></g>
+<g text-anchor="middle" fill="#111" font-size="22"><text x="500" y="69" font-size="17">interface</text><text x="500" y="95" font-weight="bold">IRecipeRepository</text><text x="235" y="268" font-weight="bold">RecipeService</text><text x="765" y="268" font-weight="bold">EfRecipeRepository</text></g>
+<g stroke="#333" stroke-width="3" fill="none" marker-end="url(#a)"><path d="M235 225L415 114"/><path d="M765 225L585 114"/></g>
+<path d="M380 270H616" stroke="#c1121f" stroke-width="3" stroke-dasharray="9 7" fill="none" marker-end="url(#r)"/>
+<defs><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c1121f"/></marker></defs>
+<g font-size="19" fill="#333"><text x="225" y="165">knows</text><text x="700" y="165">implements</text><text x="430" y="298" fill="#c1121f">call at runtime</text></g>
+</svg>

@@ -1,21 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 560" font-family="Arial, sans-serif">
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs>
-<rect width="1000" height="560" fill="#fff"/>
+<rect width="1130" height="560" fill="#fff"/>
 <g stroke="#333" stroke-width="2">
-<rect x="310" y="15" width="380" height="110" rx="10" fill="#b5dcee"/>
-<rect x="310" y="215" width="380" height="110" rx="10" fill="#fdcccc"/>
-<rect x="310" y="415" width="380" height="110" rx="10" fill="#fefe88"/>
-<rect x="765" y="215" width="225" height="110" rx="10" fill="#cde98a"/>
-<path d="M800 420v65c0 12 35 20 77 20s77-8 77-20v-65" fill="#eee"/><ellipse cx="877" cy="420" rx="77" ry="18" fill="#eee"/>
+<rect x="240" y="10" width="700" height="95" rx="10" fill="#b5dcee"/>
+<rect x="540" y="160" width="400" height="95" rx="10" fill="#cde98a"/>
+<rect x="240" y="310" width="700" height="95" rx="10" fill="#fdcccc"/>
+<rect x="240" y="455" width="700" height="95" rx="10" fill="#fefe88"/>
+<path d="M1000 180v50c0 11 27 18 60 18s60-7 60-18v-50" fill="#eee"/><ellipse cx="1060" cy="180" rx="60" ry="15" fill="#eee"/>
 </g>
 <g text-anchor="middle" fill="#111">
-<g font-size="26" font-weight="bold"><text x="500" y="50">Presentation</text><text x="500" y="250">Application</text><text x="500" y="450">Domain</text><text x="877" y="250">Infrastructure</text></g>
-<g font-size="20"><text x="500" y="82">MAUI views and view models</text><text x="500" y="108">RecipeEditViewModel</text><text x="500" y="282">services, requests and responses</text><text x="500" y="308">RecipeService, IRecipeRepository</text><text x="500" y="482">entities, value objects, rules</text><text x="500" y="508">Recipe, RecipeName</text><text x="877" y="282">EF Core</text><text x="877" y="308">EfRecipeRepository</text><text x="877" y="475">SQLite</text></g>
+<g font-size="25" font-weight="bold"><text x="590" y="42">Presentation</text><text x="740" y="192">Infrastructure</text><text x="590" y="342">Application</text><text x="590" y="487">Domain</text></g>
+<g font-size="19"><text x="590" y="68">MAUI views and view models</text><text x="590" y="92">RecipeEditViewModel</text><text x="740" y="218">EF Core</text><text x="740" y="242">EfRecipeRepository</text><text x="590" y="368">services, requests and responses</text><text x="590" y="392">RecipeService, IRecipeRepository</text><text x="590" y="513">entities, value objects, rules</text><text x="590" y="537">Recipe, RecipeName</text><text x="1060" y="224">SQLite</text></g>
 </g>
 <g stroke="#333" stroke-width="3" fill="none" marker-end="url(#a)">
-<path d="M500 125V211"/><path d="M500 325V411"/><path d="M765 270H695"/><path d="M790 325L695 420"/>
-<path d="M690 70H877V211" stroke-dasharray="9 7"/><path d="M877 325V398" stroke-dasharray="2 6"/>
+<path d="M390 105V306"/><path d="M740 255V306"/><path d="M590 405V451"/>
+<path d="M740 105V156" stroke-dasharray="9 7"/><path d="M940 207H996" stroke-dasharray="2 6"/>
 </g>
-<g font-size="18" fill="#333"><text x="512" y="175">uses</text><text x="512" y="375">uses</text><text x="705" y="58">registers services at start</text><text x="889" y="370">SQL</text>
-<text x="10" y="190" font-weight="bold">Arrows</text><path d="M10 215H60" stroke="#333" stroke-width="3" marker-end="url(#a)"/><text x="72" y="221">project reference</text><path d="M10 250H60" stroke="#333" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#a)"/><text x="72" y="256">reference for setup only</text><path d="M10 285H60" stroke="#333" stroke-width="3" stroke-dasharray="2 6" marker-end="url(#a)"/><text x="72" y="291">communication</text></g>
+<g font-size="18" fill="#333"><text x="402" y="212">uses</text><text x="764" y="287">implements interfaces</text><text x="614" y="435">uses</text><text x="764" y="137">registers services at start</text><text x="950" y="197">SQL</text>
+<text x="5" y="200" font-weight="bold">Arrows</text><path d="M5 225H50" stroke="#333" stroke-width="3" marker-end="url(#a)"/><text x="60" y="231">project reference</text><path d="M5 260H50" stroke="#333" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#a)"/><text x="60" y="266">only for the setup</text><path d="M5 295H50" stroke="#333" stroke-width="3" stroke-dasharray="2 6" marker-end="url(#a)"/><text x="60" y="301">communication</text></g>
 </svg>

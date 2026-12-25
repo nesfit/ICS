@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/nesfit/ICS_IW5_CookBook",
-  "commit": "b5992f02b054c90ef11e4220477b761a48181804",
+  "commit": "ff0a52d034eb7c114b86c92d2266552c42f9800e",
   "linkToSource": true,
   "imports": {
     "L01/measurement-unit.cs": {
@@ -20,8 +20,8 @@
       "reviewed": null
     },
     "L02/entity-base.cs": {
-      "source": "2-layered/src/CookBook.Domain/Shared/EntityBase.cs#EntityBase",
-      "path": "2-layered/src/CookBook.Domain/Shared/EntityBase.cs",
+      "source": "2-clean-services/src/CookBook.Domain/Shared/EntityBase.cs#EntityBase",
+      "path": "2-clean-services/src/CookBook.Domain/Shared/EntityBase.cs",
       "startLine": 3,
       "endLine": 7,
       "sha256": "b9c6b1a88ce7f9af6cf3f092b7ab5c7d5dccf5ec48651423f857cfe1a9d8ecb9",
@@ -44,8 +44,8 @@
       "reviewed": null
     },
     "L02/ingredient-constructor.cs": {
-      "source": "2-layered/src/CookBook.Domain/Ingredients/Ingredient.cs#Ingredient..ctor",
-      "path": "2-layered/src/CookBook.Domain/Ingredients/Ingredient.cs",
+      "source": "2-clean-services/src/CookBook.Domain/Ingredients/Ingredient.cs#Ingredient..ctor",
+      "path": "2-clean-services/src/CookBook.Domain/Ingredients/Ingredient.cs",
       "startLine": 16,
       "endLine": 21,
       "sha256": "032ade2b13c7b5bfa782e1b0d137a8e04402bfae8e2ea446d525fa723198abde",
@@ -68,8 +68,8 @@
       "reviewed": null
     },
     "L02/recipe-repository-get.cs": {
-      "source": "2-layered/src/CookBook.Infrastructure/Repositories/EfRecipeRepository.cs#EfRecipeRepository.GetByIdAsync",
-      "path": "2-layered/src/CookBook.Infrastructure/Repositories/EfRecipeRepository.cs",
+      "source": "2-clean-services/src/CookBook.Infrastructure/Repositories/EfRecipeRepository.cs#EfRecipeRepository.GetByIdAsync",
+      "path": "2-clean-services/src/CookBook.Infrastructure/Repositories/EfRecipeRepository.cs",
       "startLine": 10,
       "endLine": 14,
       "sha256": "030e1abdc818605c95e43b7c222c27feabfb7e800726cbe303585e53c65c7387",
@@ -92,88 +92,80 @@
       "reviewed": null
     },
     "L02/repository-get.cs": {
-      "source": "2-layered/src/CookBook.Infrastructure/Repositories/EfRepository.cs#EfRepository.GetByIdAsync",
-      "path": "2-layered/src/CookBook.Infrastructure/Repositories/EfRepository.cs",
+      "source": "2-clean-services/src/CookBook.Infrastructure/Repositories/EfRepository.cs#EfRepository.GetByIdAsync",
+      "path": "2-clean-services/src/CookBook.Infrastructure/Repositories/EfRepository.cs",
       "startLine": 12,
       "endLine": 13,
       "sha256": "53aa3e7ce7aa649fd2b136163d4a5719d8ffdbb5b31f883a7ef9fad673c526a8",
       "reviewed": null
     },
     "L02/settings-load.cs": {
-      "source": "2-layered/src/CookBook.Presentation.MauiApplication/ViewModels/SettingsViewModel.cs#SettingsViewModel.LoadDataAsync",
-      "path": "2-layered/src/CookBook.Presentation.MauiApplication/ViewModels/SettingsViewModel.cs",
+      "source": "2-clean-services/src/CookBook.Presentation.MauiApplication/ViewModels/SettingsViewModel.cs#SettingsViewModel.LoadDataAsync",
+      "path": "2-clean-services/src/CookBook.Presentation.MauiApplication/ViewModels/SettingsViewModel.cs",
       "startLine": 23,
       "endLine": 28,
       "sha256": "5013c5600f74f3ee60a675347cc48d8bf91916eaf85231c72b35a9b1f2d66834",
       "reviewed": null
     },
     "L03/add-ingredient.cs": {
-      "source": "2-layered/src/CookBook.Domain/Recipes/Recipe.cs#Recipe.AddIngredient",
-      "path": "2-layered/src/CookBook.Domain/Recipes/Recipe.cs",
+      "source": "2-clean-services/src/CookBook.Domain/Recipes/Recipe.cs#Recipe.AddIngredient",
+      "path": "2-clean-services/src/CookBook.Domain/Recipes/Recipe.cs",
       "startLine": 73,
       "endLine": 86,
       "sha256": "95f888dc3c70580b2200e0a5ad265d1a503db0f949a59c436f0399cf5d7bd254",
       "reviewed": null
     },
     "L03/create-ingredient.cs": {
-      "source": "2-layered/src/CookBook.Domain/Ingredients/Ingredient.cs#Ingredient.Create",
-      "path": "2-layered/src/CookBook.Domain/Ingredients/Ingredient.cs",
+      "source": "2-clean-services/src/CookBook.Domain/Ingredients/Ingredient.cs#Ingredient.Create",
+      "path": "2-clean-services/src/CookBook.Domain/Ingredients/Ingredient.cs",
       "startLine": 23,
       "endLine": 31,
       "sha256": "99fd92fdb6768fc27388e98bcef0ec21bf95e006b88d24018c19cd1efb99d3d2",
       "reviewed": null
     },
     "L03/ef-recipe-repository.cs": {
-      "source": "2-layered/src/CookBook.Infrastructure/Repositories/EfRecipeRepository.cs#EfRecipeRepository.GetByIdAsync",
-      "path": "2-layered/src/CookBook.Infrastructure/Repositories/EfRecipeRepository.cs",
+      "source": "2-clean-services/src/CookBook.Infrastructure/Repositories/EfRecipeRepository.cs#EfRecipeRepository.GetByIdAsync",
+      "path": "2-clean-services/src/CookBook.Infrastructure/Repositories/EfRecipeRepository.cs",
       "startLine": 10,
       "endLine": 14,
       "sha256": "030e1abdc818605c95e43b7c222c27feabfb7e800726cbe303585e53c65c7387",
       "reviewed": null
     },
-    "L03/entity-base.cs": {
-      "source": "2-layered/src/CookBook.Domain/Shared/EntityBase.cs#EntityBase",
-      "path": "2-layered/src/CookBook.Domain/Shared/EntityBase.cs",
-      "startLine": 3,
-      "endLine": 7,
-      "sha256": "b9c6b1a88ce7f9af6cf3f092b7ab5c7d5dccf5ec48651423f857cfe1a9d8ecb9",
-      "reviewed": null
-    },
     "L03/recipe-name.cs": {
-      "source": "2-layered/src/CookBook.Domain/Recipes/ValueObjects/RecipeName.cs#RecipeName.Value,RecipeName..ctor,RecipeName.CreateObject",
-      "path": "2-layered/src/CookBook.Domain/Recipes/ValueObjects/RecipeName.cs",
+      "source": "2-clean-services/src/CookBook.Domain/Recipes/ValueObjects/RecipeName.cs#RecipeName.Value,RecipeName..ctor,RecipeName.CreateObject",
+      "path": "2-clean-services/src/CookBook.Domain/Recipes/ValueObjects/RecipeName.cs",
       "startLine": 8,
       "endLine": 20,
       "sha256": "c7e2acc32c5e8451b8bbe1149c24b08a1302addb3b69633538d6cfb522519def",
       "reviewed": null
     },
     "L03/recipe-repository.cs": {
-      "source": "2-layered/src/CookBook.Application/ExternalInterfaces/IRecipeRepository.cs#IRecipeRepository",
-      "path": "2-layered/src/CookBook.Application/ExternalInterfaces/IRecipeRepository.cs",
+      "source": "2-clean-services/src/CookBook.Application/ExternalInterfaces/IRecipeRepository.cs#IRecipeRepository",
+      "path": "2-clean-services/src/CookBook.Application/ExternalInterfaces/IRecipeRepository.cs",
       "startLine": 5,
       "endLine": 8,
       "sha256": "104c6d108b1d4b2b840c5f72ed1ff1c1df147d2eedc382e640d899eb57475b73",
       "reviewed": null
     },
     "L03/remove-ingredient.cs": {
-      "source": "2-layered/src/CookBook.Domain/Recipes/Recipe.cs#Recipe.RemoveIngredientByEntryId",
-      "path": "2-layered/src/CookBook.Domain/Recipes/Recipe.cs",
+      "source": "2-clean-services/src/CookBook.Domain/Recipes/Recipe.cs#Recipe.RemoveIngredientByEntryId",
+      "path": "2-clean-services/src/CookBook.Domain/Recipes/Recipe.cs",
       "startLine": 103,
       "endLine": 115,
       "sha256": "795184316a4c42b337ce810273810f60842a51800efb4be055baf2d23ca65c53",
       "reviewed": null
     },
     "L03/test-without-ingredients.cs": {
-      "source": "2-layered/tests/CookBook.Domain.UnitTests/Recipes/RecipeTests.cs#RecipeTests.Creating_Recipe_Without_Ingredients_Should_ReturnFailure",
-      "path": "2-layered/tests/CookBook.Domain.UnitTests/Recipes/RecipeTests.cs",
+      "source": "2-clean-services/tests/CookBook.Domain.UnitTests/Recipes/RecipeTests.cs#RecipeTests.Creating_Recipe_Without_Ingredients_Should_ReturnFailure",
+      "path": "2-clean-services/tests/CookBook.Domain.UnitTests/Recipes/RecipeTests.cs",
       "startLine": 63,
       "endLine": 76,
       "sha256": "50986fea81e5a30146c4a94c16b2bb9fa2f9c3a05038b0cdc7bcd038220f1720",
       "reviewed": null
     },
     "L03/update-name.cs": {
-      "source": "2-layered/src/CookBook.Domain/Recipes/Recipe.cs#Recipe.UpdateName",
-      "path": "2-layered/src/CookBook.Domain/Recipes/Recipe.cs",
+      "source": "2-clean-services/src/CookBook.Domain/Recipes/Recipe.cs#Recipe.UpdateName",
+      "path": "2-clean-services/src/CookBook.Domain/Recipes/Recipe.cs",
       "startLine": 152,
       "endLine": 160,
       "sha256": "da680f78690f7aa0b3fe5e61645428521734041ed9a207bacdcc18fb0a68fb8a",
@@ -230,64 +222,64 @@
       "reviewed": "48bb9e55a399750043dc0ad2ad013c43723168aa78e2d8bc88f8797245e40b14"
     },
     "L02/view-model-base": {
-      "source": "2-layered/src/CookBook.Presentation.MauiApplication/ViewModels/ViewModelBase.cs#ViewModelBase.OnAppearingAsync,ViewModelBase.LoadDataAsync",
-      "path": "2-layered/src/CookBook.Presentation.MauiApplication/ViewModels/ViewModelBase.cs",
+      "source": "2-clean-services/src/CookBook.Presentation.MauiApplication/ViewModels/ViewModelBase.cs#ViewModelBase.OnAppearingAsync,ViewModelBase.LoadDataAsync",
+      "path": "2-clean-services/src/CookBook.Presentation.MauiApplication/ViewModels/ViewModelBase.cs",
       "startLine": 20,
       "endLine": 36,
       "sha256": "8c64ba0cd8bb6dbc0d76bd2845d36eecafe90760a5aeaaabb50a9fbf74cece84",
       "reviewed": "8c64ba0cd8bb6dbc0d76bd2845d36eecafe90760a5aeaaabb50a9fbf74cece84"
     },
     "L03/create-recipe": {
-      "source": "2-layered/src/CookBook.Domain/Recipes/Recipe.cs#Recipe.Create",
-      "path": "2-layered/src/CookBook.Domain/Recipes/Recipe.cs",
+      "source": "2-clean-services/src/CookBook.Domain/Recipes/Recipe.cs#Recipe.Create",
+      "path": "2-clean-services/src/CookBook.Domain/Recipes/Recipe.cs",
       "startLine": 46,
       "endLine": 71,
       "sha256": "891d507975c73f80a62eaa3773cdd9aaa46eccc46b6a514e026f075a6ecf33d5",
       "reviewed": "891d507975c73f80a62eaa3773cdd9aaa46eccc46b6a514e026f075a6ecf33d5"
     },
     "L03/error": {
-      "source": "2-layered/src/CookBook.Domain/Error.cs#Error",
-      "path": "2-layered/src/CookBook.Domain/Error.cs",
+      "source": "2-clean-services/src/CookBook.Domain/Error.cs#Error",
+      "path": "2-clean-services/src/CookBook.Domain/Error.cs",
       "startLine": 5,
       "endLine": 30,
       "sha256": "10384cef46999feacab1f183d38a68079259f0ad352ab77485a2f179ddf78f8c",
       "reviewed": "10384cef46999feacab1f183d38a68079259f0ad352ab77485a2f179ddf78f8c"
     },
-    "L03/ingredients": {
-      "source": "2-layered/src/CookBook.Domain/Recipes/Recipe.cs#Recipe._ingredients,Recipe.Ingredients",
-      "path": "2-layered/src/CookBook.Domain/Recipes/Recipe.cs",
-      "startLine": 24,
-      "endLine": 25,
-      "sha256": "ccb8487771dc9b2b76c2e761cdbb57c6f677936a1b6c5a10e6ce5fb0bec974c7",
-      "reviewed": "ccb8487771dc9b2b76c2e761cdbb57c6f677936a1b6c5a10e6ce5fb0bec974c7"
+    "L03/register-services": {
+      "source": "2-clean-services/src/CookBook.Infrastructure/Installer.cs#Installer.AddInfraServices",
+      "path": "2-clean-services/src/CookBook.Infrastructure/Installer.cs",
+      "startLine": 15,
+      "endLine": 40,
+      "sha256": "9d03b9c1b2b98bb67b5e499ffc43666bf0425300c388fc2c79c88affd1c6db70",
+      "reviewed": "9d03b9c1b2b98bb67b5e499ffc43666bf0425300c388fc2c79c88affd1c6db70"
     },
     "L03/result": {
-      "source": "2-layered/src/CookBook.Domain/Result.cs",
-      "path": "2-layered/src/CookBook.Domain/Result.cs",
+      "source": "2-clean-services/src/CookBook.Domain/Result.cs",
+      "path": "2-clean-services/src/CookBook.Domain/Result.cs",
       "startLine": 1,
       "endLine": 37,
       "sha256": "1b0e8584ff00780d91a571e4abcc908002d80c12f31a6f455d6cce30aeee6f20",
       "reviewed": "1b0e8584ff00780d91a571e4abcc908002d80c12f31a6f455d6cce30aeee6f20"
     },
     "L03/save-button": {
-      "source": "2-layered/src/CookBook.Presentation.MauiApplication/Controls/Recipe/RecipeFormBaseControl.xaml",
-      "path": "2-layered/src/CookBook.Presentation.MauiApplication/Controls/Recipe/RecipeFormBaseControl.xaml",
+      "source": "2-clean-services/src/CookBook.Presentation.MauiApplication/Controls/Recipe/RecipeFormBaseControl.xaml",
+      "path": "2-clean-services/src/CookBook.Presentation.MauiApplication/Controls/Recipe/RecipeFormBaseControl.xaml",
       "startLine": 1,
       "endLine": 338,
       "sha256": "abde386b656e0fabab800091599344e0ca0cb3be39674487353a59d9002e56d2",
       "reviewed": "abde386b656e0fabab800091599344e0ca0cb3be39674487353a59d9002e56d2"
     },
     "L03/save-recipe": {
-      "source": "2-layered/src/CookBook.Presentation.MauiApplication/ViewModels/Recipe/RecipeEditViewModel.cs#RecipeEditViewModel.SaveRecipeAsync",
-      "path": "2-layered/src/CookBook.Presentation.MauiApplication/ViewModels/Recipe/RecipeEditViewModel.cs",
+      "source": "2-clean-services/src/CookBook.Presentation.MauiApplication/ViewModels/Recipe/RecipeEditViewModel.cs#RecipeEditViewModel.SaveRecipeAsync",
+      "path": "2-clean-services/src/CookBook.Presentation.MauiApplication/ViewModels/Recipe/RecipeEditViewModel.cs",
       "startLine": 145,
       "endLine": 177,
       "sha256": "cf767ca1466e7a25245a17276c5baf9c4f342b29d29dc67434fd861f38ddf198",
       "reviewed": "cf767ca1466e7a25245a17276c5baf9c4f342b29d29dc67434fd861f38ddf198"
     },
     "L03/service-update": {
-      "source": "2-layered/src/CookBook.Application/Recipes/RecipeService.cs#RecipeService.UpdateAsync",
-      "path": "2-layered/src/CookBook.Application/Recipes/RecipeService.cs",
+      "source": "2-clean-services/src/CookBook.Application/Recipes/RecipeService.cs#RecipeService.UpdateAsync",
+      "path": "2-clean-services/src/CookBook.Application/Recipes/RecipeService.cs",
       "startLine": 125,
       "endLine": 168,
       "sha256": "d06ce8552bf03a5428ca5d61550bceb91649723313a34ab0c40a9954823b0b4a",
@@ -3343,6 +3335,31 @@
     },
     {
       "deck": "Lectures/Lecture_03/slides.md",
+      "slide": "Who creates `EfRecipeRepository`?",
+      "code": "inline 1",
+      "sha256": "2c0c7d4292e0a872f6dd91a072cb68e3a12bc2d222f1a454bc57a3b491b3efd4",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: // Application: the service says what it needs",
+          "2: public class RecipeService(IRecipeRepository recipeRepository, /* ... */)"
+        ],
+        [
+          "4: // Infrastructure: which class it gets",
+          "5: services.AddScoped<IRecipeRepository, EfRecipeRepository>();"
+        ],
+        [
+          "7: // Presentation: everything is put together when the application starts",
+          "8: builder.Services",
+          "9: .AddApplicationServices()",
+          "10: .AddInfraServices(options);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_03/slides.md",
       "slide": "From version 1 to version 2",
       "code": "inline 1",
       "sha256": "c3c1134ccbd3d59fb8fd2bcaa7a997b7b66277b19a2419f0b20110c87d56eb67",
@@ -3367,20 +3384,6 @@
         ],
         [
           "1: public static Result<Recipe> Create(RecipeName name, /* ... */)"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_03/slides.md",
-      "slide": "An entity has an identity",
-      "code": "Lectures/_snippets/L03/entity-base.cs",
-      "sha256": "b9c6b1a88ce7f9af6cf3f092b7ab5c7d5dccf5ec48651423f857cfe1a9d8ecb9",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: public abstract record EntityBase(Guid Id) : IEntity"
         ]
       ]
     },
@@ -3455,35 +3458,6 @@
     },
     {
       "deck": "Lectures/Lecture_03/slides.md",
-      "slide": "Expose collections as read-only",
-      "code": "inline 1",
-      "sha256": "890c742e629bc52f045e809dd8be629978133d89306059da1c579a60fbc39352",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: public List<RecipeIngredient> Ingredients { get; } = [];"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_03/slides.md",
-      "slide": "Expose collections as read-only",
-      "code": "inline 2",
-      "sha256": "b82fb58f61c5bed8601023d6f1d9a0c0b50ab327b03624bc7a1197c8deccf076",
-      "steps": [
-        [
-          "1: private readonly List<RecipeIngredient> _ingredients = [];",
-          "2: public IReadOnlyCollection<RecipeIngredient> Ingredients => _ingredients.AsReadOnly();"
-        ],
-        [
-          "5: recipe.Ingredients.Clear(); // does not compile"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_03/slides.md",
       "slide": "An invariant lives next to the state",
       "code": "Lectures/_snippets/L03/remove-ingredient.cs",
       "sha256": "795184316a4c42b337ce810273810f60842a51800efb4be055baf2d23ca65c53",
@@ -3529,6 +3503,33 @@
     },
     {
       "deck": "Lectures/Lecture_03/slides.md",
+      "slide": "Domain tests read like rules",
+      "code": "Lectures/_snippets/L03/test-without-ingredients.cs",
+      "sha256": "50986fea81e5a30146c4a94c16b2bb9fa2f9c3a05038b0cdc7bcd038220f1720",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: public void Creating_Recipe_Without_Ingredients_Should_ReturnFailure()"
+        ],
+        [
+          "4: var result = Recipe.Create(",
+          "5: RecipeName.CreateObject(ValidName).Value,",
+          "6: ValidDescription,",
+          "7: null,",
+          "8: RecipeDuration.CreateObject(TimeSpan.FromMinutes(5)).Value,",
+          "9: RecipeType.Drink,",
+          "10: []);"
+        ],
+        [
+          "12: Assert.True(result.IsFailure);",
+          "13: Assert.Contains(\"must contain at least 1 ingredient\", result.Error.Message);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_03/slides.md",
       "slide": "`Result<T>` carries one of two outcomes",
       "code": "inline 1",
       "sha256": "99dae4702c26a3aedec3c9a4418de17b5fc9865b2b76c705090666069f6154f9",
@@ -3567,33 +3568,6 @@
         [
           "4: public required string Message { get; init; }",
           "5: public object[] Arguments { get; init; } = [];"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_03/slides.md",
-      "slide": "Domain tests read like rules",
-      "code": "Lectures/_snippets/L03/test-without-ingredients.cs",
-      "sha256": "50986fea81e5a30146c4a94c16b2bb9fa2f9c3a05038b0cdc7bcd038220f1720",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "2: public void Creating_Recipe_Without_Ingredients_Should_ReturnFailure()"
-        ],
-        [
-          "4: var result = Recipe.Create(",
-          "5: RecipeName.CreateObject(ValidName).Value,",
-          "6: ValidDescription,",
-          "7: null,",
-          "8: RecipeDuration.CreateObject(TimeSpan.FromMinutes(5)).Value,",
-          "9: RecipeType.Drink,",
-          "10: []);"
-        ],
-        [
-          "12: Assert.True(result.IsFailure);",
-          "13: Assert.Contains(\"must contain at least 1 ingredient\", result.Error.Message);"
         ]
       ]
     },

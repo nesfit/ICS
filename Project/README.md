@@ -5,7 +5,7 @@
 - **Tým:** 5 členů, 100 bodů, tři fáze.
 - **Architektura:** Clean Architecture tak, jak ji učíme. N-tier není přípustný.
 - **Technologie:** .NET 11, MAUI, SQLite, Entity Framework Core (Code First).
-- **Vzor:** složka `2-layered` v ukázkové aplikaci [CookBook](https://github.com/nesfit/ICS_IW5_CookBook).
+- **Vzor:** složka `2-clean-services` v ukázkové aplikaci [CookBook](https://github.com/nesfit/ICS_IW5_CookBook).
 
 | Fáze | Odevzdáváte | Termín | Body |
 |---|---|---|---|

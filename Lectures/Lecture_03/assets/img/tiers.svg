@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" font-family="Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1000" height="430" fill="#fff"/>
+<g font-weight="bold" font-size="22" text-anchor="middle"><text x="150" y="24">1 tier</text><text x="500" y="24">2 tiers</text><text x="850" y="24">3 tiers</text></g><g font-size="17" fill="#555" text-anchor="middle"><text x="150" y="48">1960s and 70s</text><text x="500" y="48">1980s and 90s</text><text x="850" y="48">since the mid 90s</text></g>
+<rect x='15' y='62' width='270' height='360' rx='12' fill='#f6f7f9' stroke='#7a8496' stroke-width='2' stroke-dasharray='8 6'/><text x='27' y='84' font-size='16' fill='#555'>one computer</text>
+<rect x='365' y='62' width='270' height='100' rx='12' fill='#f6f7f9' stroke='#7a8496' stroke-width='2' stroke-dasharray='8 6'/><text x='377' y='84' font-size='16' fill='#555'>client</text>
+<rect x='365' y='187' width='270' height='235' rx='12' fill='#f6f7f9' stroke='#7a8496' stroke-width='2' stroke-dasharray='8 6'/><text x='377' y='209' font-size='16' fill='#555'>server</text>
+<rect x='715' y='62' width='270' height='100' rx='12' fill='#f6f7f9' stroke='#7a8496' stroke-width='2' stroke-dasharray='8 6'/><text x='727' y='84' font-size='16' fill='#555'>client or browser</text>
+<rect x='715' y='187' width='270' height='100' rx='12' fill='#f6f7f9' stroke='#7a8496' stroke-width='2' stroke-dasharray='8 6'/><text x='727' y='209' font-size='16' fill='#555'>app server</text>
+<rect x='715' y='312' width='270' height='110' rx='12' fill='#f6f7f9' stroke='#7a8496' stroke-width='2' stroke-dasharray='8 6'/><text x='727' y='334' font-size='16' fill='#555'>database</text>
+<rect x='40' y='95' width='220' height='55' rx='7' fill='#b5dcee' stroke='#333' stroke-width='2'/><text x='150' y='130' text-anchor='middle' font-size='20'>User interface</text>
+<rect x='40' y='220' width='220' height='55' rx='7' fill='#fefe88' stroke='#333' stroke-width='2'/><text x='150' y='255' text-anchor='middle' font-size='20'>Business logic</text>
+<rect x='40' y='350' width='220' height='55' rx='7' fill='#cde98a' stroke='#333' stroke-width='2'/><text x='150' y='385' text-anchor='middle' font-size='20'>Data</text>
+<g stroke='#333' stroke-width='3' marker-end='url(#a)'><path d='M150 150V216'/><path d='M150 275V346'/></g>
+<rect x='390' y='95' width='220' height='55' rx='7' fill='#b5dcee' stroke='#333' stroke-width='2'/><text x='500' y='130' text-anchor='middle' font-size='20'>User interface</text>
+<rect x='390' y='220' width='220' height='55' rx='7' fill='#fefe88' stroke='#333' stroke-width='2'/><text x='500' y='255' text-anchor='middle' font-size='20'>Business logic</text>
+<rect x='390' y='350' width='220' height='55' rx='7' fill='#cde98a' stroke='#333' stroke-width='2'/><text x='500' y='385' text-anchor='middle' font-size='20'>Data</text>
+<g stroke='#333' stroke-width='3' marker-end='url(#a)'><path d='M500 150V216'/><path d='M500 275V346'/></g>
+<rect x='740' y='95' width='220' height='55' rx='7' fill='#b5dcee' stroke='#333' stroke-width='2'/><text x='850' y='130' text-anchor='middle' font-size='20'>User interface</text>
+<rect x='740' y='220' width='220' height='55' rx='7' fill='#fefe88' stroke='#333' stroke-width='2'/><text x='850' y='255' text-anchor='middle' font-size='20'>Business logic</text>
+<rect x='740' y='350' width='220' height='55' rx='7' fill='#cde98a' stroke='#333' stroke-width='2'/><text x='850' y='385' text-anchor='middle' font-size='20'>Data</text>
+<g stroke='#333' stroke-width='3' marker-end='url(#a)'><path d='M850 150V216'/><path d='M850 275V346'/></g>
+</svg>
