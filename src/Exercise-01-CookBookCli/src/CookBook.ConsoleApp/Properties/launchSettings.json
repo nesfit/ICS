@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "no arguments": { "commandName": "Project" },
+    "list": { "commandName": "Project", "commandLineArgs": "list" },
+    "show 1": { "commandName": "Project", "commandLineArgs": "show 1" },
+    "show 3": { "commandName": "Project", "commandLineArgs": "show 3" }
+  }
+}

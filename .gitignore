@@ -53,6 +53,8 @@ project.lock.json
 project.fragment.lock.json
 artifacts/
 **/Properties/launchSettings.json
+# Profiles used by the exercises
+!src/Exercise-*/src/*/Properties/launchSettings.json
 
 # StyleCop
 StyleCopReport.xml

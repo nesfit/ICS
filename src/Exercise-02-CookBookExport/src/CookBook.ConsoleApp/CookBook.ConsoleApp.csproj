@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\CookBook.Domain\CookBook.Domain.csproj" />
+        <ProjectReference Include="..\CookBook.Export\CookBook.Export.csproj" />
+    </ItemGroup>
+
+</Project>

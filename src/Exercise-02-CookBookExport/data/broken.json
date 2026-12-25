@@ -1,0 +1,10 @@
+[
+  {
+    "Name": "Te",
+    "Type": "Drink",
+    "Minutes": 3,
+    "Ingredients": [
+      { "Name": "Water", "Amount": 300, "Unit": "Ml" }
+    ]
+  }
+]

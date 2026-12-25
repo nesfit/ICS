@@ -28,6 +28,7 @@ jobs:
           - { name: Lecture 05, dir: Lectures/Lecture_05/assets/sln, target: Lecture05.slnx }
           - { name: Lecture 06, dir: Lectures/Lecture_06/assets/sln, target: Lecture06.sln }
           - { name: Exercise 01, dir: src/Exercise-01-CookBookCli, target: CookBook.slnx }
+          - { name: Exercise 02, dir: src/Exercise-02-CookBookExport, target: CookBook.slnx }
           - { name: Exercise 03, dir: src/Exercise-03-Domain, target: CookBook.slnx }
     steps:
       - uses: actions/checkout@v4
@@ -37,6 +38,27 @@ jobs:
       - name: Build and test
         working-directory: ${{ matrix.dir }}
         run: dotnet test ${{ matrix.target }}
+
+  exercise-steps:
+    name: Exercise 02, all steps
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - name: Build the code after every step, test the last one
+        working-directory: src/Exercise-02-CookBookExport
+        run: |
+          for step in 1 2 3 4 5; do
+            dotnet run steps/apply.cs -- $step
+            dotnet build CookBook.slnx -warnaserror
+          done
+          dotnet test CookBook.slnx
+          # Step 0 has to be the same as the solution in git.
+          dotnet run steps/apply.cs -- 0
+          git add -A . && git diff --cached --exit-code
 
   links:
     name: Links between files

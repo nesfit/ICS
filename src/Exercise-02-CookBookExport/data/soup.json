@@ -1,0 +1,11 @@
+[
+  {
+    "Name": "Tomato soup",
+    "Type": "Soup",
+    "Minutes": 40,
+    "Ingredients": [
+      { "Name": "Tomato", "Amount": 6, "Unit": "Pieces" },
+      { "Name": "Water", "Amount": 750, "Unit": "Ml" }
+    ]
+  }
+]
