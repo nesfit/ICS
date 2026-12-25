@@ -76,20 +76,20 @@ public class Generics
     public void Variance()
     {
         #region variance
-        // Covariance (out T): a source of dogs is a source of animals.
-        IEnumerable<Dog> dogs = [new Dog("Rex")];
-        IEnumerable<Animal> animals = dogs;
+        // Covariance (out T): a source of circles is a source of shapes.
+        IEnumerable<Circle> circles = [new Circle(1)];
+        IEnumerable<Shape> shapes = circles;
 
-        // Contravariance (in T): who can handle any animal can handle a dog.
-        Action<Animal> feed = animal => Console.WriteLine($"feeding {animal.Cry()}");
-        Action<Dog> feedDog = feed;
+        // Contravariance (in T): who can print any shape can print a circle.
+        Action<Shape> print = shape => Console.WriteLine(shape.Describe());
+        Action<Circle> printCircle = print;
 
-        // Invariance: List<Dog> is not List<Animal>, somebody could add a cat.
-        // List<Animal> list = new List<Dog>();     // error
+        // Invariance: List<Circle> is not List<Shape>, somebody could add a square.
+        // List<Shape> list = new List<Circle>();     // error
         #endregion
 
-        Assert.Single(animals);
-        feedDog(new Dog("Rex"));
+        Assert.Single(shapes);
+        printCircle(new Circle(1));
     }
 
     [Fact]

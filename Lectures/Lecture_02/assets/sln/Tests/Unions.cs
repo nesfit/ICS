@@ -6,7 +6,7 @@ namespace Lecture02.Tests;
 #region union
 public record NotFound(string Name);
 
-public union FindResult(Dog, NotFound);     // one of these types, nothing else
+public union FindResult(Shape, NotFound);   // one of these types, nothing else
 #endregion
 
 public class Unions
@@ -14,8 +14,8 @@ public class Unions
     #region union-create
     static FindResult Find(string name)
     {
-        if (name == "Rex")
-            return new Dog(name);
+        if (name == "circle")
+            return new Circle(1);
 
         return new NotFound(name);
     }
@@ -25,13 +25,13 @@ public class Unions
     public void Switch()
     {
         #region union-use
-        string text = Find("Tom") switch
+        string text = Find("hexagon") switch
         {
-            Dog dog => dog.Fetch(),
+            Shape shape => shape.Describe(),
             NotFound missing => $"There is no {missing.Name}"
         };
         #endregion
 
-        Assert.Equal("There is no Tom", text);
+        Assert.Equal("There is no hexagon", text);
     }
 }

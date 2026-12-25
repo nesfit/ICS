@@ -21,7 +21,13 @@
     "L02/add-ingredient.cs": "1-simple/src/CookBook.Domain/Recipe.cs#Recipe.AddIngredient",
     "L02/rename.cs": "1-simple/src/CookBook.Domain/Recipe.cs#Recipe.Rename,Recipe.CheckName",
     "L02/find-by-name.cs": "1-simple/src/CookBook.Domain/RecipeBook.cs#RecipeBook.FindByName",
-    "L02/exception.cs": "1-simple/src/CookBook.Domain/CookBookException.cs#CookBookException"
+    "L02/exception.cs": "1-simple/src/CookBook.Domain/CookBookException.cs#CookBookException",
+    "L02/entity-base.cs": "2-layered/src/CookBook.Domain/Shared/EntityBase.cs#EntityBase",
+    "L02/ingredient-constructor.cs": "2-layered/src/CookBook.Domain/Ingredients/Ingredient.cs#Ingredient..ctor",
+    "L02/repository-get.cs": "2-layered/src/CookBook.Infrastructure/Repositories/EfRepository.cs#EfRepository.GetByIdAsync",
+    "L02/recipe-repository-get.cs": "2-layered/src/CookBook.Infrastructure/Repositories/EfRecipeRepository.cs#EfRecipeRepository.GetByIdAsync",
+    "L02/settings-load.cs": "2-layered/src/CookBook.Presentation.MauiApplication/ViewModels/SettingsViewModel.cs#SettingsViewModel.LoadDataAsync",
+    "L02/recipe-type.cs": "1-simple/src/CookBook.Domain/RecipeType.cs#RecipeType"
   },
   "shortened": {
     "L03/save-button": "2-layered/src/CookBook.Presentation.MauiApplication/Controls/Recipe/RecipeFormBaseControl.xaml",
@@ -34,6 +40,7 @@
     "L03/ingredients": "2-layered/src/CookBook.Domain/Recipes/Recipe.cs#Recipe._ingredients,Recipe.Ingredients",
     "L01/menu-start": "1-simple/src/CookBook.ConsoleApp/Menu.cs#Menu",
     "L02/menu-catch": "1-simple/src/CookBook.ConsoleApp/Menu.cs#Menu.Run",
-    "L02/read-enum": "1-simple/src/CookBook.ConsoleApp/Menu.cs#Menu.ReadEnum"
+    "L02/read-enum": "1-simple/src/CookBook.ConsoleApp/Menu.cs#Menu.ReadEnum",
+    "L02/view-model-base": "2-layered/src/CookBook.Presentation.MauiApplication/ViewModels/ViewModelBase.cs#ViewModelBase.OnAppearingAsync,ViewModelBase.LoadDataAsync"
   }
 }

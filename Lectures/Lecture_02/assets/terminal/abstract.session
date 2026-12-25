@@ -1,10 +1,10 @@
 # The compiler requires the implementation of an abstract method
 @size 76x17
-! cp "$SESSION/dog.cs" . && cp "$SESSION/dog-fixed.cs" fixed.cs
-> cat -n dog.cs
+! cp "$SESSION/shape.cs" . && cp "$SESSION/shape-fixed.cs" fixed.cs
+> cat -n shape.cs
 @only error CS
 @mark 9
-> dotnet build dog.cs
+> dotnet build shape.cs
 @clear
 @mark 11
 > cat -n fixed.cs

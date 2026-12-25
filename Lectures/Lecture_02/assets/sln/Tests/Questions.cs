@@ -6,16 +6,16 @@ namespace Lecture02.Tests;
 public class Questions
 {
     #region hiding
-    class Animal
+    class Shape
     {
-        public virtual string Cry() => "...";
-        public string Kind() => "animal";
+        public virtual string Kind() => "shape";
+        public string Color() => "black";
     }
 
-    class Dog : Animal
+    class Circle : Shape
     {
-        public override string Cry() => "Woof!";
-        public new string Kind() => "dog";
+        public override string Kind() => "circle";
+        public new string Color() => "red";
     }
     #endregion
 
@@ -23,27 +23,27 @@ public class Questions
     public void Hiding()
     {
         #region hiding-use
-        Animal pet = new Dog();
-        string text = $"{pet.Cry()} {pet.Kind()}";
+        Shape shape = new Circle();
+        string text = $"{shape.Color()} {shape.Kind()}";
         #endregion
 
-        Assert.Equal("Woof! animal", text);
-        Assert.Equal("dog", new Dog().Kind());
+        Assert.Equal("black circle", text);
+        Assert.Equal("red", new Circle().Color());
     }
 
     #region constructor
-    abstract class Pet
+    abstract class Figure
     {
         public string Label { get; }
-        protected Pet() { Label = Describe(); }
+        protected Figure() { Label = Describe(); }
         protected abstract string Describe();
     }
 
-    class Cat : Pet
+    class Ring : Figure
     {
-        private readonly string _name;
-        public Cat(string name) { _name = name; }
-        protected override string Describe() => $"Cat {_name}";
+        private readonly double _radius;
+        public Ring(double radius) { _radius = radius; }
+        protected override string Describe() => $"radius {_radius}";
     }
     #endregion
 
@@ -51,10 +51,10 @@ public class Questions
     public void VirtualCallInConstructor()
     {
         #region constructor-use
-        string label = new Cat("Tom").Label;
+        string label = new Ring(5).Label;
         #endregion
 
-        Assert.Equal("Cat ", label);
+        Assert.Equal("radius 0", label);
     }
 
     [Fact]

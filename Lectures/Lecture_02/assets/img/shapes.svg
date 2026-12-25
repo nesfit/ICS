@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" font-family="Arial, sans-serif">
+<defs><marker id="i" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1L11 6L1 11z" fill="#fff" stroke="#333"/></marker></defs>
+<g stroke="#333" stroke-width="2">
+<rect x="230" y="10" width="280" height="90" rx="10" fill="#fefe88"/><rect x="760" y="10" width="220" height="90" rx="10" fill="#cde98a"/>
+<rect x="10" y="165" width="210" height="90" rx="10" fill="#b5dcee"/><rect x="265" y="165" width="210" height="90" rx="10" fill="#b5dcee"/><rect x="520" y="165" width="210" height="90" rx="10" fill="#b5dcee"/><rect x="775" y="165" width="210" height="90" rx="10" fill="#b5dcee"/>
+<rect x="265" y="320" width="210" height="90" rx="10" fill="#b5dcee"/>
+</g>
+<g text-anchor="middle" fill="#111"><g font-size="25" font-weight="bold"><text x="370" y="48" font-style="italic">Shape</text><text x="870" y="48">IDrawable</text><text x="115" y="203">Circle</text><text x="370" y="203">Rectangle</text><text x="625" y="203">Triangle</text><text x="880" y="203">Label</text><text x="370" y="358">Square</text></g>
+<g font-size="19"><text x="370" y="80">Name, Area(), Describe()</text><text x="870" y="80">Layer, Draw()</text><text x="115" y="235">Radius</text><text x="370" y="235">Width, Height</text><text x="625" y="235">Scale()</text><text x="880" y="235">not a shape</text><text x="370" y="390">equal sides</text></g></g>
+<g stroke="#333" stroke-width="3" fill="none" marker-end="url(#i)"><path d="M130 165L275 104"/><path d="M370 165V104"/><path d="M600 165L465 104"/><path d="M370 320V259"/><path d="M660 165L800 104" stroke-dasharray="9 7"/><path d="M880 165V104" stroke-dasharray="9 7"/></g>
+</svg>

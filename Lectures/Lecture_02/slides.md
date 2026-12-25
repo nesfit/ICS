@@ -12,7 +12,7 @@ layout: cover
 Jan Pluskal
 
 <!--
-Two hours and one hour. Break after the part about inheritance, the third hour starts with exceptions. When time runs out, skip variance, boxing, flags and the comparison of delegates.
+Two hours and one hour. Break after the part about inheritance, the third hour starts with exceptions. When time runs out, skip variance and the forms of a lambda.
 
 The first half (classes, inheritance, interfaces) is needed for the domain in lecture 3. The second half (delegates, events, lambdas) is needed for LINQ in lecture 6 and MVVM in lecture 7.
 -->
@@ -30,7 +30,7 @@ The first half (classes, inheritance, interfaces) is needed for the domain in le
 7. Delegates, events and lambda expressions
 8. Tuples
 
-The samples are tests in `Lectures/Lecture_02/assets/sln`, some code comes from CookBook version `1-simple`.
+The samples are tests in `Lectures/Lecture_02/assets/sln`, some code comes from CookBook, versions `1-simple` and `2-layered`.
 
 ---
 layout: section
@@ -245,7 +245,7 @@ class: large-code
 
 # Constructors
 
-<<< ./assets/sln/Examples/Cat.cs#cat {all|5-8|10-12}
+<<< ./assets/sln/Examples/Rectangle.cs#constructors {all|4-8|10-12}
 
 ---
 class: large-code
@@ -257,7 +257,7 @@ class: large-code
 
 - `base(…)` calls a constructor of the parent, `this(…)` another constructor of the same class.
 - The called constructor runs first, then the body of this one.
-- Thanks to `this(name, 9)`, the default number of lives is written only once.
+- Thanks to `this(1, 1)`, the properties are set in only one place.
 
 ---
 
@@ -277,9 +277,9 @@ A **primary constructor** has parameters directly after the name of the class:
 
 # Deconstruction: the opposite of a constructor
 
-<<< ./assets/sln/Examples/Rectangle.cs#rectangle {all|1|6|8-9}
+<<< ./assets/sln/Examples/Rectangle.cs#deconstruct {all|1|3-4}
 
-<<< ./assets/sln/Tests/Classes.cs#deconstruction {all|1|3|4}{at:4}
+<<< ./assets/sln/Tests/Classes.cs#deconstruction {all|1|3|4}{at:3}
 
 A constructor puts values together, `Deconstruct` takes them out.
 
@@ -355,9 +355,9 @@ layout: section
 
 ---
 
-# Animals
+# Shapes
 
-![Hierarchy of animals](./assets/img/animals.svg)
+![Hierarchy of shapes](./assets/img/shapes.svg)
 
 Solid line: **is a** (inheritance). Dashed line: **can do** (interface).
 
@@ -367,14 +367,15 @@ class: large-code
 
 # Abstract class
 
-<<< ./assets/sln/Examples/Animal.cs#animal {all|1|3|5}
+<<< ./assets/sln/Examples/Shape.cs#shape {all|1|5|7|9}
 
 <div class="callout">
 <v-switch at="1">
-<template #0>What all animals have in common.</template>
-<template #1><code>abstract</code> class: you can not create "an animal", only a dog or a cat.</template>
-<template #2><code>abstract</code> method: has no body, a derived class <b>must</b> provide it.</template>
-<template #3><code>virtual</code> method: has a body, a derived class <b>may</b> replace it.</template>
+<template #0>What all shapes have in common.</template>
+<template #1><code>abstract</code> class: you can not create "a shape", only a circle or a rectangle.</template>
+<template #2><code>protected</code>: only derived classes can call it.</template>
+<template #3><code>abstract</code> method: has no body, a derived class <b>must</b> provide it.</template>
+<template #4><code>virtual</code> method: has a body, a derived class <b>may</b> replace it.</template>
 </v-switch>
 </div>
 
@@ -384,14 +385,15 @@ class: large-code
 
 # Derived class
 
-<<< ./assets/sln/Examples/Pet.cs#pet {all|1|5-8|10}
+<<< ./assets/sln/Examples/Circle.cs#circle {all|1|5|10|12}
 
 <div class="callout">
 <v-switch at="1">
-<template #0>It adds a name, <code>Cry</code> is still missing, so it is also abstract.</template>
+<template #0>It inherits the name and adds a radius.</template>
 <template #1>A class can have only <b>one</b> parent.</template>
-<template #2><code>protected</code>: only derived classes can call it.</template>
-<template #3><code>override</code> replaces the method, <code>base</code> calls the original one.</template>
+<template #2><code>base(…)</code> calls the constructor of the parent.</template>
+<template #3><code>override</code> provides the missing method.</template>
+<template #4><code>override</code> replaces the method, <code>base</code> calls the original one.</template>
 </v-switch>
 </div>
 
@@ -401,9 +403,9 @@ class: large-code
 
 # The final class
 
-<<< ./assets/sln/Examples/Dog.cs#dog {all|3|7|9}
+<<< ./assets/sln/Examples/Square.cs#square {all|1|3|7}
 
-- `new Dog("Rex").Describe()` returns `Rex: An animal that says Woof!`
+- `Area()` comes from `Rectangle`, only the constructor makes the sides equal.
 - Forgotten `override` gives a warning: the method would only *hide* the original one.
 - `sealed class` can not be inherited from. A `sealed override` can not be replaced further.
 
@@ -435,10 +437,10 @@ class: large-code
 
 <div class="callout">
 <v-switch at="1">
-<template #0>One loop for all animals.</template>
-<template #1>The variable has the type <code>Animal</code>, the objects have different types.</template>
-<template #2>Which <code>Cry</code> runs is decided <b>at runtime</b> by the type of the object.</template>
-<template #3>A new animal does not require a change of the loop.</template>
+<template #0>One loop for all shapes.</template>
+<template #1>The variable has the type <code>Shape</code>, the objects have different types.</template>
+<template #2>Which <code>Area</code> runs is decided <b>at runtime</b> by the type of the object.</template>
+<template #3>A new shape does not require a change of the loop.</template>
 </v-switch>
 </div>
 
@@ -454,7 +456,7 @@ class: large-code
 
 <div class="callout">
 
-`Woof! animal`. `override` is chosen by the type of the **object**, `new` by the type of the **variable**.
+`black circle`. `override` is chosen by the type of the **object**, `new` by the type of the **variable**.
 
 </div>
 
@@ -476,14 +478,14 @@ Let students vote before the click. new hides the original method. It is almost 
 
 <div class="callout">
 
-Only `Cat `. The constructor of the parent runs first, `_name` is still `null`. **Do not call virtual methods in a constructor.**
+`radius 0`. The constructor of the parent runs first, `_radius` is not set yet. **Do not call virtual methods in a constructor.**
 
 </div>
 
 </v-click>
 
 <!--
-Let students vote before the click: "Cat Tom", "Cat ", or an exception?
+Let students vote before the click: "radius 5", "radius 0", or an exception?
 -->
 
 ---
@@ -509,9 +511,9 @@ class: large-code
 <div class="callout">
 <v-switch at="1">
 <template #0>The object never changes, only what we know about it.</template>
-<template #1>Every dog is an animal.</template>
+<template #1>Every circle is a shape.</template>
 <template #2>The type of the <b>variable</b> decides what you can call.</template>
-<template #3>Not every animal is a dog, so you have to say it.</template>
+<template #3>Not every shape is a circle, so you have to say it.</template>
 <template #4>When it is not true, you get an exception.</template>
 </v-switch>
 </div>
@@ -551,7 +553,7 @@ class: large-code
 
 # Union: one of several types
 
-New in C# 15. The result is a dog, or the information that there is none:
+New in C# 15. The result is a shape, or the information that there is none:
 
 <<< ./assets/sln/Tests/Unions.cs#union {all|3}
 
@@ -578,7 +580,7 @@ class: large-code
 
 A class can implement **any number** of interfaces:
 
-<<< ./assets/sln/Examples/Interfaces.cs#duck {all|1|5|3,6|7}
+<<< ./assets/sln/Examples/Interfaces.cs#triangle {all|1|5|6-7|8}
 
 - After the colon comes the parent class first, then the interfaces.
 - `override` is only for members of a class, not for members of an interface.
@@ -589,24 +591,11 @@ class: large-code
 
 # Unrelated types, the same ability
 
-<<< ./assets/sln/Examples/Interfaces.cs#drone {all|1}
+<<< ./assets/sln/Examples/Interfaces.cs#label {all|1}
 
 <<< ./assets/sln/Tests/Inheritance.cs#interfaces {all|1|3-4}{at:2}
 
-The loop knows nothing about ducks and drones. It needs only something that flies.
-
----
-class: large-code
----
-
-# What is common, and what differs?
-
-<<< ./assets/sln/Examples/Capabilities.cs#taxonomy {all}
-
-<<< ./assets/sln/Examples/Capabilities.cs#abilities {all|1-2|4|5|6-7}{at:1}
-
-- Birds share a part of the implementation, so `Bird` is an **abstract class**.
-- Flying and eating meat go across the taxonomy, so they are **interfaces**.
+The loop knows nothing about triangles and labels. It needs only something that can be drawn.
 
 ---
 
@@ -617,7 +606,7 @@ class: large-code
 | Says | what the type **is** | what the type **can do** |
 | Contains | data, constructors, code | mostly only a list of members |
 | How many | one parent | any number |
-| Example | `Animal`, `EntityBase` | `IDisposable`, `IRecipeRepository` |
+| Example | `Shape`, `EntityBase` | `IDisposable`, `IRecipeRepository` |
 
 - An interface can contain default code, but use it only when extending an existing interface.
 - **Interfaces are the basis of architecture**: in lecture 3 they separate the application from the database.
@@ -626,24 +615,127 @@ class: large-code
 
 # Subtyping and inheritance
 
-They are often confused, because `class Dog : Animal` gives you both at once:
+They are often confused, because `class Circle : Shape` gives you both at once:
 
 | | Subtyping | Inheritance |
 |---|---|---|
-| Says | a dog **is** an animal | a dog **reuses the code** of an animal |
-| Gives | a dog can be used where an animal is expected | less code |
+| Says | a circle **is** a shape | a circle **reuses the code** of a shape |
+| Gives | a circle can be used where a shape is expected | less code |
 | Without the other one | an **interface** | an object **inside** another object |
 
-The compiler does not check that a derived class **behaves** as expected. A `Stack` that inherits from `List` reuses the code, but `Insert` breaks the rule of a stack.
+The compiler does not check that a derived class **behaves** as expected.
+
+---
+
+# Is a square a rectangle?
+
+<<< ./assets/sln/Examples/SquareProblem.cs#problem {all|9-10}
+
+<<< ./assets/sln/Tests/SquareProblem.cs#stretch-use {all|1|2}{at:2}
+
+`Stretch` sets the width to 10, the height to 2 and returns the area.
+
+- In geometry yes, here **no**: a square can not keep the promise of independent sides.
+- Our `Square` was correct, because the sides of our `Rectangle` can not be changed.
+
+<!--
+Ask why the second result is 4 and not 20. This is the Liskov substitution principle: a derived type must work everywhere the parent works.
+-->
+
+---
+
+# CookBook: what all entities have in common
+
+<<< ../_snippets/L02/entity-base.cs {all|1|3-4}
+
+<CodeSource name="L02/entity-base.cs" />
+
+<<< ../_snippets/L02/ingredient-constructor.cs {all|1}{at:3}
+
+<CodeSource name="L02/ingredient-constructor.cs" />
+
+- `Recipe`, `Ingredient` and two more classes get the identity and the dates from here.
+- `record` is a class with something extra, we will get to it.
+
+---
+class: large-code
+---
+
+# CookBook: one method is different
+
+Every repository loads an object by its `Id`:
+
+<<< ../_snippets/L02/repository-get.cs {all|1}
+
+<CodeSource name="L02/repository-get.cs" />
+
+A recipe needs its ingredients and reviews too:
+
+<<< ../_snippets/L02/recipe-repository-get.cs {all|1|3-4}{at:2}
+
+<CodeSource name="L02/recipe-repository-get.cs" />
+
+<!--
+Do not explain Entity Framework and await. Adding, updating and deleting are inherited without a change.
+-->
+
+---
+class: dense
+---
+
+# CookBook: the parent calls the child
+
+The base class of all screens decides **when** to load the data:
+
+```csharp {all|4|7}
+public async Task OnAppearingAsync()
+{
+    if (_forceDataRefresh)
+        await LoadDataAsync();
+}
+
+protected virtual Task LoadDataAsync() => Task.CompletedTask;
+```
+
+<CodeSource name="L02/view-model-base"> (shortened)</CodeSource>
+
+A screen decides **what** to load:
+
+<<< ../_snippets/L02/settings-load.cs {all|1|4-5}{at:3}
+
+<CodeSource name="L02/settings-load.cs" />
+
+<!--
+This is the design pattern Template method. Students meet these classes again in lecture 7.
+-->
+
+---
+
+# CookBook: why is there no `Soup : Recipe`?
+
+A soup **is** a recipe. The sentence makes sense, and still we do not inherit:
+
+<<< ../_snippets/L02/recipe-type.cs {all|4}
+
+<CodeSource name="L02/recipe-type.cs" />
+
+- A soup has the same data and the same rules as a dessert. **Only a value is different.**
+- An object can not change its class. A value can be corrected at any time.
+- A subclass makes sense when the **behaviour** is different, as with `Area()`.
+
+<!--
+A common mistake in projects: a class for every noun in the assignment.
+-->
 
 ---
 
 # Inherit, or contain?
 
-**Inherit** when both are true:
+**Inherit** when all three are true:
 
-- the sentence "a dog **is** an animal" makes sense;
-- the derived type can be used **everywhere** the parent is used.
+- the sentence "a circle **is** a shape" makes sense;
+- the derived type can be used **everywhere** the parent is used;
+- the derived type **behaves** differently, not only has other data.
 
 In other cases let the object **contain** another one: `Recipe` contains a list of ingredients, it does not inherit from `List`.
 
@@ -708,18 +800,6 @@ class: dense
 - Always write `readonly struct`, otherwise you may change a copy by mistake.
 - It can implement interfaces, but it can not inherit from a class.
 - **If you are not sure, use a class or a record.**
-
----
-class: large-code
----
-
-# Enum as a set of flags
-
-<<< ./assets/sln/Tests/DataTypes.cs#flags {all|1|5-7}
-
-<<< ./assets/sln/Tests/DataTypes.cs#flags-use {all|1|3}{at:3}
-
-The values are powers of two, so each one has its own bit.
 
 ---
 class: large-code
@@ -904,25 +984,13 @@ Used as `ReadEnum<RecipeType>("Type")` and `ReadEnum<MeasurementUnit>("Unit")`.
 class: dense
 ---
 
-# Variance: is a list of dogs a list of animals?
+# Variance: is a list of circles a list of shapes?
 
 <<< ./assets/sln/Tests/Generics.cs#variance {all|1-3|5-7|9-10}
 
 - `out T` in an interface: `T` only comes **out**, for example `IEnumerable<out T>`.
 - `in T`: `T` only goes **in**, for example `Action<in T>`.
-- You will rarely write it, but thanks to it you can pass `List<Dog>` where `IEnumerable<Animal>` is expected.
-
----
-class: large-code
----
-
-# Boxing
-
-A value type stored in a variable of type `object` or an interface is copied to the heap:
-
-<<< ./assets/sln/Tests/Generics.cs#boxing {all|1-2|3,5|6}
-
-It costs time and memory. `List<int>` does not box, that is another reason for generics.
+- You will rarely write it, but thanks to it you can pass `List<Circle>` where `IEnumerable<Shape>` is expected.
 
 ---
 layout: section
@@ -1151,19 +1219,6 @@ class: large-code
 
 - `+=` adds a method, `-=` removes it. When none is left, the variable is `null`.
 - If the methods return a value, you get only the last one.
-
----
-class: large-code
----
-
-# Comparing delegates
-
-<<< ./assets/sln/Tests/Delegates.cs#other-type {all}
-
-<<< ./assets/sln/Tests/Delegates.cs#comparison {all|1-3|5|6}{at:1}
-
-- Two delegates are equal if they hold the same methods in the same order.
-- Two delegate **types** are different even with the same signature. That is why we use `Func` and `Action`.
 
 ---
 
@@ -1506,6 +1561,43 @@ class: dense
 | `where T : default` | no constraint, used only when overriding a method |
 
 More constraints can be combined: `where T : EntityBase, IComparable<T>, new()`
+
+---
+class: large-code
+---
+
+# Enum as a set of flags
+
+<<< ./assets/sln/Tests/DataTypes.cs#flags {all|1|5-7}
+
+<<< ./assets/sln/Tests/DataTypes.cs#flags-use {all|1|3}{at:3}
+
+The values are powers of two, so each one has its own bit.
+
+---
+class: large-code
+---
+
+# Boxing
+
+A value type stored in a variable of type `object` or an interface is copied to the heap:
+
+<<< ./assets/sln/Tests/Generics.cs#boxing {all|1-2|3,5|6}
+
+It costs time and memory. `List<int>` does not box, that is another reason for generics.
+
+---
+class: large-code
+---
+
+# Comparing delegates
+
+<<< ./assets/sln/Tests/Delegates.cs#other-type {all}
+
+<<< ./assets/sln/Tests/Delegates.cs#comparison {all|1-3|5|6}{at:1}
+
+- Two delegates are equal if they hold the same methods in the same order.
+- Two delegate **types** are different even with the same signature. That is why we use `Func` and `Action`.
 
 ---
 class: large-code

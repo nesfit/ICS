@@ -183,11 +183,11 @@ public class Delegates
     public void MethodAndTarget()
     {
         #region target
-        var rex = new Dog("Rex");
-        Func<string> fetch = rex.Fetch;
+        var circle = new Circle(1);
+        Func<double> area = circle.Area;
 
-        Assert.Equal("Fetch", fetch.Method.Name);
-        Assert.Same(rex, fetch.Target);      // the delegate keeps the object alive
+        Assert.Equal("Area", area.Method.Name);
+        Assert.Same(circle, area.Target);    // the delegate keeps the object alive
         #endregion
     }
 

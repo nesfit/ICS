@@ -1,34 +1,35 @@
 namespace Examples;
 
 #region definitions
-public interface IFlying
+public interface IDrawable
 {
-    int MaxAltitude { get; }
-    string Fly();
+    int Layer { get; }
+    string Draw();
 }
 
-public interface ISwimming
+public interface IScalable
 {
-    string Swim();
-}
-#endregion
-
-#region duck
-public class Duck : Animal, IFlying, ISwimming
-{
-    public int MaxAltitude => 6000;
-
-    public override string Cry() => "Quack!";
-    public string Fly() => "flying south";
-    public string Swim() => "swimming";
+    void Scale(double factor);
 }
 #endregion
 
-#region drone
-public class Drone : IFlying       // not an animal, but it can fly
+#region triangle
+public class Triangle(double side) : Shape("Triangle"), IDrawable, IScalable
 {
-    public int MaxAltitude => 120;
+    private double _side = side;
 
-    public string Fly() => "buzzing";
+    public override double Area() => _side * _side * Math.Sqrt(3) / 4;
+    public int Layer => 1;
+    public string Draw() => "△";
+    public void Scale(double factor) => _side *= factor;
+}
+#endregion
+
+#region label
+public class Label(string text) : IDrawable     // not a shape, but it can be drawn
+{
+    public int Layer => 2;
+
+    public string Draw() => text;
 }
 #endregion

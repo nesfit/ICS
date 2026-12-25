@@ -34,11 +34,11 @@ public class Classes
     public void Constructors()
     {
         #region constructors
-        var tom = new Cat("Tom");            // 9 lives by default
-        Cat betty = new("Betty", 7);         // the type is known from the left side
+        var door = new Rectangle(80, 200);
+        Rectangle unit = new();              // the type is known from the left side
 
-        Assert.Equal(9, tom.LivesLeft);
-        Assert.Equal(7, betty.LivesLeft);
+        Assert.Equal(80, door.Width);
+        Assert.Equal(1, unit.Width);         // set by the other constructor
         #endregion
 
         Assert.Equal(4, new Table(4).Seats);

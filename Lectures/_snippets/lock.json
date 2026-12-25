@@ -19,6 +19,14 @@
       "sha256": "d758f82cf9ba6550c7a53d0f879de1e26738ebb8f0d022ecba12c5de4feb28f3",
       "reviewed": null
     },
+    "L02/entity-base.cs": {
+      "source": "2-layered/src/CookBook.Domain/Shared/EntityBase.cs#EntityBase",
+      "path": "2-layered/src/CookBook.Domain/Shared/EntityBase.cs",
+      "startLine": 3,
+      "endLine": 7,
+      "sha256": "b9c6b1a88ce7f9af6cf3f092b7ab5c7d5dccf5ec48651423f857cfe1a9d8ecb9",
+      "reviewed": null
+    },
     "L02/exception.cs": {
       "source": "1-simple/src/CookBook.Domain/CookBookException.cs#CookBookException",
       "path": "1-simple/src/CookBook.Domain/CookBookException.cs",
@@ -33,6 +41,14 @@
       "startLine": 15,
       "endLine": 19,
       "sha256": "acacf248e7f862873b4cdada614646b11fd7886a302914bb99f715d9a898cba5",
+      "reviewed": null
+    },
+    "L02/ingredient-constructor.cs": {
+      "source": "2-layered/src/CookBook.Domain/Ingredients/Ingredient.cs#Ingredient..ctor",
+      "path": "2-layered/src/CookBook.Domain/Ingredients/Ingredient.cs",
+      "startLine": 16,
+      "endLine": 21,
+      "sha256": "032ade2b13c7b5bfa782e1b0d137a8e04402bfae8e2ea446d525fa723198abde",
       "reviewed": null
     },
     "L02/ingredient.cs": {
@@ -51,12 +67,44 @@
       "sha256": "1350342c04bfac32d575486a50b85f6d4fc41b3e6f07c0d1ebff1d0fc5ccd18e",
       "reviewed": null
     },
+    "L02/recipe-repository-get.cs": {
+      "source": "2-layered/src/CookBook.Infrastructure/Repositories/EfRecipeRepository.cs#EfRecipeRepository.GetByIdAsync",
+      "path": "2-layered/src/CookBook.Infrastructure/Repositories/EfRecipeRepository.cs",
+      "startLine": 10,
+      "endLine": 14,
+      "sha256": "030e1abdc818605c95e43b7c222c27feabfb7e800726cbe303585e53c65c7387",
+      "reviewed": null
+    },
+    "L02/recipe-type.cs": {
+      "source": "1-simple/src/CookBook.Domain/RecipeType.cs#RecipeType",
+      "path": "1-simple/src/CookBook.Domain/RecipeType.cs",
+      "startLine": 3,
+      "endLine": 10,
+      "sha256": "267dad765cc23791657ce0ed53454e73c19294ad2264d6e97115afd100970d5a",
+      "reviewed": null
+    },
     "L02/rename.cs": {
       "source": "1-simple/src/CookBook.Domain/Recipe.cs#Recipe.Rename,Recipe.CheckName",
       "path": "1-simple/src/CookBook.Domain/Recipe.cs",
       "startLine": 42,
       "endLine": 71,
       "sha256": "d69d7bb089d7af160f515e300b185afbb6126a11defb93a2b6612e3bc85f7d88",
+      "reviewed": null
+    },
+    "L02/repository-get.cs": {
+      "source": "2-layered/src/CookBook.Infrastructure/Repositories/EfRepository.cs#EfRepository.GetByIdAsync",
+      "path": "2-layered/src/CookBook.Infrastructure/Repositories/EfRepository.cs",
+      "startLine": 12,
+      "endLine": 13,
+      "sha256": "53aa3e7ce7aa649fd2b136163d4a5719d8ffdbb5b31f883a7ef9fad673c526a8",
+      "reviewed": null
+    },
+    "L02/settings-load.cs": {
+      "source": "2-layered/src/CookBook.Presentation.MauiApplication/ViewModels/SettingsViewModel.cs#SettingsViewModel.LoadDataAsync",
+      "path": "2-layered/src/CookBook.Presentation.MauiApplication/ViewModels/SettingsViewModel.cs",
+      "startLine": 23,
+      "endLine": 28,
+      "sha256": "5013c5600f74f3ee60a675347cc48d8bf91916eaf85231c72b35a9b1f2d66834",
       "reviewed": null
     },
     "L03/add-ingredient.cs": {
@@ -180,6 +228,14 @@
       "endLine": 114,
       "sha256": "48bb9e55a399750043dc0ad2ad013c43723168aa78e2d8bc88f8797245e40b14",
       "reviewed": "48bb9e55a399750043dc0ad2ad013c43723168aa78e2d8bc88f8797245e40b14"
+    },
+    "L02/view-model-base": {
+      "source": "2-layered/src/CookBook.Presentation.MauiApplication/ViewModels/ViewModelBase.cs#ViewModelBase.OnAppearingAsync,ViewModelBase.LoadDataAsync",
+      "path": "2-layered/src/CookBook.Presentation.MauiApplication/ViewModels/ViewModelBase.cs",
+      "startLine": 20,
+      "endLine": 36,
+      "sha256": "8c64ba0cd8bb6dbc0d76bd2845d36eecafe90760a5aeaaabb50a9fbf74cece84",
+      "reviewed": "8c64ba0cd8bb6dbc0d76bd2845d36eecafe90760a5aeaaabb50a9fbf74cece84"
     },
     "L03/create-recipe": {
       "source": "2-layered/src/CookBook.Domain/Recipes/Recipe.cs#Recipe.Create",
@@ -1542,20 +1598,21 @@
     {
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Constructors",
-      "code": "Lectures/Lecture_02/assets/sln/Examples/Cat.cs#cat",
-      "sha256": "82b01f75f33a000289c78589172753c9eff1d35cbbd4324283b6154afaf15de4",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Rectangle.cs#constructors",
+      "sha256": "d4503bb377e9b5ddb939c6ad4be33b858a84d6b3dbc000bb79e3f220d5140897",
       "steps": [
         [
           "all"
         ],
         [
-          "5: public Cat(string name, int livesLeft) : base(name)",
-          "6: {",
-          "7: LivesLeft = livesLeft;",
+          "4: public Rectangle(double width, double height) : base(\"Rectangle\")",
+          "5: {",
+          "6: Width = width;",
+          "7: Height = height;",
           "8: }"
         ],
         [
-          "10: public Cat(string name) : this(name, 9)",
+          "10: public Rectangle() : this(1, 1)",
           "11: {",
           "12: }"
         ]
@@ -1565,16 +1622,16 @@
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Calling a constructor",
       "code": "Lectures/Lecture_02/assets/sln/Tests/Classes.cs#constructors",
-      "sha256": "a55db6c8285124849b5677f835eae8ea9308cf1012e78f7a45f4f62caf956f4f",
+      "sha256": "aa9c495570ceacd993e64cae7265b0144f398e361a69d438c1951dbe6a885105",
       "steps": [
         [
           "all"
         ],
         [
-          "1: var tom = new Cat(\"Tom\");            // 9 lives by default"
+          "1: var door = new Rectangle(80, 200);"
         ],
         [
-          "2: Cat betty = new(\"Betty\", 7);         // the type is known from the left side"
+          "2: Rectangle unit = new();              // the type is known from the left side"
         ]
       ]
     },
@@ -1598,21 +1655,18 @@
     {
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Deconstruction: the opposite of a constructor",
-      "code": "Lectures/Lecture_02/assets/sln/Examples/Rectangle.cs#rectangle",
-      "sha256": "1737322173e9043d3b82c4b7db60088000e6c520f74325e8c13d258dc5152186",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Rectangle.cs#deconstruct",
+      "sha256": "479b7ff4ec2fab062ca21aaa577c5994a03832f44f69812cf0c6e434a2157f20",
       "steps": [
         [
           "all"
         ],
         [
-          "1: public class Rectangle(double width, double height)"
+          "1: public void Deconstruct(out double width, out double height)"
         ],
         [
-          "6: public void Deconstruct(out double width, out double height)"
-        ],
-        [
-          "8: width = Width;",
-          "9: height = Height;"
+          "3: width = Width;",
+          "4: height = Height;"
         ]
       ]
     },
@@ -1699,63 +1753,66 @@
     {
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Abstract class",
-      "code": "Lectures/Lecture_02/assets/sln/Examples/Animal.cs#animal",
-      "sha256": "39701e7b8af5072c5e689434c44f472ac27fe33c160c78d7f015024365b29bb9",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Shape.cs#shape",
+      "sha256": "9cf8e72af62572deb7da8e6b98a5d2443f87cfc9006acd188a81abbfbd23ac13",
       "steps": [
         [
           "all"
         ],
         [
-          "1: public abstract class Animal"
+          "1: public abstract class Shape"
         ],
         [
-          "3: public abstract string Cry();"
+          "5: protected Shape(string name) { Name = name; }"
         ],
         [
-          "5: public virtual string Describe() => $\"An animal that says {Cry()}\";"
+          "7: public abstract double Area();"
+        ],
+        [
+          "9: public virtual string Describe() => $\"{Name}, area {Area()}\";"
         ]
       ]
     },
     {
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Derived class",
-      "code": "Lectures/Lecture_02/assets/sln/Examples/Pet.cs#pet",
-      "sha256": "16f0d2f20254e325686a363f545dd3c9317f8de8c9a3a3e920a0f4725fa1adb3",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Circle.cs#circle",
+      "sha256": "f9e5cc811842699e00bd914d3b271ed40dede0b2891e96014ba2dc1ef41e43e9",
       "steps": [
         [
           "all"
         ],
         [
-          "1: public abstract class Pet : Animal"
+          "1: public class Circle : Shape"
         ],
         [
-          "5: protected Pet(string name)",
-          "6: {",
-          "7: Name = name;",
-          "8: }"
+          "5: public Circle(double radius) : base(\"Circle\")"
         ],
         [
-          "10: public override string Describe() => $\"{Name}: {base.Describe()}\";"
+          "10: public override double Area() => Math.PI * Radius * Radius;"
+        ],
+        [
+          "12: public override string Describe() => $\"{base.Describe()}, radius {Radius}\";"
         ]
       ]
     },
     {
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "The final class",
-      "code": "Lectures/Lecture_02/assets/sln/Examples/Dog.cs#dog",
-      "sha256": "9073a0457d25126c34c9b5e80fda0a24b4e732c43bf117af278f8d5c7a329fbc",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Square.cs#square",
+      "sha256": "c389b4a28a78a4e9f4fe6fe276dd934720ebec94915acb72b0d9816f33f61d7c",
       "steps": [
         [
           "all"
         ],
         [
-          "3: public Dog(string name) : base(name)"
+          "1: public sealed class Square : Rectangle"
         ],
         [
-          "7: public override string Cry() => \"Woof!\";"
+          "3: public Square(double side) : base(side, side)"
         ],
         [
-          "9: public string Fetch() => $\"{Name} brings the ball\";"
+          "7: public override string Describe() => $\"Square, area {Area()}\";"
         ]
       ]
     },
@@ -1763,20 +1820,20 @@
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Polymorphism",
       "code": "Lectures/Lecture_02/assets/sln/Tests/Inheritance.cs#polymorphism",
-      "sha256": "b14905353474665220ef09925858700004a261d5782459365a4de27b3771da05",
+      "sha256": "1c7fc6f98ed7461cba22d36bec6acf2a03b2b0ddeb343683ea91f0bfa7f6f332",
       "steps": [
         [
           "all"
         ],
         [
-          "1: Animal[] animals = [new Dog(\"Rex\"), new Cat(\"Tom\"), new Duck()];"
+          "1: Shape[] shapes = [new Rectangle(3, 4), new Square(2), new Circle(1)];"
         ],
         [
-          "4: foreach (var animal in animals)",
-          "5: cries.Add(animal.Cry());        // the object decides what runs"
+          "4: foreach (var shape in shapes)",
+          "5: total += shape.Area();          // the object decides what runs"
         ],
         [
-          "7: Assert.Equal([\"Woof!\", \"Meow!\", \"Quack!\"], cries);"
+          "7: Assert.Equal(12 + 4 + Math.PI, total, precision: 10);"
         ]
       ]
     },
@@ -1784,7 +1841,7 @@
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "What is in `text`?",
       "code": "Lectures/Lecture_02/assets/sln/Tests/Questions.cs#hiding",
-      "sha256": "ef6b6fe3f5689f15374f2a3bc01326d7ef670268539d26a89b860d2f127d7e81",
+      "sha256": "3c62fb68637f600702a4587c630ac1c2579fc4e30df9147ac2c1792368c050b7",
       "steps": [
         [
           "all"
@@ -1795,7 +1852,7 @@
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "What is in `text`?",
       "code": "Lectures/Lecture_02/assets/sln/Tests/Questions.cs#hiding-use",
-      "sha256": "b0ac54c8e2db8fe28a9f1c5b83101e782b702deac69711fe663df37c0ef29aa7",
+      "sha256": "77dfe6679e75f5000fee17da4d8873a73021610b2b245644f829951377a96b1d",
       "steps": [
         [
           "all"
@@ -1806,7 +1863,7 @@
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "What is in `label`?",
       "code": "Lectures/Lecture_02/assets/sln/Tests/Questions.cs#constructor",
-      "sha256": "a1b3d6271829631bce75fdfee0d916fe9b2c3b09ceb54cd29159148dfff31730",
+      "sha256": "a35e3590fb68453283154422deb21801c4cfbc07797aa57e0a904db6abbbd8b7",
       "steps": [
         [
           "all"
@@ -1817,7 +1874,7 @@
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "What is in `label`?",
       "code": "Lectures/Lecture_02/assets/sln/Tests/Questions.cs#constructor-use",
-      "sha256": "79ebc1ba1fa6960c664628a81bd86a80099087289fe154db1d624efd80cb6117",
+      "sha256": "13264a6fef6625a4a6762a3639e36d82654baba663fb60e54cbb503b34dc33d9",
       "steps": [
         [
           "all"
@@ -1828,24 +1885,24 @@
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Changing the type of a reference",
       "code": "Lectures/Lecture_02/assets/sln/Tests/Inheritance.cs#casts",
-      "sha256": "a555329b88c3b16fe83db3a1b0c75682c3190a4bce0f04800fa3f9b751a2709e",
+      "sha256": "9d47278ab82c957dd9f668d2162b770bc0d61c8d6a1284fd49736e23d099d1eb",
       "steps": [
         [
           "all"
         ],
         [
-          "1: Dog dog = new Dog(\"Rex\");",
-          "2: Animal animal = dog;                // upcast: always safe, implicit"
+          "1: Circle circle = new Circle(2);",
+          "2: Shape shape = circle;               // upcast: always safe, implicit"
         ],
         [
-          "3: // animal.Fetch();                  // error: Animal has no Fetch"
+          "3: // shape.Radius                     // error: Shape has no Radius"
         ],
         [
-          "5: Dog again = (Dog)animal;            // downcast: must be explicit",
-          "6: Assert.Same(dog, again);            // still the same object"
+          "5: Circle again = (Circle)shape;       // downcast: must be explicit",
+          "6: Assert.Same(circle, again);         // still the same object"
         ],
         [
-          "8: Assert.Throws<InvalidCastException>(() => (Cat)animal);"
+          "8: Assert.Throws<InvalidCastException>(() => (Rectangle)shape);"
         ]
       ]
     },
@@ -1853,18 +1910,18 @@
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Test the type safely",
       "code": "Lectures/Lecture_02/assets/sln/Tests/Inheritance.cs#is-as",
-      "sha256": "68935f7291c1d5c146d24c071f3cf309e90ce6e755fbf0aa85243d9f637c710f",
+      "sha256": "eb3ddc79743d0aef17349b122d2a71f20e9e09adabfba2a46a56b7cdc89c6f57",
       "steps": [
         [
           "all"
         ],
         [
-          "3: if (animal is Dog dog)              // tests the type and creates a variable",
-          "4: Assert.Equal(\"Rex brings the ball\", dog.Fetch());"
+          "3: if (shape is Circle circle)         // tests the type and creates a variable",
+          "4: Assert.Equal(2, circle.Radius);"
         ],
         [
-          "6: Cat? cat = animal as Cat;           // null if it is another type",
-          "7: Assert.Null(cat);"
+          "6: Rectangle? rectangle = shape as Rectangle;      // null if it is another type",
+          "7: Assert.Null(rectangle);"
         ]
       ]
     },
@@ -1872,22 +1929,22 @@
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Pattern matching",
       "code": "Lectures/Lecture_02/assets/sln/Tests/Inheritance.cs#patterns",
-      "sha256": "101a708f0cc4d266018eee7925a3d9b54e6bc475d7aee066b1fda7ee45f94a0f",
+      "sha256": "5c9db5995a6414e62dc8bb65ef1e70fd5d3ca999c1ce0a98031f7a0b696d2a42",
       "steps": [
         [
           "all"
         ],
         [
-          "3: null => \"nobody\","
+          "3: null => \"nothing\","
         ],
         [
-          "4: Cat { LivesLeft: 1 } cat => $\"careful, {cat.Name}!\","
+          "4: Circle { Radius: 0 } point => $\"{point.Name} without a size\","
         ],
         [
-          "5: Pet pet => $\"hello, {pet.Name}\","
+          "5: Shape shape => $\"{shape.Name} with a size\","
         ],
         [
-          "6: IFlying { MaxAltitude: > 1000 } => \"up there\","
+          "6: IDrawable { Layer: > 1 } => \"something in front\","
         ]
       ]
     },
@@ -1895,13 +1952,13 @@
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Union: one of several types",
       "code": "Lectures/Lecture_02/assets/sln/Tests/Unions.cs#union",
-      "sha256": "3c9e6c5ce264a6e5b612eef428fadb12f8ecc6673ba556b5ddacd795ffd53662",
+      "sha256": "5c92dd6510145064e8078bcf4d4d48501468a726aa2cd7048e426ec7f3d46945",
       "steps": [
         [
           "all"
         ],
         [
-          "3: public union FindResult(Dog, NotFound);     // one of these types, nothing else"
+          "3: public union FindResult(Shape, NotFound);   // one of these types, nothing else"
         ]
       ]
     },
@@ -1909,13 +1966,13 @@
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Union: one of several types",
       "code": "Lectures/Lecture_02/assets/sln/Tests/Unions.cs#union-use",
-      "sha256": "5f020eb8c676b69942950aa59a1c45d56444c392132dc277dec46e5410a426f6",
+      "sha256": "a2e88df6228b23c261bc04207957a5a158dac4193c89fe26356b8009d311df50",
       "steps": [
         [
           "all"
         ],
         [
-          "3: Dog dog => dog.Fetch(),"
+          "3: Shape shape => shape.Describe(),"
         ],
         [
           "4: NotFound missing => $\"There is no {missing.Name}\""
@@ -1926,22 +1983,22 @@
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Interface",
       "code": "Lectures/Lecture_02/assets/sln/Examples/Interfaces.cs#definitions",
-      "sha256": "0d4eb80b99ba5f3a2933ac0cc438b15ce08fb1f409c11d080ad6602cc19d7ef4",
+      "sha256": "eb96b03d135590b11c2be3b3c4d034e2b3fbd673477a86aeb6de25302ca4c2f3",
       "steps": [
         [
           "all"
         ],
         [
-          "1: public interface IFlying",
+          "1: public interface IDrawable",
           "2: {",
-          "3: int MaxAltitude { get; }",
-          "4: string Fly();",
+          "3: int Layer { get; }",
+          "4: string Draw();",
           "5: }"
         ],
         [
-          "7: public interface ISwimming",
+          "7: public interface IScalable",
           "8: {",
-          "9: string Swim();",
+          "9: void Scale(double factor);",
           "10: }"
         ]
       ]
@@ -1949,38 +2006,38 @@
     {
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Implementing interfaces",
-      "code": "Lectures/Lecture_02/assets/sln/Examples/Interfaces.cs#duck",
-      "sha256": "405fce0249a47f61f3dcaef9a69db3eeed03d378a7a538d8f0b3040a389c926e",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Interfaces.cs#triangle",
+      "sha256": "504f18631884f5de4e34ed94551045e27a9a9287a9e5a8c3d6134ba0d323a261",
       "steps": [
         [
           "all"
         ],
         [
-          "1: public class Duck : Animal, IFlying, ISwimming"
+          "1: public class Triangle(double side) : Shape(\"Triangle\"), IDrawable, IScalable"
         ],
         [
-          "5: public override string Cry() => \"Quack!\";"
+          "5: public override double Area() => _side * _side * Math.Sqrt(3) / 4;"
         ],
         [
-          "3: public int MaxAltitude => 6000;",
-          "6: public string Fly() => \"flying south\";"
+          "6: public int Layer => 1;",
+          "7: public string Draw() => \"△\";"
         ],
         [
-          "7: public string Swim() => \"swimming\";"
+          "8: public void Scale(double factor) => _side *= factor;"
         ]
       ]
     },
     {
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Unrelated types, the same ability",
-      "code": "Lectures/Lecture_02/assets/sln/Examples/Interfaces.cs#drone",
-      "sha256": "67d880887652096e3c512e50c364d35526eebb68d5b0e748d6e724fe9c54f19f",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Interfaces.cs#label",
+      "sha256": "7a81cbdef018376298294652b948a286f413dc9b1f3ab9014d392dc757c62c25",
       "steps": [
         [
           "all"
         ],
         [
-          "1: public class Drone : IFlying       // not an animal, but it can fly"
+          "1: public class Label(string text) : IDrawable     // not a shape, but it can be drawn"
         ]
       ]
     },
@@ -1988,53 +2045,162 @@
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Unrelated types, the same ability",
       "code": "Lectures/Lecture_02/assets/sln/Tests/Inheritance.cs#interfaces",
-      "sha256": "7112e581bcd037f97d76865a5f30f3808f528437abd3d986b693670dee967238",
+      "sha256": "0b8ef3a8cb8570ce7312591414615e1ed278ac4ae8e5d4196c8fb65e279298d1",
       "steps": [
         [
           "all"
         ],
         [
-          "1: IFlying[] flying = [new Duck(), new Drone()];"
+          "1: IDrawable[] picture = [new Triangle(2), new Label(\"Hello\")];"
         ],
         [
-          "3: foreach (var item in flying)",
-          "4: Console.WriteLine($\"{item.Fly()}, max. {item.MaxAltitude} m\");"
+          "3: foreach (var item in picture)",
+          "4: Console.WriteLine($\"layer {item.Layer}: {item.Draw()}\");"
         ]
       ]
     },
     {
       "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "What is common, and what differs?",
-      "code": "Lectures/Lecture_02/assets/sln/Examples/Capabilities.cs#taxonomy",
-      "sha256": "3042ad6a41ef4e3f89d69602c6f3e5739567e278b8f30fb57ec4ff87f38f12bc",
+      "slide": "Is a square a rectangle?",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/SquareProblem.cs#problem",
+      "sha256": "b015c1f6b1308dc04a5ed78b191f61ec2179b6fb35b4695b6a47d594addf6472",
       "steps": [
         [
           "all"
+        ],
+        [
+          "9: public override double Width { set => base.Width = base.Height = value; }",
+          "10: public override double Height { set => base.Width = base.Height = value; }"
         ]
       ]
     },
     {
       "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "What is common, and what differs?",
-      "code": "Lectures/Lecture_02/assets/sln/Examples/Capabilities.cs#abilities",
-      "sha256": "5e3cdd9040e14ddd083f3902bcf140fc480f4f660c9256ecce1c5ae47495b454",
+      "slide": "Is a square a rectangle?",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/SquareProblem.cs#stretch-use",
+      "sha256": "c3f7784d3ec13968a007bc29af9356961ecbd38804151aac2dc5489fbe700553",
       "steps": [
         [
           "all"
         ],
         [
-          "1: public interface IFlying;",
-          "2: public interface ICarnivore;"
+          "1: Assert.Equal(20, Stretch(new Rectangle()));"
         ],
         [
-          "4: public class Ostrich : Bird;"
+          "2: Assert.Equal(4, Stretch(new Square()));      // is it still a rectangle?"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "CookBook: what all entities have in common",
+      "code": "Lectures/_snippets/L02/entity-base.cs",
+      "sha256": "b9c6b1a88ce7f9af6cf3f092b7ab5c7d5dccf5ec48651423f857cfe1a9d8ecb9",
+      "steps": [
+        [
+          "all"
         ],
         [
-          "5: public class Eagle : Bird, IFlying, ICarnivore;"
+          "1: public abstract record EntityBase(Guid Id) : IEntity"
         ],
         [
-          "6: public class Bee : Insect, IFlying;",
-          "7: public class Flea : Insect, ICarnivore;"
+          "3: public DateTime CreatedAt { get; set; }",
+          "4: public DateTime? ModifiedAt { get; set; }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "CookBook: what all entities have in common",
+      "code": "Lectures/_snippets/L02/ingredient-constructor.cs",
+      "sha256": "032ade2b13c7b5bfa782e1b0d137a8e04402bfae8e2ea446d525fa723198abde",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: private Ingredient(Guid id, string name, string? description, ImageUrl? imageUrl) : base(id)"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "CookBook: one method is different",
+      "code": "Lectures/_snippets/L02/repository-get.cs",
+      "sha256": "53aa3e7ce7aa649fd2b136163d4a5719d8ffdbb5b31f883a7ef9fad673c526a8",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public virtual async Task<TAggregate?> GetByIdAsync(Guid id)"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "CookBook: one method is different",
+      "code": "Lectures/_snippets/L02/recipe-repository-get.cs",
+      "sha256": "030e1abdc818605c95e43b7c222c27feabfb7e800726cbe303585e53c65c7387",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public override async Task<Recipe?> GetByIdAsync(Guid id)"
+        ],
+        [
+          "3: .Include(recipe => recipe.Ingredients)",
+          "4: .Include(recipe => recipe.Reviews)"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "CookBook: the parent calls the child",
+      "code": "inline 1",
+      "sha256": "9576318ea60a42d0ae80f690f8642c1e46ad6a8917bb6d2833b8a63462f481e8",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: await LoadDataAsync();"
+        ],
+        [
+          "7: protected virtual Task LoadDataAsync() => Task.CompletedTask;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "CookBook: the parent calls the child",
+      "code": "Lectures/_snippets/L02/settings-load.cs",
+      "sha256": "5013c5600f74f3ee60a675347cc48d8bf91916eaf85231c72b35a9b1f2d66834",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: protected override async Task LoadDataAsync()"
+        ],
+        [
+          "4: LoadLanguageSettings();",
+          "5: LoadThemeSettings();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "CookBook: why is there no `Soup : Recipe`?",
+      "code": "Lectures/_snippets/L02/recipe-type.cs",
+      "sha256": "267dad765cc23791657ce0ed53454e73c19294ad2264d6e97115afd100970d5a",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: Soup,"
         ]
       ]
     },
@@ -2126,42 +2292,6 @@
         ],
         [
           "3: Point zero = default;       // the constructor does not run"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Enum as a set of flags",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#flags",
-      "sha256": "5f4330c104a8d9ae136412b5eae55315a44b24b274f2d5a832181d49033809d8",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: [Flags]"
-        ],
-        [
-          "5: Vegan = 1,",
-          "6: GlutenFree = 2,",
-          "7: LactoseFree = 4"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Enum as a set of flags",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#flags-use",
-      "sha256": "fe604640fdd83098def20839060d6fb5fce64d81ddef828c16e31f21a838df3c",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: var diet = Diet.Vegan | Diet.GlutenFree;"
-        ],
-        [
-          "3: Assert.True(diet.HasFlag(Diet.Vegan));"
         ]
       ]
     },
@@ -2395,48 +2525,26 @@
     },
     {
       "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Variance: is a list of dogs a list of animals?",
+      "slide": "Variance: is a list of circles a list of shapes?",
       "code": "Lectures/Lecture_02/assets/sln/Tests/Generics.cs#variance",
-      "sha256": "045444161ec87306e531813dfc68e0db50584f7aedfc1cbb57f3b079ee8dd268",
+      "sha256": "01641b6a7202f5ae921568ab5dc9765b8531cffebc538be0f36ae5f3edd3c559",
       "steps": [
         [
           "all"
         ],
         [
-          "1: // Covariance (out T): a source of dogs is a source of animals.",
-          "2: IEnumerable<Dog> dogs = [new Dog(\"Rex\")];",
-          "3: IEnumerable<Animal> animals = dogs;"
+          "1: // Covariance (out T): a source of circles is a source of shapes.",
+          "2: IEnumerable<Circle> circles = [new Circle(1)];",
+          "3: IEnumerable<Shape> shapes = circles;"
         ],
         [
-          "5: // Contravariance (in T): who can handle any animal can handle a dog.",
-          "6: Action<Animal> feed = animal => Console.WriteLine($\"feeding {animal.Cry()}\");",
-          "7: Action<Dog> feedDog = feed;"
+          "5: // Contravariance (in T): who can print any shape can print a circle.",
+          "6: Action<Shape> print = shape => Console.WriteLine(shape.Describe());",
+          "7: Action<Circle> printCircle = print;"
         ],
         [
-          "9: // Invariance: List<Dog> is not List<Animal>, somebody could add a cat.",
-          "10: // List<Animal> list = new List<Dog>();     // error"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Boxing",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/Generics.cs#boxing",
-      "sha256": "27043a0871ceefbb865baf92371f95773d5464276656d9c02a932845fbceff88",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: int number = 123;",
-          "2: object box = number;        // boxing: a copy on the heap"
-        ],
-        [
-          "3: number = 456;",
-          "5: Assert.Equal(123, (int)box);    // unboxing: must be the exact type"
-        ],
-        [
-          "6: Assert.Throws<InvalidCastException>(() => (long)box);"
+          "9: // Invariance: List<Circle> is not List<Shape>, somebody could add a square.",
+          "10: // List<Shape> list = new List<Circle>();     // error"
         ]
       ]
     },
@@ -2702,39 +2810,6 @@
         ],
         [
           "6: Assert.Equal(\"100 %\", File.ReadAllText(\"progress.txt\"));"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Comparing delegates",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#other-type",
-      "sha256": "76b74f5214d76e4ee958b0e30c22c31339b6590caba0bd3d5f29c40697cc19a9",
-      "steps": [
-        [
-          "all"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Comparing delegates",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#comparison",
-      "sha256": "db10ddb1e545aeb659c1fbbb617a59614133a24d8d78aa0d4d8a22d2c4575c04",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: Transformer first = Square;",
-          "2: Transformer second = Square;",
-          "3: Assert.True(first == second);        // the same methods in the same order"
-        ],
-        [
-          "5: // Calculation other = first;        // error: a different type"
-        ],
-        [
-          "6: Calculation other = first.Invoke;    // a new delegate that calls the first one"
         ]
       ]
     },
@@ -3015,18 +3090,109 @@
     },
     {
       "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "What is inside a delegate",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#target",
-      "sha256": "8dddc141a702aad48ebaaec744391e206659fb42ae0d92eb4974ee7a7330ec1b",
+      "slide": "Enum as a set of flags",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#flags",
+      "sha256": "5f4330c104a8d9ae136412b5eae55315a44b24b274f2d5a832181d49033809d8",
       "steps": [
         [
           "all"
         ],
         [
-          "4: Assert.Equal(\"Fetch\", fetch.Method.Name);"
+          "1: [Flags]"
         ],
         [
-          "5: Assert.Same(rex, fetch.Target);      // the delegate keeps the object alive"
+          "5: Vegan = 1,",
+          "6: GlutenFree = 2,",
+          "7: LactoseFree = 4"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Enum as a set of flags",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#flags-use",
+      "sha256": "fe604640fdd83098def20839060d6fb5fce64d81ddef828c16e31f21a838df3c",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var diet = Diet.Vegan | Diet.GlutenFree;"
+        ],
+        [
+          "3: Assert.True(diet.HasFlag(Diet.Vegan));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Boxing",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Generics.cs#boxing",
+      "sha256": "27043a0871ceefbb865baf92371f95773d5464276656d9c02a932845fbceff88",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: int number = 123;",
+          "2: object box = number;        // boxing: a copy on the heap"
+        ],
+        [
+          "3: number = 456;",
+          "5: Assert.Equal(123, (int)box);    // unboxing: must be the exact type"
+        ],
+        [
+          "6: Assert.Throws<InvalidCastException>(() => (long)box);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Comparing delegates",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#other-type",
+      "sha256": "76b74f5214d76e4ee958b0e30c22c31339b6590caba0bd3d5f29c40697cc19a9",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Comparing delegates",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#comparison",
+      "sha256": "db10ddb1e545aeb659c1fbbb617a59614133a24d8d78aa0d4d8a22d2c4575c04",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: Transformer first = Square;",
+          "2: Transformer second = Square;",
+          "3: Assert.True(first == second);        // the same methods in the same order"
+        ],
+        [
+          "5: // Calculation other = first;        // error: a different type"
+        ],
+        [
+          "6: Calculation other = first.Invoke;    // a new delegate that calls the first one"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "What is inside a delegate",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#target",
+      "sha256": "c9f59bf1adfa9ca8158443ed14e71f65243290c81d0f0fcc63608f9acf48a00a",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: Assert.Equal(\"Area\", area.Method.Name);"
+        ],
+        [
+          "5: Assert.Same(circle, area.Target);    // the delegate keeps the object alive"
         ]
       ]
     },
