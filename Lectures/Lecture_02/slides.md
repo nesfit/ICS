@@ -32,6 +32,10 @@ The first half (classes, inheritance, interfaces) is needed for the domain in le
 
 The samples are tests in `Lectures/Lecture_02/assets/sln`, some code comes from CookBook, versions `1-simple` and `2-layered`.
 
+<!--
+The first five points are about data and types, the rest is about behaviour. In the exercise after the lecture we use an interface, an exception and an event.
+-->
+
 ---
 layout: section
 ---
@@ -53,6 +57,10 @@ An object **connects data with the behaviour** that works with them.
 
 In C you have a `struct` and functions beside it. Here they belong together.
 
+<!--
+Ask what a dog has and what it can do. Everybody answers, and this is the whole idea. SIMULA comes from Norway and its purpose was simulation, that is why it copied the real world.
+-->
+
 ---
 class: large-code
 ---
@@ -71,6 +79,18 @@ class: large-code
 </v-switch>
 </div>
 
+<!--
+The same dog in code. First what it has, then what it can do.
+
+[click] Private: a secret of the dog.
+
+[click] Public: anyone can write anything here. It is a bad example on purpose.
+
+[click] A method. The result is written after the arrow.
+
+[click] The dog grows older only by a birthday. That is the reason why age is hidden.
+-->
+
 ---
 class: large-code
 ---
@@ -88,6 +108,16 @@ class: large-code
 </v-switch>
 </div>
 
+<!--
+Ask before the first click: how many dogs, and how old?
+
+[click] One plan, two dogs. The second one gets another breed.
+
+[click] We do not call a birthday of all dogs, only of Rex.
+
+[click] Rex is two, Beth is zero. Each object has its own memory.
+-->
+
 ---
 
 # Three principles of OOP
@@ -99,6 +129,10 @@ class: large-code
 | **Polymorphism** | one call, different behaviour | new types without changing the existing code |
 
 Encapsulation is the most important one. You will need it in every class.
+
+<!--
+Three words for the whole lecture. Encapsulation comes now, the other two in the next chapter. If you remember only one, remember the first.
+-->
 
 ---
 class: large-code
@@ -120,6 +154,18 @@ class: large-code
 </v-switch>
 </div>
 
+<!--
+An ingredient has the same structure as a dog. This is the code from the exercise.
+
+[click] Both have only get. Nobody can rename an ingredient later.
+
+[click] It has no return type and the name of the class.
+
+[click] We refuse the wrong value at the door. The object is not created at all.
+
+[click] Nobody has to check it again anywhere else. This is the reward.
+-->
+
 ---
 class: large-code
 ---
@@ -138,6 +184,14 @@ class: large-code
 </v-switch>
 </div>
 
+<!--
+Ask: who can clear the ingredients of a recipe?
+
+[click] The list is private. Readonly means that the variable can not point to another list, not that the list can not change.
+
+[click] People from outside can count and print. If we returned the list itself, everybody could change it.
+-->
+
 ---
 
 # Encapsulation: offer operations
@@ -155,6 +209,16 @@ class: large-code
 </v-switch>
 </div>
 
+<!--
+We have hidden the list, so we have to offer something.
+
+[click] Not "GetList and add there", but a sentence from the kitchen: add an ingredient.
+
+[click] The rule is in one place. No screen can forget it.
+
+[click] We are here only when the rule holds.
+-->
+
 ---
 class: dense
 ---
@@ -171,6 +235,10 @@ class: dense
 | `private protected` | derived types in the same assembly |
 
 Without a modifier, members are `private` and types `internal`. **Start with `private`** and open only what others need. More modifiers are in the part for self-study.
+
+<!--
+For the project three are enough: private, public and internal. Protected comes with inheritance. When you forget the modifier, you get the strictest one, and that is good.
+-->
 
 ---
 layout: section
@@ -192,6 +260,10 @@ layout: section
 | constant, nested type | values and types that belong to the class |
 | indexer, operator | `list[0]`, `a + b` for your own types |
 
+<!--
+The contents of this chapter. We have seen a field, a constructor and a method. Now a property, events come in the third hour. You will rarely write the last two.
+-->
+
 ---
 
 # Property: a field with a guard
@@ -199,6 +271,16 @@ layout: section
 <<< ./assets/sln/Examples/Timer.cs#full {all|3|5-7|8-13}
 
 From outside it looks like a field: `timer.Minutes = 5;`
+
+<!--
+We want a simple use, as with a field, and a check, as in a method.
+
+[click] The data is private as before.
+
+[click] Runs when somebody reads the value.
+
+[click] Runs when somebody writes it. The word value is what stands on the right side of the assignment.
+-->
 
 ---
 
@@ -216,11 +298,33 @@ public int Minutes { get; set; }
 
 Do not use public fields. A property can get a check later without changing the code that uses it.
 
+<!--
+The same timer without the line with the field.
+
+[click] Nothing special for reading, so only get.
+
+[click] Field is the hidden variable. Most properties have no check, and the short form at the bottom is enough.
+-->
+
 ---
 
 # Who can set a property and when
 
 <<< ./assets/sln/Examples/Properties.cs#kinds {all|3|4|5|6|7}
+
+<!--
+Four ways to write a property and one that has no data. Always ask: who may change it, and when?
+
+[click] Nobody, after the object is created.
+
+[click] Anyone and at any time. Choose it only when there is no rule.
+
+[click] All can read it, only the class changes it. We use this one most often in the domain.
+
+[click] The creator must fill it in and then it is fixed.
+
+[click] It has no data. It is computed again every time, so it can never be out of date.
+-->
 
 ---
 class: large-code
@@ -239,6 +343,16 @@ class: large-code
 </v-switch>
 </div>
 
+<!--
+The order from the previous slide in use. What does not compile?
+
+[click] Parentheses are the constructor, braces set properties. Try to leave the customer out.
+
+[click] The note is free. We do not write "paid is true", we say "pay".
+
+[click] Two errors found before the program runs. This is what the modifiers are for.
+-->
+
 ---
 class: large-code
 ---
@@ -246,6 +360,14 @@ class: large-code
 # Constructors
 
 <<< ./assets/sln/Examples/Rectangle.cs#constructors {all|4-8|10-12}
+
+<!--
+A constructor makes sure that there is no half-finished object.
+
+[click] It gets the values and stores them. What base means is a matter of inheritance, we will see it soon.
+
+[click] A rectangle without values. It does not do the work itself, it asks the other constructor.
+-->
 
 ---
 class: large-code
@@ -258,6 +380,14 @@ class: large-code
 - `base(…)` calls a constructor of the parent, `this(…)` another constructor of the same class.
 - The called constructor runs first, then the body of this one.
 - Thanks to `this(1, 1)`, the properties are set in only one place.
+
+<!--
+Two constructors, two ways to create a rectangle.
+
+[click] The compiler chooses by the parameters.
+
+[click] When the type is on the left, it does not have to be repeated on the right.
+-->
 
 ---
 
@@ -272,6 +402,14 @@ A **primary constructor** has parameters directly after the name of the class:
 
 - It is good for simple classes and for services that only receive other services.
 - If you use the parameter in a method, it becomes a hidden field that can be changed.
+
+<!--
+The second point surprises people: you add a constructor and new without values stops working.
+
+[click] The parameters belong to the whole class. You will see it in the services of CookBook.
+
+[click] We copy the value to a property. Without this line nobody outside could read it.
+-->
 
 ---
 
@@ -290,6 +428,14 @@ An operation for others is `public`, a helper is `private`:
 <template #2><code>static</code>: the method does not need any object, only its parameter.</template>
 </v-switch>
 </div>
+
+<!--
+How to divide a class into methods.
+
+[click] Two steps that can be read as a sentence: check the name, change it.
+
+[click] The same check is used by the constructor, so it is written once. It works only with its parameter, so it is static.
+-->
 
 ---
 
@@ -310,6 +456,10 @@ public static decimal Divide(decimal a, decimal b)
 - The names of parameters do not matter.
 - For a **delegate** the return type matters too. We will get to it.
 
+<!--
+Ask what has to be different for two methods to have the same name. The surprising row is the return type: the compiler could not know which one you want when you ignore the result.
+-->
+
 ---
 class: large-code
 ---
@@ -324,6 +474,18 @@ A helper used by a single method can be inside it:
 
 <<< ./assets/sln/Tests/Classes.cs#local {all|5|3}{at:3}
 
+<!--
+The rule from the previous slide in use.
+
+[click] One name, because it is one idea. The compiler chooses by the number of values.
+
+[click] Only the result is different. This is not enough.
+
+[click] A small helper inside a method. Nobody else can see it.
+
+[click] It can be used before the line where it is written.
+-->
+
 ---
 
 # `static`
@@ -336,6 +498,10 @@ A helper used by a single method can be inside it:
 - A `static class` contains only static members and you can not create it.
 - Good for functions without state and for constants.
 - **Avoid static variables.** They are shared by the whole application, so tests influence each other and dependencies are not visible.
+
+<!--
+Who do I ask: one recipe, or the class? Rename needs a particular recipe, Max does not need any object. The last point is the important one, it will return with tests in lecture 4.
+-->
 
 ---
 layout: section
@@ -948,6 +1114,20 @@ class: large-code
 
 One line gives you properties with `init`, a constructor, `Equals`, `ToString` and `with`.
 
+<!--
+How much code would this be as a class? About thirty lines.
+
+[click] A constructor for free. The properties can not be changed later.
+
+[click] We do not change Mads, we make a changed copy. This is what with is for.
+
+[click] Two different objects with the same values are equal. With a class they would not be.
+
+[click] Really two objects in memory.
+
+[click] And a readable text. Good in logs and in failed tests.
+-->
+
 ---
 
 # When to use a record
@@ -961,6 +1141,14 @@ Beware of collections inside a record:
 
 - `with` copies references too, both copies share the list.
 - A record is a reference type. `record struct` is a value type.
+
+<!--
+The question is: what makes two things the same? For a person's address it is the values, for a recipe it is its identity.
+
+[click] Two menus that look the same. Ask whether they are equal.
+
+[click] They are not. A record compares its members, and the list is compared by reference.
+-->
 
 ---
 class: large-code
@@ -977,6 +1165,16 @@ New in C# 15. The result is a shape, or the information that there is none:
 - No `_` is needed. If you forget one of the types, the compiler gives a warning.
 - In lecture 3 you will see `Result`, a solution of the same problem without a union.
 
+<!--
+Find returns a shape, or it finds nothing. How do we say it in the type? Null does not say why.
+
+[click] One of two types. Nothing else can come.
+
+[click] When it is a shape, we have it in a variable.
+
+[click] When it is not, we know what was missing. Add a third type to the union and the compiler shows every switch that forgot it.
+-->
+
 ---
 class: dense
 ---
@@ -992,6 +1190,18 @@ class: dense
 - It can implement interfaces, but it can not inherit from a class.
 - **If you are not sure, use a class or a record.**
 
+<!--
+Our own type that is copied, like a number.
+
+[click] Readonly: nobody can change it, so nobody can change a copy by mistake.
+
+[click] Two small numbers. It should stay this small.
+
+[click] Remember the picture from lecture 1: this is a copy, not a second arrow.
+
+[click] All zeros, without the constructor. A rule in the constructor can be bypassed here, that is one reason to prefer a class.
+-->
+
 ---
 class: large-code
 ---
@@ -1005,6 +1215,18 @@ They add a method or a property to a type that you can not change:
 <<< ./assets/sln/Tests/DataTypes.cs#extension-use {all|1-2}{at:4}
 
 The whole **LINQ** consists of extension methods for `IEnumerable<T>`.
+
+<!--
+We can not open the class string and add a method. But we can pretend.
+
+[click] For which type, and how we call the value.
+
+[click] A property.
+
+[click] A method. Inside it can use only what is public.
+
+[click] It looks as if string always had it. Where, Select and the others in LINQ are made in this way.
+-->
 
 ---
 
@@ -1025,6 +1247,14 @@ public partial class RecipeEditViewModel
 
 Do not use it to split a class that is too large. Such a class has too many responsibilities.
 
+<!--
+You will rarely write it, but you will see it in MAUI on every screen.
+
+[click] Partial: there is another part somewhere else.
+
+[click] The attribute is a request: write the rest for me. We come back to it in lecture 7.
+-->
+
 ---
 class: large-code
 ---
@@ -1038,6 +1268,14 @@ class: large-code
 
 - It works for types with the interface `IDisposable`, **even if an exception is thrown**.
 - If your class owns such an object, implement `IDisposable` and pass the call on.
+
+<!--
+Ask why the garbage collector is not enough. It does not know that somebody else is waiting for the file.
+
+[click] The file is closed at the brace. The second program can open it now.
+
+[click] The shorter form, you will use it more often. It is closed at the end of the method, even when an exception flies out.
+-->
 
 ---
 layout: section
@@ -1060,6 +1298,10 @@ We need a stack of numbers, a stack of texts and a stack of recipes. What are th
 - **Inheritance** reuses code through a common parent.
 - **Generics** reuse code through a template with a place for a type.
 
+<!--
+You already use generics: List of string. Now we look at why they exist and how to write our own. Only the last row has no problem.
+-->
+
 ---
 class: large-code
 ---
@@ -1072,6 +1314,18 @@ class: large-code
 
 The compiler can not help. The error appears only when the program is running.
 
+<!--
+The first idea: everything is an object, so one stack is enough for all.
+
+[click] Really anything can be here, a number next to a text.
+
+[click] We put an object in and we get an object back. We have lost what it was.
+
+[click] We wanted numbers. The compiler has no reason to complain.
+
+[click] It fails much later and somewhere else than the mistake was made.
+-->
+
 ---
 class: large-code
 ---
@@ -1083,6 +1337,22 @@ class: large-code
 <<< ./assets/sln/Tests/Generics.cs#generic-use {all|1|2|5}{at:4}
 
 `T` is a **type parameter**. The user of the class decides what it is.
+
+<!--
+The same class with one change.
+
+[click] T in angle brackets is a parameter, only it is not a value but a type.
+
+[click] An array of T, whatever it will be.
+
+[click] It takes T and returns T. Nothing is lost.
+
+[click] Here we decide: T is int.
+
+[click] The same mistake as before, now it does not compile.
+
+[click] And we get a number, without a cast.
+-->
 
 ---
 class: large-code
@@ -1102,6 +1372,18 @@ class: large-code
 </v-switch>
 </div>
 
+<!--
+Two words that you will meet in documentation and in error messages.
+
+[click] The template is filled in, we can create objects.
+
+[click] Nobody has said what T is.
+
+[click] A stack of numbers and a stack of texts have nothing in common except the template.
+
+[click] A detail for logs and error messages.
+-->
+
 ---
 class: large-code
 ---
@@ -1113,6 +1395,12 @@ class: large-code
 <<< ./assets/sln/Tests/Generics.cs#method-use {all|2}{at:1}
 
 It works for any type, because it only moves the values and does nothing else with them.
+
+<!--
+Not only a class, a single method can have a type parameter too.
+
+[click] We do not write the type, the compiler sees two strings. The method itself never needs to know what it moves.
+-->
 
 ---
 class: large-code
@@ -1126,6 +1414,14 @@ A **constraint** says what `T` must be able to do:
 
 Without the constraint, the compiler would not allow `CompareTo`.
 
+<!--
+We look for the largest item. But what does "larger" mean for any T?
+
+[click] We allow only types that can be compared with themselves. Without where T is just an object.
+
+[click] And because of that we can ask. Try it with recipes: the compiler refuses the call.
+-->
+
 ---
 
 # The most common constraints
@@ -1137,6 +1433,10 @@ Without the constraint, the compiler would not allow `CompareTo`.
 | `where T : class` / `struct` | a reference type / a value type |
 | `where T : notnull` | a type without `null` |
 | `where T : new()` | a type with a public constructor without parameters |
+
+<!--
+The first two are the ones you will meet. The repository in CookBook has a constraint too: it does not accept just any class.
+-->
 
 ---
 class: large-code
@@ -1160,11 +1460,23 @@ private static TEnum ReadEnum<TEnum>(string label)
 
 Used as `ReadEnum<RecipeType>("Type")` and `ReadEnum<MeasurementUnit>("Unit")`.
 
+<!--
+The menu asks for the type of a recipe and for the unit. Without generics there would be two almost identical methods.
+
+[click] T must be an enum, otherwise TryParse would not make sense.
+
+[click] Out and Try from lecture 1. A wrong text is not a disaster, we say it politely by our own exception.
+-->
+
 ---
 layout: section
 ---
 
 # Exceptions
+
+<!--
+The third hour starts here. What does a method do when it can not do its work?
+-->
 
 ---
 class: large-code
@@ -1182,6 +1494,14 @@ class: large-code
 </v-switch>
 </div>
 
+<!--
+In C it would return minus one and hope that somebody checks it. An exception can not be overlooked.
+
+[click] One line for the most common check.
+
+[click] Nameof instead of a text: when you rename the parameter, the message changes too.
+-->
+
 ---
 
 # Catching an exception
@@ -1189,6 +1509,16 @@ class: large-code
 <<< ./assets/sln/Tests/Exceptions.cs#catch {all|3-6|7-10|11-14}
 
 An exception of another type goes on to the caller. If nobody catches it, the program ends.
+
+<!--
+The other side: somebody has called us and it failed.
+
+[click] What may fail. Keep this part short.
+
+[click] Letters instead of a number. We know what to do, so we catch it.
+
+[click] A number, but too large. We need the message, so we give the exception a name. Ask what happens with null: nobody here catches it.
+-->
 
 ---
 
@@ -1209,6 +1539,10 @@ Never write an empty `catch { }`. The error disappears and you will look for it 
 
 </div>
 
+<!--
+Catching everything is the most common mistake in projects. An empty catch hides the error from you, not from the user. Ask yourself: what will I do with it here? If nothing, do not catch it.
+-->
+
 ---
 class: dense
 ---
@@ -1220,6 +1554,20 @@ class: dense
 <<< ./assets/sln/Tests/Exceptions.cs#finally-use {all|1|2}{at:4}
 
 To close files use `using`. The compiler turns it into `try` and `finally`.
+
+<!--
+What has to happen always? Follow the order in the log.
+
+[click] The usual way, and in the middle it may fail.
+
+[click] Only when it fails.
+
+[click] Always.
+
+[click] Without an error: start, done, clean up.
+
+[click] With an error, done is missing, but the cleaning is there. You rarely write finally, using does it for you.
+-->
 
 ---
 class: large-code
@@ -1235,6 +1583,14 @@ To pass on the same exception, for example after writing it to a log, use only `
 
 `throw exception;` would lose the information about where the error happened.
 
+<!--
+The user does not understand "string was not recognized". We know that it was a date.
+
+[click] We catch the technical error,
+
+[click] and throw one with a meaning. The original one goes inside as the second parameter, so nothing is lost.
+-->
+
 ---
 
 # What an exception tells you
@@ -1244,6 +1600,10 @@ To pass on the same exception, for example after writing it to a log, use only `
 | `Message` | a description of the error |
 | `StackTrace` | the calls that led to the error: **read it from the top** and find your first file |
 | `InnerException` | the original cause |
+
+<!--
+When you ask for help, send all three. The message alone is usually not enough. The next slide shows how to read them.
+-->
 
 ---
 clicks: 2
@@ -1258,7 +1618,11 @@ import session from './assets/terminal/exception.cast?raw'
 <Terminal :cast="session" />
 
 <!--
-One click plays one command. After the second one: read the type and the message, skip the lines of the library, find our first file. Then follow the highlighted lines: 12, 6 and 2.
+A program that crashes. One click plays one command.
+
+[click] Read the code. Ask which line causes the error and which line will be reported.
+
+[click] Read the type and the message, skip the lines of the library, find our first file. Then follow the highlighted lines: 12, 6 and 2. The mistake is on line 2, the exception was thrown on line 12.
 -->
 
 ---
@@ -1273,6 +1637,10 @@ One click plays one command. After the second one: read the type and the message
 | `NotImplementedException` | not finished yet |
 
 Use an existing type if it fits. Create your own when somebody will want to catch it separately.
+
+<!--
+The type says who made the mistake. The first row: the caller. The third row: the author of this code. Never throw NullReferenceException yourself.
+-->
 
 ---
 class: dense
@@ -1303,6 +1671,14 @@ catch (CookBookException exception)
 
 In lecture 3 you will see another way: the operation returns a `Result`.
 
+<!--
+One line is enough for our own type. It is worth it, because now we can tell two situations apart.
+
+[click] Here the user may enter a name that is too short.
+
+[click] The user made a mistake, so we show the message and go on. An error in our code would not be caught here, and that is right.
+-->
+
 ---
 layout: section
 ---
@@ -1329,6 +1705,18 @@ class: large-code
 </v-switch>
 </div>
 
+<!--
+Until now variables contained data. Now one will contain a method. Who knows C has seen it as a pointer to a function.
+
+[click] A new type, like a class. The names inside do not matter, only the types do.
+
+[click] An ordinary method. It fits, because it takes an int and returns an int.
+
+[click] Without parentheses. We do not want the result, we want the method.
+
+[click] With parentheses it is called. Nine.
+-->
+
 ---
 class: large-code
 ---
@@ -1341,6 +1729,16 @@ class: large-code
 
 - The loop is written once, **what to do** is decided by the caller.
 - `Func<int, int>` is a ready-made type: takes an `int`, returns an `int`.
+
+<!--
+The loop is always the same, only the operation changes. So we make it a parameter.
+
+[click] The second parameter is a method. Read Func from the left: takes an int, returns an int.
+
+[click] We do not know what it does, and we do not need to.
+
+[click] Square is passed without parentheses again. In lecture 6 you will see that Select is exactly this method.
+-->
 
 ---
 
@@ -1357,6 +1755,10 @@ You rarely need your own type. The library has generic ones:
 | `Predicate<int>` | takes an `int`, returns a `bool` |
 
 In `Func`, the **last** type is always the result.
+
+<!--
+Action does something, Func returns something. That is all you have to remember. Give a few examples and let students say the type.
+-->
 
 ---
 class: large-code
@@ -1375,6 +1777,16 @@ class: large-code
 </v-switch>
 </div>
 
+<!--
+Copying of a large file. The method knows how far it is, but it does not know who is asking.
+
+[click] We make our own type, because the name says what the number means.
+
+[click] The caller passes what should happen.
+
+[click] We announce it. It can end on the screen, in a file or in a progress bar.
+-->
+
 ---
 class: large-code
 ---
@@ -1387,6 +1799,22 @@ class: large-code
 
 - `+=` adds a method, `-=` removes it. When none is left, the variable is `null`.
 - If the methods return a value, you get only the last one.
+
+<!--
+Two people are interested in the progress.
+
+[click] One writes to the screen.
+
+[click] The other one to a file.
+
+[click] We begin with one method.
+
+[click] The plus adds the other one. This is new compared with a pointer in C.
+
+[click] One call, two methods.
+
+[click] And the file contains the last value.
+-->
 
 ---
 
@@ -1406,6 +1834,10 @@ An `event` is a delegate with limited access. From outside you can only use `+=`
 | Remove all others by `=` | **anyone** | nobody from outside |
 | Raise it | **anyone** | only the class itself |
 
+<!--
+A radio station: it broadcasts and does not know who is listening. Then the table: a public delegate would allow anybody to silence the others, or to broadcast instead of the station.
+-->
+
 ---
 class: large-code
 ---
@@ -1422,6 +1854,16 @@ class: large-code
 <template #3><code>?.</code> because without subscribers the event is <code>null</code>.</template>
 </v-switch>
 </div>
+
+<!--
+A stock and its price. The same three steps are in every event.
+
+[click] What can be subscribed to. The name says what has happened, so it is in the past.
+
+[click] We remember the old price and change it. First the change, then the announcement.
+
+[click] Without subscribers it is null, that is why the question mark is here. This refers to who is calling.
+-->
 
 ---
 class: dense
@@ -1443,6 +1885,12 @@ public interface INotifyPropertyChanged
 }
 ```
 
+<!--
+What do we want to tell the subscribers? The old and the new price.
+
+[click] The parent and the end of the name are conventions, all of .NET keeps them. The interface at the bottom is the reason why we talk about events: the whole user interface in lecture 7 works by it.
+-->
+
 ---
 class: large-code
 ---
@@ -1452,6 +1900,18 @@ class: large-code
 <<< ./assets/sln/Tests/Delegates.cs#event-use {all|4-5|7-8|9-10|13}
 
 An event keeps its subscribers in memory. If the source lives longer than the subscriber, **unsubscribe**.
+
+<!--
+The other side: who listens. How many prices will be in the list?
+
+[click] A method with the shape that the event requires.
+
+[click] We subscribe and the first change is recorded.
+
+[click] We unsubscribe and the second one is not. A forgotten minus is a common reason why memory grows.
+
+[click] Only the stock can announce its price. This is the difference from a delegate.
+-->
 
 ---
 layout: section
@@ -1471,6 +1931,18 @@ class: large-code
 
 A **lambda expression** is a method without a name, written where it is needed.
 
+<!--
+The method Square has one line and is used once. Does it need a name?
+
+[click] What we want to get rid of.
+
+[click] We know this way.
+
+[click] The method has moved to the place where it is used. Read the arrow as "goes to": x goes to x times x.
+
+[click] Another operation costs a few characters, not another method.
+-->
+
 ---
 class: large-code
 ---
@@ -1489,6 +1961,18 @@ class: large-code
 </v-switch>
 </div>
 
+<!--
+The same idea in four forms.
+
+[click] The most common one.
+
+[click] More parameters need parentheses.
+
+[click] And so does none.
+
+[click] A longer body. When it has more than three lines, give it a name and make a method of it.
+-->
+
 ---
 
 # Lambda in CookBook
@@ -1504,6 +1988,14 @@ class: large-code
 <template #2>What to sort by.</template>
 </v-switch>
 </div>
+
+<!--
+This is why we have learned it. Read it as a sentence: from recipes take those that contain the text, sort them by name.
+
+[click] The lambda is asked for every recipe: do I want this one? It returns true or false.
+
+[click] Here it returns what to compare. More in lecture 6.
+-->
 
 ---
 class: large-code
@@ -1521,6 +2013,16 @@ class: large-code
 <template #3>The value is read when the lambda is called.</template>
 </v-switch>
 </div>
+
+<!--
+Let students vote: 15, or 30?
+
+[click] Factor is not a parameter of the lambda, it comes from outside.
+
+[click] We change it after the lambda was written.
+
+[click] Thirty. The lambda does not remember the five, it remembers the variable.
+-->
 
 ---
 class: large-code
@@ -1544,6 +2046,8 @@ Create a copy in the loop, or use `foreach`: it has a new variable in every step
 
 <!--
 Let students vote before the click: 012, 222, or 333?
+
+[click] Three times three. There is only one variable i and at the end of the loop it is 3. With foreach it would be correct.
 -->
 
 ---
@@ -1557,6 +2061,10 @@ Let students vote before the click: 012, 222, or 333?
 | there can be more subscribers | it is replaced as a whole, for example in tests |
 
 `Where(recipe => …)` is a delegate, `IRecipeRepository` is an interface.
+
+<!--
+Both say "I need somebody who can do this". One operation written on the spot: a delegate. More operations that belong together: an interface. In the exercise we write an interface for export and an event for import.
+-->
 
 ---
 layout: section
@@ -1576,6 +2084,18 @@ class: large-code
 
 Good inside a class. For public methods prefer a record, because it has a name.
 
+<!--
+We want the smallest and the largest number at once. In lecture 1 it was done by out.
+
+[click] Two values in parentheses, and both have a name.
+
+[click] We can keep them together,
+
+[click] or divide them into two variables immediately.
+
+[click] It works for our own types too. The next slide shows why.
+-->
+
 ---
 
 # Deconstruction: the opposite of a constructor
@@ -1585,6 +2105,20 @@ Good inside a class. For public methods prefer a record, because it has a name.
 <<< ./assets/sln/Tests/Classes.cs#deconstruction {all|1|3|4}{at:3}
 
 The same way of writing works for your own class: a constructor puts values together, `Deconstruct` takes them out.
+
+<!--
+Point could do it. What has to be added to Rectangle?
+
+[click] A method with this name. The compiler looks for it.
+
+[click] Every out gives one value away.
+
+[click] An ordinary rectangle.
+
+[click] Two variables on the left, one object on the right. Here the method is called.
+
+[click] The underscore says: I do not need this one.
+-->
 
 ---
 
@@ -1599,6 +2133,10 @@ The same way of writing works for your own class: a constructor puts values toge
 - A delegate is a method in a variable, an event is a delegate that others can only subscribe to.
 
 **Next: the exercise.** We teach the command line of CookBook to export recipes, using an interface, an exception and an event.
+
+<!--
+Go back to the first point: if students take away only one thing, it should be private data and public operations. Then the break, and in the exercise we use most of this in one small program.
+-->
 
 ---
 layout: section
