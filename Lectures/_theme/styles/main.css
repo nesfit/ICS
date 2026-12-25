@@ -246,6 +246,22 @@
   gap: 0.8rem;
 }
 
+/* clicks on the slide: empty = still to come */
+.ics-clicks {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.ics-clicks i {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid #5b6478;
+  border-radius: 50%;
+}
+.ics-clicks i.done {
+  background: #5b6478;
+}
+
 .ics-demo {
   color: #0077a8;
   font-weight: 600;
