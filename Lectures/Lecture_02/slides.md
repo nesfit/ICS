@@ -351,6 +351,10 @@ layout: section
 
 Solid line: **is a** (inheritance). Dashed line: **can do** (interface).
 
+<!--
+This picture is the plan of the whole chapter, we will write every box in code. Read it from the bottom: a square is a rectangle, a rectangle is a shape. A label is not a shape, but it can be drawn too.
+-->
+
 ---
 class: large-code
 ---
@@ -368,6 +372,18 @@ class: large-code
 <template #4><code>virtual</code> method: has a body, a derived class <b>may</b> replace it.</template>
 </v-switch>
 </div>
+
+<!--
+Start with the top box. Everything that is true for every shape is here, and only once.
+
+[click] Abstract means incomplete. Ask: what would be the area of "a shape"? Nobody knows, so nobody can create one.
+
+[click] Protected is between private and public. Nobody else could call this constructor anyway, the class is abstract.
+
+[click] A shape has an area and can be drawn, but we do not know how. The semicolon instead of a body is a task for the derived class.
+
+[click] Here we do know a reasonable answer. Notice that it calls Area, which does not exist yet: the derived class will add it.
+-->
 
 ---
 class: large-code
@@ -387,6 +403,18 @@ class: large-code
 </v-switch>
 </div>
 
+<!--
+The first real shape. Find what it inherits, what it adds and what it replaces.
+
+[click] The colon means "is a". There is only one parent. In C++ there can be more, in C# not.
+
+[click] The parent has to be created first, so we pass the name to it. Only then runs our body.
+
+[click] The two tasks from the previous slide. Without them the class does not compile, we will see it in a moment.
+
+[click] This one is voluntary. We do not write the whole text again: base gives us the original and we add the radius.
+-->
+
 ---
 class: large-code
 ---
@@ -398,6 +426,16 @@ class: large-code
 - `Area()` comes from `Rectangle`, only the constructor makes the sides equal.
 - Forgotten `override` gives a warning: the method would only *hide* the original one.
 - `sealed class` can not be inherited from. A `sealed override` can not be replaced further.
+
+<!--
+The third generation: a square, a rectangle, a shape.
+
+[click] Sealed says that the design ends here. Nobody can inherit from a square.
+
+[click] The whole trick is in the constructor: one side is passed twice. The area is already correct, we write nothing.
+
+[click] These two are replaced, because a square has its own name and its own picture.
+-->
 
 ---
 clicks: 4
@@ -414,7 +452,15 @@ import session from './assets/terminal/abstract.cast?raw'
 A derived class that is not `abstract` has to implement everything that is missing.
 
 <!--
-One click plays one command. Ask what is wrong before the second one.
+What happens when we forget Area? One click plays one command.
+
+[click] Read the code. Ask what is wrong before the next click.
+
+[click] The compiler names the class and the missing method. We learn it now and not when a user runs the program.
+
+[click] One line was added, it is highlighted.
+
+[click] It runs. The radius is one, so the area is pi.
 -->
 
 ---
@@ -433,6 +479,16 @@ class: large-code
 <template #3>A new shape does not require a change of the loop.</template>
 </v-switch>
 </div>
+
+<!--
+The most important slide of the chapter. We want the total area of different shapes.
+
+[click] Three different objects in one array. It works, because each of them is a shape.
+
+[click] There is no if and no switch. We say "tell me your area" and every object uses its own formula.
+
+[click] Twelve, four and pi. Ask what changes in the loop when we add a triangle. Nothing.
+-->
 
 ---
 
@@ -453,7 +509,9 @@ class: large-code
 </v-click>
 
 <!--
-Let students vote before the click. new hides the original method. It is almost always a mistake, the compiler gives a warning when the word new is missing.
+Let students vote before the click. Point at the two words that matter: override and new.
+
+[click] Black circle. New only hides the original method. It is almost always a mistake, and the compiler gives a warning when the word new is missing.
 -->
 
 ---
@@ -476,6 +534,8 @@ Let students vote before the click. new hides the original method. It is almost 
 
 <!--
 Let students vote before the click: "radius 5", "radius 0", or an exception?
+
+[click] Radius 0. The parent runs first and calls a method of a child that is not ready yet. The compiler does not warn you.
 -->
 
 ---
@@ -490,6 +550,10 @@ Let students vote before the click: "radius 5", "radius 0", or an exception?
 
 In object-oriented programming, "polymorphism" usually means the first kind.
 
+<!--
+Only the names, you will meet them in books. We have just seen the first row, generics come later today, overloading we already know. Skip this slide when time runs out.
+-->
+
 ---
 class: large-code
 ---
@@ -499,6 +563,14 @@ class: large-code
 A contract: **what** a type can do, not how. Members are `public`, unless you write something else.
 
 <<< ./assets/sln/Examples/Interfaces.cs#definitions {all|1-4|6-9}
+
+<!--
+An abstract class says what a type is. An interface says only what it can do. There is no data and no constructor.
+
+[click] Whoever signs this contract can be drawn. How is not our business.
+
+[click] A contract can also ask for a property. A circle has no corners, so it will not sign this one.
+-->
 
 ---
 class: large-code
@@ -514,6 +586,16 @@ After the colon comes the parent class, then **any number** of interfaces:
 - `Area` and `Draw` are abstract in the class `Shape`: `override` is needed.
 - `Triangle` is also `IDrawable`, because every `Shape` is.
 
+<!--
+A triangle has one parent and signs one more contract.
+
+[click] First the parent, with a value for its constructor, then the interfaces.
+
+[click] Corners is asked for by the interface. There is nothing to replace, so there is no override.
+
+[click] These two come from the parent, where they are abstract. That is why override is here.
+-->
+
 ---
 class: large-code
 ---
@@ -525,6 +607,16 @@ class: large-code
 <<< ./assets/sln/Tests/Inheritance.cs#interfaces {all|1|3-4}{at:2}
 
 The loop knows nothing about shapes and labels. It needs only something that can be drawn.
+
+<!--
+Why do we need interfaces when we have an abstract class? Because of this label.
+
+[click] A piece of text. It has no area and no reason to be a shape, but it can be drawn.
+
+[click] Two shapes and a text in one array. An array of shapes could not do it.
+
+[click] The same polymorphism as before. The loop knows only the contract.
+-->
 
 ---
 
@@ -539,6 +631,10 @@ The loop knows nothing about shapes and labels. It needs only something that can
 
 - An interface can contain default code, but use it only when extending an existing interface.
 - **Interfaces are the basis of architecture**: in lecture 3 they separate the application from the database.
+
+<!--
+When you hesitate, start with an interface: a class can have many of them, but only one parent. Choose an abstract class when there is code to share. In lecture 3 interfaces separate the application from the database.
+-->
 
 ---
 class: large-code
@@ -558,6 +654,18 @@ class: large-code
 </v-switch>
 </div>
 
+<!--
+There is one object on this slide and we only look at it in different ways.
+
+[click] To a more general type: always possible, nothing has to be written.
+
+[click] The object still has its radius, but we have said that we know only a shape. The compiler believes the variable.
+
+[click] Back to a circle. The compiler can not be sure, so we take the responsibility. No new object is created.
+
+[click] Here we were wrong. The program compiles and ends with an exception. How to avoid it is on the next slide.
+-->
+
 ---
 class: large-code
 ---
@@ -568,6 +676,14 @@ class: large-code
 
 - Prefer `is` with a variable. The compiler does not let you use it when the test fails.
 - If you often ask for the type, a virtual method is probably missing.
+
+<!--
+Two ways to ask first.
+
+[click] The question and the variable in one step. This is what you should write.
+
+[click] The older way: null instead of an exception. You must not forget to check it.
+-->
 
 ---
 class: large-code
@@ -587,6 +703,18 @@ class: large-code
 </v-switch>
 </div>
 
+<!--
+The switch expression from lecture 1 can also ask about types. It reads from top to bottom.
+
+[click] The simplest pattern: a value.
+
+[click] A circle, and at the same time its radius is zero. We also get a variable to work with.
+
+[click] It works with interfaces too. A rectangle and a square end here, a triangle does not: it has only three corners.
+
+[click] All other shapes. Ask what happens if this line is the first one: the compiler reports that the line with the circle can never be reached.
+-->
+
 ---
 
 # Subtyping and inheritance
@@ -600,6 +728,10 @@ They are often confused, because `class Circle : Shape` gives you both at once:
 | Without the other one | an **interface** | an object **inside** another object |
 
 The compiler does not check that a derived class **behaves** as expected.
+
+<!--
+Two reasons why people write the colon. Being usable instead of the parent is the good one. Saving a few lines is not enough. The next slide shows what goes wrong.
+-->
 
 ---
 
@@ -615,7 +747,13 @@ The compiler does not check that a derived class **behaves** as expected.
 - Our `Square` was correct, because the sides of our `Rectangle` can not be changed.
 
 <!--
-Ask why the second result is 4 and not 20. This is the Liskov substitution principle: a derived type must work everywhere the parent works.
+Everybody learned at school that it is. This rectangle can be changed, our first one could not.
+
+[click] The square keeps its sides equal: when you set one, it changes both.
+
+[click] We set 10 and 2, a rectangle gives 20.
+
+[click] Ask why it is 4: the second assignment changed the width as well. This is the Liskov substitution principle: a derived type must work everywhere the parent works.
 -->
 
 ---
@@ -636,6 +774,14 @@ The next samples work with a database, and that takes time:
 
 <!--
 Only how to read it. The project needs it in phase 2, before lecture 10. Do not explain threads.
+
+[click] Two signs of such a method: async and Task. Async at the end of the name is a convention.
+
+[click] Here we wait, for example for a database. The program is not frozen in the meantime.
+
+[click] We return an ordinary string. The compiler puts it in the Task.
+
+[click] With await we get the string. Without await we would have only the promise.
 -->
 
 ---
@@ -652,6 +798,16 @@ Only how to read it. The project needs it in phase 2, before lecture 10. Do not 
 
 - `Recipe`, `Ingredient` and two more classes get the identity and the dates from here.
 - `record` is a class with something extra, we will get to it.
+
+<!--
+Now the same ideas in the application you will start from.
+
+[click] Abstract, because there is no such thing as "an entity" alone. Everything with an identity has an Id.
+
+[click] When it was created and changed. Written once, and all entities have it.
+
+[click] The same base as in the circle, only with an Id instead of a name.
+-->
 
 ---
 class: large-code
@@ -672,7 +828,13 @@ A recipe needs its ingredients and reviews too:
 <CodeSource name="L02/recipe-repository-get.cs" />
 
 <!--
-Do not explain Entity Framework. Adding, updating and deleting are inherited without a change.
+A repository loads and saves objects. Do not explain Entity Framework.
+
+[click] Virtual: this is enough for most objects, but somebody may need more.
+
+[click] A recipe does. The method has the same name, the caller does not see any difference.
+
+[click] These two lines are the difference. Adding, updating and deleting are inherited without a change.
 -->
 
 ---
@@ -702,7 +864,15 @@ A screen decides **what** to load:
 <CodeSource name="L02/settings-load.cs" />
 
 <!--
-This is the design pattern Template method. Students meet these classes again in lecture 7.
+Until now the child called the parent by base. Here it is the other way round.
+
+[click] The parent decides when. It calls a method and does not know what it does.
+
+[click] It is virtual and empty, because some screens have nothing to load.
+
+[click] The screen with settings replaces it.
+
+[click] And decides what to load. This is the design pattern Template method. You will meet these classes again in lecture 7.
 -->
 
 ---
@@ -720,7 +890,9 @@ A soup **is** a recipe. The sentence makes sense, and still we do not inherit:
 - A subclass makes sense when the **behaviour** is different, as with `Area()`.
 
 <!--
-A common mistake in projects: a class for every noun in the assignment.
+Ask first: would you write a class Soup? Let them give reasons.
+
+[click] For us it is one value. A common mistake in projects is a class for every noun in the assignment. Ask what the soup does differently. If nothing, it is a value.
 -->
 
 ---
@@ -737,6 +909,10 @@ In other cases let the object **contain** another one: `Recipe` contains a list 
 
 If `Recipe` inherited from `List<RecipeIngredient>`, anyone could call `Clear()` and break the rule about 1–10 ingredients.
 
+<!--
+The summary of the chapter for your project. Go through the three questions with the soup: the first answer is yes, the third one is no. When you are not sure, let the object contain the other one.
+-->
+
 ---
 
 # Everything is an `object`
@@ -749,6 +925,10 @@ If `Recipe` inherited from `List<RecipeIngredient>`, anyone could call `Clear()`
 | `GetType()` | the actual type | can not be overridden |
 
 You rarely write `Equals` by hand. A **record** does it for you.
+
+<!--
+The parent of all classes, even when you do not write it. Remember one thing: Equals and GetHashCode always together, otherwise a Dictionary will not find your object. Break after this slide.
+-->
 
 ---
 layout: section

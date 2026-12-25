@@ -15,7 +15,9 @@ npm run slides -- Lecture_03 --pdf               # also the PDF and a check that
 
 The PDF needs a browser: run `npx playwright install chromium` once, or set `SLIDES_CHROMIUM` to the path of Chrome or Chromium. `nix develop` on Linux sets it for you.
 
-The dots in the footer show the clicks of the slide: when all are full, the next click goes to the next slide. The view for the lecturer is at `/presenter`: it shows the current step, a preview of the next one and the notes. On the web it is at `#/presenter`, without notes. Notes are a comment at the end of a slide. Students get the slides without notes, but the source is public.
+The dots in the footer show the clicks of the slide: when all are full, the next click goes to the next slide. The view for the lecturer is at `/presenter`, on the web at `#/presenter`: it shows the current step, a preview of the next one and the notes.
+
+Notes are a comment at the end of a slide, and they are **public**. Write what to say, not what is already on the slide. The first paragraph is for the slide before any click, every other one starts with `[click]`. Their number must be the same as the number of clicks.
 
 | Folder | Content |
 |---|---|
