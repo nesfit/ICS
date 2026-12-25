@@ -1,11 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" font-family="Arial, sans-serif">
-<defs><marker id="i" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1L11 6L1 11z" fill="#fff" stroke="#333"/></marker></defs>
+<defs><marker id="i" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L11 6L1 11z" fill="#fff" stroke="#333"/></marker></defs>
 <g stroke="#333" stroke-width="2">
-<rect x="230" y="10" width="280" height="90" rx="10" fill="#fefe88"/><rect x="775" y="10" width="210" height="90" rx="10" fill="#cde98a"/>
-<rect x="10" y="165" width="210" height="90" rx="10" fill="#b5dcee"/><rect x="265" y="165" width="210" height="90" rx="10" fill="#b5dcee"/><rect x="520" y="165" width="210" height="90" rx="10" fill="#b5dcee"/><rect x="775" y="165" width="210" height="90" rx="10" fill="#b5dcee"/>
-<rect x="265" y="320" width="210" height="90" rx="10" fill="#b5dcee"/><rect x="520" y="320" width="210" height="90" rx="10" fill="#cde98a"/>
+<rect x="215" y="5" width="210" height="66" rx="10" fill="#cde98a"/>
+<rect x="380" y="119" width="280" height="66" rx="10" fill="#fefe88"/>
+<rect x="775" y="119" width="210" height="66" rx="10" fill="#cde98a"/>
+<rect x="10" y="233" width="210" height="66" rx="10" fill="#b5dcee"/>
+<rect x="265" y="233" width="210" height="66" rx="10" fill="#b5dcee"/>
+<rect x="520" y="233" width="210" height="66" rx="10" fill="#b5dcee"/>
+<rect x="775" y="233" width="210" height="66" rx="10" fill="#b5dcee"/>
+<rect x="520" y="347" width="210" height="66" rx="10" fill="#b5dcee"/>
 </g>
-<g text-anchor="middle" fill="#111"><g font-size="25" font-weight="bold"><text x="370" y="48" font-style="italic">Shape</text><text x="880" y="48">IDrawable</text><text x="115" y="203">Circle</text><text x="370" y="203">Rectangle</text><text x="625" y="203">Triangle</text><text x="880" y="203">Label</text><text x="370" y="358">Square</text><text x="625" y="358">IPolygon</text></g>
-<g font-size="19"><text x="370" y="80">Name, Area(), Describe()</text><text x="880" y="80">Draw()</text><text x="115" y="235">Radius</text><text x="370" y="235">Width, Height</text><text x="625" y="235">equal sides</text><text x="880" y="235">not a shape</text><text x="370" y="390">equal sides</text><text x="625" y="390">Corners</text></g></g>
-<g stroke="#333" stroke-width="3" fill="none" marker-end="url(#i)"><path d="M130 165L275 104"/><path d="M370 165V104"/><path d="M610 165L465 104"/><path d="M370 320V259"/><g stroke-dasharray="9 7"><path d="M510 55H771"/><path d="M880 165V104"/><path d="M430 255L560 316"/><path d="M625 255V316"/></g></g>
+<g text-anchor="middle" fill="#111">
+<text x="320" y="34" font-size="24" font-weight="bold">IDrawable</text><text x="320" y="59" font-size="18">Draw()</text>
+<text x="520" y="148" font-size="24" font-weight="bold" font-style="italic">Shape</text><text x="520" y="173" font-size="18">Name, Area(), Describe()</text>
+<text x="880" y="148" font-size="24" font-weight="bold">IPolygon</text><text x="880" y="173" font-size="18">Corners</text>
+<text x="115" y="262" font-size="24" font-weight="bold">Label</text><text x="115" y="287" font-size="18">not a shape</text>
+<text x="370" y="262" font-size="24" font-weight="bold">Circle</text><text x="370" y="287" font-size="18">Radius</text>
+<text x="625" y="262" font-size="24" font-weight="bold">Rectangle</text><text x="625" y="287" font-size="18">Width, Height</text>
+<text x="880" y="262" font-size="24" font-weight="bold">Triangle</text><text x="880" y="287" font-size="18">equal sides</text>
+<text x="625" y="376" font-size="24" font-weight="bold">Square</text><text x="625" y="401" font-size="18">equal sides</text>
+</g>
+<g stroke="#333" stroke-width="3" fill="none" marker-end="url(#i)"><path d="M400 233L435 189"/><path d="M600 233L540 189"/><path d="M800 233L635 189"/><path d="M625 347L625 303"/>
+<g stroke-dasharray="9 7"><path d="M130 233L255 75"/><path d="M465 119L385 75"/><path d="M690 233L820 189"/><path d="M890 233L890 189"/></g></g>
 </svg>
