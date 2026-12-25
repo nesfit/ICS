@@ -3,7 +3,9 @@
 ! cp "$SESSION/habits.cs" . && cp "$SESSION/habits-fixed.cs" fixed.cs
 > cat -n habits.cs
 @only error CS
+@mark 2,6,9
 > dotnet build habits.cs
 @clear
+@mark 2,6,8
 > cat -n fixed.cs
 > dotnet run fixed.cs

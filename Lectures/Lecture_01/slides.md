@@ -533,7 +533,7 @@ import session from './assets/terminal/compile-errors.cast?raw'
 <Terminal :cast="session" />
 
 <!--
-One click plays one command. Ask about the errors before the second one. Three errors: a number is not a condition, short + short is int, a local variable without a value.
+One click plays one command. Ask about the errors before the second one, it highlights the wrong lines. The third one highlights what was changed. Three errors: a number is not a condition, short + short is int, a local variable without a value.
 -->
 
 ---

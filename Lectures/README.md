@@ -82,7 +82,7 @@ The tool finds out that something has changed. Whether the highlighted lines sti
 
 A recording is played on the slide by [asciinema-player](https://github.com/asciinema/asciinema-player): one click plays one command, it can be paused and its text can be copied. The PDF contains the whole session as text.
 
-1. Write the commands to `assets/terminal/name.session`. The format is described in `_theme/record.mjs`.
+1. Write the commands to `assets/terminal/name.session`. The format is described in `_theme/record.mjs`. Listed `.cs` files get the colours of the syntax, `@mark 2,6` highlights lines you talk about.
 2. Record it: `npm run record -- Lectures/Lecture_XX/assets/terminal/name.session`. The commands really run in a temporary folder. It works on Linux.
 3. Add it to a slide with `clicks: <number of commands>`:
 

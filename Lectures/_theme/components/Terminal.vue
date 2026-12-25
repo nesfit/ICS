@@ -18,15 +18,37 @@ const transcript = computed(() => props.cast.trim().split('\n').slice(1)
   .filter(event => event[1] === 'o')
   .map(event => event[2])
   .join('')
-  .replace(/\x1B\[[0-9;]*m/g, '')
-  .replace(/> \x1B\[2J\x1B\[H/g, '')
-  .replace(/\x1B\[[0-9;?]*[A-Za-z]/g, '')
+  // Highlighted lines are written for the second time, between saving and restoring the cursor.
+  .replace(/\x1B7.*?\x1B8/gs, '')
+  .replace(/\x1B\[1;32m>\x1B\[0m \x1B\[2J\x1B\[H/g, '')
+  .replace(/\x1B\[[0-9;?]*[A-Za-ln-z]/g, '')
   .replace(/\r/g, '')
-  .replace(/\n> $/, ''))
+  .replace(/\n\x1B\[1;32m>\x1B\[0m $/, ''))
+
+const plain = computed(() => transcript.value.replace(/\x1B\[[0-9;]*m/g, ''))
+
+// The transcript keeps only the colours of the text.
+const parts = computed(() => {
+  let style: Record<string, string> = {}
+  return transcript.value.split(/(\x1B\[[0-9;]*m)/).flatMap((text) => {
+    const code = text.match(/^\x1B\[([0-9;]*)m$/)?.[1]
+    if (code === undefined)
+      return text ? [{ text, style }] : []
+    const rgb = code.match(/38;2;(\d+);(\d+);(\d+)/)
+    const basic = code.match(/(?:^|;)3([0-7])(?:;1)?$/)
+    if (rgb)
+      style = { color: `rgb(${rgb.slice(1).join(',')})` }
+    else if (basic)
+      style = { color: `var(--term-color-${basic[1]})` }
+    else if (['', '0', '39'].includes(code))
+      style = {}
+    return []
+  })
+})
 
 // A long session gets smaller letters, so that it fits on the page. A page has about 115 characters in a line.
 const fontSize = computed(() => {
-  const lines = transcript.value.split('\n').reduce((sum, line) => sum + Math.max(1, Math.ceil(line.length / 115)), 0)
+  const lines = plain.value.split('\n').reduce((sum, line) => sum + Math.max(1, Math.ceil(line.length / 115)), 0)
   return `${Math.min(12, 345 / lines / 1.25)}px`
 })
 
@@ -117,6 +139,6 @@ watch($clicks, step => show(step).catch(ignoreAfterClose))
 </script>
 
 <template>
-  <pre v-if="isPrintMode" class="terminal-transcript" :style="{ fontSize }">{{ transcript }}</pre>
+  <pre v-if="isPrintMode" class="terminal-transcript asciinema-player-theme-ics" :style="{ fontSize }"><span v-for="(part, index) in parts" :key="index" :style="part.style">{{ part.text }}</span></pre>
   <div v-else ref="element" class="terminal" @copy="copy" @pointerup="returnKeys" @click="returnKeys" />
 </template>

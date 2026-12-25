@@ -16,6 +16,7 @@
     "vue": "^3.5.0"
   },
   "devDependencies": {
-    "playwright-chromium": "^1.64.1"
+    "playwright-chromium": "^1.64.1",
+    "shiki": "^4.8.2"
   }
 }

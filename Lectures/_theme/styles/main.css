@@ -276,7 +276,8 @@
   cursor: text;
 }
 
-.terminal .asciinema-player-theme-ics {
+.terminal .asciinema-player-theme-ics,
+.terminal-transcript {
   --term-color-foreground: #1d2433;
   --term-color-background: #f3f6f9;
   --term-color-0: #1d2433;
