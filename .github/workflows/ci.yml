@@ -40,16 +40,22 @@ jobs:
         run: dotnet test ${{ matrix.target }}
 
   exercise-steps:
-    name: Exercise 02, all steps
+    name: ${{ matrix.name }}, all steps
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Exercise 02, dir: src/Exercise-02-CookBookExport }
+          - { name: Exercise 03, dir: src/Exercise-03-Domain }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 11.0.x
       - name: Build the code after every step, test the last one
-        working-directory: src/Exercise-02-CookBookExport
+        working-directory: ${{ matrix.dir }}
         run: |
           for step in 1 2 3 4 5; do
             dotnet run steps/apply.cs -- $step

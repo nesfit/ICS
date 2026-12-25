@@ -10,7 +10,7 @@ dotnet run --project src/CookBook.ConsoleApp -- export json
 dotnet run --project src/CookBook.ConsoleApp -- import data/soup.json
 ```
 
-On this task we show an interface, an abstract class, a record, our own exception and an event. The last part shows the same ideas in the layers of the complete CookBook.
+On this task we show an interface, an abstract class, a record, our own exception and an event. The last part shows where the same ideas are in the complete CookBook.
 
 ## The solution
 
@@ -38,8 +38,8 @@ dotnet run steps/apply.cs -- 0      # back to the beginning
 | 8 | [2](steps/2) Export to JSON | polymorphism, record |
 | 8 | [3](steps/3) Unknown format | exceptions |
 | 8 | [4](steps/4) Export to Markdown | abstract class, `virtual`, `protected` |
-| 8 | [5](steps/5) Import | event, exception with a cause, encapsulation |
-| 7 | The same ideas in the layers of CookBook | |
+| 10 | [5](steps/5) Import | event, exception with a cause, encapsulation |
+| 5 | The same ideas in CookBook | |
 
 When time runs out: apply step 4 instead of writing it, or leave the end for self-study. Do not leave out steps 3 and 5.
 
@@ -90,27 +90,20 @@ Ask: who prints the line `+ Tomato soup`? The domain only announces the change, 
 
 Recipes still disappear when the program ends. We will save them to a database when we get to Entity Framework.
 
-### 6. The same ideas in the layers of CookBook
+### 6. The same ideas in CookBook
 
-Open [version 2 of CookBook](https://github.com/nesfit/ICS_IW5_CookBook/tree/main/2-layered), the starting point for team projects. Find what we have just written:
+Open [version 2 of CookBook](https://github.com/nesfit/ICS_IW5_CookBook/tree/main/2-clean-services), the starting point for team projects. Find what we have just written:
 
 | In this exercise | In CookBook | What to notice |
 |---|---|---|
-| `IRecipeExporter` | [`IRepository<TAggregate>`](https://github.com/nesfit/ICS_IW5_CookBook/blob/main/2-layered/src/CookBook.Application/ExternalInterfaces/IRepository.cs) | the application says **what** it needs; generic, with constraints |
-| `JsonExporter` | [`EfRepository<TAggregate>`](https://github.com/nesfit/ICS_IW5_CookBook/blob/main/2-layered/src/CookBook.Infrastructure/Repositories/EfRepository.cs) | another project says **how** |
-| `TextExporter : LineExporter` | [`EfRecipeRepository`](https://github.com/nesfit/ICS_IW5_CookBook/blob/main/2-layered/src/CookBook.Infrastructure/Repositories/EfRecipeRepository.cs) | a base class with `override`, and an interface |
-| `RecipeRecord` | [`RecipeCreateRequest`](https://github.com/nesfit/ICS_IW5_CookBook/blob/main/2-layered/src/CookBook.Application/Recipes/Models/RecipeCreateRequest.cs) | data that go between layers are records |
-| `CookBookException` | [`Result`](https://github.com/nesfit/ICS_IW5_CookBook/blob/main/2-layered/src/CookBook.Domain/Result.cs) | a broken rule is a return value, not an exception |
+| `IRecipeExporter` | [`IRepository<TAggregate>`](https://github.com/nesfit/ICS_IW5_CookBook/blob/main/2-clean-services/src/CookBook.Application/ExternalInterfaces/IRepository.cs) | the application says **what** it needs; generic, with constraints |
+| `JsonExporter` | [`EfRepository<TAggregate>`](https://github.com/nesfit/ICS_IW5_CookBook/blob/main/2-clean-services/src/CookBook.Infrastructure/Repositories/EfRepository.cs) | another project says **how** |
+| `TextExporter : LineExporter` | [`EfRecipeRepository`](https://github.com/nesfit/ICS_IW5_CookBook/blob/main/2-clean-services/src/CookBook.Infrastructure/Repositories/EfRecipeRepository.cs) | a base class with `override`, and an interface |
+| `RecipeRecord` | [`RecipeCreateRequest`](https://github.com/nesfit/ICS_IW5_CookBook/blob/main/2-clean-services/src/CookBook.Application/Recipes/Models/RecipeCreateRequest.cs) | data that go between layers are records |
+| `CookBookException` | [`Result`](https://github.com/nesfit/ICS_IW5_CookBook/blob/main/2-clean-services/src/CookBook.Domain/Result.cs) | a broken rule is a return value, not an exception |
 | `CookBook.Export` | the projects `Application`, `Infrastructure`, `Presentation` | the same direction of dependencies |
 
-Go through one request from the user to the database: [`RecipeService.CreateAsync`](https://github.com/nesfit/ICS_IW5_CookBook/blob/main/2-layered/src/CookBook.Application/Recipes/RecipeService.cs) → `Recipe.Create` in the domain → `Add` of the repository → `SaveChangesAsync`.
-
-Stop at two questions:
-
-- Which project would change if we replaced the database? Only `Infrastructure`.
-- Why is the interface in `Application` and not next to its implementation? The application must not depend on the database.
-
-Do not explain EF Core and `await` now, they have their own lectures. The layers themselves are the topic of lecture 3.
+Only show the table and open one or two files. The layers, and the way of one request through them, are the topic of lecture 3.
 
 ## Homework
 

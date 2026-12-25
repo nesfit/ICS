@@ -27,12 +27,4 @@ public class ValueObjectTests
         Assert.True(RecipeDuration.CreateObject(TimeSpan.FromMinutes(value)).IsFailure);
         Assert.True(IngredientAmount.CreateObject(value).IsFailure);
     }
-
-    [Fact]
-    public void ValueOfFailure_CanNotBeAccessed()
-    {
-        var result = RecipeName.CreateObject("");
-
-        Assert.Throws<InvalidOperationException>(() => result.Value);
-    }
 }

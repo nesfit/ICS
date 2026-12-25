@@ -6,7 +6,7 @@
 string steps = (string)AppContext.GetData("EntryPointFileDirectoryPath")!;
 string root = Path.GetDirectoryName(steps)!;
 
-if (args.Length != 1 || !int.TryParse(args[0], out int wanted) || !Directory.Exists(Path.Combine(steps, args[0])))
+if (args.Length != 1 || !int.TryParse(args[0], out int wanted) || wanted is < 0 or > 5)
 {
     Console.WriteLine("Usage: dotnet run steps/apply.cs -- <0-5>");
     return 1;
@@ -23,10 +23,17 @@ foreach (var file in files)
     string target = Path.Combine(root, file.Key);
     string? source = file.Where(version => version.Step <= wanted).OrderBy(version => version.Step).LastOrDefault().Source;
 
-    if (source is null)
-        File.Delete(target);
-    else
+    if (source is not null)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(target)!);
         File.Copy(source, target, overwrite: true);
+        // A copy keeps the old time of the file and the build would skip it.
+        File.SetLastWriteTimeUtc(target, DateTime.UtcNow);
+    }
+    else if (File.Exists(target))
+    {
+        File.Delete(target);
+    }
 }
 
 Console.WriteLine($"The solution is in the state after step {wanted}.");

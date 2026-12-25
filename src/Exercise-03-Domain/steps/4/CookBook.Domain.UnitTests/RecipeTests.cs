@@ -1,4 +1,3 @@
-using CookBook.Domain.Ingredients;
 using CookBook.Domain.Recipes;
 using CookBook.Domain.Recipes.Enums;
 using CookBook.Domain.Recipes.ValueObjects;
@@ -38,40 +37,6 @@ public class RecipeTests
 
         Assert.True(result.IsFailure);
         Assert.Equal(Recipe.MaxIngredients, recipe.Ingredients.Count);
-    }
-
-    [Fact]
-    public void RemoveIngredient_WhenItIsTheLastOne_FailsAndKeepsIt()
-    {
-        var recipe = CreateRecipe(1).Value;
-
-        var result = recipe.RemoveIngredientByEntryId(recipe.Ingredients.Single().Id);
-
-        Assert.True(result.IsFailure);
-        Assert.Single(recipe.Ingredients);
-    }
-
-    [Fact]
-    public void RemoveIngredient_WhenMoreRemain_RemovesIt()
-    {
-        var recipe = CreateRecipe(2).Value;
-        var entry = recipe.Ingredients.First();
-
-        Assert.True(recipe.RemoveIngredientByEntryId(entry.Id).IsSuccess);
-
-        Assert.DoesNotContain(entry, recipe.Ingredients);
-    }
-
-    [Fact]
-    public void RemoveIngredient_ThatIsNotInTheRecipe_Fails()
-    {
-        Assert.True(CreateRecipe(2).Value.RemoveIngredientByEntryId(Guid.NewGuid()).IsFailure);
-    }
-
-    [Fact]
-    public void Ingredient_WithoutName_CanNotBeCreated()
-    {
-        Assert.True(Ingredient.Create(" ").IsFailure);
     }
 
     private static Result<Recipe> CreateRecipe(int ingredientCount)

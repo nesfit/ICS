@@ -1,86 +1,114 @@
-# Exercise 03: OOP and the domain model
+# Exercise 03: the domain model
 
-Follows lecture 03. The code is written live from an empty solution, this folder contains the final state.
+A demonstration exercise of 50 minutes after lecture 3. The teacher writes the code and comments on it, students watch and can repeat it at home.
 
-The result is a smaller version of the domain in the CookBook sample application (`2-layered`) with the same names and structure. It leaves out images, reviews, recipe types and dates.
+We start with a recipe that accepts every nonsense and end with an aggregate that protects its rules. The result is a smaller version of the domain in [CookBook](https://github.com/nesfit/ICS_IW5_CookBook), folder `2-clean-services`, with the same names. It leaves out images, reviews, recipe types and dates.
 
-**Goal:** students can write the domain for phase 1 of the project and explain why the rules are in it.
+**Goal:** students know what the domain for phase 1 of the project looks like and can explain why the rules are in it.
 
-| Step | Topic | OOP concept | Minutes |
-|---|---|---|---|
-| 1 | Bad design | encapsulation | 15 |
-| 2 | Result and errors | generics, inheritance | 15 |
-| 3 | Value objects | records, interfaces | 15 |
-| 4 | Entities | abstract types, inheritance | 10 |
-| 5 | Recipe as an aggregate | private state, factory method | 25 |
-| 6 | Own work | | 20 |
-
-After each step the solution compiles and the tests pass. Commit after each step.
-
-## 1. Bad design
-
-Project `BadDesign`, tests `BadDesignTests`.
-
-1. Write `Recipe` with public setters and a public `List`.
-2. Ask students to break it: an empty name, a negative duration, no ingredients.
-3. Show that all of it compiles and passes.
-
-**Ask:** Where would you put the check? What happens when the application has three forms that edit a recipe?
-
-## 2. Result and errors
-
-`Error.cs`, `Result.cs`
-
-1. Write `Error` as a record: a code for software, a message for people.
-2. Write `Result` with `IsSuccess` and `Error`.
-3. An operation also needs to return a value. Start with `RecipeNameResult`, then `DurationResult`, and let students notice the repetition. Replace them with `Result<T>`.
-
-**Ask:** Why does `Value` throw for a failure instead of returning `null`?
-
-## 3. Value objects
-
-`Recipes/ValueObjects`, tests `ValueObjectTests`
-
-1. Write `RecipeName` with a private constructor and `CreateObject`.
-2. Show that two names with the same text are equal, because it is a record.
-3. Let students write `RecipeDuration` and `IngredientAmount`.
-4. Extract the interface `IValueObject<TValue>`.
-
-**Ask:** `Duration = 5` was unclear in step 1. What does `TimeSpan` solve and what does `RecipeDuration` add?
-
-## 4. Entities
-
-`Shared`, `Ingredients/Ingredient.cs`
-
-1. Write `Ingredient` with an `Id`.
-2. Start `Recipe` and notice that `Id` repeats. Move it to `EntityBase`.
-3. Explain `IAggregateRoot`: an empty interface that only marks a type.
-
-**Ask:** Is the name of an ingredient worth a value object? Here it has one rule in one place, so a check in `Create` is enough.
-
-> `EntityBase` is a record, as in the sample application. Records compare all values, so to find out whether two objects are the same entity, compare their `Id`.
-
-## 5. Recipe as an aggregate
-
-`Recipes/Recipe.cs`, tests `RecipeTests`
-
-1. Private constructor and `Create`.
-2. Private list, public `IReadOnlyCollection`. Try `recipe.Ingredients.Clear()` again.
-3. `AddIngredient`: at most ten.
-4. `RemoveIngredientByEntryId`: write the test for the last ingredient first and watch it fail.
-
-**Ask:** Why does the recipe store `IngredientId` and not the whole `Ingredient`? Why is the constructor of `RecipeIngredient` internal?
-
-## 6. Own work
-
-Choose one, use the sample application to compare afterwards:
-
-- a recipe can have reviews with a mark from 1 to 5 and a required description;
-- the same ingredient can not be added to a recipe twice;
-- write down the entities, value objects and aggregates of your own project and show them to the teacher.
-
-## Run
+## The solution
 
 ```
+BadDesign                    a recipe without any protection     finished
+CookBook.Domain              the domain                          we write it
+CookBook.Domain.UnitTests    tests of the rules                  we write some of them
+```
+
+There is no application, only tests. We do not need anything else to find out that the rules work.
+
+These files are ready, because there is nothing interesting in writing them: `Error`, the lists of errors, `MeasurementUnit` and the folder `Shared` with `EntityBase` and three small interfaces. Show them when we need them.
+
+The code after each step is in the folder [steps](steps). When time runs out, jump to any step. It **overwrites** your changes in the files of the exercise:
+
+```sh
+dotnet run steps/apply.cs -- 3      # the code after step 3
+dotnet run steps/apply.cs -- 0      # back to the beginning
+```
+
+Run the tests after every step:
+
+```sh
 dotnet test CookBook.slnx
 ```
+
+## Plan
+
+| Min | Part | From the lecture |
+|---|---|---|
+| 5 | Bad design | why the domain exists |
+| 9 | [1](steps/1) Result | expected failure |
+| 9 | [2](steps/2) Value objects | value object, private constructor |
+| 6 | [3](steps/3) Entities | identity |
+| 11 | [4](steps/4) Recipe | aggregate root, factory |
+| 7 | [5](steps/5) Removing an ingredient | invariant, test first |
+| 3 | What to do in the project | phase 1 |
+
+When time runs out: apply step 3 instead of writing it. Do not leave out steps 4 and 5.
+
+### Bad design
+
+1. Open `BadDesign/Recipe.cs`. It looks simple and tidy.
+2. Open `BadDesignTests`. An empty name, a negative duration, no ingredients. Run the tests: **all of them pass, and that is the problem.**
+
+Ask: where would you put the check? What happens when the application has three forms that edit a recipe?
+
+### 1. Result
+
+1. Show the record `Error`: a code for software, a message for people.
+2. Write `Result` with `IsSuccess`, `IsFailure` and `Error`, and the methods `Success` and `Failure`.
+3. An operation often returns a value too. Write `Result<T>` derived from `Result`.
+4. Apply step 1 to get the tests and run them.
+
+Ask: why does `Value` throw for a failure and not return `null`? A forgotten check shows up at once and in the right place.
+
+### 2. Value objects
+
+1. Write `RecipeName` as a record: `Value` without a setter, a private constructor, the method `CreateObject`.
+2. Try `new RecipeName("ab")` in a test. It does not compile.
+3. Write a test that two names with the same text are equal. We did not write any comparison, the record did.
+4. `RecipeDuration` and `IngredientAmount` look the same, so apply step 2 and only show them.
+
+Ask: `Duration = 5` was unclear in the bad design. What does `TimeSpan` solve, and what does `RecipeDuration` add? The first one the units, the second one the rule.
+
+### 3. Entities
+
+1. Write `Ingredient` with a private constructor and `Create`. It gets its `Id` from `EntityBase`.
+2. Its name is an ordinary `string`: one rule in one place does not need its own type.
+3. Write `RecipeIngredient`. The constructor is `internal`, only the domain can call it.
+
+Show: the test with two lemons. They have the same name and they are not the same ingredient.
+
+`EntityBase` is a record, as in CookBook. Records compare all values, so to find out whether two objects are the same entity, compare their `Id`.
+
+### 4. Recipe
+
+1. The private list and the read-only `Ingredients`. Say aloud what would happen with a public `List`.
+2. The private constructor and `Create`. A recipe without ingredients is a failure.
+3. `AddIngredient`: at most ten. `Create` uses it too, so the rule is written only once.
+4. `UpdateName`: there is no check, the type `RecipeName` has done it.
+5. Run the tests with 0, 1, 10 and 11 ingredients. **Test the values around the limit**, mistakes are usually there.
+
+Ask: why does the recipe remember `IngredientId` and not the whole `Ingredient`? It belongs to another aggregate.
+
+### 5. Removing an ingredient
+
+1. Write the test first: removing the last ingredient fails and the ingredient stays.
+2. Write `RemoveIngredientByEntryId` without the rule. Run the test and watch it fail.
+3. Add the rule. The test passes.
+
+Show: the check is before the change. After a failure the recipe is the same as before.
+
+### What to do in the project
+
+Go back to the bad design and compare it with `Recipe`. Phase 1 of the [project](../../Project/README.md) is the same work for the rental of equipment: find the rules, write a type for each concept, put the rules inside and test them.
+
+`Result` and `Error` can be taken from CookBook. The domain of the rental has to be your own.
+
+## Homework
+
+Compare your solution with CookBook afterwards.
+
+- The same ingredient can not be added to a recipe twice. Start with a test.
+- `UpdateIngredientAmount` changes the amount of one entry.
+- A recipe can have reviews with a mark from 1 to 5 and a required description. Is a review an entity, or a value object?
+- Write down the entities, value objects and aggregates of your project and discuss them in the team.
