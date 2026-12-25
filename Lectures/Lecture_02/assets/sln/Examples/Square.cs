@@ -8,5 +8,6 @@ public sealed class Square : Rectangle
     }
 
     public override string Describe() => $"Square, area {Area()}";
+    public override string Draw() => "□";
 }
 #endregion

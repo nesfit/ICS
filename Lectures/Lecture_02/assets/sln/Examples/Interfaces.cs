@@ -3,33 +3,28 @@ namespace Examples;
 #region definitions
 public interface IDrawable
 {
-    int Layer { get; }
     string Draw();
 }
 
-public interface IScalable
+public interface IPolygon
 {
-    void Scale(double factor);
+    int Corners { get; }
 }
 #endregion
 
 #region triangle
-public class Triangle(double side) : Shape("Triangle"), IDrawable, IScalable
+public class Triangle(double side) : Shape("Triangle"), IPolygon
 {
-    private double _side = side;
+    public int Corners => 3;
 
-    public override double Area() => _side * _side * Math.Sqrt(3) / 4;
-    public int Layer => 1;
-    public string Draw() => "△";
-    public void Scale(double factor) => _side *= factor;
+    public override double Area() => side * side * Math.Sqrt(3) / 4;
+    public override string Draw() => "△";
 }
 #endregion
 
 #region label
 public class Label(string text) : IDrawable     // not a shape, but it can be drawn
 {
-    public int Layer => 2;
-
     public string Draw() => text;
 }
 #endregion

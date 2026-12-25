@@ -1754,19 +1754,20 @@
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Abstract class",
       "code": "Lectures/Lecture_02/assets/sln/Examples/Shape.cs#shape",
-      "sha256": "9cf8e72af62572deb7da8e6b98a5d2443f87cfc9006acd188a81abbfbd23ac13",
+      "sha256": "cd971cf28a03bbb474183331cb1b1e4a933c44a4445db95bf67e932c240c2843",
       "steps": [
         [
           "all"
         ],
         [
-          "1: public abstract class Shape"
+          "1: public abstract class Shape : IDrawable"
         ],
         [
           "5: protected Shape(string name) { Name = name; }"
         ],
         [
-          "7: public abstract double Area();"
+          "7: public abstract double Area();",
+          "8: public abstract string Draw();"
         ],
         [
           "9: public virtual string Describe() => $\"{Name}, area {Area()}\";"
@@ -1777,7 +1778,7 @@
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Derived class",
       "code": "Lectures/Lecture_02/assets/sln/Examples/Circle.cs#circle",
-      "sha256": "f9e5cc811842699e00bd914d3b271ed40dede0b2891e96014ba2dc1ef41e43e9",
+      "sha256": "c45a82a4c2cec51ec521fd65b3117f9ac68b599e4ca7298bdf39726ac689c607",
       "steps": [
         [
           "all"
@@ -1789,7 +1790,8 @@
           "5: public Circle(double radius) : base(\"Circle\")"
         ],
         [
-          "10: public override double Area() => Math.PI * Radius * Radius;"
+          "10: public override double Area() => Math.PI * Radius * Radius;",
+          "11: public override string Draw() => \"○\";"
         ],
         [
           "12: public override string Describe() => $\"{base.Describe()}, radius {Radius}\";"
@@ -1800,7 +1802,7 @@
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "The final class",
       "code": "Lectures/Lecture_02/assets/sln/Examples/Square.cs#square",
-      "sha256": "c389b4a28a78a4e9f4fe6fe276dd934720ebec94915acb72b0d9816f33f61d7c",
+      "sha256": "4b8d9fb113c8c9812005e133786dff269f7f35267d6bbbadbd4469e59ef59cd7",
       "steps": [
         [
           "all"
@@ -1812,7 +1814,8 @@
           "3: public Square(double side) : base(side, side)"
         ],
         [
-          "7: public override string Describe() => $\"Square, area {Area()}\";"
+          "7: public override string Describe() => $\"Square, area {Area()}\";",
+          "8: public override string Draw() => \"□\";"
         ]
       ]
     },
@@ -1929,7 +1932,7 @@
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Pattern matching",
       "code": "Lectures/Lecture_02/assets/sln/Tests/Inheritance.cs#patterns",
-      "sha256": "5c9db5995a6414e62dc8bb65ef1e70fd5d3ca999c1ce0a98031f7a0b696d2a42",
+      "sha256": "fda7c959cf25c234d0b3847868e3ee0e42a5b01a5e45218585e7f029594c026b",
       "steps": [
         [
           "all"
@@ -1941,10 +1944,10 @@
           "4: Circle { Radius: 0 } point => $\"{point.Name} without a size\","
         ],
         [
-          "5: Shape shape => $\"{shape.Name} with a size\","
+          "5: IPolygon { Corners: > 3 } => \"a shape with many corners\","
         ],
         [
-          "6: IDrawable { Layer: > 1 } => \"something in front\","
+          "6: Shape shape => $\"{shape.Name} with a size\","
         ]
       ]
     },
@@ -1983,7 +1986,7 @@
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Interface",
       "code": "Lectures/Lecture_02/assets/sln/Examples/Interfaces.cs#definitions",
-      "sha256": "eb96b03d135590b11c2be3b3c4d034e2b3fbd673477a86aeb6de25302ca4c2f3",
+      "sha256": "f3f0db5da0eb42ac860d9b3814de187e824d496eb3eee03a7e9b164b94e33804",
       "steps": [
         [
           "all"
@@ -1991,15 +1994,14 @@
         [
           "1: public interface IDrawable",
           "2: {",
-          "3: int Layer { get; }",
-          "4: string Draw();",
-          "5: }"
+          "3: string Draw();",
+          "4: }"
         ],
         [
-          "7: public interface IScalable",
-          "8: {",
-          "9: void Scale(double factor);",
-          "10: }"
+          "6: public interface IPolygon",
+          "7: {",
+          "8: int Corners { get; }",
+          "9: }"
         ]
       ]
     },
@@ -2007,23 +2009,20 @@
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Implementing interfaces",
       "code": "Lectures/Lecture_02/assets/sln/Examples/Interfaces.cs#triangle",
-      "sha256": "504f18631884f5de4e34ed94551045e27a9a9287a9e5a8c3d6134ba0d323a261",
+      "sha256": "a5a8b51b722b08e0ec0c2d743f25ce8b3f295857e5f24d7673a77cdcda90fad8",
       "steps": [
         [
           "all"
         ],
         [
-          "1: public class Triangle(double side) : Shape(\"Triangle\"), IDrawable, IScalable"
+          "1: public class Triangle(double side) : Shape(\"Triangle\"), IPolygon"
         ],
         [
-          "5: public override double Area() => _side * _side * Math.Sqrt(3) / 4;"
+          "3: public int Corners => 3;"
         ],
         [
-          "6: public int Layer => 1;",
-          "7: public string Draw() => \"△\";"
-        ],
-        [
-          "8: public void Scale(double factor) => _side *= factor;"
+          "5: public override double Area() => side * side * Math.Sqrt(3) / 4;",
+          "6: public override string Draw() => \"△\";"
         ]
       ]
     },
@@ -2031,7 +2030,7 @@
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Unrelated types, the same ability",
       "code": "Lectures/Lecture_02/assets/sln/Examples/Interfaces.cs#label",
-      "sha256": "7a81cbdef018376298294652b948a286f413dc9b1f3ab9014d392dc757c62c25",
+      "sha256": "50a590dbd52993947b8bdc9d8931dacb512f3387aac0083a7d37f53ae001f734",
       "steps": [
         [
           "all"
@@ -2045,17 +2044,17 @@
       "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Unrelated types, the same ability",
       "code": "Lectures/Lecture_02/assets/sln/Tests/Inheritance.cs#interfaces",
-      "sha256": "0b8ef3a8cb8570ce7312591414615e1ed278ac4ae8e5d4196c8fb65e279298d1",
+      "sha256": "9d1c935baf82e9bc513943b9ae5443eb60a6160fa3ec836ed945fb7788522b28",
       "steps": [
         [
           "all"
         ],
         [
-          "1: IDrawable[] picture = [new Triangle(2), new Label(\"Hello\")];"
+          "1: IDrawable[] picture = [new Triangle(2), new Circle(1), new Label(\"Hello\")];"
         ],
         [
           "3: foreach (var item in picture)",
-          "4: Console.WriteLine($\"layer {item.Layer}: {item.Draw()}\");"
+          "4: Console.WriteLine(item.Draw());"
         ]
       ]
     },

@@ -58,8 +58,8 @@ public class Inheritance
     {
         null => "nothing",
         Circle { Radius: 0 } point => $"{point.Name} without a size",
+        IPolygon { Corners: > 3 } => "a shape with many corners",
         Shape shape => $"{shape.Name} with a size",
-        IDrawable { Layer: > 1 } => "something in front",
         _ => "what is it?"
     };
     #endregion
@@ -70,7 +70,8 @@ public class Inheritance
         Assert.Equal("nothing", Explain(null));
         Assert.Equal("Circle without a size", Explain(new Circle(0)));
         Assert.Equal("Circle with a size", Explain(new Circle(1)));
-        Assert.Equal("something in front", Explain(new Label("Hello")));
+        Assert.Equal("a shape with many corners", Explain(new Square(1)));
+        Assert.Equal("Triangle with a size", Explain(new Triangle(1)));
         Assert.Equal("what is it?", Explain("text"));
     }
 
@@ -78,15 +79,17 @@ public class Inheritance
     public void Interfaces()
     {
         #region interfaces
-        IDrawable[] picture = [new Triangle(2), new Label("Hello")];
+        IDrawable[] picture = [new Triangle(2), new Circle(1), new Label("Hello")];
 
         foreach (var item in picture)
-            Console.WriteLine($"layer {item.Layer}: {item.Draw()}");
+            Console.WriteLine(item.Draw());
         #endregion
 
-        var triangle = new Triangle(2);
-        var area = triangle.Area();
-        triangle.Scale(2);
-        Assert.Equal(4 * area, triangle.Area(), precision: 10);
+        Assert.Equal(["△", "○", "Hello"], picture.Select(item => item.Draw()));
+        Assert.Equal(Math.Sqrt(3), new Triangle(2).Area(), precision: 10);
+        Assert.Equal(3, new Triangle(2).Corners);
+        Assert.Equal(4, new Square(2).Corners);
+        Assert.Equal("□", new Square(2).Draw());
+        Assert.Equal("▭", new Rectangle(1, 2).Draw());
     }
 }

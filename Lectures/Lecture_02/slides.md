@@ -367,14 +367,14 @@ class: large-code
 
 # Abstract class
 
-<<< ./assets/sln/Examples/Shape.cs#shape {all|1|5|7|9}
+<<< ./assets/sln/Examples/Shape.cs#shape {all|1|5|7-8|9}
 
 <div class="callout">
 <v-switch at="1">
-<template #0>What all shapes have in common.</template>
+<template #0>What all shapes have in common. <code>IDrawable</code> is an interface, we will get to it.</template>
 <template #1><code>abstract</code> class: you can not create "a shape", only a circle or a rectangle.</template>
 <template #2><code>protected</code>: only derived classes can call it.</template>
-<template #3><code>abstract</code> method: has no body, a derived class <b>must</b> provide it.</template>
+<template #3><code>abstract</code> methods: have no body, a derived class <b>must</b> provide them.</template>
 <template #4><code>virtual</code> method: has a body, a derived class <b>may</b> replace it.</template>
 </v-switch>
 </div>
@@ -385,14 +385,14 @@ class: large-code
 
 # Derived class
 
-<<< ./assets/sln/Examples/Circle.cs#circle {all|1|5|10|12}
+<<< ./assets/sln/Examples/Circle.cs#circle {all|1|5|10-11|12}
 
 <div class="callout">
 <v-switch at="1">
 <template #0>It inherits the name and adds a radius.</template>
 <template #1>A class can have only <b>one</b> parent.</template>
 <template #2><code>base(…)</code> calls the constructor of the parent.</template>
-<template #3><code>override</code> provides the missing method.</template>
+<template #3><code>override</code> provides the missing methods.</template>
 <template #4><code>override</code> replaces the method, <code>base</code> calls the original one.</template>
 </v-switch>
 </div>
@@ -403,7 +403,7 @@ class: large-code
 
 # The final class
 
-<<< ./assets/sln/Examples/Square.cs#square {all|1|3|7}
+<<< ./assets/sln/Examples/Square.cs#square {all|1|3|7-8}
 
 - `Area()` comes from `Rectangle`, only the constructor makes the sides equal.
 - Forgotten `override` gives a warning: the method would only *hide* the original one.
@@ -542,8 +542,8 @@ class: large-code
 <template #0>The first pattern that matches wins, so more specific ones go first.</template>
 <template #1>A value.</template>
 <template #2>A type and the value of its property, with a variable for the result.</template>
-<template #3>A type only.</template>
-<template #4>An interface and a comparison.</template>
+<template #3>An interface and a comparison.</template>
+<template #4>A type only.</template>
 </v-switch>
 </div>
 
@@ -570,7 +570,7 @@ class: large-code
 
 A contract: **what** a type can do, not how. Members are `public`, unless you write something else.
 
-<<< ./assets/sln/Examples/Interfaces.cs#definitions {all|1-5|7-10}
+<<< ./assets/sln/Examples/Interfaces.cs#definitions {all|1-4|6-9}
 
 ---
 class: large-code
@@ -578,12 +578,13 @@ class: large-code
 
 # Implementing interfaces
 
-A class can implement **any number** of interfaces:
+After the colon comes the parent class, then **any number** of interfaces:
 
-<<< ./assets/sln/Examples/Interfaces.cs#triangle {all|1|5|6-7|8}
+<<< ./assets/sln/Examples/Interfaces.cs#triangle {all|1|3|5-6}
 
-- After the colon comes the parent class first, then the interfaces.
-- `override` is only for members of a class, not for members of an interface.
+- `Corners` comes from an interface: no `override`.
+- `Area` and `Draw` are abstract in the class `Shape`: `override` is needed.
+- `Triangle` is also `IDrawable`, because every `Shape` is.
 
 ---
 class: large-code
@@ -595,7 +596,7 @@ class: large-code
 
 <<< ./assets/sln/Tests/Inheritance.cs#interfaces {all|1|3-4}{at:2}
 
-The loop knows nothing about triangles and labels. It needs only something that can be drawn.
+The loop knows nothing about shapes and labels. It needs only something that can be drawn.
 
 ---
 
@@ -706,7 +707,7 @@ A screen decides **what** to load:
 <CodeSource name="L02/settings-load.cs" />
 
 <!--
-This is the design pattern Template method. Students meet these classes again in lecture 7.
+Do not explain await. This is the design pattern Template method. Students meet these classes again in lecture 7.
 -->
 
 ---

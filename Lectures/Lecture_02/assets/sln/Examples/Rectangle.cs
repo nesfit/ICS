@@ -1,6 +1,6 @@
 namespace Examples;
 
-public class Rectangle : Shape
+public class Rectangle : Shape, IPolygon
 {
     #region constructors
     public double Width { get; }
@@ -18,6 +18,8 @@ public class Rectangle : Shape
     #endregion
 
     public override double Area() => Width * Height;
+    public override string Draw() => "▭";
+    public int Corners => 4;
 
     #region deconstruct
     public void Deconstruct(out double width, out double height)

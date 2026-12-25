@@ -11,7 +11,7 @@ public class Circle : Shape
     }
 
     public override double Area() => Math.PI * Radius * Radius;
-
+    public override string Draw() => "○";
     public override string Describe() => $"{base.Describe()}, radius {Radius}";
 }
 #endregion
