@@ -88,9 +88,9 @@ LXY - přednáška | EXY - democvičení | P0X - projekt | (?) - vyučující za
 
 | Fáze | Obsah                                   | Body |
 | ---- | --------------------------------------- | ---- |
-| 1    | Objektový návrh                         | 20   |
-| 2    | Entity Framework, Repository, Tests     | 30   |
-| 3    | Finalizace aplikace a následná obhajoba | 50   |
+| 1    | Doména a její testy                     | 20   |
+| 2    | Aplikační vrstva, infrastruktura, testy | 30   |
+| 3    | Aplikace v MAUI a obhajoba              | 50   |
 
 * Při obhajobě:
   * musí být přítomni všichni členové týmu (vyjímka je řádně omluvená nepřítomnost dle studijního řádu),

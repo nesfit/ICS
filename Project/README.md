@@ -1,268 +1,259 @@
-# ICS projekt
+# ICS projekt: půjčovna vybavení
 
-## Tl;dr
-- Téma: launcher her (Steam/Epic styl) se seznamem titulů a knihovnami uživatelů.
-- Povinné entity: Herní titul, Knihovna, Uživatel.
-- Povinné operace: CRUD nad všemi entitami.
-- Filtrace, vyhledávání, řazení musí probíhat v databázi.
-- Perzistence: SQLite + Entity Framework Core (Code First).
-- Architektura: více projektů (např. App, BL, DAL). Jediný projekt je neakceptovatelný.
-- Bez autentizace/autorizace. Uživatel se volí z UI, lze přepnout uživatele.
-- Odevzdání má 3 fáze a hodnotí se poslední commit před deadlinem.
-- Pro 49+ bodů musí být splněny všechny fáze a obhájena základní funkcionalita.
+## Stručně
+- **Téma:** aplikace pro půjčovnu vybavení (kola, stany, lyže, nářadí...).
+- **Tým:** 5 členů, 100 bodů, tři fáze.
+- **Architektura:** Clean Architecture tak, jak ji učíme. N-tier není přípustný.
+- **Technologie:** .NET 11, MAUI, SQLite, Entity Framework Core (Code First).
+- **Vzor:** složka `2-layered` v ukázkové aplikaci [CookBook](https://github.com/nesfit/ICS_IW5_CookBook).
 
----
+| Fáze | Odevzdáváte | Termín | Body |
+|---|---|---|---|
+| [1](#fáze-1-doména) | doménu a její testy | 14. 3. 2027 | 20 |
+| [2](#fáze-2-aplikační-vrstva-a-infrastruktura) | aplikační vrstvu, databázi a jejich testy | 11. 4. 2027 | 30 |
+| [3](#fáze-3-maui-a-obhajoba) | aplikaci v MAUI a obhajobu | 16. 5. 2027 | 50 |
 
-## Cíl
-Cílem je vytvořit použitelnou a snadno rozšiřitelnou aplikaci, která splňuje požadavky zadání. Aplikace nesmí padat nebo zamrzávat. Pokud uživatel vyplní něco špatně, je upozorněn validační hláškou.
-
-Zadání ponechává volnost pro vlastní realizaci. Při hodnocení je kladen důraz na technické zpracování a kvalitu kódu, hodnotí se ale i uživatelská přívětivost a grafické zpracování.
-
-Pokud Vám přijde, že v zadání chybí nějaká funkcionalita, můžete ji doplnit a zdokumentovat v `README.md`.
+Odevzdává se vždy do 23:59. Obhajoby jsou 24.–28. 5., opakované 7.–11. 6. 2027. Pro 49 a více bodů musíte mít v každé fázi alespoň 1 bod a projekt úspěšně obhájit.
 
 ---
 
-## Téma projektu
-Téma projektu bylo vybráno na základě zpětné vazby z dotazníku k předmětu: `"launcher" her (na způsob EA launcheru, Epic games, Steam atd.), kde si může uživatel procházet různé tituly, a případně si je přidat do knihovny ..`
+## Téma
 
-Aplikace tedy uchovává informace o herních titulech. Uživatel si zobrazí, jaké hry na platformě existují, a může si je přidat do knihovny (oblíbené).
+Půjčovna eviduje jednotlivé kusy vybavení. Uživatel si vybere jeden nebo více kusů, určí termín a vytvoří výpůjčku. Kusy pak vrací, klidně každý jindy.
 
-Možná rozšíření:
-- uživatel může mít více knihoven
-- statistické informace o herních titulech v knihovnách uživatelů
-- bodové hodnocení titulů s komentáři a statistikami
+Výpůjčka obsahuje více kusů a stejný kus se během času objeví ve více výpůjčkách. Je to **vazba M:N** a má vlastní údaje, například datum vrácení. Musí proto mít v doméně i v databázi vlastní entitu.
 
----
+### Data
 
-## Data a entity
-V rámci dat požadujeme minimálně následující položky. Zamyslete se, zda je třeba vše ukládat do databáze, nebo zda lze některá data dopočítat při dotazování.
+| Pojem | Povinné údaje | Volitelné údaje |
+|---|---|---|
+| **Vybavení** (jeden kus) | název, inventární číslo, kategorie, zda je vyřazené | popis, obrázek |
+| **Kategorie** | název | popis |
+| **Uživatel** | uživatelské jméno, e-mail | jméno, příjmení |
+| **Výpůjčka** | uživatel, první a poslední den, seznam kusů | poznámka |
+| **Kus ve výpůjčce** | výpůjčka, vybavení, datum vrácení (dokud není vrácen, je prázdné) | stav při vrácení |
 
-### Herní titul
-- Název
-- Popis
-- PEGI rating
-- Herní studio (pokud dává smysl)
-- Kategorie (pokud dává smysl)
-- (Knihovny)
+Rozmyslete si, co ukládat a co spočítat. Je třeba potřeba ukládat stav výpůjčky, když znáte data vrácení?
 
-### Knihovna
-- Název
-- [Popis]
-- Počet obsažených položek
-- (Herní tituly)
+### Povinná pravidla
 
-### Uživatel
-- [Jméno]
-- [Příjmení]
-- Username
-- Email
-- ...
-- (Knihovna)
+1. Výpůjčka obsahuje 1 až 5 kusů a každý kus nejvýše jednou.
+2. Výpůjčka trvá 1 až 14 dní. První i poslední den se počítají.
+3. Stejný kus nesmí být ve dvou výpůjčkách, jejichž termíny se překrývají. Vrácený kus už termín neblokuje.
+4. Vyřazený kus nejde přidat do výpůjčky.
+5. Vrátit jde jen kus, který ještě vrácený není. Výpůjčka je uzavřená, když jsou vrácené všechny její kusy.
+6. Uživatel má nejvýše 5 neuzavřených výpůjček.
+7. Změnit nebo smazat jde jen výpůjčka, která ještě nezačala.
+8. Inventární číslo a uživatelské jméno jsou jedinečné.
 
-Poznámky:
-- `()` označuje možné/doporučené vazby mezi entitami
-- `[]` označuje volitelné položky
+### Vlastní pravidla
 
-Další možné entity pro nepovinné rozšíření: herní studio, kategorie, ...
+Přidejte **alespoň tři vlastní pravidla**. Kontrola, že text není prázdný, se nepočítá. Inspirace: záloha podle kategorie, pokuta za pozdní vrácení, servis po určitém počtu výpůjček, vybavení jen pro ověřené uživatele.
+
+Všechna pravidla popište v `docs/rules.md`: znění, kde v kódu se kontroluje a který test ho ověřuje.
+
+Některá pravidla ověří výpůjčka sama, jiná potřebují znát i ostatní data. Rozhodněte, do které vrstvy které patří. Budeme se na to ptát u obhajoby.
 
 ---
 
-## Důležitá upozornění
-- Pro hodnocení projektu 49+ body je nutné dokončit všechny fáze a projekt úspěšně obhájit. Každá fáze musí být hodnocena minimálně 1 bodem.
-- Při obhajobě je vyžadována demonstrace základní funkcionality, jinak je obhajoba hodnocena 0 body.
-- Důrazně nedoporučujeme implementovat autentizaci/autorizaci. Aplikace má na úvodní stránce zobrazit seznam uživatelů a umožnit „registraci“. Po zvolení uživatele aplikace pracuje v jeho kontextu. Během běhu lze uživatele přepnout.
+## Architektura
+
+Řešení má alespoň čtyři projekty a k nim projekty s testy:
+
+| Projekt | Obsah | Smí odkazovat na |
+|---|---|---|
+| **Domain** | entity, value objecty, agregáty, pravidla, chyby | nic |
+| **Application** | služby pro jednotlivé operace, rozhraní repozitářů, požadavky a odpovědi | Domain |
+| **Infrastructure** | EF Core, repozitáře, migrace | Application, Domain |
+| **Presentation** | MAUI, view modely, obrazovky | Application, na Infrastructure jen kvůli registraci služeb při startu |
+
+Všechny závislosti míří k doméně. Doména nezná databázi, UI ani žádný framework.
+
+- **N-tier (UI → BL → DAL), kde logika závisí na databázové vrstvě, není přípustný.** Totéž platí pro řešení s jediným projektem.
+- **Jinou architekturu musí předem schválit garant předmětu.** Napište na [pluskal@vut.cz](mailto:pluskal@vut.cz) ještě před odevzdáním 1. fáze a odpověď uložte do `docs`.
+- MediatR, CQRS, doménové události a silně typovaná id (složka `3-clean`) jsou dobrovolné rozšíření. Použijte je, jen když umíte vysvětlit, co vám přinesly.
 
 ---
 
-## Základní funkcionalita
-Aplikace bude obsahovat pohledy pro:
-- přehled
-- detail
-- vložení dat
+## Fáze 1: doména
 
-Minimální funkcionalita:
-- Aplikace musí umožnit CRUD operace nad všemi daty.
-- V aplikaci lze filtrovat dle všech položek, které dávají smysl v kontextu aplikace.
-- V aplikaci lze vyhledávat dle všech položek, které dávají smysl v kontextu aplikace.
-- V aplikaci lze řadit v listových pohledech dle všech položek, které dávají smysl v kontextu aplikace.
-- Filtrace, vyhledávání, řazení probíhají v databázi. Aplikace nesmí stáhnout všechna data do paměti a provádět tyto operace nad objekty v paměti.
+Odevzdáváte projekt `Domain` a jeho testy. **Databázi ani UI zatím nepotřebujete.**
 
-Perzistence:
-- Je vyžadováno perzistentní uložení dat.
-- Při demonstraci může být vyžadováno souběžné spuštění několika instancí aplikace a očekává se, že změny v jedné instanci se projeví v ostatních.
-- Znovu-načtení dat může být iniciováno uživatelem.
+**Požadavky**
+- Entity, value objecty a agregáty pro celé téma včetně vazby M:N.
+- Stav objektů mění jen metody, které hlídají pravidla. Žádné veřejné settery ani veřejný `List`.
+- Očekávaná chyba se vrací jako `Result`, ne jako výjimka.
+- Testy každého pravidla, které hlídá doména: platný i neplatný případ.
+- `docs/rules.md` se všemi pravidly. Pravidla, která potřebují databázi, zde jen popište, naprogramujete je ve 2. fázi.
+- Wireframy povinných obrazovek v `docs` (png, svg nebo pdf). Nejsou závazné, pomohou vám najít chybějící data.
+- Založený projekt v Azure DevOps a podaná žádost o CI, viz [Azure DevOps](#azure-devops).
 
-Technologie:
-- SQLite a Entity Framework Core (ORM).
+| Hodnotíme | Body (orientačně) |
+|---|---|
+| Návrh domény: entity, vazby, agregáty, úplnost vůči zadání | 6 |
+| Pravidla: jsou v doméně a nejdou obejít | 5 |
+| Testy domény | 4 |
+| Value objecty a chyby pomocí `Result` | 2 |
+| Wireframy | 2 |
+| Práce s Gitem | 1 |
 
----
-
-## Architektura projektu
-Architektura je důležitým stavebním kamenem. Doporučujeme vrstvenou architekturu (alespoň App, BL, DAL). Řešení obsahující jediný projekt není akceptovatelné.
-
-Pokud se rozhodnete pro jinou architekturu (např. Clean Architecture), je vhodné to [předem konzultovat](pluskal@vut.cz) a být schopni své rozhodnutí obhájit.
+Přednášky: L02 (OOP), L03 (architektury a doména), L04 (testy a CI).
 
 ---
 
-## Odevzdávání
-Odevzdávání má 3 fáze. V každé fázi se hodnotí jiné vlastnosti, ale fáze na sebe navazují.
+## Fáze 2: aplikační vrstva a infrastruktura
 
-Kontroluje se kód nahraný v GIT ve větvi `main` nebo `master`. Vždy se kontroluje poslední commit před časem odevzdávání. Commity nahrané po času odevzdávání nebo v jiných větvích nebudou brány v potaz.
+Odevzdáváte projekty `Application` a `Infrastructure`. UI ještě nemáte, proto funkčnost ověřují testy.
 
-Commit, který máme hodnotit, otagujte (`review1`, `review2`, `review3`).
+**Požadavky**
+- Služba pro každou operaci, kterou budou potřebovat obrazovky.
+- Z aplikační vrstvy vycházejí odpovědi (DTO), nikdy entity.
+- Rozhraní repozitářů v `Application`, jejich implementace v `Infrastructure`.
+- Pravidla, která potřebují data z databáze.
+- EF Core Code First a migrace. Vazba M:N má vlastní tabulku s vlastními údaji.
+- **Filtrování, vyhledávání a řazení probíhá v databázi.** Nesmíte načíst celou tabulku a filtrovat ji v paměti.
+- Testy služeb proti skutečné databázi SQLite.
+- ER diagram v `docs` vygenerovaný z kódu. Ručně kreslený neuznáme.
+- CI v Azure DevOps, které projekt přeloží, spustí testy a zveřejní jejich výsledky.
 
-Je povoleno:
-- použít libovolnou knihovnu z NuGet
-- převzít kód z libovolného zdroje vyjma projektů ostatních týmů (včetně ChatGPT, Copilot a jiných LLM), pokud je řádně označen a zdroj uveden
+| Hodnotíme | Body (orientačně) |
+|---|---|
+| Filtrování, vyhledávání a řazení v databázi | 5 |
+| Testy aplikační vrstvy a databáze | 5 |
+| Repozitáře, konfigurace EF Core a migrace | 5 |
+| Služby aplikační vrstvy | 4 |
+| CI: překlad a zveřejněné výsledky testů | 4 |
+| Odpovědi, mapování a zapouzdření entit | 3 |
+| Čistota kódu | 3 |
+| ER diagram | 1 |
+| Neopravené připomínky z 1. fáze | až −10 |
 
-Poznámka:
-- Převzatému kódu musíte rozumět a být schopni při obhajobě objasnit jeho funkci.
-- Zkontrolujte, že převzatý kód i knihovny neporušují licence.
-
-Týmová spolupráce:
-- Z GITu musí být viditelná postupná práce na projektu a spolupráce týmu.
-- Doporučujeme Conventional Commits a ["GIT Branching strategy"](https://medium.com/@sreekanth.thummala/choosing-the-right-git-branching-strategy-a-comparative-analysis-f5e635443423).
-
-ROZDELENI.txt:
-- Pokud členové týmu nepřispěli rovnoměrně, přidejte do kořene soubor `ROZDELENI.txt` s loginy a poměrným rozdělením bodů.
-- Pokud soubor nepřiložíte, bere se rovnoměrné rozdělení bodů.
-
----
-
-## Fáze 1 – objektový návrh, databáze
-V této fázi se zaměřte na datový návrh. Vyžaduje se, aby datový návrh splňoval zadání a nevynechal žádnou podstatnou část. Zamyslete se nad vazbami mezi entitami v datovém modelu. V této fázi odevzdáváte kód s entitními třídami, které obsahují všechny vlastnosti potřebné pro další fáze, včetně vazeb mezi třídami.
-
-Abyste si vazby dokázali představit, vytvořte DAL projekt obsahující `DbContext` s `DbSet`y entitních tříd. Přiložte ER diagram vygenerovaný z kódu. Ručně vytvořený ER diagram, který neodpovídá kódu, je neakceptovatelný.
-
-Pro zajištění pochopení v týmu vytvořte wireframy všech pohledů. Wireframy nejsou závazné, ale pomohou sladit představy o výsledné aplikaci a včas odhalit potřebná data.
-
-Požadavky:
-- Entitní třídy s vlastnostmi a vazbami.
-- DAL projekt s `DbContext` a `DbSet`y.
-- ER diagram vygenerovaný z kódu (např. [EF Core Power Tools](https://marketplace.visualstudio.com/items?itemName=ErikEJ.EFCorePowerTools) nebo [Rider/Datagrip](https://www.jetbrains.com/help/rider/Creating_diagrams.html)).
-- Wireframy všech pohledů.
-- Použití EF Core Code First.
-- Existující databázové migrace (alespoň InitialMigration).
-- Základní DAL testy.
-
-Umístění výstupů:
-- ER diagram a wireframy do `./docs`.
-- Formát souborů musí jít otevřít bez speciálních nástrojů (png, jpeg, svg, pdf...).
-
-> :warning: **Důležité**  
-> V sekci [Správa projektu – Azure DevOps](#správa-projektu--azure-devops) jsou zásadní informace k nastavení přístupů.
-
-Hodnotíme:
-- logický návrh tříd (viz 2. přednáška L02 a 2. demonstrační cvičení E02)
-- využití abstrakce, zapouzdření, polymorfismu – kde to bude dávat smysl a eliminuje duplicity (viz 2. přednáška L02 a 2. demonstrační cvičení E02)
-- verzování v GITu po logických částech, nejsou commitnuty binární soubory, v ideálním případě používáte „nějakou“ branching strategy
-- logické rozšíření datového návrhu nad rámec zadání (bonusové body) – rozšíření dostane body až u obhajoby, pokud je kompletně implementováno
-- v `./docs` existuje generovaný ER diagram (logickou strukturu) (L04/E03)
-- v `./docs` existují wireframy (logickou strukturu, uživatelskou přívětivost, ne kvalitu grafického zpracování)
-- využití Entity Framework Core – Code First přístupu na vytvoření databáze z entitních tříd (viz 4. přednáška L04 a 3. demonstrační cvičení E03)
-- existenci databázových migrací (alespoň InitialMigration) (viz 4. přednáška L04 a 3. demonstrační cvičení E03)
-- základní DAL testy (viz 2. demonstrační cvičení E02)
-- možné rozšíření: CI v Azure DevOps – build, spuštění testů (viz 6. přednáška L06)
+Přednášky: L05 (databáze a infrastruktura), L06 (LINQ a aplikační vrstva).
 
 ---
 
-## Fáze 2 – repositáře a mapování
-V této fázi vytvořte napojení modelů/DTO tříd na databázi pomocí Entity Frameworku. Vytvořte repository vrstvu, která zapouzdří databázové entity, a fasádu, která zpřístupní data přemapovaná do modelů/DTO. Inspirujte se ve cvičeních, nebo vytvořte vlastní infrastrukturu.
+## Fáze 3: MAUI a obhajoba
 
-Protože ještě nemáte UI, ověřte funkčnost aplikace automatizovanými testy. Kde to dává smysl, pište unit testy; pro propojení s databází používejte integrační testy.
+Odevzdáváte hotovou aplikaci.
 
-Požadavky:
-- Napojení modelů/DTO tříd na DB přes Entity Framework.
-- Repository vrstva zapouzdřující DB entity.
-- Fasáda zpřístupňující pouze data přemapovaná do modelů/DTO.
-- Filtrace, řazení, vyhledávání implementované přes DB.
-- Automatizované testy (unit + integrační). Doporučen xUnit.
-- Oprava chyb a připomínek z fáze 1.
+**Povinné obrazovky**
 
-Hodnotíme:
-- opravení chyb a zapracování připomínek z hodnocení fáze 1
-- návrh a funkčnost repositářů
-- návrh a funkčnost fasád (včetně filtrování, řazení, vyhledávání)
-- čistotu kódu
-- pokrytí aplikace testy – ověřuje se funkčnost repositáře/facade (hodnotí se testy BL vrstvy)
-- zapouzdření databázových entit pod vrstvou fasád, které je nepropagují výše a přemapovávají na modely/DTO
-- funkční build v Azure DevOps (nenechávejte na poslední chvíli, může být třeba žádost o zpřístupnění CI)
-- výsledek testů v Azure DevOps po buildu
+| Obrazovka | Co umí |
+|---|---|
+| Výběr uživatele | seznam uživatelů, registrace nového, přepnutí za běhu |
+| Seznam vybavení | hledání podle názvu, filtr podle kategorie a dostupnosti v termínu, řazení |
+| Detail vybavení | údaje a výpůjčky daného kusu |
+| Formulář vybavení | přidání, úprava, vyřazení, smazání kusu bez výpůjček |
+| Seznam výpůjček | výpůjčky vybraného uživatele, filtr podle stavu a termínu, řazení |
+| Detail výpůjčky | vypůjčené kusy a jejich vracení |
+| Formulář výpůjčky | vytvoření, změna termínu a kusů, smazání |
 
----
+Kategorie stačí naplnit počátečními daty. Jejich správa je rozšíření.
 
-## Fáze 3 – MAUI frontend, data binding
-V této fázi již vytváříte MAUI aplikaci. Napište backend (ViewModely) napojený na datové modely z 2. fáze (přes fasády) a frontend (View), který zobrazí data připravená ve ViewModelech. Zamyslete se, jaká data a kde zobrazovat.
+**Požadavky**
+- MVVM a data binding. View modely volají jen aplikační vrstvu.
+- Porušené pravidlo aplikace oznámí srozumitelnou zprávou. Nespadne ani nezamrzne.
+- Data zůstanou uložená po restartu. Změny z jiné spuštěné instance se projeví nejpozději po obnovení seznamu.
+- Přihlašování heslem nedělejte.
 
-Požadavky:
-- MAUI aplikace.
-- Backend (ViewModely) napojený na datové modely z 2. fáze (přes fasády).
-- Frontend (View) zobrazující data z ViewModelů.
+| Hodnotíme | Body (orientačně) |
+|---|---|
+| Funkčnost povinných obrazovek | 15 |
+| View modely a data binding | 10 |
+| Obhajoba | 10 |
+| Validace a zobrazení chyb | 5 |
+| Ovládání a vzhled | 5 |
+| Architektura a čistota celého řešení | 5 |
+| Neopravené připomínky z 2. fáze | až −10 |
 
-Poznámka:
-- Použití aplikace by mělo být intuitivní.
+Přednášky: L07 (MVVM), L08 a L09 (MAUI).
 
-Hodnotíme:
-- opravení chyb a zapracování připomínek, které jsme Vám dali v rámci hodnocení fází 1 a 2
-- funkčnost celé výsledné aplikace
-- vytvoření View a ViewModelů
-- zobrazení jednotlivých informací dle zadání – seznam, detail, ...
-- správné využití data-bindingu v XAML
-- čistotu kódu
-- validaci vstupů
-- funkčnost testů
-- vyhledávání, filtrování, řazení (musí být v DB, v UI pouze, kde to dává smysl)
-- veškeré CRUD operace
+### Obhajoba
 
-Doporučujeme (bonusové body):
-- pokrytí ViewModelů testy
-- vytvoření dobře vypadající a plně funkční aplikace
-- plánování projektu (logická struktura rozložení práce)
+1. Předvedete aplikaci.
+2. Odpovídáte na otázky ke kódu. Odpovídá náhodně vybraný člen, takže každý musí rozumět všem vrstvám.
+3. Shrneme hodnocení.
+
+Když nepředvedete základní funkce, má obhajoba 0 bodů.
 
 ---
 
-## Správa projektu – Azure DevOps
-Využijte Azure DevOps a GIT pro sdílení kódu. Přidejte do projektu vyučující účet **uciteliw5@vutbr.cz**.
+## Rozšíření (bonusové body)
 
-> :warning: **Velmi důležité upozornění**  
-> Organizaci v Azure DevOps je bezpodmínečně nutné vytvořit pod **VUT loginem**, nikoliv pod soukromým Microsoft účtem.  
-> Organizace vytvořené pod soukromým účtem nejsou přístupné pro hodnoticí účet a je nutné je znovu založit pod VUT loginem, což vyžaduje řadu manuálních zásahů.  
-> Chybně vytvořené organizace budou při hodnocení bodově penalizovány.  
->  
-> Účet **uciteliw5@vutbr.cz** musí být přidán jako poslední a mít oprávnění **Stakeholder**.  
-> Zároveň je nutné tento účet přidat do **Project Collection Administrator** v nastavení organizace.  
-> Bez splnění obou bodů není možné korektně hodnotit projekt.
+Bonus dostane jen rozšíření, které je hotové, otestované a popsané v `README.md` projektu.
 
-Důležité:
-- Organizaci v Azure DevOps zakládejte výhradně pod VUT loginem, nikdy pod soukromým účtem.
-- Účet přidejte jako poslední a ověřte, že má oprávnění **Stakeholder**.
-- Je nutné přidat účet do **Project Collection Administrator** v nastavení organizace.
-- Organizaci pojmenujte `ics-2026-xlogin00` a projekt `project` (příklad URL: `https://dev.azure.com/ics-2026-xlogin00/project`).
-- Nastavte **Work item process** template na **Scrum** nebo **Basic**.
+- správa kategorií, statistiky vypůjčení, ceník a pokuty, hodnocení vybavení;
+- testy view modelů;
+- techniky ze složky `3-clean`;
+- plánování v Azure Boards, práce přes pull requesty s review.
 
-CI doporučení:
-- Nastavte Pipelines->Builds tak, aby při pushnutí do libovolné větve proběhl build a testy.
-> :warning: **Upozornění k CI**  
-> Nenechte nastavení CI na poslední chvíli. Aktivace CI runnerů může vyžadovat vyplnění formuláře a může nějakou dobu trvat.
-
-Návody a odkazy:
-- Přidání člena projektu: `https://docs.microsoft.com/en-us/vsts/accounts/add-team-members-vs`
-- Scrum workflow: `https://docs.microsoft.com/en-us/azure/devops/boards/work-items/guidance/scrum-process-workflow?view=azure-devops`
-- Burndown chart: `https://docs.microsoft.com/en-us/azure/devops/report/sql-reports/sprint-burndown-scrum?view=azure-devops-2019&viewFallbackFrom=azure-devops-2019`
-- Azure Pipelines video: `https://www.youtube.com/watch?v=yr6PJxfACNc`
+Nejdřív dokončete povinnou část.
 
 ---
 
-## Konvence
-- Angličtina je povinný jazyk pro pojmenování identifikátorů, tříd a komentářů.
-- Dodržujte zásady Clean Code.
-- Pro konzistenci použijte `.editorconfig` dle domluvy v týmu.
+## Jak si rozdělit práci
+
+Nedělte se podle vrstev. Kdo píše jen UI, neobhájí doménu. Každý si vezme část funkcí a projde s ní všemi fázemi:
+
+| Člen | Oblast |
+|---|---|
+| 1 | vybavení: přidání, úprava, vyřazení |
+| 2 | hledání, filtry, dostupnost, kategorie |
+| 3 | uživatelé a jejich limity, výběr uživatele |
+| 4 | vytvoření a změna výpůjčky |
+| 5 | vracení, uzavření výpůjčky, seznam výpůjček |
+
+Společné věci (`Result`, databáze, CI, navigace) si rozdělte zvlášť. Pokud členové nepřispěli stejně, přidejte do kořene `ROZDELENI.txt` s loginy a poměrem bodů. Bez něj dělíme body rovnoměrně.
 
 ---
 
-## Doporučení (bonusové body)
-- Využijte Scrum v Azure DevOps.
-- Plánujte sprinty na jednotlivé fáze odevzdání.
-- Práci rozdělte na PBI, Tasks a Bugs.
-- Využijte Boards a Burndown chart.
-- Vaše rozšíření projektu dokumentujte v `README.md`.
+## Odevzdání a hodnocení
+
+- Hodnotíme poslední commit ve větvi `main` nebo `master` před termínem. Označte ho tagem `review1`, `review2` nebo `review3`.
+- Z historie musí být vidět postupná práce celého týmu.
+- **Body za jednotlivé oblasti uvnitř fáze jsou orientační, o výsledku vždy rozhoduje opravující.** Pevné je jen maximum za celou fázi.
+- Návrh hodnocení připraví automatická kontrola s pomocí AI podle oblastí uvedených u fází. **Každé hodnocení projde a potvrdí vyučující.**
+- Připomínky najdete v pull requestu ve svém repozitáři. S hodnocením můžete nesouhlasit, odpovězte přímo u připomínky.
+- Hodnocení 1. a 2. fáze dostanete do 14 dnů.
+
+### Převzatý kód
+
+- Knihovny z NuGetu můžete používat libovolné.
+- Kód z CookBooku, z internetu i od AI můžete převzít, když uvedete zdroj, dodržíte licenci a umíte ho vysvětlit.
+- Společné třídy z CookBooku, například `Result` a `Error`, převzít můžete. Doménu půjčovny musíte navrhnout sami.
+- CookBook má licenci GPL-3.0. Když projekt s jeho kódem zveřejníte, musí mít stejnou licenci.
+- Kód jiných týmů převzít nesmíte.
+
+### Konvence
+
+- Identifikátory, komentáře a commity pište anglicky.
+- Dohodněte se na společném `.editorconfig`. Pro commity doporučujeme [Conventional Commits](https://www.conventionalcommits.org/).
+- Do Gitu nepatří `bin`, `obj`, nastavení IDE ani soubor databáze.
+
+---
+
+## Azure DevOps
+
+> :warning: Organizaci založte pod **VUT loginem**, ne pod soukromým účtem Microsoft. Do organizace pod soukromým účtem se nedostaneme, museli byste ji založit znovu a chyba se penalizuje.
+
+1. Organizaci pojmenujte `ics-2027-xlogin00` (login vedoucího týmu) a projekt `project`. Adresa pak je `https://dev.azure.com/ics-2027-xlogin00/project`.
+2. Jako **Work item process** zvolte **Scrum** nebo **Basic**.
+3. Přidejte všechny členy týmu.
+4. Jako posledního přidejte **uciteliw5@vutbr.cz** s oprávněním **Stakeholder**.
+5. Stejný účet přidejte v nastavení organizace do skupiny **Project Collection Administrators**.
+
+**CI:** překlad a testy se spouští po pushi do libovolné větve. Nové organizace musí o bezplatné spouštění CI požádat formulářem a schválení může trvat i několik dní. Požádejte proto už v 1. fázi.
+
+Návody: [přidání členů](https://learn.microsoft.com/azure/devops/organizations/accounts/add-organization-users), [Azure Pipelines pro .NET](https://learn.microsoft.com/azure/devops/pipelines/ecosystems/dotnet-core), [Scrum v Azure Boards](https://learn.microsoft.com/azure/devops/boards/work-items/guidance/scrum-process-workflow).
+
+---
+
+## Časté chyby
+
+- Veřejné settery a veřejný `List`: pravidla jde obejít.
+- Pravidlo ve view modelu: další obrazovka na něj zapomene.
+- Začátek od databázových tabulek místo od pravidel.
+- Filtrování v paměti po načtení celé tabulky.
+- Vazba M:N bez vlastní entity: není kam uložit datum vrácení.
+- Test, který jen ověří, že metoda nespadla.
+- CI nastavené poslední den před odevzdáním.
