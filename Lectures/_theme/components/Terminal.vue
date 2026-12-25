@@ -35,12 +35,12 @@ const parts = computed(() => {
     if (code === undefined)
       return text ? [{ text, style }] : []
     const rgb = code.match(/38;2;(\d+);(\d+);(\d+)/)
-    const basic = code.match(/(?:^|;)3([0-7])(?:;1)?$/)
+    const basic = code.match(/(?:^|;)[39]([0-7])(?:;1)?$/)
     if (rgb)
       style = { color: `rgb(${rgb.slice(1).join(',')})` }
     else if (basic)
       style = { color: `var(--term-color-${basic[1]})` }
-    else if (['', '0', '39'].includes(code))
+    else if (['', '0', '39', '39;49'].includes(code))
       style = {}
     return []
   })
