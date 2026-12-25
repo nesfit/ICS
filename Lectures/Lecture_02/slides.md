@@ -12,7 +12,7 @@ layout: cover
 Jan Pluskal
 
 <!--
-Two hours and one hour. Break after the part about inheritance, the third hour starts with exceptions. When time runs out, skip variance and the forms of a lambda.
+Two hours and one hour. Break after the part about inheritance, the third hour starts with exceptions. When time runs out, skip partial types and the three kinds of polymorphism.
 
 The first half (classes, inheritance, interfaces) is needed for the domain in lecture 3. The second half (delegates, events, lambdas) is needed for LINQ in lecture 6 and MVVM in lecture 7.
 -->
@@ -275,16 +275,6 @@ A **primary constructor** has parameters directly after the name of the class:
 
 ---
 
-# Deconstruction: the opposite of a constructor
-
-<<< ./assets/sln/Examples/Rectangle.cs#deconstruct {all|1|3-4}
-
-<<< ./assets/sln/Tests/Classes.cs#deconstruction {all|1|3|4}{at:3}
-
-A constructor puts values together, `Deconstruct` takes them out.
-
----
-
 # Methods
 
 An operation for others is `public`, a helper is `private`:
@@ -504,68 +494,6 @@ In object-oriented programming, "polymorphism" usually means the first kind.
 class: large-code
 ---
 
-# Changing the type of a reference
-
-<<< ./assets/sln/Tests/Inheritance.cs#casts {all|1-2|3|5-6|8}
-
-<div class="callout">
-<v-switch at="1">
-<template #0>The object never changes, only what we know about it.</template>
-<template #1>Every circle is a shape.</template>
-<template #2>The type of the <b>variable</b> decides what you can call.</template>
-<template #3>Not every shape is a circle, so you have to say it.</template>
-<template #4>When it is not true, you get an exception.</template>
-</v-switch>
-</div>
-
----
-class: large-code
----
-
-# Test the type safely
-
-<<< ./assets/sln/Tests/Inheritance.cs#is-as {all|3-4|6-7}
-
-- Prefer `is` with a variable. The compiler does not let you use it when the test fails.
-- If you often ask for the type, a virtual method is probably missing.
-
----
-class: large-code
----
-
-# Pattern matching
-
-<<< ./assets/sln/Tests/Inheritance.cs#patterns {all|3|4|5|6}
-
-<div class="callout">
-<v-switch at="1">
-<template #0>The first pattern that matches wins, so more specific ones go first.</template>
-<template #1>A value.</template>
-<template #2>A type and the value of its property, with a variable for the result.</template>
-<template #3>An interface and a comparison.</template>
-<template #4>A type only.</template>
-</v-switch>
-</div>
-
----
-class: large-code
----
-
-# Union: one of several types
-
-New in C# 15. The result is a shape, or the information that there is none:
-
-<<< ./assets/sln/Tests/Unions.cs#union {all|3}
-
-<<< ./assets/sln/Tests/Unions.cs#union-use {all|3|4}{at:2}
-
-- No `_` is needed. If you forget one of the types, the compiler gives a warning.
-- In lecture 3 you will see `Result`, a solution of the same problem without a union.
-
----
-class: large-code
----
-
 # Interface
 
 A contract: **what** a type can do, not how. Members are `public`, unless you write something else.
@@ -613,6 +541,53 @@ The loop knows nothing about shapes and labels. It needs only something that can
 - **Interfaces are the basis of architecture**: in lecture 3 they separate the application from the database.
 
 ---
+class: large-code
+---
+
+# Changing the type of a reference
+
+<<< ./assets/sln/Tests/Inheritance.cs#casts {all|1-2|3|5-6|8}
+
+<div class="callout">
+<v-switch at="1">
+<template #0>The object never changes, only what we know about it.</template>
+<template #1>Every circle is a shape.</template>
+<template #2>The type of the <b>variable</b> decides what you can call.</template>
+<template #3>Not every shape is a circle, so you have to say it.</template>
+<template #4>When it is not true, you get an exception.</template>
+</v-switch>
+</div>
+
+---
+class: large-code
+---
+
+# Test the type safely
+
+<<< ./assets/sln/Tests/Inheritance.cs#is-as {all|3-4|6-7}
+
+- Prefer `is` with a variable. The compiler does not let you use it when the test fails.
+- If you often ask for the type, a virtual method is probably missing.
+
+---
+class: large-code
+---
+
+# Pattern matching
+
+<<< ./assets/sln/Tests/Inheritance.cs#patterns {all|3|4|5|6}
+
+<div class="callout">
+<v-switch at="1">
+<template #0>The first pattern that matches wins, so more specific ones go first.</template>
+<template #1>A value.</template>
+<template #2>A type and the value of its property, with a variable for the result.</template>
+<template #3>An interface and a comparison.</template>
+<template #4>A type only.</template>
+</v-switch>
+</div>
+
+---
 
 # Subtyping and inheritance
 
@@ -641,6 +616,26 @@ The compiler does not check that a derived class **behaves** as expected.
 
 <!--
 Ask why the second result is 4 and not 20. This is the Liskov substitution principle: a derived type must work everywhere the parent works.
+-->
+
+---
+class: large-code
+---
+
+# How to read `await`
+
+The next samples work with a database, and that takes time:
+
+<<< ./assets/sln/Tests/Async.cs#await {all|1|3|4}
+
+<<< ./assets/sln/Tests/Async.cs#await-use {all|1}{at:4}
+
+- `await`: continue when the result is ready. The thread can do other work **in the meantime**.
+- `Task<string>` is a promise of a `string`, `Task` is a promise without a value.
+- Do not forget `await`, and never write `.Result`. Why is in lecture 10.
+
+<!--
+Only how to read it. The project needs it in phase 2, before lecture 10. Do not explain threads.
 -->
 
 ---
@@ -677,7 +672,7 @@ A recipe needs its ingredients and reviews too:
 <CodeSource name="L02/recipe-repository-get.cs" />
 
 <!--
-Do not explain Entity Framework and await. Adding, updating and deleting are inherited without a change.
+Do not explain Entity Framework. Adding, updating and deleting are inherited without a change.
 -->
 
 ---
@@ -707,7 +702,7 @@ A screen decides **what** to load:
 <CodeSource name="L02/settings-load.cs" />
 
 <!--
-Do not explain await. This is the design pattern Template method. Students meet these classes again in lecture 7.
+This is the design pattern Template method. Students meet these classes again in lecture 7.
 -->
 
 ---
@@ -788,6 +783,21 @@ Beware of collections inside a record:
 - A record is a reference type. `record struct` is a value type.
 
 ---
+class: large-code
+---
+
+# Union: one of several types
+
+New in C# 15. The result is a shape, or the information that there is none:
+
+<<< ./assets/sln/Tests/Unions.cs#union {all|3}
+
+<<< ./assets/sln/Tests/Unions.cs#union-use {all|3|4}{at:2}
+
+- No `_` is needed. If you forget one of the types, the compiler gives a warning.
+- In lecture 3 you will see `Result`, a solution of the same problem without a union.
+
+---
 class: dense
 ---
 
@@ -814,19 +824,7 @@ They add a method or a property to a type that you can not change:
 
 <<< ./assets/sln/Tests/DataTypes.cs#extension-use {all|1-2}{at:4}
 
----
-class: large-code
----
-
-# Extension methods, the older form
-
-The block `extension` is new in C# 14. In most code you will see `this` before the first parameter:
-
-<<< ./assets/sln/Tests/DataTypes.cs#extension-classic {all|3}
-
-- The call looks the same: `"soup".Shout()` returns `"SOUP!"`.
-- The whole **LINQ** consists of extension methods for `IEnumerable<T>`.
-- They can not see private members, so they do not break encapsulation.
+The whole **LINQ** consists of extension methods for `IEnumerable<T>`.
 
 ---
 
@@ -848,17 +846,18 @@ public partial class RecipeEditViewModel
 Do not use it to split a class that is too large. Such a class has too many responsibilities.
 
 ---
+class: large-code
+---
 
 # End of an object's life
 
 - **Memory** is released by the garbage collector. You do not know when.
 - **Files and connections** are released by `Dispose()`, called by `using`. You know exactly when.
 
-```csharp
-using var stream = File.OpenRead("recipes.json");
-```
+<<< ./assets/sln/Tests/Resources.cs#using {all|1-4|6}
 
-- If your class owns something that has `Dispose`, implement `IDisposable` and pass the call on.
+- It works for types with the interface `IDisposable`, **even if an exception is thrown**.
+- If your class owns such an object, implement `IDisposable` and pass the call on.
 
 ---
 layout: section
@@ -980,18 +979,6 @@ private static TEnum ReadEnum<TEnum>(string label)
 <CodeSource name="L02/read-enum"> (shortened)</CodeSource>
 
 Used as `ReadEnum<RecipeType>("Type")` and `ReadEnum<MeasurementUnit>("Unit")`.
-
----
-class: dense
----
-
-# Variance: is a list of circles a list of shapes?
-
-<<< ./assets/sln/Tests/Generics.cs#variance {all|1-3|5-7|9-10}
-
-- `out T` in an interface: `T` only comes **out**, for example `IEnumerable<out T>`.
-- `in T`: `T` only goes **in**, for example `Action<in T>`.
-- You will rarely write it, but thanks to it you can pass `List<Circle>` where `IEnumerable<Shape>` is expected.
 
 ---
 layout: section
@@ -1359,30 +1346,6 @@ class: large-code
 class: large-code
 ---
 
-# A captured variable lives longer
-
-<<< ./assets/sln/Tests/Delegates.cs#counter {all|3|4}
-
-<<< ./assets/sln/Tests/Delegates.cs#counter-use {all|1-3|5-6}{at:3}
-
-A local variable normally ends with the method. Here it lives as long as the lambda.
-
----
-class: large-code
----
-
-# Where is the variable created?
-
-<<< ./assets/sln/Tests/Delegates.cs#counter-wrong {all|3|4}
-
-<<< ./assets/sln/Tests/Delegates.cs#counter-wrong-use {all|2-3}{at:3}
-
-Here `count` is **inside** the lambda, so every call starts with a new one. On the previous slide it was outside, and it survived.
-
----
-class: large-code
----
-
 # What does the loop print?
 
 <<< ./assets/sln/Tests/Questions.cs#loop {all}
@@ -1402,20 +1365,6 @@ Create a copy in the loop, or use `foreach`: it has a new variable in every step
 <!--
 Let students vote before the click: 012, 222, or 333?
 -->
-
----
-
-# Lambda or local function?
-
-| | Lambda | Local function |
-|---|---|---|
-| Written | in place, as a value | separately, it has a name |
-| Type | a delegate | none is needed |
-| Calls itself | complicated | yes |
-| Overhead | an object with captured variables | usually none |
-
-- A method expects a delegate, for example `Where(…)`: a **lambda**.
-- You only want to divide a long method: a **local function**.
 
 ---
 
@@ -1449,6 +1398,16 @@ Good inside a class. For public methods prefer a record, because it has a name.
 
 ---
 
+# Deconstruction: the opposite of a constructor
+
+<<< ./assets/sln/Examples/Rectangle.cs#deconstruct {all|1|3-4}
+
+<<< ./assets/sln/Tests/Classes.cs#deconstruction {all|1|3|4}{at:3}
+
+The same way of writing works for your own class: a constructor puts values together, `Deconstruct` takes them out.
+
+---
+
 # What to remember
 
 - An object **protects its data**: private fields, public operations.
@@ -1478,6 +1437,7 @@ layout: section
 5. What do we gain by `Stack<T>` compared to a stack of `object`?
 6. Which exceptions should you catch?
 7. Why does a class offer an `event` and not a public delegate?
+8. Why do we need `using` for files when there is a garbage collector?
 
 ---
 
@@ -1567,6 +1527,19 @@ More constraints can be combined: `where T : EntityBase, IComparable<T>, new()`
 class: large-code
 ---
 
+# Extension methods, the older form
+
+The block `extension` is new in C# 14. In most code you will see `this` before the first parameter:
+
+<<< ./assets/sln/Tests/DataTypes.cs#extension-classic {all|3}
+
+- The call looks the same: `"soup".Shout()` returns `"SOUP!"`.
+- They can not see private members, so they do not break encapsulation.
+
+---
+class: large-code
+---
+
 # Enum as a set of flags
 
 <<< ./assets/sln/Tests/DataTypes.cs#flags {all|1|5-7}
@@ -1586,6 +1559,56 @@ A value type stored in a variable of type `object` or an interface is copied to 
 <<< ./assets/sln/Tests/Generics.cs#boxing {all|1-2|3,5|6}
 
 It costs time and memory. `List<int>` does not box, that is another reason for generics.
+
+---
+class: dense
+---
+
+# Variance: is a list of circles a list of shapes?
+
+<<< ./assets/sln/Tests/Generics.cs#variance {all|1-3|5-7|9-10}
+
+- `out T` in an interface: `T` only comes **out**, for example `IEnumerable<out T>`.
+- `in T`: `T` only goes **in**, for example `Action<in T>`.
+- You will rarely write it, but thanks to it you can pass `List<Circle>` where `IEnumerable<Shape>` is expected.
+
+---
+class: large-code
+---
+
+# A captured variable lives longer
+
+<<< ./assets/sln/Tests/Delegates.cs#counter {all|3|4}
+
+<<< ./assets/sln/Tests/Delegates.cs#counter-use {all|1-3|5-6}{at:3}
+
+A local variable normally ends with the method. Here it lives as long as the lambda.
+
+---
+class: large-code
+---
+
+# Where is the variable created?
+
+<<< ./assets/sln/Tests/Delegates.cs#counter-wrong {all|3|4}
+
+<<< ./assets/sln/Tests/Delegates.cs#counter-wrong-use {all|2-3}{at:3}
+
+Here `count` is **inside** the lambda, so every call starts with a new one. On the previous slide it was outside, and it survived.
+
+---
+
+# Lambda or local function?
+
+| | Lambda | Local function |
+|---|---|---|
+| Written | in place, as a value | separately, it has a name |
+| Type | a delegate | none is needed |
+| Calls itself | complicated | yes |
+| Overhead | an object with captured variables | usually none |
+
+- A method expects a delegate, for example `Where(…)`: a **lambda**.
+- You only want to divide a long method: a **local function**.
 
 ---
 class: large-code

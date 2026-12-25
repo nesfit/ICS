@@ -36,4 +36,30 @@ public class Collections
         Assert.Equal(3, more.Length);
         #endregion
     }
+
+    [Fact]
+    public void Dictionaries()
+    {
+        #region dictionary
+        var prices = new Dictionary<string, decimal> { ["Lemon"] = 12.90m };
+        prices["Sugar"] = 25;                    // adds or replaces
+        bool found = prices.TryGetValue("Water", out decimal price);     // no exception
+        #endregion
+
+        Assert.False(found);
+        Assert.Equal(0, price);
+        Assert.Equal(2, prices.Count);
+    }
+
+    [Fact]
+    public void Sets()
+    {
+        #region set
+        HashSet<string> used = ["Lemon", "Sugar"];
+        bool added = used.Add("Lemon");          // false: it is already there
+        #endregion
+
+        Assert.False(added);
+        Assert.Equal(2, used.Count);
+    }
 }

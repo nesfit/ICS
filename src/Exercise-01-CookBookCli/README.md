@@ -89,7 +89,17 @@ Prepare an organisation under a VUT login with an empty project in advance, and 
    git push
    ```
 
-5. Finish the task.
+5. Explain the message of the commit. **[Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)**: the first word says what kind of change it is.
+
+   ```text
+   feat(recipes): add filtering by type
+   fix: do not save a recipe without a name
+   feat!: remove the old format of recipes
+   ```
+
+   `feat` is a new feature, `fix` a corrected bug, `!` a change that breaks something for others. Also `docs`, `test`, `refactor`, `build`, `ci`, `chore`.
+
+6. Finish the task.
 
 The exact requirements are in the [assignment of the project](../../Project/README.md).
 

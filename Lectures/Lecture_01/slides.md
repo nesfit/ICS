@@ -194,23 +194,6 @@ A team does not have to use the same one. The project files are the same for all
 LINQPad puts an end to those hundreds of console projects called `ConsoleApp42`.
 
 ---
-
-# Commit messages people can read
-
-**[Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)**: the first word says what kind of change it is.
-
-```text
-feat(recipes): add filtering by type
-fix: do not save a recipe without a name
-feat!: remove the old format of recipes
-```
-
-- `feat` a new feature, `fix` a corrected bug, `!` a change that breaks something for others
-- also `docs`, `test`, `refactor`, `build`, `ci`, `chore`
-
-You will use them in the project. What is built on them is in the part for self-study.
-
----
 layout: section
 ---
 
@@ -272,7 +255,7 @@ It keeps objects that can be reached from **roots**: running methods and static 
 
 ![Three generations of the garbage collector](./assets/img/generations.svg)
 
-It takes care of **memory**, not of files and connections. Those you close with `using`.
+It takes care of **memory**, not of files and connections. Those you close yourself, see lecture 2.
 
 ---
 
@@ -743,7 +726,23 @@ An array that can grow. In most cases this is what you want.
 
 <<< ./assets/sln/Tests/Collections.cs#list {all|1-3|5|7-8}
 
-`List<string>` is a *generic* type: a list of strings. More in lecture 2, other collections in lecture 6.
+`List<string>` is a *generic* type: a list of strings. More in lecture 2.
+
+---
+
+# Which collection to choose
+
+| | Good for | Find an item |
+|---|---|---|
+| `List<T>` | items in an order, **the usual choice** | goes through all of them |
+| `Dictionary<TKey, TValue>` | a value found by its key | at once |
+| `HashSet<T>` | every item only once | at once |
+
+<<< ./assets/sln/Tests/Collections.cs#dictionary {all|1|2|3}
+
+<<< ./assets/sln/Tests/Collections.cs#set {all|1|2}{at:4}
+
+They all work with `foreach` and have `Count`. Queries over them are in lecture 6.
 
 ---
 class: large-code
@@ -1049,33 +1048,6 @@ class: large-code
 - `goto` exists too and leads to [spaghetti code](https://en.wikipedia.org/wiki/Spaghetti_code). Do not use it.
 
 ---
-class: large-code
----
-
-# Jumps: `throw`
-
-An exception reports that the method can not do its work:
-
-<<< ./assets/sln/Tests/Loops.cs#throw {all|3-4|6}
-
-<<< ./assets/sln/Tests/Loops.cs#throw-test {all|2|3}{at:3}
-
-How to catch exceptions is in lecture 2.
-
----
-class: large-code
----
-
-# Other: `using` closes what you have opened
-
-<<< ./assets/sln/Tests/Resources.cs#using {all|1-4|6}
-
-- It works for types with `IDisposable`: files, connections, database contexts.
-- The object is closed **even if an exception is thrown**.
-
-`lock` protects data used by several threads. There is a sample for self-study, more in lecture 10.
-
----
 layout: section
 ---
 
@@ -1097,7 +1069,7 @@ With the directive `using` you can write only the short one:
 
 <<< ./assets/sln/Tests/Namespaces.cs#short-name {all}
 
-`using` for a namespace has nothing in common with `using` that closes a file, only the word is the same.
+In lecture 2 you will meet another `using`, which closes files. Only the word is the same.
 
 ---
 class: large-code
@@ -1155,7 +1127,7 @@ layout: section
 4. What is the difference between `string` and `string?`?
 5. Why does `name.ToUpper();` alone do nothing?
 6. When would you use `for` and when `foreach`?
-7. Why do we need `using` for files when there is a garbage collector?
+7. When would you choose a `Dictionary` instead of a `List`?
 
 ---
 
@@ -1190,7 +1162,7 @@ class: dense
 
 # Versions of your application
 
-**[Semantic Versioning](https://semver.org)** says what an update may break:
+**[Semantic Versioning](https://semver.org)** says what an update may break. **[Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)** from the exercise tell which number to increase:
 
 | Part of `2.4.1` | Increases when | Commit |
 |---|---|---|

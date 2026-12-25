@@ -768,6 +768,43 @@
     },
     {
       "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Which collection to choose",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Collections.cs#dictionary",
+      "sha256": "7fe4c3e66a59ce743ecfe9d376330a3c8a65044705aa0c35ab868d735207e59e",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var prices = new Dictionary<string, decimal> { [\"Lemon\"] = 12.90m };"
+        ],
+        [
+          "2: prices[\"Sugar\"] = 25;                    // adds or replaces"
+        ],
+        [
+          "3: bool found = prices.TryGetValue(\"Water\", out decimal price);     // no exception"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
+      "slide": "Which collection to choose",
+      "code": "Lectures/Lecture_01/assets/sln/Tests/Collections.cs#set",
+      "sha256": "4320d356c78a675ad30fbaf5da0e71393e5b2099dc364a4f792a3d17c9b3d9f7",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: HashSet<string> used = [\"Lemon\", \"Sugar\"];"
+        ],
+        [
+          "2: bool added = used.Add(\"Lemon\");          // false: it is already there"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_01/slides.md",
       "slide": "Nullable reference types",
       "code": "Lectures/Lecture_01/assets/sln/Tests/Nulls.cs#nullable-reference",
       "sha256": "2555c10a25dda53b6586efb629d73137282bcc9755e8961306d4f5cc233419a3",
@@ -1237,61 +1274,6 @@
     },
     {
       "deck": "Lectures/Lecture_01/slides.md",
-      "slide": "Jumps: `throw`",
-      "code": "Lectures/Lecture_01/assets/sln/Tests/Loops.cs#throw",
-      "sha256": "ace1a8535384adfbf5055bc6bb5ab8decabe0c632f54b16b9defa6662d6985da",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "3: if (index < 0 || index >= numbers.Length)",
-          "4: throw new ArgumentOutOfRangeException(nameof(index));"
-        ],
-        [
-          "6: return numbers[index];"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_01/slides.md",
-      "slide": "Jumps: `throw`",
-      "code": "Lectures/Lecture_01/assets/sln/Tests/Loops.cs#throw-test",
-      "sha256": "d57775817f38f68f963ce4f6814d5ba412d3beaf0f74b574a831d3b7cd3d8cc8",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "2: Assert.Equal(6, GetNumber(numbers, 2));"
-        ],
-        [
-          "3: Assert.Throws<ArgumentOutOfRangeException>(() => GetNumber(numbers, 15));"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_01/slides.md",
-      "slide": "Other: `using` closes what you have opened",
-      "code": "Lectures/Lecture_01/assets/sln/Tests/Resources.cs#using",
-      "sha256": "93cced545c3ec8567f6ebe8430d30d4fcf9f77c73148fe43bcd0abc8cec2dc44",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: using (var writer = new StreamWriter(path))",
-          "2: {",
-          "3: writer.Write(\"Lemonade\");",
-          "4: }                                            // the file is closed here"
-        ],
-        [
-          "6: using var reader = new StreamReader(path);   // closed at the end of the method"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_01/slides.md",
       "slide": "Namespaces group types",
       "code": "Lectures/Lecture_01/assets/sln/Tests/Namespaces.cs#full-name",
       "sha256": "46b2a50d4163b1f105012842a7ab3bc61c7be9019c232e68d362b4f9401087b3",
@@ -1654,44 +1636,6 @@
     },
     {
       "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Deconstruction: the opposite of a constructor",
-      "code": "Lectures/Lecture_02/assets/sln/Examples/Rectangle.cs#deconstruct",
-      "sha256": "479b7ff4ec2fab062ca21aaa577c5994a03832f44f69812cf0c6e434a2157f20",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: public void Deconstruct(out double width, out double height)"
-        ],
-        [
-          "3: width = Width;",
-          "4: height = Height;"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Deconstruction: the opposite of a constructor",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/Classes.cs#deconstruction",
-      "sha256": "16517626912ed0ebc654f165b1d4b7a5f30edc52420600447d72b1b6aec3969e",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: var rectangle = new Rectangle(3, 4);"
-        ],
-        [
-          "3: var (width, height) = rectangle;             // calls Deconstruct"
-        ],
-        [
-          "4: (double w, _) = rectangle;                   // the height is not needed"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Methods",
       "code": "Lectures/_snippets/L02/rename.cs",
       "sha256": "d69d7bb089d7af160f515e300b185afbb6126a11defb93a2b6612e3bc85f7d88",
@@ -1886,104 +1830,6 @@
     },
     {
       "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Changing the type of a reference",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/Inheritance.cs#casts",
-      "sha256": "9d47278ab82c957dd9f668d2162b770bc0d61c8d6a1284fd49736e23d099d1eb",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: Circle circle = new Circle(2);",
-          "2: Shape shape = circle;               // upcast: always safe, implicit"
-        ],
-        [
-          "3: // shape.Radius                     // error: Shape has no Radius"
-        ],
-        [
-          "5: Circle again = (Circle)shape;       // downcast: must be explicit",
-          "6: Assert.Same(circle, again);         // still the same object"
-        ],
-        [
-          "8: Assert.Throws<InvalidCastException>(() => (Rectangle)shape);"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Test the type safely",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/Inheritance.cs#is-as",
-      "sha256": "eb3ddc79743d0aef17349b122d2a71f20e9e09adabfba2a46a56b7cdc89c6f57",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "3: if (shape is Circle circle)         // tests the type and creates a variable",
-          "4: Assert.Equal(2, circle.Radius);"
-        ],
-        [
-          "6: Rectangle? rectangle = shape as Rectangle;      // null if it is another type",
-          "7: Assert.Null(rectangle);"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Pattern matching",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/Inheritance.cs#patterns",
-      "sha256": "fda7c959cf25c234d0b3847868e3ee0e42a5b01a5e45218585e7f029594c026b",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "3: null => \"nothing\","
-        ],
-        [
-          "4: Circle { Radius: 0 } point => $\"{point.Name} without a size\","
-        ],
-        [
-          "5: IPolygon { Corners: > 3 } => \"a shape with many corners\","
-        ],
-        [
-          "6: Shape shape => $\"{shape.Name} with a size\","
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Union: one of several types",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/Unions.cs#union",
-      "sha256": "5c92dd6510145064e8078bcf4d4d48501468a726aa2cd7048e426ec7f3d46945",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "3: public union FindResult(Shape, NotFound);   // one of these types, nothing else"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Union: one of several types",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/Unions.cs#union-use",
-      "sha256": "a2e88df6228b23c261bc04207957a5a158dac4193c89fe26356b8009d311df50",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "3: Shape shape => shape.Describe(),"
-        ],
-        [
-          "4: NotFound missing => $\"There is no {missing.Name}\""
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Interface",
       "code": "Lectures/Lecture_02/assets/sln/Examples/Interfaces.cs#definitions",
       "sha256": "f3f0db5da0eb42ac860d9b3814de187e824d496eb3eee03a7e9b164b94e33804",
@@ -2060,6 +1906,73 @@
     },
     {
       "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Changing the type of a reference",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Inheritance.cs#casts",
+      "sha256": "9d47278ab82c957dd9f668d2162b770bc0d61c8d6a1284fd49736e23d099d1eb",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: Circle circle = new Circle(2);",
+          "2: Shape shape = circle;               // upcast: always safe, implicit"
+        ],
+        [
+          "3: // shape.Radius                     // error: Shape has no Radius"
+        ],
+        [
+          "5: Circle again = (Circle)shape;       // downcast: must be explicit",
+          "6: Assert.Same(circle, again);         // still the same object"
+        ],
+        [
+          "8: Assert.Throws<InvalidCastException>(() => (Rectangle)shape);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Test the type safely",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Inheritance.cs#is-as",
+      "sha256": "eb3ddc79743d0aef17349b122d2a71f20e9e09adabfba2a46a56b7cdc89c6f57",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: if (shape is Circle circle)         // tests the type and creates a variable",
+          "4: Assert.Equal(2, circle.Radius);"
+        ],
+        [
+          "6: Rectangle? rectangle = shape as Rectangle;      // null if it is another type",
+          "7: Assert.Null(rectangle);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Pattern matching",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Inheritance.cs#patterns",
+      "sha256": "fda7c959cf25c234d0b3847868e3ee0e42a5b01a5e45218585e7f029594c026b",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: null => \"nothing\","
+        ],
+        [
+          "4: Circle { Radius: 0 } point => $\"{point.Name} without a size\","
+        ],
+        [
+          "5: IPolygon { Corners: > 3 } => \"a shape with many corners\","
+        ],
+        [
+          "6: Shape shape => $\"{shape.Name} with a size\","
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Is a square a rectangle?",
       "code": "Lectures/Lecture_02/assets/sln/Examples/SquareProblem.cs#problem",
       "sha256": "b015c1f6b1308dc04a5ed78b191f61ec2179b6fb35b4695b6a47d594addf6472",
@@ -2087,6 +2000,40 @@
         ],
         [
           "2: Assert.Equal(4, Stretch(new Square()));      // is it still a rectangle?"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "How to read `await`",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Async.cs#await",
+      "sha256": "47424f21f7f15c6281774360f4d78f928ac0e80219df0484e2434cca0b4f05be",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: static async Task<string> LoadNameAsync(int id)"
+        ],
+        [
+          "3: await Task.Delay(100);              // the database is looking for the recipe"
+        ],
+        [
+          "4: return $\"Recipe {id}\";"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "How to read `await`",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Async.cs#await-use",
+      "sha256": "147acf7475aacaff1b05e65c9fce9155bd111c38bf7225c7666bccbfccb988ad",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: string name = await LoadNameAsync(1);"
         ]
       ]
     },
@@ -2261,6 +2208,37 @@
     },
     {
       "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Union: one of several types",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Unions.cs#union",
+      "sha256": "5c92dd6510145064e8078bcf4d4d48501468a726aa2cd7048e426ec7f3d46945",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: public union FindResult(Shape, NotFound);   // one of these types, nothing else"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Union: one of several types",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Unions.cs#union-use",
+      "sha256": "a2e88df6228b23c261bc04207957a5a158dac4193c89fe26356b8009d311df50",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: Shape shape => shape.Describe(),"
+        ],
+        [
+          "4: NotFound missing => $\"There is no {missing.Name}\""
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Struct: your own value type",
       "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#struct",
       "sha256": "f06a7f12e40d1a3419e9905c82bf843ee76b90e3f23cf680e6aac331d81aeba2",
@@ -2332,20 +2310,6 @@
     },
     {
       "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Extension methods, the older form",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#extension-classic",
-      "sha256": "9707cae481fd240a9a7b5f9e0527060f8fadc65121a55885d174eded04be2c9e",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "3: public static string Shout(this string text) => text.ToUpper() + \"!\";"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Partial types",
       "code": "inline 1",
       "sha256": "6290fca7ba59bbd59dce3cfe9c77e984e2c1346332915f6a9883761dc117b7e0",
@@ -2359,6 +2323,26 @@
         [
           "3: [ObservableProperty]",
           "4: public partial string Name { get; set; }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "End of an object's life",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Resources.cs#using",
+      "sha256": "93cced545c3ec8567f6ebe8430d30d4fcf9f77c73148fe43bcd0abc8cec2dc44",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: using (var writer = new StreamWriter(path))",
+          "2: {",
+          "3: writer.Write(\"Lemonade\");",
+          "4: }                                            // the file is closed here"
+        ],
+        [
+          "6: using var reader = new StreamReader(path);   // closed at the end of the method"
         ]
       ]
     },
@@ -2519,31 +2503,6 @@
         ],
         [
           "4: return Enum.TryParse<TEnum>(Read(label), ignoreCase: true, out var value)"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Variance: is a list of circles a list of shapes?",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/Generics.cs#variance",
-      "sha256": "01641b6a7202f5ae921568ab5dc9765b8531cffebc538be0f36ae5f3edd3c559",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: // Covariance (out T): a source of circles is a source of shapes.",
-          "2: IEnumerable<Circle> circles = [new Circle(1)];",
-          "3: IEnumerable<Shape> shapes = circles;"
-        ],
-        [
-          "5: // Contravariance (in T): who can print any shape can print a circle.",
-          "6: Action<Shape> print = shape => Console.WriteLine(shape.Describe());",
-          "7: Action<Circle> printCircle = print;"
-        ],
-        [
-          "9: // Invariance: List<Circle> is not List<Shape>, somebody could add a square.",
-          "10: // List<Shape> list = new List<Circle>();     // error"
         ]
       ]
     },
@@ -2973,6 +2932,188 @@
     },
     {
       "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "What does the loop print?",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Questions.cs#loop",
+      "sha256": "4a976e82499c6ab329321beaf5fad69e39d2839378a25640f26c3e841d8844fb",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Tuples: several results",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#tuple",
+      "sha256": "9b69cd5c3038f023064434f9201b0972bd6f4452067f98367aea3c781c56dc5d",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: static (int Min, int Max) FindRange(int[] numbers)"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Tuples: several results",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#tuple-use",
+      "sha256": "5ec18083005c8582bd50ba319e50c2868b430020f205e6ec09c2317b3b7b7037",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var range = FindRange([3, 1, 2]);",
+          "2: Assert.Equal(1, range.Min);"
+        ],
+        [
+          "4: var (min, max) = FindRange([3, 1, 2]);     // deconstruction",
+          "5: Assert.Equal(3, max);"
+        ],
+        [
+          "7: var (x, y) = new Point(1, 2);              // works for any type with Deconstruct"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Deconstruction: the opposite of a constructor",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Rectangle.cs#deconstruct",
+      "sha256": "479b7ff4ec2fab062ca21aaa577c5994a03832f44f69812cf0c6e434a2157f20",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public void Deconstruct(out double width, out double height)"
+        ],
+        [
+          "3: width = Width;",
+          "4: height = Height;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Deconstruction: the opposite of a constructor",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Classes.cs#deconstruction",
+      "sha256": "16517626912ed0ebc654f165b1d4b7a5f30edc52420600447d72b1b6aec3969e",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var rectangle = new Rectangle(3, 4);"
+        ],
+        [
+          "3: var (width, height) = rectangle;             // calls Deconstruct"
+        ],
+        [
+          "4: (double w, _) = rectangle;                   // the height is not needed"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Extension methods, the older form",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#extension-classic",
+      "sha256": "9707cae481fd240a9a7b5f9e0527060f8fadc65121a55885d174eded04be2c9e",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: public static string Shout(this string text) => text.ToUpper() + \"!\";"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Enum as a set of flags",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#flags",
+      "sha256": "5f4330c104a8d9ae136412b5eae55315a44b24b274f2d5a832181d49033809d8",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: [Flags]"
+        ],
+        [
+          "5: Vegan = 1,",
+          "6: GlutenFree = 2,",
+          "7: LactoseFree = 4"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Enum as a set of flags",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#flags-use",
+      "sha256": "fe604640fdd83098def20839060d6fb5fce64d81ddef828c16e31f21a838df3c",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var diet = Diet.Vegan | Diet.GlutenFree;"
+        ],
+        [
+          "3: Assert.True(diet.HasFlag(Diet.Vegan));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Boxing",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Generics.cs#boxing",
+      "sha256": "27043a0871ceefbb865baf92371f95773d5464276656d9c02a932845fbceff88",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: int number = 123;",
+          "2: object box = number;        // boxing: a copy on the heap"
+        ],
+        [
+          "3: number = 456;",
+          "5: Assert.Equal(123, (int)box);    // unboxing: must be the exact type"
+        ],
+        [
+          "6: Assert.Throws<InvalidCastException>(() => (long)box);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Variance: is a list of circles a list of shapes?",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Generics.cs#variance",
+      "sha256": "01641b6a7202f5ae921568ab5dc9765b8531cffebc538be0f36ae5f3edd3c559",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: // Covariance (out T): a source of circles is a source of shapes.",
+          "2: IEnumerable<Circle> circles = [new Circle(1)];",
+          "3: IEnumerable<Shape> shapes = circles;"
+        ],
+        [
+          "5: // Contravariance (in T): who can print any shape can print a circle.",
+          "6: Action<Shape> print = shape => Console.WriteLine(shape.Describe());",
+          "7: Action<Circle> printCircle = print;"
+        ],
+        [
+          "9: // Invariance: List<Circle> is not List<Shape>, somebody could add a square.",
+          "10: // List<Shape> list = new List<Circle>();     // error"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
       "slide": "A captured variable lives longer",
       "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#counter",
       "sha256": "3348273a1dd3b2af63edbfce16551c7878472030222c7af7daede7d1ab20cc82",
@@ -3037,111 +3178,6 @@
         [
           "2: Assert.Equal(1, next());",
           "3: Assert.Equal(1, next());"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "What does the loop print?",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/Questions.cs#loop",
-      "sha256": "4a976e82499c6ab329321beaf5fad69e39d2839378a25640f26c3e841d8844fb",
-      "steps": [
-        [
-          "all"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Tuples: several results",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#tuple",
-      "sha256": "9b69cd5c3038f023064434f9201b0972bd6f4452067f98367aea3c781c56dc5d",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: static (int Min, int Max) FindRange(int[] numbers)"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Tuples: several results",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#tuple-use",
-      "sha256": "5ec18083005c8582bd50ba319e50c2868b430020f205e6ec09c2317b3b7b7037",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: var range = FindRange([3, 1, 2]);",
-          "2: Assert.Equal(1, range.Min);"
-        ],
-        [
-          "4: var (min, max) = FindRange([3, 1, 2]);     // deconstruction",
-          "5: Assert.Equal(3, max);"
-        ],
-        [
-          "7: var (x, y) = new Point(1, 2);              // works for any type with Deconstruct"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Enum as a set of flags",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#flags",
-      "sha256": "5f4330c104a8d9ae136412b5eae55315a44b24b274f2d5a832181d49033809d8",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: [Flags]"
-        ],
-        [
-          "5: Vegan = 1,",
-          "6: GlutenFree = 2,",
-          "7: LactoseFree = 4"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Enum as a set of flags",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#flags-use",
-      "sha256": "fe604640fdd83098def20839060d6fb5fce64d81ddef828c16e31f21a838df3c",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: var diet = Diet.Vegan | Diet.GlutenFree;"
-        ],
-        [
-          "3: Assert.True(diet.HasFlag(Diet.Vegan));"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Boxing",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/Generics.cs#boxing",
-      "sha256": "27043a0871ceefbb865baf92371f95773d5464276656d9c02a932845fbceff88",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: int number = 123;",
-          "2: object box = number;        // boxing: a copy on the heap"
-        ],
-        [
-          "3: number = 456;",
-          "5: Assert.Equal(123, (int)box);    // unboxing: must be the exact type"
-        ],
-        [
-          "6: Assert.Throws<InvalidCastException>(() => (long)box);"
         ]
       ]
     },

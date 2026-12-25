@@ -64,26 +64,6 @@ public class Loops
         });
     }
 
-    #region throw
-    static int GetNumber(int[] numbers, int index)
-    {
-        if (index < 0 || index >= numbers.Length)
-            throw new ArgumentOutOfRangeException(nameof(index));
-
-        return numbers[index];
-    }
-    #endregion
-
-    [Fact]
-    public void Throw()
-    {
-        #region throw-test
-        int[] numbers = [2, 4, 6];
-        Assert.Equal(6, GetNumber(numbers, 2));
-        Assert.Throws<ArgumentOutOfRangeException>(() => GetNumber(numbers, 15));
-        #endregion
-    }
-
     [Fact]
     public void Jumps()
     {
