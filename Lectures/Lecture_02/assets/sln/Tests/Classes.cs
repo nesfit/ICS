@@ -44,6 +44,19 @@ public class Classes
         Assert.Equal(4, new Table(4).Seats);
     }
 
+    [Fact]
+    public void Deconstruction()
+    {
+        #region deconstruction
+        var rectangle = new Rectangle(3, 4);
+
+        var (width, height) = rectangle;             // calls Deconstruct
+        (double w, _) = rectangle;                   // the height is not needed
+        #endregion
+
+        Assert.Equal((3, 4, 3), (width, height, w));
+    }
+
     #region overloads
     static double Area(double radius) => Math.PI * radius * radius;
     static double Area(double width, double height) => width * height;

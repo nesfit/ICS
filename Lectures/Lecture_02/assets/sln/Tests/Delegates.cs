@@ -37,9 +37,19 @@ public class Delegates
     public void HigherOrder()
     {
         #region higher-order-use
-        Assert.Equal([1, 4, 9], Apply([1, 2, 3], Square));
-        Assert.Equal([2, 4, 6], Apply([1, 2, 3], x => x * 2));
+        int[] squares = Apply([1, 2, 3], Square);
+
+        Assert.Equal([1, 4, 9], squares);
         #endregion
+
+        #region method-to-lambda
+        int[] named = Apply([1, 2, 3], Square);          // a method with a name
+        int[] lambda = Apply([1, 2, 3], x => x * x);     // the same written in place
+        int[] doubled = Apply([1, 2, 3], x => x * 2);    // something else, no new method
+        #endregion
+
+        Assert.Equal(named, lambda);
+        Assert.Equal([2, 4, 6], doubled);
     }
 
     [Fact]
@@ -94,17 +104,90 @@ public class Delegates
         #endregion
     }
 
+    #region counter-wrong
+    static Func<int> CreateWrongCounter() => () =>
+    {
+        var count = 0;                       // created again by every call
+        return ++count;
+    };
+    #endregion
+
+    [Fact]
+    public void WrongCounter()
+    {
+        #region counter-wrong-use
+        var next = CreateWrongCounter();
+        Assert.Equal(1, next());
+        Assert.Equal(1, next());
+        #endregion
+    }
+
+    #region progress
+    delegate void ProgressReporter(int percent);
+
+    static void DoTheHardWork(ProgressReporter report)
+    {
+        for (var i = 1; i <= 10; i++)
+        {
+            Thread.Sleep(10);                // hard work
+            report(i * 10);
+        }
+    }
+    #endregion
+
+    #region reporters
+    static void WriteToConsole(int percent)
+        => Console.WriteLine($"{percent} %");
+
+    static void WriteToFile(int percent)
+        => File.WriteAllText("progress.txt", $"{percent} %");
+    #endregion
+
     [Fact]
     public void Multicast()
     {
         #region multicast
-        List<string> log = [];
-        Action<int>? report = percent => log.Add($"console {percent}");
-        report += percent => log.Add($"file {percent}");
+        ProgressReporter? report = WriteToConsole;
+        report += WriteToFile;               // now it holds two methods
 
-        report(50);                          // calls both, in this order
+        DoTheHardWork(report);               // both are called, in this order
 
-        Assert.Equal(["console 50", "file 50"], log);
+        Assert.Equal("100 %", File.ReadAllText("progress.txt"));
+        #endregion
+
+        report -= WriteToConsole;
+        report -= WriteToFile;
+        Assert.Null(report);
+    }
+
+    #region other-type
+    delegate int Calculation(int x);         // the same signature as Transformer
+    #endregion
+
+    [Fact]
+    public void Comparison()
+    {
+        #region comparison
+        Transformer first = Square;
+        Transformer second = Square;
+        Assert.True(first == second);        // the same methods in the same order
+
+        // Calculation other = first;        // error: a different type
+        Calculation other = first.Invoke;    // a new delegate that calls the first one
+        #endregion
+
+        Assert.Equal(9, other(3));
+    }
+
+    [Fact]
+    public void MethodAndTarget()
+    {
+        #region target
+        var rex = new Dog("Rex");
+        Func<string> fetch = rex.Fetch;
+
+        Assert.Equal("Fetch", fetch.Method.Name);
+        Assert.Same(rex, fetch.Target);      // the delegate keeps the object alive
         #endregion
     }
 

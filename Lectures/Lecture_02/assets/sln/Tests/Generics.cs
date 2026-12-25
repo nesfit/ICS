@@ -29,6 +29,19 @@ public class Generics
         #endregion
     }
 
+    [Fact]
+    public void OpenAndClosedTypes()
+    {
+        #region open-closed
+        var numbers = new SimpleStack<int>();        // closed types: T is known
+        var texts = new SimpleStack<string>();
+        // var stack = new SimpleStack<T>();         // error: what is T here?
+
+        Assert.NotEqual(numbers.GetType(), texts.GetType());
+        Assert.Equal("SimpleStack", nameof(SimpleStack<>));
+        #endregion
+    }
+
     #region method
     static void Swap<T>(ref T a, ref T b) => (a, b) = (b, a);
     #endregion

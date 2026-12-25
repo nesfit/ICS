@@ -7,24 +7,28 @@ layout: cover
 
 # Object-Oriented Programming in C#
 
-## Classes, interfaces, generics, exceptions, delegates and events
+## Classes, interfaces, generics, exceptions, delegates, events and lambdas
 
 Jan Pluskal
 
 <!--
-The first half (classes, inheritance, interfaces) is needed for the domain in lecture 3. The second half (delegates, lambdas, events) is needed for LINQ in lecture 6 and MVVM in lecture 7.
+Two hours and one hour. Break after the part about inheritance, the third hour starts with exceptions. When time runs out, skip variance, boxing, flags and the comparison of delegates.
+
+The first half (classes, inheritance, interfaces) is needed for the domain in lecture 3. The second half (delegates, events, lambdas) is needed for LINQ in lecture 6 and MVVM in lecture 7.
 -->
 
 ---
 
 # Lecture Outline
 
-1. Classes and encapsulation
-2. Inheritance, polymorphism and interfaces
-3. Records, structs and other types
-4. Generics
-5. Exceptions
-6. Delegates, lambda expressions and events
+1. Objects and encapsulation
+2. What a class contains
+3. Inheritance, polymorphism and interfaces
+4. Records, structs and other types
+5. Generics
+6. Exceptions
+7. Delegates, events and lambda expressions
+8. Tuples
 
 The samples are tests in `Lectures/Lecture_02/assets/sln`, some code comes from CookBook version `1-simple`.
 
@@ -32,13 +36,75 @@ The samples are tests in `Lectures/Lecture_02/assets/sln`, some code comes from 
 layout: section
 ---
 
-# Classes and Encapsulation
+# Object-Oriented Programming
+
+---
+
+# What is an object?
+
+Object-oriented programming first appeared in **SIMULA 67**. It describes a program as a set of objects, similar to those in the real world.
+
+| | A real dog | An object in a program |
+|---|---|---|
+| **Properties** | length, colour of the coat, age | data in **fields** |
+| **Behaviour** | barks, bites, grows older | functions, called **methods** |
+
+An object **connects data with the behaviour** that works with them.
+
+In C you have a `struct` and functions beside it. Here they belong together.
 
 ---
 class: large-code
 ---
 
-# An object connects data and behaviour
+# A dog in C#
+
+<<< ./assets/sln/Examples/FirstDog.cs#dog {all|3|5|7|9-11}
+
+<div class="callout">
+<v-switch at="1">
+<template #0>A <b>class</b> is a construction plan of an object.</template>
+<template #1>Data that others can not see. The name starts with <code>_</code>.</template>
+<template #2>Data that everybody can change. We will soon replace it with something better.</template>
+<template #3>Behaviour.</template>
+<template #4>Methods work with the hidden data. From outside nobody can set an age of −5.</template>
+</v-switch>
+</div>
+
+---
+class: large-code
+---
+
+# One class, many objects
+
+<<< ./assets/sln/Tests/FirstDog.cs#first-dog {all|1-2|4-5|7-8}
+
+<div class="callout">
+<v-switch at="1">
+<template #0>How many dogs are there and how old are they?</template>
+<template #1><code>new</code> creates an object according to the plan.</template>
+<template #2>A method is called on one particular object.</template>
+<template #3>Only Rex is two years old, every object has its own fields.</template>
+</v-switch>
+</div>
+
+---
+
+# Three principles of OOP
+
+| Principle | Meaning | What it gives you |
+|---|---|---|
+| **Encapsulation** | an object protects its data | a rule is in one place and can not be bypassed |
+| **Inheritance** | a type extends another type | shared code and a common base |
+| **Polymorphism** | one call, different behaviour | new types without changing the existing code |
+
+Encapsulation is the most important one. You will need it in every class.
+
+---
+class: large-code
+---
+
+# The same in CookBook
 
 <<< ../_snippets/L02/ingredient.cs {all|3-4|6|8-9|11}
 
@@ -53,18 +119,6 @@ class: large-code
 <template #4>From here on, every ingredient has a valid name.</template>
 </v-switch>
 </div>
-
----
-
-# Principles of OOP
-
-| Principle | Meaning | What it gives you |
-|---|---|---|
-| **Encapsulation** | an object protects its data | a rule is in one place and can not be bypassed |
-| **Inheritance** | a type extends another type | shared code and a common base |
-| **Polymorphism** | one call, different behaviour | new types without changing the existing code |
-
-Encapsulation is the most important one. You will need it in every class.
 
 ---
 class: large-code
@@ -116,7 +170,13 @@ class: dense
 | `protected internal` | the same assembly **or** derived types |
 | `private protected` | derived types in the same assembly |
 
-Without a modifier, members are `private` and types `internal`. **Start with `private`** and open only what others need.
+Without a modifier, members are `private` and types `internal`. **Start with `private`** and open only what others need. More modifiers are in the part for self-study.
+
+---
+layout: section
+---
+
+# Class
 
 ---
 
@@ -215,6 +275,16 @@ A **primary constructor** has parameters directly after the name of the class:
 
 ---
 
+# Deconstruction: the opposite of a constructor
+
+<<< ./assets/sln/Examples/Rectangle.cs#rectangle {all|1|6|8-9}
+
+<<< ./assets/sln/Tests/Classes.cs#deconstruction {all|1|3|4}{at:4}
+
+A constructor puts values together, `Deconstruct` takes them out.
+
+---
+
 # Methods
 
 An operation for others is `public`, a helper is `private`:
@@ -230,6 +300,25 @@ An operation for others is `public`, a helper is `private`:
 <template #2><code>static</code>: the method does not need any object, only its parameter.</template>
 </v-switch>
 </div>
+
+---
+
+# Signature of a method
+
+```csharp
+public static decimal Divide(decimal a, decimal b)
+```
+
+| Part | Here | In the signature? |
+|---|---|---|
+| access and other modifiers | `public static` | no |
+| return type | `decimal` | **no** |
+| name | `Divide` | **yes** |
+| types and order of parameters | `(decimal, decimal)` | **yes** |
+
+- Two methods of one class can not have the same signature.
+- The names of parameters do not matter.
+- For a **delegate** the return type matters too. We will get to it.
 
 ---
 class: large-code
@@ -319,6 +408,24 @@ class: large-code
 - `sealed class` can not be inherited from. A `sealed override` can not be replaced further.
 
 ---
+clicks: 4
+---
+
+# A promise that has to be kept
+
+<script setup>
+import session from './assets/terminal/abstract.cast?raw'
+</script>
+
+<Terminal :cast="session" />
+
+A derived class that is not `abstract` has to implement everything that is missing.
+
+<!--
+One click plays one command. Ask what is wrong before the second one.
+-->
+
+---
 class: large-code
 ---
 
@@ -334,6 +441,50 @@ class: large-code
 <template #3>A new animal does not require a change of the loop.</template>
 </v-switch>
 </div>
+
+---
+
+# What is in `text`?
+
+<<< ./assets/sln/Tests/Questions.cs#hiding {all}
+
+<<< ./assets/sln/Tests/Questions.cs#hiding-use {all}
+
+<v-click>
+
+<div class="callout">
+
+`Woof! animal`. `override` is chosen by the type of the **object**, `new` by the type of the **variable**.
+
+</div>
+
+</v-click>
+
+<!--
+Let students vote before the click. new hides the original method. It is almost always a mistake, the compiler gives a warning when the word new is missing.
+-->
+
+---
+
+# What is in `label`?
+
+<<< ./assets/sln/Tests/Questions.cs#constructor {all}
+
+<<< ./assets/sln/Tests/Questions.cs#constructor-use {all}
+
+<v-click>
+
+<div class="callout">
+
+Only `Cat `. The constructor of the parent runs first, `_name` is still `null`. **Do not call virtual methods in a constructor.**
+
+</div>
+
+</v-click>
+
+<!--
+Let students vote before the click: "Cat Tom", "Cat ", or an exception?
+-->
 
 ---
 
@@ -398,9 +549,24 @@ class: large-code
 class: large-code
 ---
 
+# Union: one of several types
+
+New in C# 15. The result is a dog, or the information that there is none:
+
+<<< ./assets/sln/Tests/Unions.cs#union {all|3}
+
+<<< ./assets/sln/Tests/Unions.cs#union-use {all|3|4}{at:2}
+
+- No `_` is needed. If you forget one of the types, the compiler gives a warning.
+- In lecture 3 you will see `Result`, a solution of the same problem without a union.
+
+---
+class: large-code
+---
+
 # Interface
 
-A contract: **what** a type can do, not how.
+A contract: **what** a type can do, not how. Members are `public`, unless you write something else.
 
 <<< ./assets/sln/Examples/Interfaces.cs#definitions {all|1-5|7-10}
 
@@ -430,6 +596,19 @@ class: large-code
 The loop knows nothing about ducks and drones. It needs only something that flies.
 
 ---
+class: large-code
+---
+
+# What is common, and what differs?
+
+<<< ./assets/sln/Examples/Capabilities.cs#taxonomy {all}
+
+<<< ./assets/sln/Examples/Capabilities.cs#abilities {all|1-2|4|5|6-7}{at:1}
+
+- Birds share a part of the implementation, so `Bird` is an **abstract class**.
+- Flying and eating meat go across the taxonomy, so they are **interfaces**.
+
+---
 
 # Abstract class or interface?
 
@@ -442,6 +621,20 @@ The loop knows nothing about ducks and drones. It needs only something that flie
 
 - An interface can contain default code, but use it only when extending an existing interface.
 - **Interfaces are the basis of architecture**: in lecture 3 they separate the application from the database.
+
+---
+
+# Subtyping and inheritance
+
+They are often confused, because `class Dog : Animal` gives you both at once:
+
+| | Subtyping | Inheritance |
+|---|---|---|
+| Says | a dog **is** an animal | a dog **reuses the code** of an animal |
+| Gives | a dog can be used where an animal is expected | less code |
+| Without the other one | an **interface** | an object **inside** another object |
+
+The compiler does not check that a derived class **behaves** as expected. A `Stack` that inherits from `List` reuses the code, but `Insert` breaks the rule of a stack.
 
 ---
 
@@ -532,18 +725,6 @@ The values are powers of two, so each one has its own bit.
 class: large-code
 ---
 
-# Tuples: several results
-
-<<< ./assets/sln/Tests/DataTypes.cs#tuple {all|1}
-
-<<< ./assets/sln/Tests/DataTypes.cs#tuple-use {all|1-2|4-5|7}{at:2}
-
-Good inside a class. For public methods prefer a record, because it has a name.
-
----
-class: large-code
----
-
 # Extension members
 
 They add a method or a property to a type that you can not change:
@@ -596,7 +777,6 @@ Do not use it to split a class that is too large. Such a class has too many resp
 using var stream = File.OpenRead("recipes.json");
 ```
 
-- A **finalizer** `~Recipe()` runs before the memory is released. You will practically never write one.
 - If your class owns something that has `Dispose`, implement `IDisposable` and pass the call on.
 
 ---
@@ -604,6 +784,21 @@ layout: section
 ---
 
 # Generics
+
+---
+
+# Why generics?
+
+We need a stack of numbers, a stack of texts and a stack of recipes. What are the options?
+
+| Option | Problem |
+|---|---|
+| `IntStack`, `StringStack`, `RecipeStack` | the same code again and again |
+| one stack of `object` | errors appear only at runtime, casting, slower for numbers |
+| **`Stack<T>`** | none of these |
+
+- **Inheritance** reuses code through a common parent.
+- **Generics** reuse code through a template with a place for a type.
 
 ---
 class: large-code
@@ -628,6 +823,24 @@ class: large-code
 <<< ./assets/sln/Tests/Generics.cs#generic-use {all|1|2|5}{at:4}
 
 `T` is a **type parameter**. The user of the class decides what it is.
+
+---
+class: large-code
+---
+
+# Open and closed types
+
+<<< ./assets/sln/Tests/Generics.cs#open-closed {all|1-2|3|5|6}
+
+<div class="callout">
+<v-switch at="1">
+<template #0><code>SimpleStack&lt;T&gt;</code> is an <b>open</b> type: a template with a free place.</template>
+<template #1>A <b>closed</b> type has the place filled in. Only closed types have objects.</template>
+<template #2>Outside of a generic class or method there is no <code>T</code>.</template>
+<template #3>Two closed types are two different types.</template>
+<template #4>Since C# 14, <code>nameof</code> accepts an open type.</template>
+</v-switch>
+</div>
 
 ---
 class: large-code
@@ -797,6 +1010,22 @@ To pass on the same exception, for example after writing it to a log, use only `
 | `InnerException` | the original cause |
 
 ---
+clicks: 2
+---
+
+# Reading an unhandled exception
+
+<script setup>
+import session from './assets/terminal/exception.cast?raw'
+</script>
+
+<Terminal :cast="session" />
+
+<!--
+One click plays one command. After the second one: read the type and the message, skip the lines of the library, find our first file. Then follow the highlighted lines: 12, 6 and 2.
+-->
+
+---
 
 # Common types of exceptions
 
@@ -842,7 +1071,7 @@ In lecture 3 you will see another way: the operation returns a `Result`.
 layout: section
 ---
 
-# Delegates and Lambda Expressions
+# Delegates and Events
 
 ---
 class: large-code
@@ -865,6 +1094,19 @@ class: large-code
 </div>
 
 ---
+class: large-code
+---
+
+# Behaviour as a parameter
+
+<<< ./assets/sln/Tests/Delegates.cs#higher-order {all|1|5}
+
+<<< ./assets/sln/Tests/Delegates.cs#higher-order-use {all|1}{at:3}
+
+- The loop is written once, **what to do** is decided by the caller.
+- `Func<int, int>` is a ready-made type: takes an `int`, returns an `int`.
+
+---
 
 # Ready-made delegates
 
@@ -884,82 +1126,18 @@ In `Func`, the **last** type is always the result.
 class: large-code
 ---
 
-# Lambda: a method without a name
+# Reporting progress
 
-<<< ./assets/sln/Tests/Delegates.cs#lambdas {all|1|2|3|4-8}
-
-<div class="callout">
-<v-switch at="1">
-<template #0>On the left of <code>=></code> are parameters, on the right the result.</template>
-<template #1>One parameter without parentheses. The types are known from the left side.</template>
-<template #2>Several parameters.</template>
-<template #3>No parameter.</template>
-<template #4>Several statements need braces, and <code>return</code> if there is a result.</template>
-</v-switch>
-</div>
-
----
-class: large-code
----
-
-# Behaviour as a parameter
-
-<<< ./assets/sln/Tests/Delegates.cs#higher-order {all|1|5}
-
-<<< ./assets/sln/Tests/Delegates.cs#higher-order-use {all|1|2}{at:3}
-
-The loop is written once, **what to do** is decided by the caller.
-
----
-
-# Lambda in CookBook
-
-<<< ../_snippets/L02/find-by-name.cs {all|3|4}
-
-<CodeSource name="L02/find-by-name.cs" />
+<<< ./assets/sln/Tests/Delegates.cs#progress {all|1|3|8}
 
 <div class="callout">
 <v-switch at="1">
-<template #0><code>Where</code> and <code>OrderBy</code> are extension methods with a delegate as the parameter. This is <b>LINQ</b>.</template>
-<template #1>Which recipes to keep. The lambda also uses <code>text</code> from the surrounding method.</template>
-<template #2>What to sort by.</template>
+<template #0>Hard work that takes a long time. Somebody wants to know how far it is.</template>
+<template #1>A method that is told the percentage.</template>
+<template #2>We get it as a parameter.</template>
+<template #3>We only call it. We do not know what it does with the number.</template>
 </v-switch>
 </div>
-
----
-class: large-code
----
-
-# Closure: a lambda sees its surroundings
-
-<<< ./assets/sln/Tests/Delegates.cs#closure {all|2|4|6}
-
-<div class="callout">
-<v-switch at="1">
-<template #0>What is the result, 15 or 30?</template>
-<template #1>The lambda captures the <b>variable</b>, not its value.</template>
-<template #2>The variable changes.</template>
-<template #3>The value is read when the lambda is called.</template>
-</v-switch>
-</div>
-
----
-class: large-code
----
-
-# A captured variable lives longer
-
-<<< ./assets/sln/Tests/Delegates.cs#counter {all|3|4}
-
-<<< ./assets/sln/Tests/Delegates.cs#counter-use {all|1-3|5-6}{at:3}
-
-A local variable normally ends with the method. Here it lives as long as the lambda.
-
----
-layout: section
----
-
-# Events
 
 ---
 class: large-code
@@ -967,11 +1145,25 @@ class: large-code
 
 # A delegate can hold more methods
 
-<<< ./assets/sln/Tests/Delegates.cs#multicast {all|2-3|5|7}
+<<< ./assets/sln/Tests/Delegates.cs#reporters {all|1-2|4-5}
 
-- `+=` adds a method, `-=` removes it.
+<<< ./assets/sln/Tests/Delegates.cs#multicast {all|1|2|4|6}{at:3}
+
+- `+=` adds a method, `-=` removes it. When none is left, the variable is `null`.
 - If the methods return a value, you get only the last one.
-- When no method is left, the variable is `null`.
+
+---
+class: large-code
+---
+
+# Comparing delegates
+
+<<< ./assets/sln/Tests/Delegates.cs#other-type {all}
+
+<<< ./assets/sln/Tests/Delegates.cs#comparison {all|1-3|5|6}{at:1}
+
+- Two delegates are equal if they hold the same methods in the same order.
+- Two delegate **types** are different even with the same signature. That is why we use `Func` and `Action`.
 
 ---
 
@@ -1039,6 +1231,137 @@ class: large-code
 An event keeps its subscribers in memory. If the source lives longer than the subscriber, **unsubscribe**.
 
 ---
+layout: section
+---
+
+# Lambda Expressions
+
+---
+class: large-code
+---
+
+# From a method to a lambda
+
+<<< ./assets/sln/Tests/Delegates.cs#transformer {all|3}
+
+<<< ./assets/sln/Tests/Delegates.cs#method-to-lambda {all|1|2|3}{at:2}
+
+A **lambda expression** is a method without a name, written where it is needed.
+
+---
+class: large-code
+---
+
+# Forms of a lambda
+
+<<< ./assets/sln/Tests/Delegates.cs#lambdas {all|1|2|3|4-8}
+
+<div class="callout">
+<v-switch at="1">
+<template #0>On the left of <code>=></code> are parameters, on the right the result.</template>
+<template #1>One parameter without parentheses. The types are known from the left side.</template>
+<template #2>Several parameters.</template>
+<template #3>No parameter.</template>
+<template #4>Several statements need braces, and <code>return</code> if there is a result.</template>
+</v-switch>
+</div>
+
+---
+
+# Lambda in CookBook
+
+<<< ../_snippets/L02/find-by-name.cs {all|3|4}
+
+<CodeSource name="L02/find-by-name.cs" />
+
+<div class="callout">
+<v-switch at="1">
+<template #0><code>Where</code> and <code>OrderBy</code> are extension methods with a delegate as the parameter. This is <b>LINQ</b>.</template>
+<template #1>Which recipes to keep. The lambda also uses <code>text</code> from the surrounding method.</template>
+<template #2>What to sort by.</template>
+</v-switch>
+</div>
+
+---
+class: large-code
+---
+
+# Closure: a lambda sees its surroundings
+
+<<< ./assets/sln/Tests/Delegates.cs#closure {all|2|4|6}
+
+<div class="callout">
+<v-switch at="1">
+<template #0>What is the result, 15 or 30?</template>
+<template #1>The lambda captures the <b>variable</b>, not its value.</template>
+<template #2>The variable changes.</template>
+<template #3>The value is read when the lambda is called.</template>
+</v-switch>
+</div>
+
+---
+class: large-code
+---
+
+# A captured variable lives longer
+
+<<< ./assets/sln/Tests/Delegates.cs#counter {all|3|4}
+
+<<< ./assets/sln/Tests/Delegates.cs#counter-use {all|1-3|5-6}{at:3}
+
+A local variable normally ends with the method. Here it lives as long as the lambda.
+
+---
+class: large-code
+---
+
+# Where is the variable created?
+
+<<< ./assets/sln/Tests/Delegates.cs#counter-wrong {all|3|4}
+
+<<< ./assets/sln/Tests/Delegates.cs#counter-wrong-use {all|2-3}{at:3}
+
+Here `count` is **inside** the lambda, so every call starts with a new one. On the previous slide it was outside, and it survived.
+
+---
+class: large-code
+---
+
+# What does the loop print?
+
+<<< ./assets/sln/Tests/Questions.cs#loop {all}
+
+<v-click>
+
+<div class="callout">
+
+`333`. All three lambdas captured the same variable `i`, and it is 3 when they are called.
+
+Create a copy in the loop, or use `foreach`: it has a new variable in every step.
+
+</div>
+
+</v-click>
+
+<!--
+Let students vote before the click: 012, 222, or 333?
+-->
+
+---
+
+# Lambda or local function?
+
+| | Lambda | Local function |
+|---|---|---|
+| Written | in place, as a value | separately, it has a name |
+| Type | a delegate | none is needed |
+| Calls itself | complicated | yes |
+| Overhead | an object with captured variables | usually none |
+
+- A method expects a delegate, for example `Where(…)`: a **lambda**.
+- You only want to divide a long method: a **local function**.
+
+---
 
 # Delegate or interface?
 
@@ -1049,6 +1372,56 @@ An event keeps its subscribers in memory. If the source lives longer than the su
 | there can be more subscribers | it is replaced as a whole, for example in tests |
 
 `Where(recipe => …)` is a delegate, `IRecipeRepository` is an interface.
+
+---
+layout: section
+---
+
+# Tuples
+
+---
+class: large-code
+---
+
+# Tuples: several results
+
+<<< ./assets/sln/Tests/DataTypes.cs#tuple {all|1}
+
+<<< ./assets/sln/Tests/DataTypes.cs#tuple-use {all|1-2|4-5|7}{at:2}
+
+Good inside a class. For public methods prefer a record, because it has a name.
+
+---
+
+# What to remember
+
+- An object **protects its data**: private fields, public operations.
+- `virtual` and `override`: the type of the **object** decides.
+- An abstract class says what a type **is**, an interface what it **can do**.
+- A **record** is for data compared by value.
+- Generics move errors **from runtime to compilation**.
+- Catch only exceptions you can **handle**.
+- A delegate is a method in a variable, an event is a delegate that others can only subscribe to.
+
+**Next: the exercise.** We teach the command line of CookBook to export recipes, using an interface, an exception and an event.
+
+---
+layout: section
+---
+
+# For Self-Study
+
+---
+
+# Check your understanding
+
+1. Why is the list of ingredients in `Recipe` private?
+2. What is the difference between `abstract` and `virtual`?
+3. When would you choose an interface and when an abstract class?
+4. How does the comparison of two records differ from two classes?
+5. What do we gain by `Stack<T>` compared to a stack of `object`?
+6. Which exceptions should you catch?
+7. Why does a class offer an `event` and not a public delegate?
 
 ---
 
@@ -1062,16 +1435,105 @@ An event keeps its subscribers in memory. If the source lives longer than the su
 - **A forgotten unsubscribe:** the object stays in memory and still reacts.
 
 ---
+class: dense
+---
 
-# Check your understanding
+# All access modifiers
 
-1. Why is the list of ingredients in `Recipe` private?
-2. What is the difference between `abstract` and `virtual`?
-3. When would you choose an interface and when an abstract class?
-4. How does the comparison of two records differ from two classes?
-5. What do we gain by `Stack<T>` compared to a stack of `object`?
-6. Which exceptions should you catch?
-7. Why does a class offer an `event` and not a public delegate?
+| Modifier | Same type | Derived type | Same assembly | Everywhere |
+|---|---|---|---|---|
+| `public` | yes | yes | yes | yes |
+| `protected internal` | yes | yes | yes | no |
+| `internal` | yes | only in the same assembly | yes | no |
+| `protected` | yes | yes | no | no |
+| `private protected` | yes | only in the same assembly | no | no |
+| `private` | yes | no | no | no |
+
+`file` is for types: they are visible only in the file where they are written.
+
+Setters and getters can have their own modifier: `public string Name { get; private set; }`
+
+---
+class: dense
+---
+
+# Other modifiers
+
+| Modifier | Used for | Meaning |
+|---|---|---|
+| `static` | types, members | belongs to the class, not to an object |
+| `abstract`, `virtual` | members | must or may be replaced in a derived class |
+| `override`, `new` | members | replaces, or only hides the original |
+| `sealed` | classes, `override` | can not be inherited or replaced further |
+| `readonly`, `const` | fields | set in the constructor, or during compilation |
+| `partial` | types, members | is written in several parts |
+
+Rarely: `unsafe`, `extern`, `volatile`. For asynchronous methods: `async`.
+
+---
+class: large-code
+---
+
+# Finalizer
+
+```csharp
+public class Recipe
+{
+    ~Recipe()
+    {
+        // runs some time before the memory is released
+    }
+}
+```
+
+- The compiler makes an override of `Object.Finalize()` from it. You can not write that override yourself.
+- You do not know when it runs, or whether it runs at all.
+- It is only for native resources, and even there `SafeHandle` is better. **Use `IDisposable`.**
+
+---
+class: dense
+---
+
+# Less common constraints
+
+| Constraint | `T` must be |
+|---|---|
+| `where T : class?` | a reference type, `null` is allowed |
+| `where T : EntityBase?` | this class or a derived one, `null` is allowed |
+| `where T : U` | the same type as `U`, or derived from it |
+| `where T : unmanaged` | a value type without references inside |
+| `where T : allows ref struct` | anything, even a `ref struct` like `Span<int>` |
+| `where T : default` | no constraint, used only when overriding a method |
+
+More constraints can be combined: `where T : EntityBase, IComparable<T>, new()`
+
+---
+class: large-code
+---
+
+# What is inside a delegate
+
+<<< ./assets/sln/Tests/Delegates.cs#target {all|4|5}
+
+- `Method` describes the method, `Target` is the object it belongs to. For a static method it is `null`.
+- That is why a forgotten subscription to an event keeps the subscriber in memory.
+
+`transform(3)` is a short form of `transform.Invoke(3)`, and `transform = Square` of `transform = new Transformer(Square)`.
+
+---
+class: dense
+---
+
+# News in the language
+
+| Version | What you can meet |
+|---|---|
+| C# 12 | primary constructors, collection expressions `[1, 2, ..others]`, default values of lambda parameters, `using Points = List<(int X, int Y)>;` |
+| C# 13 | `params` for any collection, partial properties, `[^1] = 0` in an object initializer |
+| C# 14 | `field` in properties, extension members, `recipe?.Note = "…"`, `nameof(List<>)`, partial constructors and events, your own `+=` |
+| C# 15 | `union` |
+
+The complete list: [What's new in C#](https://learn.microsoft.com/dotnet/csharp/whats-new/)
 
 ---
 

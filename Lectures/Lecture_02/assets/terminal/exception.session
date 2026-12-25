@@ -1,0 +1,6 @@
+# Reading the output of an unhandled exception
+@size 100x25
+! cp "$SESSION/crash.cs" .
+> cat -n crash.cs
+@mark 12,6,2
+> dotnet run crash.cs

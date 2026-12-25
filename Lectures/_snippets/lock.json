@@ -1336,7 +1336,55 @@
     },
     {
       "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "An object connects data and behaviour",
+      "slide": "A dog in C#",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/FirstDog.cs#dog",
+      "sha256": "f75a623c679d3deddc2525e7c2c68c4ec811e4ba15bcb7bd7baad8e00710721b",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: private int _age;                       // field: data hidden inside"
+        ],
+        [
+          "5: public string Breed = \"Akita\";          // field that everybody can change"
+        ],
+        [
+          "7: public string Bark() => \"Woof!\";        // methods: behaviour"
+        ],
+        [
+          "9: public void HaveBirthday() => _age++;",
+          "10: ",
+          "11: public bool IsAdult() => _age >= 2;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "One class, many objects",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/FirstDog.cs#first-dog",
+      "sha256": "4cf607cc98418b82caabbd0686dc16d51e0e30c99c04dce46a562be789585351",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var rex = new Dog();                         // an object",
+          "2: var beth = new Dog { Breed = \"Beagle\" };     // another one"
+        ],
+        [
+          "4: rex.HaveBirthday();",
+          "5: rex.HaveBirthday();"
+        ],
+        [
+          "7: Assert.True(rex.IsAdult());",
+          "8: Assert.False(beth.IsAdult());                // has its own data"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "The same in CookBook",
       "code": "Lectures/_snippets/L02/ingredient.cs",
       "sha256": "243367d885e9d45672528fc0532517fd253185413ce054994bbe6fa9c9e3c836",
       "steps": [
@@ -1549,6 +1597,47 @@
     },
     {
       "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Deconstruction: the opposite of a constructor",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Rectangle.cs#rectangle",
+      "sha256": "1737322173e9043d3b82c4b7db60088000e6c520f74325e8c13d258dc5152186",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public class Rectangle(double width, double height)"
+        ],
+        [
+          "6: public void Deconstruct(out double width, out double height)"
+        ],
+        [
+          "8: width = Width;",
+          "9: height = Height;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Deconstruction: the opposite of a constructor",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Classes.cs#deconstruction",
+      "sha256": "16517626912ed0ebc654f165b1d4b7a5f30edc52420600447d72b1b6aec3969e",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var rectangle = new Rectangle(3, 4);"
+        ],
+        [
+          "3: var (width, height) = rectangle;             // calls Deconstruct"
+        ],
+        [
+          "4: (double w, _) = rectangle;                   // the height is not needed"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Methods",
       "code": "Lectures/_snippets/L02/rename.cs",
       "sha256": "d69d7bb089d7af160f515e300b185afbb6126a11defb93a2b6612e3bc85f7d88",
@@ -1693,6 +1782,50 @@
     },
     {
       "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "What is in `text`?",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Questions.cs#hiding",
+      "sha256": "ef6b6fe3f5689f15374f2a3bc01326d7ef670268539d26a89b860d2f127d7e81",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "What is in `text`?",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Questions.cs#hiding-use",
+      "sha256": "b0ac54c8e2db8fe28a9f1c5b83101e782b702deac69711fe663df37c0ef29aa7",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "What is in `label`?",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Questions.cs#constructor",
+      "sha256": "a1b3d6271829631bce75fdfee0d916fe9b2c3b09ceb54cd29159148dfff31730",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "What is in `label`?",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Questions.cs#constructor-use",
+      "sha256": "79ebc1ba1fa6960c664628a81bd86a80099087289fe154db1d624efd80cb6117",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
       "slide": "Changing the type of a reference",
       "code": "Lectures/Lecture_02/assets/sln/Tests/Inheritance.cs#casts",
       "sha256": "a555329b88c3b16fe83db3a1b0c75682c3190a4bce0f04800fa3f9b751a2709e",
@@ -1755,6 +1888,37 @@
         ],
         [
           "6: IFlying { MaxAltitude: > 1000 } => \"up there\","
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Union: one of several types",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Unions.cs#union",
+      "sha256": "3c9e6c5ce264a6e5b612eef428fadb12f8ecc6673ba556b5ddacd795ffd53662",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: public union FindResult(Dog, NotFound);     // one of these types, nothing else"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Union: one of several types",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Unions.cs#union-use",
+      "sha256": "5f020eb8c676b69942950aa59a1c45d56444c392132dc277dec46e5410a426f6",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: Dog dog => dog.Fetch(),"
+        ],
+        [
+          "4: NotFound missing => $\"There is no {missing.Name}\""
         ]
       ]
     },
@@ -1835,6 +1999,42 @@
         [
           "3: foreach (var item in flying)",
           "4: Console.WriteLine($\"{item.Fly()}, max. {item.MaxAltitude} m\");"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "What is common, and what differs?",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Capabilities.cs#taxonomy",
+      "sha256": "3042ad6a41ef4e3f89d69602c6f3e5739567e278b8f30fb57ec4ff87f38f12bc",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "What is common, and what differs?",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Capabilities.cs#abilities",
+      "sha256": "5e3cdd9040e14ddd083f3902bcf140fc480f4f660c9256ecce1c5ae47495b454",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public interface IFlying;",
+          "2: public interface ICarnivore;"
+        ],
+        [
+          "4: public class Ostrich : Bird;"
+        ],
+        [
+          "5: public class Eagle : Bird, IFlying, ICarnivore;"
+        ],
+        [
+          "6: public class Bee : Insect, IFlying;",
+          "7: public class Flea : Insect, ICarnivore;"
         ]
       ]
     },
@@ -1962,42 +2162,6 @@
         ],
         [
           "3: Assert.True(diet.HasFlag(Diet.Vegan));"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Tuples: several results",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#tuple",
-      "sha256": "9b69cd5c3038f023064434f9201b0972bd6f4452067f98367aea3c781c56dc5d",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: static (int Min, int Max) FindRange(int[] numbers)"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Tuples: several results",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#tuple-use",
-      "sha256": "5ec18083005c8582bd50ba319e50c2868b430020f205e6ec09c2317b3b7b7037",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: var range = FindRange([3, 1, 2]);",
-          "2: Assert.Equal(1, range.Min);"
-        ],
-        [
-          "4: var (min, max) = FindRange([3, 1, 2]);     // deconstruction",
-          "5: Assert.Equal(3, max);"
-        ],
-        [
-          "7: var (x, y) = new Point(1, 2);              // works for any type with Deconstruct"
         ]
       ]
     },
@@ -2142,6 +2306,30 @@
         ],
         [
           "5: int number = stack.Pop();   // no cast"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Open and closed types",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Generics.cs#open-closed",
+      "sha256": "75ef59db052cb925c150fd2f322efbe43c07e0bebc4b4e4a92e5824d5a36985d",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var numbers = new SimpleStack<int>();        // closed types: T is known",
+          "2: var texts = new SimpleStack<string>();"
+        ],
+        [
+          "3: // var stack = new SimpleStack<T>();         // error: what is T here?"
+        ],
+        [
+          "5: Assert.NotEqual(numbers.GetType(), texts.GetType());"
+        ],
+        [
+          "6: Assert.Equal(\"SimpleStack\", nameof(SimpleStack<>));"
         ]
       ]
     },
@@ -2426,7 +2614,228 @@
     },
     {
       "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Lambda: a method without a name",
+      "slide": "Behaviour as a parameter",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#higher-order",
+      "sha256": "c558355fb14584525597cb27d4c09944c7f02b03aeddcdcefb560dc4240e3d58",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: static int[] Apply(int[] numbers, Func<int, int> transform)"
+        ],
+        [
+          "5: result[i] = transform(numbers[i]);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Behaviour as a parameter",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#higher-order-use",
+      "sha256": "78d0ec1a7061548e876225862bafb0d9b1585bcdb82c21548720418f96a00626",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: int[] squares = Apply([1, 2, 3], Square);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Reporting progress",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#progress",
+      "sha256": "7ddbd1d4783a38887f549bc0d4b7154f590290830799b753cb35c346726d4db0",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: delegate void ProgressReporter(int percent);"
+        ],
+        [
+          "3: static void DoTheHardWork(ProgressReporter report)"
+        ],
+        [
+          "8: report(i * 10);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "A delegate can hold more methods",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#reporters",
+      "sha256": "35f088b00dc5f09db215e99e3522c15b787afed489934398f988c899e5086f42",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: static void WriteToConsole(int percent)",
+          "2: => Console.WriteLine($\"{percent} %\");"
+        ],
+        [
+          "4: static void WriteToFile(int percent)",
+          "5: => File.WriteAllText(\"progress.txt\", $\"{percent} %\");"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "A delegate can hold more methods",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#multicast",
+      "sha256": "dfaef6b5150a4ecbe75c52bbb37a9ad84ecfec7d686cdbc7c625536ff3266d50",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: ProgressReporter? report = WriteToConsole;"
+        ],
+        [
+          "2: report += WriteToFile;               // now it holds two methods"
+        ],
+        [
+          "4: DoTheHardWork(report);               // both are called, in this order"
+        ],
+        [
+          "6: Assert.Equal(\"100 %\", File.ReadAllText(\"progress.txt\"));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Comparing delegates",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#other-type",
+      "sha256": "76b74f5214d76e4ee958b0e30c22c31339b6590caba0bd3d5f29c40697cc19a9",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Comparing delegates",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#comparison",
+      "sha256": "db10ddb1e545aeb659c1fbbb617a59614133a24d8d78aa0d4d8a22d2c4575c04",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: Transformer first = Square;",
+          "2: Transformer second = Square;",
+          "3: Assert.True(first == second);        // the same methods in the same order"
+        ],
+        [
+          "5: // Calculation other = first;        // error: a different type"
+        ],
+        [
+          "6: Calculation other = first.Invoke;    // a new delegate that calls the first one"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Declaring and raising an event",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Stock.cs#stock",
+      "sha256": "7e2595f90927161c1861acfa59ea4aac6eb591d87a82806fc48122eb827b9d31",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: public event EventHandler<PriceChangedEventArgs>? PriceChanged;"
+        ],
+        [
+          "9: var args = new PriceChangedEventArgs(_price, newPrice);",
+          "10: _price = newPrice;"
+        ],
+        [
+          "11: PriceChanged?.Invoke(this, args);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Data of an event",
+      "code": "Lectures/Lecture_02/assets/sln/Examples/Stock.cs#args",
+      "sha256": "cb1278e1688d02e43909ea87d009fe0b9ea808c982f23d15855070d86ab9f0dd",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public class PriceChangedEventArgs(decimal oldPrice, decimal newPrice) : EventArgs"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Subscribing to an event",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#event-use",
+      "sha256": "5b1852710ad42e015205f0d81419835b5632ec7be8935ea9b75a91e10acddc56",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: void OnPriceChanged(object? sender, PriceChangedEventArgs e)",
+          "5: => prices.Add(e.NewPrice);"
+        ],
+        [
+          "7: stock.PriceChanged += OnPriceChanged;     // subscribe",
+          "8: stock.ChangePrice(10);"
+        ],
+        [
+          "9: stock.PriceChanged -= OnPriceChanged;     // unsubscribe",
+          "10: stock.ChangePrice(20);"
+        ],
+        [
+          "13: // stock.PriceChanged(stock, args);       // error: only Stock can raise it"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "From a method to a lambda",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#transformer",
+      "sha256": "0ef437c1d9bb87416657e3010c958eb38741422c2fdec71c78649c602466c70e",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: static int Square(int x) => x * x;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "From a method to a lambda",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#method-to-lambda",
+      "sha256": "76824deae14bbade595243adf284cdacb7fd7860d93a4aea08a3fd8d19f367de",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: int[] named = Apply([1, 2, 3], Square);          // a method with a name"
+        ],
+        [
+          "2: int[] lambda = Apply([1, 2, 3], x => x * x);     // the same written in place"
+        ],
+        [
+          "3: int[] doubled = Apply([1, 2, 3], x => x * 2);    // something else, no new method"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Forms of a lambda",
       "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#lambdas",
       "sha256": "688f778073dedeea318a1991de9030ab65f9a1367b6e8216a2ccc383314a8fa1",
       "steps": [
@@ -2448,40 +2857,6 @@
           "6: var line = $\"> {text}\";",
           "7: Console.WriteLine(line);",
           "8: };"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Behaviour as a parameter",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#higher-order",
-      "sha256": "c558355fb14584525597cb27d4c09944c7f02b03aeddcdcefb560dc4240e3d58",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: static int[] Apply(int[] numbers, Func<int, int> transform)"
-        ],
-        [
-          "5: result[i] = transform(numbers[i]);"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Behaviour as a parameter",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#higher-order-use",
-      "sha256": "664be3b1c82aa14b9cb4c430abee12719efb6a472f2cf07fc7fd99041ef60751",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: Assert.Equal([1, 4, 9], Apply([1, 2, 3], Square));"
-        ],
-        [
-          "2: Assert.Equal([2, 4, 6], Apply([1, 2, 3], x => x * 2));"
         ]
       ]
     },
@@ -2561,83 +2936,97 @@
     },
     {
       "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "A delegate can hold more methods",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#multicast",
-      "sha256": "d185c3ccaba52e1ac25fa880592bf0fe02eaf407fe5d561b6f35cf4cba668638",
+      "slide": "Where is the variable created?",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#counter-wrong",
+      "sha256": "9d8e8847f274ddd84c8ca9593543eadff9b6cd16eff41abd9096171243d6b78c",
       "steps": [
         [
           "all"
         ],
         [
-          "2: Action<int>? report = percent => log.Add($\"console {percent}\");",
-          "3: report += percent => log.Add($\"file {percent}\");"
+          "3: var count = 0;                       // created again by every call"
         ],
         [
-          "5: report(50);                          // calls both, in this order"
-        ],
-        [
-          "7: Assert.Equal([\"console 50\", \"file 50\"], log);"
+          "4: return ++count;"
         ]
       ]
     },
     {
       "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Declaring and raising an event",
-      "code": "Lectures/Lecture_02/assets/sln/Examples/Stock.cs#stock",
-      "sha256": "7e2595f90927161c1861acfa59ea4aac6eb591d87a82806fc48122eb827b9d31",
+      "slide": "Where is the variable created?",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#counter-wrong-use",
+      "sha256": "470119813c2a980beb2e409b7ed2f05c473bd443d26187c4c253eb971e856167",
       "steps": [
         [
           "all"
         ],
         [
-          "5: public event EventHandler<PriceChangedEventArgs>? PriceChanged;"
-        ],
-        [
-          "9: var args = new PriceChangedEventArgs(_price, newPrice);",
-          "10: _price = newPrice;"
-        ],
-        [
-          "11: PriceChanged?.Invoke(this, args);"
+          "2: Assert.Equal(1, next());",
+          "3: Assert.Equal(1, next());"
         ]
       ]
     },
     {
       "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Data of an event",
-      "code": "Lectures/Lecture_02/assets/sln/Examples/Stock.cs#args",
-      "sha256": "cb1278e1688d02e43909ea87d009fe0b9ea808c982f23d15855070d86ab9f0dd",
+      "slide": "What does the loop print?",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Questions.cs#loop",
+      "sha256": "4a976e82499c6ab329321beaf5fad69e39d2839378a25640f26c3e841d8844fb",
       "steps": [
         [
           "all"
-        ],
-        [
-          "1: public class PriceChangedEventArgs(decimal oldPrice, decimal newPrice) : EventArgs"
         ]
       ]
     },
     {
       "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Subscribing to an event",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#event-use",
-      "sha256": "5b1852710ad42e015205f0d81419835b5632ec7be8935ea9b75a91e10acddc56",
+      "slide": "Tuples: several results",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#tuple",
+      "sha256": "9b69cd5c3038f023064434f9201b0972bd6f4452067f98367aea3c781c56dc5d",
       "steps": [
         [
           "all"
         ],
         [
-          "4: void OnPriceChanged(object? sender, PriceChangedEventArgs e)",
-          "5: => prices.Add(e.NewPrice);"
+          "1: static (int Min, int Max) FindRange(int[] numbers)"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Tuples: several results",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/DataTypes.cs#tuple-use",
+      "sha256": "5ec18083005c8582bd50ba319e50c2868b430020f205e6ec09c2317b3b7b7037",
+      "steps": [
+        [
+          "all"
         ],
         [
-          "7: stock.PriceChanged += OnPriceChanged;     // subscribe",
-          "8: stock.ChangePrice(10);"
+          "1: var range = FindRange([3, 1, 2]);",
+          "2: Assert.Equal(1, range.Min);"
         ],
         [
-          "9: stock.PriceChanged -= OnPriceChanged;     // unsubscribe",
-          "10: stock.ChangePrice(20);"
+          "4: var (min, max) = FindRange([3, 1, 2]);     // deconstruction",
+          "5: Assert.Equal(3, max);"
         ],
         [
-          "13: // stock.PriceChanged(stock, args);       // error: only Stock can raise it"
+          "7: var (x, y) = new Point(1, 2);              // works for any type with Deconstruct"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "What is inside a delegate",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Delegates.cs#target",
+      "sha256": "8dddc141a702aad48ebaaec744391e206659fb42ae0d92eb4974ee7a7330ec1b",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: Assert.Equal(\"Fetch\", fetch.Method.Name);"
+        ],
+        [
+          "5: Assert.Same(rex, fetch.Target);      // the delegate keeps the object alive"
         ]
       ]
     },

@@ -54,6 +54,7 @@ for (const session of process.argv.slice(2).map(file => path.resolve(file))) {
   let marked = []
   let listing
   let commands = 0
+  let used = 0
   let time = 0
   const events = []
   const add = (type, data, pause = 0) => {
@@ -118,8 +119,13 @@ for (const session of process.argv.slice(2).map(file => path.resolve(file))) {
         if (clear) {
           add('o', `\x1b[2J\x1b[H${prompt}`, 0.2)
           commands = 0
+          used = 0
           listing = undefined
         }
+        // Rows of the screen: the command and its output, long lines are wrapped.
+        // eslint-disable-next-line no-control-regex
+        const plain = output.replace(/\x1b\[[0-9;?]*[A-Za-z]/g, '').replace(/\r\n$/, '')
+        used += 1 + (plain ? plain.split('\r\n').reduce((sum, text) => sum + Math.max(1, Math.ceil(text.length / columns)), 0) : 0)
         const lines = await highlight(command, output)
         if (lines) {
           output = `${lines.join('\r\n')}\r\n`
@@ -135,6 +141,8 @@ for (const session of process.argv.slice(2).map(file => path.resolve(file))) {
         if (marked.length > 0) {
           if (!marked.every(number => listing?.[number - 1]))
             throw new Error(`No listed file with lines ${marked} for: ${line}`)
+          if (used + 1 > rows)
+            throw new Error(`The listing has scrolled away, ${used + 1} rows are needed for: ${line}`)
           // Saves the cursor, writes the lines again with a background and restores the cursor.
           // The listing starts on the second row, under the command.
           add('o', `\x1b7${marked.map(number => `\x1b[${number + 1};1H${mark}\x1b[2K${listing[number - 1]}`).join('')}\x1b[0m\x1b8`, 0.1)
