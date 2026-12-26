@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lecture08.Layouts.SpacingPage"
+             Title="Margin and Padding">
+    <!-- #region spacing -->
+    <Border Margin="40" Padding="20" BackgroundColor="Khaki">
+        <VerticalStackLayout Spacing="10" BackgroundColor="White">
+            <Label Text="Milk" BackgroundColor="LightBlue" />
+            <Label Text="Flour" BackgroundColor="LightBlue" />
+        </VerticalStackLayout>
+    </Border>
+    <!-- #endregion -->
+</ContentPage>

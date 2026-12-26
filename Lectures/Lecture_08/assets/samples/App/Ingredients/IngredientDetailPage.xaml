@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Lecture08.Ingredients"
+             x:Class="Lecture08.Ingredients.IngredientDetailPage"
+             x:DataType="local:IngredientDetailViewModel"
+             Title="{Binding Ingredient.Name}">
+    <!-- #region page -->
+    <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto" Padding="20" ColumnSpacing="20" RowSpacing="20">
+        <Image Source="ingredient.png" HeightRequest="120" />
+        <VerticalStackLayout Grid.Column="1" Spacing="6">
+            <Label Text="{Binding Ingredient.Name}" FontSize="24" />
+            <Label Text="{Binding Ingredient.Description}" />
+            <Label Text="{Binding Ingredient.Category}" />
+            <Label Text="{Binding ErrorMessage}" TextColor="Red" />
+        </VerticalStackLayout>
+        <HorizontalStackLayout Grid.Row="1" Grid.ColumnSpan="2" Spacing="10">
+            <Button Text="Edit" Command="{Binding EditCommand}" />
+            <Button Text="Back" Command="{Binding GoBackCommand}" />
+        </HorizontalStackLayout>
+    </Grid>
+    <!-- #endregion -->
+</ContentPage>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lecture08.Layouts.ControlsPage"
+             Title="Controls">
+    <ScrollView>
+        <Grid ColumnDefinitions="180,400" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+              Padding="20" RowSpacing="8">
+            <Label Text="Entry" VerticalOptions="Center" />
+            <Entry Grid.Column="1" Text="Lemon" />
+            <Label Grid.Row="1" Text="Editor" VerticalOptions="Center" />
+            <Editor Grid.Row="1" Grid.Column="1" Text="Sour yellow fruit." HeightRequest="70" />
+            <Label Grid.Row="2" Text="SearchBar" VerticalOptions="Center" />
+            <SearchBar Grid.Row="2" Grid.Column="1" Placeholder="Search" />
+            <Label Grid.Row="3" Text="Picker" VerticalOptions="Center" />
+            <Picker Grid.Row="3" Grid.Column="1" SelectedIndex="0">
+                <Picker.Items>
+                    <x:String>Fruit</x:String>
+                    <x:String>Spice</x:String>
+                </Picker.Items>
+            </Picker>
+            <Label Grid.Row="4" Text="DatePicker" VerticalOptions="Center" />
+            <DatePicker Grid.Row="4" Grid.Column="1" Date="2027-04-05" />
+            <Label Grid.Row="5" Text="CheckBox" VerticalOptions="Center" />
+            <CheckBox Grid.Row="5" Grid.Column="1" IsChecked="True" HorizontalOptions="Start" />
+            <Label Grid.Row="6" Text="Switch" VerticalOptions="Center" />
+            <Switch Grid.Row="6" Grid.Column="1" IsToggled="True" HorizontalOptions="Start" />
+            <Label Grid.Row="7" Text="ActivityIndicator" VerticalOptions="Center" />
+            <ActivityIndicator Grid.Row="7" Grid.Column="1" IsRunning="True" HorizontalOptions="Start" />
+            <Label Grid.Row="8" Text="Button" VerticalOptions="Center" />
+            <Button Grid.Row="8" Grid.Column="1" Text="Save" HorizontalOptions="Start" />
+        </Grid>
+    </ScrollView>
+</ContentPage>

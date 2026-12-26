@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Lecture08.Ingredients"
+             x:Class="Lecture08.Ingredients.IngredientFormPage"
+             x:DataType="local:IngredientFormViewModel"
+             Title="Ingredient">
+    <!-- #region form -->
+    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+          Padding="20" ColumnSpacing="20" RowSpacing="10">
+        <Label Text="Name" VerticalOptions="Center" />
+        <Entry Grid.Column="1" x:Name="NameEntry" Text="{Binding Name}" />
+
+        <Label Grid.Row="1" Text="Category" VerticalOptions="Center" />
+        <!-- #region picker -->
+        <Picker Grid.Row="1" Grid.Column="1" x:Name="CategoryPicker"
+                ItemsSource="{Binding Categories}"
+                SelectedItem="{Binding Category}" />
+        <!-- #endregion -->
+
+        <Label Grid.Row="2" Text="Description" />
+        <Editor Grid.Row="2" Grid.Column="1" HeightRequest="100" Text="{Binding Description}" />
+
+        <Label Grid.Row="3" Grid.Column="1" x:Name="ErrorLabel" Text="{Binding ErrorMessage}" TextColor="Red" />
+        <Button Grid.Row="4" Grid.Column="1" x:Name="SaveButton" Text="Save"
+                Command="{Binding SaveCommand}" HorizontalOptions="Start" />
+    </Grid>
+    <!-- #endregion -->
+</ContentPage>

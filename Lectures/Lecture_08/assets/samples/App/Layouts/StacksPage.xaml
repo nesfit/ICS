@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lecture08.Layouts.StacksPage"
+             Title="Stacks">
+    <!-- #region stacks -->
+    <VerticalStackLayout Spacing="10">
+        <Label Text="Milk" BackgroundColor="LightBlue" />
+        <Label Text="Flour" BackgroundColor="Khaki" />
+        <HorizontalStackLayout Spacing="10">
+            <Button Text="Save" />
+            <Button Text="Cancel" />
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+    <!-- #endregion -->
+</ContentPage>

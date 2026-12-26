@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- #region shell -->
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:ingredients="clr-namespace:Lecture08.Ingredients"
+       xmlns:layouts="clr-namespace:Lecture08.Layouts"
+       x:Class="Lecture08.AppShell">
+    <TabBar>
+        <ShellContent Title="Ingredients" Route="ingredients"
+                      ContentTemplate="{DataTemplate ingredients:IngredientListPage}" />
+        <ShellContent Title="Layouts" Route="layouts"
+                      ContentTemplate="{DataTemplate layouts:GalleryPage}" />
+    </TabBar>
+</Shell>
+<!-- #endregion -->
