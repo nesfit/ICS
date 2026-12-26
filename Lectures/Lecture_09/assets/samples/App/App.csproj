@@ -40,12 +40,20 @@
     <Using Include="Microsoft.Extensions.DependencyInjection" />
   </ItemGroup>
 
-  <!-- The class Texts is generated from Texts.resx. In Visual Studio and Rider it is done by the editor of resources. -->
+  <!-- The class Texts is generated from Texts.resx by the build. The file is in the repository, because XAML on Windows is compiled before it. -->
   <ItemGroup>
     <EmbeddedResource Update="Resources\Texts\Texts.resx" Generator="MSBuild:Compile" PublicClass="true"
                       StronglyTypedLanguage="CSharp" StronglyTypedNamespace="Lecture09.Resources.Texts" StronglyTypedClassName="Texts"
-                      StronglyTypedFileName="$(IntermediateOutputPath)Texts.Designer.cs" />
+                      StronglyTypedFileName="Resources\Texts\Texts.Designer.cs" />
   </ItemGroup>
+
+  <!-- The build adds the generated file once more, so remove the duplicate. -->
+  <Target Name="CompileTextsOnce" AfterTargets="CoreResGen">
+    <ItemGroup>
+      <Compile Remove="Resources\Texts\Texts.Designer.cs" />
+      <Compile Include="Resources\Texts\Texts.Designer.cs" />
+    </ItemGroup>
+  </Target>
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\..\..\src\Exercise-05-Application\CookBook.Infrastructure\CookBook.Infrastructure.csproj" />

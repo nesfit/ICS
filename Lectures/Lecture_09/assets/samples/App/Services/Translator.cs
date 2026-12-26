@@ -31,6 +31,7 @@ public class TranslateExtension : IMarkupExtension<BindingBase>
     public BindingBase ProvideValue(IServiceProvider serviceProvider)
         => new Binding($"[{Key}]", source: Translator.Instance);
 
-    object IMarkupExtension.ProvideValue(IServiceProvider serviceProvider) => ProvideValue(serviceProvider);
+    object IMarkupExtension.ProvideValue(IServiceProvider serviceProvider)
+        => ProvideValue(serviceProvider);
 }
 #endregion
