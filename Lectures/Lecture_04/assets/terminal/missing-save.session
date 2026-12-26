@@ -1,10 +1,12 @@
 # Somebody deletes the line that saves the change. Which test finds it?
-@size 96x24
+@size 96x26
 ! cp -r "$SESSION"/../sln/Examples "$SESSION"/../sln/Tests "$SESSION"/../sln/*.props .
 ! rm -rf Examples/bin Examples/obj Tests/bin Tests/obj
 ! dotnet build Tests
-> grep -n -A9 RenameAsync Examples/Application/RecipeService.cs
-> sed -i '/SaveChangesAsync();/d' Examples/Application/RecipeService.cs
+@show Examples/Application/RecipeService.cs 18-27 rename a recipe
+@edit Examples/Application/RecipeService.cs somebody deletes one line
+- await dbContext.SaveChangesAsync();
++
 @only FAIL|Assert|Expected|Actual|Passed!|Failed!
 > dotnet test Tests --filter RecipeServiceTests
 @only FAIL|Assert|Expected|Actual|Passed!|Failed!

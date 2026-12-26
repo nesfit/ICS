@@ -1,10 +1,12 @@
 # A test fails, says why, and passes after the fix
-@size 96x24
+@size 96x21
 ! cp "$SESSION"/Tests.csproj "$SESSION"/duration/*.cs .
-> cat -n RecipeRules.cs
+@show RecipeRules.cs the duration has to be positive
 @only FAIL|Assert|Expected|Actual|Passed!|Failed!
 @mark 4
 > dotnet test
-> sed -i 's/>= 0/> 0/' RecipeRules.cs
+@edit RecipeRules.cs zero is not positive
+- minutes >= 0
++ minutes > 0
 @only FAIL|Assert|Expected|Actual|Passed!|Failed!
 > dotnet test

@@ -14,7 +14,7 @@ Jan Pluskal
 <!--
 Two hours, no exercise this week. Break after the part about xUnit.
 
-When time runs out, skip the table of patterns, the slide about collections and the tools for clean code. Do not skip the traps of xUnit and SOLID, students need them in phase 1.
+When time runs out, skip the table of patterns, the slide about collections and the tools for clean code. Do not skip names of tests, isolation and SOLID, students need them in phase 1.
 -->
 
 ---
@@ -22,7 +22,7 @@ When time runs out, skip the table of patterns, the slide about collections and 
 # Lecture Outline
 1. Why test, and what
 2. Tests of the domain with xUnit
-3. Traps of xUnit: shared state, parallel runs, test data
+3. Fixtures and isolation: shared state, parallel runs, test data
 4. SOLID and dependency injection
 5. Tests of the application layer
 6. CI: tests after every push
@@ -144,6 +144,28 @@ You have seen tests since the first lecture, now we write them. The library is x
 -->
 
 ---
+class: dense
+---
+
+# Words we will use
+
+| Word | What it means | In xUnit |
+|---|---|---|
+| **test** | checks one behaviour of the code | a method with `[Fact]` |
+| **test case** | one run of a test with given data | a row of `[Theory]` |
+| **test class** | tests of one class | `RecipeTests` for `Recipe` |
+| **test project** | tests of one project | `CookBook.Domain.UnitTests` |
+| **fixture** | everything that is ready before the test starts | constructor, `IClassFixture` |
+| **isolation** | one test can not influence another | a new object for every test |
+| **runner** | finds the tests and runs them | `dotnet test`, the window in the IDE |
+
+<!--
+Do not read the table. Go through the first three rows, you have just seen them in the code.
+
+Fixture and isolation come after the names. For now it is enough that a fixture is the preparation, and isolation is why tests can be trusted.
+-->
+
+---
 class: large-code
 ---
 
@@ -168,6 +190,71 @@ The rule from the last exercise: the last ingredient can not be removed.
 [click] The operation we test. Only one, so that we know what has failed.
 
 [click] The second assertion is the one students forget. A failure must not leave the object half changed.
+-->
+
+---
+class: large-code
+---
+
+# How to name a test
+
+```text {all|2|3|4}
+RemoveIngredient_LastOne_FailsAndKeepsIt
+RemoveIngredient                             what do we call?
+                 LastOne                     in which situation?
+                         FailsAndKeepsIt     what should happen?
+```
+
+- **The situation is in the data?** Two parts are enough: `IsNew_LastsSevenDays`.
+- **The class** has the name of the tested one: `Recipe` → `RecipeTests`.
+- **One style for the whole team.** CookBook writes whole sentences: `RecipeName_With_Same_Value_Should_Be_Equal`.
+
+<!--
+The name of the test from the previous slide. It has three parts with underscores between them. In ordinary methods we do not use underscores, in tests they help reading.
+
+[click] The method we call. In the list, all tests of one method are next to each other.
+
+[click] What is special about this case. This is the part students leave out.
+
+[click] The expected result, not how it is checked.
+
+In the project, docs/rules.md says which test checks which rule. With good names you only copy them.
+-->
+
+---
+class: large-code
+---
+
+# Which name helps you?
+
+CI says that one of them has failed. When do you know what to repair?
+
+```text
+Test1
+RemoveIngredientTest
+RemoveIngredient_Works
+RemoveIngredient_LastOne_FailsAndKeepsIt
+```
+
+<div v-click="1">
+
+- **1** says nothing, **2** only where to look, **3** hides what "works" means.
+- **4** is a rule of the domain. You do not have to open the test.
+
+</div>
+
+<div v-click="2" class="callout">
+
+You can not find a name? The test probably checks **too many things**. Split it.
+
+</div>
+
+<!--
+Let them vote with fingers, one to four.
+
+[click] A list of tests with good names is documentation of the domain, and it is always up to date.
+
+[click] A name like "creates, renames and deletes a recipe" is three tests.
 -->
 
 ---
@@ -240,7 +327,7 @@ A small rule and three tests for it. One click plays one command.
 
 [click] Read the message from the top: which test, with which values, what we expected and what we got. Zero was accepted.
 
-[click] The fix is one character.
+[click] The red line is the old one, the green line is the new one. The fix is one character.
 
 [click] All three pass. A test you have never seen fail may not test anything, so break the code once and look at it.
 -->
@@ -377,7 +464,31 @@ In CI you often have only this message.
 layout: section
 ---
 
-# Traps of xUnit
+# Fixtures and Isolation
+
+---
+class: dense
+---
+
+# An isolated test
+
+The result depends **only on the tested code**. The test passes alone and with others, in any order, today and tomorrow, on every computer.
+
+| What can break it | How to isolate the test |
+|---|---|
+| an object used by more tests | a new object for every test |
+| a database | every test has its own, in memory |
+| a file | a unique name, delete it at the end |
+| the current time | pass it as a parameter, or `TimeProvider` |
+| e-mail, a web service | replace it with a substitute |
+
+**Why?** When an isolated test fails, the mistake is in the code it tests. Otherwise you search everywhere.
+
+<!--
+This is the main idea of the whole chapter. Everything that follows is one of the rows of this table.
+
+You already know the row with time from the previous chapter. Substitutes come after the break.
+-->
 
 ---
 class: large-code
@@ -397,6 +508,31 @@ class: large-code
 Vote: both, one of them, or none? Hands up.
 
 [click] Both. The field belongs to the object, and every test has its own object. This is on purpose, tests should not influence each other. NUnit, for example, does it the other way by default.
+-->
+
+---
+class: dense
+---
+
+# What is a fixture?
+
+**Fixture** = everything that has to be ready before the test starts: objects, data, a file, a database.
+
+| Where you write it | Created | Good for |
+|---|---|---|
+| in the test (**arrange**) | for this test | what is important for the test |
+| constructor and `Dispose` | **for every test** | what all tests in the class need |
+| `IClassFixture<T>` | **once for the class** | slow to create, tests only read it |
+| `ICollectionFixture<T>` | **once for more classes** | the same, for several classes |
+
+**Start at the top.** The lower you go, the faster the tests are, and the less they are isolated.
+
+<!--
+The word comes from workshops: a fixture holds the part in the same position every time.
+
+Go from the top. The first row is the arrange part you know. The second row is on the next slide, the third one a bit later.
+
+The last sentence is the most important one. We share only when we have a reason, and the reason is time.
 -->
 
 ---
@@ -445,7 +581,7 @@ Two simple tests, and one word that spoils them.
 
 [click] They do. We are lucky with the order.
 
-[click] Somebody renames one of the tests. Nothing else.
+[click] Somebody renames one of the tests: red is before, green is after. Nothing else.
 
 [click] And a test fails. xUnit does not promise any order, renaming has changed it. The mistake is not in the test that has failed, it is the static list. Such a test is worse than none, because the team stops trusting the results.
 -->
@@ -468,7 +604,7 @@ It speeds up the tests, and it is the reason for the most common trap in the pro
 -->
 
 ---
-clicks: 4
+clicks: 5
 ---
 
 # Two classes, one database file
@@ -482,13 +618,15 @@ import session from './assets/terminal/shared-database.cast?raw'
 <!--
 Two classes of tests, both delete and create the same database file before each test. Run alone, each of them is right.
 
-[click] Look at the name of the file. It is the same for both classes.
+[click] Look at the name of the file. It is always the same.
+
+[click] Two classes with the same test. Before each test the constructor deletes the database and creates it again, so it looks safe.
 
 [click] One test has failed. The table already exists, although we have just deleted the file. The other class was faster.
 
-[click] Nothing has changed and we run it again.
+[click] Nothing has changed, we run it again, and now the other class has failed.
 
-[click] And again. This time the other class has failed. When the results differ without a change of the code, look for something shared.
+[click] And again. Which class fails is a matter of luck. When the results differ without a change of the code, look for something shared.
 -->
 
 ---
@@ -546,6 +684,23 @@ Sometimes we want to share, for example a large file we only read.
 [click] The interface is empty, it only tells xUnit what to create.
 
 [click] The trap: people put a database into a fixture and every test adds something. Then we are back at the static list, only better hidden.
+-->
+
+---
+
+# How long does a fixture live?
+
+![One class fixture, a new object of the test class for every test](./assets/img/fixture.svg)
+
+- **The constructor** runs again for every test, **the class fixture** is created only once.
+- Test B can run before test A. If A changes the fixture, B sometimes sees it, and sometimes not.
+
+<!--
+The picture shows one class with two tests and one class fixture.
+
+Look at the lower row first: two tests, two objects of the test class. That is the isolation from the beginning of this chapter.
+
+The upper row is the shared part. It lives longer than both tests, so a change made by one test stays there for the other one.
 -->
 
 ---

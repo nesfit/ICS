@@ -1,3 +1,6 @@
+public class DrinkTests : DatabaseTests;
+public class SoupTests : DatabaseTests;
+
 public abstract class DatabaseTests
 {
     protected readonly CookBookDbContext Database = new();
@@ -16,6 +19,3 @@ public abstract class DatabaseTests
         Assert.Single(Database.Recipes);
     }
 }
-
-public class DrinkTests : DatabaseTests;
-public class SoupTests : DatabaseTests;

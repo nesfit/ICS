@@ -1,10 +1,12 @@
 # Two tests share a static list, renaming one of them changes the order in which they run
-@size 96x26
+@size 96x27
 ! cp "$SESSION"/Tests.csproj "$SESSION"/shared/*.cs .
-> cat -n RecipeBookTests.cs
+@show RecipeBookTests.cs two tests
 @only FAIL|Assert|Collection|Passed!|Failed!
 > dotnet test
-> sed -i 's/NewBook_/NewRecipeBook_/' RecipeBookTests.cs
+@edit RecipeBookTests.cs only a better name
+- NewBook_IsEmpty
++ NewRecipeBook_IsEmpty
 @only FAIL|Assert|Collection|Passed!|Failed!
 @mark 3
 > dotnet test
