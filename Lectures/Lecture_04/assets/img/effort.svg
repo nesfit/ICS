@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="900" height="400" fill="#fff"/>
+<g stroke="#333" stroke-width="2.5" fill="none" marker-end="url(#a)"><path d="M70 345H860"/><path d="M70 345V25"/></g>
+<g font-size="20" fill="#333"><text x="860" y="380" text-anchor="end">age of the project</text><text x="84" y="40">time needed for one change</text></g>
+<path d="M75 315C300 300 520 250 640 60" stroke="#e4002b" stroke-width="6" fill="none"/>
+<path d="M75 255C300 245 560 235 780 215" stroke="#00a3e0" stroke-width="6" fill="none"/>
+<g font-size="24" font-weight="bold"><text x="655" y="80" fill="#e4002b">without tests</text><text x="620" y="265" fill="#0077a8">with tests</text></g>
+</svg>

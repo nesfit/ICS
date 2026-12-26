@@ -194,6 +194,14 @@
       "endLine": 163,
       "sha256": "4637dd902a51199307e6d71a5ca3ccceab630c8d2190443568e295afbc388d2e",
       "reviewed": null
+    },
+    "L04/v3-architecture-test.cs": {
+      "source": "3-clean/tests/CookBook.ArchitectureTests/ArchitectureLayerDependencyTests.cs#ArchitectureLayerDependencyTests.DomainLayer_ShouldNotDependOn_InfrastructureLayer",
+      "path": "3-clean/tests/CookBook.ArchitectureTests/ArchitectureLayerDependencyTests.cs",
+      "startLine": 30,
+      "endLine": 36,
+      "sha256": "80327382ceed309ec32a2463520cec7a7ec7444e801d1a30f987858673dd338c",
+      "reviewed": null
     }
   },
   "shortened": {
@@ -292,6 +300,38 @@
       "endLine": 40,
       "sha256": "5409bd78a40608e2c64ea4e260dc544ae3284735a09a8d5352c819405b67911a",
       "reviewed": "5409bd78a40608e2c64ea4e260dc544ae3284735a09a8d5352c819405b67911a"
+    },
+    "L04/comment-dead": {
+      "source": "2-clean-services/src/CookBook.Infrastructure/Factories/DbContextSqLiteFactory.cs#DbContextSqLiteFactory..ctor",
+      "path": "2-clean-services/src/CookBook.Infrastructure/Factories/DbContextSqLiteFactory.cs",
+      "startLine": 9,
+      "endLine": 16,
+      "sha256": "3d782fadce7b1ba8e9ddfe9356eeb69b4afb7bc629cae9107a83e18b12e03c9e",
+      "reviewed": "3d782fadce7b1ba8e9ddfe9356eeb69b4afb7bc629cae9107a83e18b12e03c9e"
+    },
+    "L04/comment-ids": {
+      "source": "2-clean-services/src/CookBook.Infrastructure/Configurations/RecipeConfiguration.cs#RecipeConfiguration.Configure",
+      "path": "2-clean-services/src/CookBook.Infrastructure/Configurations/RecipeConfiguration.cs",
+      "startLine": 11,
+      "endLine": 43,
+      "sha256": "55bdab846e813046560fcda2887a520131adcdd399df935bdd0c150795531a3f",
+      "reviewed": "55bdab846e813046560fcda2887a520131adcdd399df935bdd0c150795531a3f"
+    },
+    "L04/comment-redundant": {
+      "source": "2-clean-services/src/CookBook.Presentation.MauiApplication/Converters/ValidationResultToErrorMessagesConverter.cs#ValidationResultToErrorMessagesConverter.Convert",
+      "path": "2-clean-services/src/CookBook.Presentation.MauiApplication/Converters/ValidationResultToErrorMessagesConverter.cs",
+      "startLine": 16,
+      "endLine": 39,
+      "sha256": "6026701b1a7516617754166138feb10bf4103de6d9b4b644fbd7af6df10dccd8",
+      "reviewed": "6026701b1a7516617754166138feb10bf4103de6d9b4b644fbd7af6df10dccd8"
+    },
+    "L04/comment-why": {
+      "source": "2-clean-services/src/CookBook.Application/Recipes/RecipeService.cs#RecipeService.UpdateAsync",
+      "path": "2-clean-services/src/CookBook.Application/Recipes/RecipeService.cs",
+      "startLine": 125,
+      "endLine": 168,
+      "sha256": "d06ce8552bf03a5428ca5d61550bceb91649723313a34ab0c40a9954823b0b4a",
+      "reviewed": "d06ce8552bf03a5428ca5d61550bceb91649723313a34ab0c40a9954823b0b4a"
     }
   },
   "uses": [
@@ -3596,6 +3636,773 @@
         ],
         [
           "5: RaiseEvent(new RecipeNameUpdatedEvent(Id, Name.Value, newName.Value));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "The first test",
+      "code": "Lectures/Lecture_04/assets/sln/Tests/Domain/RecipeNameTests.cs#fact",
+      "sha256": "4060c419b3fc39967b67b4483f7edc913059cd2b1bf3fd4c25c5ee5e718d0d05",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: [Fact]"
+        ],
+        [
+          "2: public void CreateObject_ValidName_Succeeds()"
+        ],
+        [
+          "4: var result = RecipeName.CreateObject(\"Lemonade\");"
+        ],
+        [
+          "6: Assert.True(result.IsSuccess);",
+          "7: Assert.Equal(\"Lemonade\", result.Value.Value);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "Arrange, act, assert",
+      "code": "Lectures/Lecture_04/assets/sln/Tests/Domain/RecipeTests.cs#aaa",
+      "sha256": "185db18486bae450425715211d753fa29ab239d829ec9465c7fdd2deed8f2257",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: // Arrange",
+          "5: var lemon = Guid.NewGuid();",
+          "6: var recipe = CreateRecipe(lemon);"
+        ],
+        [
+          "8: // Act",
+          "9: var result = recipe.RemoveIngredient(lemon);"
+        ],
+        [
+          "11: // Assert",
+          "12: Assert.True(result.IsFailure);",
+          "13: Assert.Single(recipe.Ingredients);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "One test, more inputs",
+      "code": "Lectures/Lecture_04/assets/sln/Tests/Domain/RecipeNameTests.cs#theory",
+      "sha256": "f2806c54c7907022c5309ca2cfcee324149e615e6aa69e95553df36149f785ad",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: [Theory]",
+          "2: [InlineData(\"\")]",
+          "3: [InlineData(\"  \")]",
+          "4: [InlineData(\"ab\")]",
+          "5: [InlineData(\" ab \")]"
+        ],
+        [
+          "6: public void CreateObject_ShortName_Fails(string name)"
+        ],
+        [
+          "10: Assert.True(result.IsFailure);",
+          "11: Assert.Equal(\"Recipe.Name\", result.Error.Code);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "Mistakes live at the limit",
+      "code": "Lectures/Lecture_04/assets/sln/Tests/Domain/RecipeTests.cs#boundary",
+      "sha256": "f7d56ff24c5105113de05629ced128cfb3d523020a7ee8c5d689696f5329dafe",
+      "steps": [
+        [
+          "2: [InlineData(0, false)]",
+          "3: [InlineData(1, true)]",
+          "4: [InlineData(10, true)]",
+          "5: [InlineData(11, false)]"
+        ],
+        [
+          "2: [InlineData(0, false)]",
+          "5: [InlineData(11, false)]"
+        ],
+        [
+          "3: [InlineData(1, true)]",
+          "4: [InlineData(10, true)]"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "What is wrong with this test?",
+      "code": "Lectures/Lecture_04/assets/sln/Tests/Domain/RecipeDurationTests.cs#equality-wrong",
+      "sha256": "fd9b8f691270a7fbcc54b06836a3d8fa27f5bb689a613a56d37dabe020df7daf",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "7: Assert.Equal(first.Value.Value, second.Value.Value);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "What is wrong with this test?",
+      "code": "Lectures/Lecture_04/assets/sln/Tests/Domain/RecipeDurationTests.cs#equality-right",
+      "sha256": "65f658671af8f2ae213189896e00d6a69c6a1d5dfacc9d6a37072efcface9f92",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "Prepare data in one place",
+      "code": "Lectures/Lecture_04/assets/sln/Tests/Domain/RecipeTests.cs#builder",
+      "sha256": "d812ba5917f3412a895133b1c965e645d2ca50efdf81bcd29d6771a41826b74b",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: private static Recipe CreateRecipe(params Guid[] ingredients)",
+          "4: => Recipe.Create(",
+          "5: Name(\"Lemonade\"),",
+          "6: ingredients.Length > 0 ? ingredients : [Guid.NewGuid()],",
+          "7: Today).Value;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "Time is an input too",
+      "code": "Lectures/Lecture_04/assets/sln/Examples/Domain/Recipe.cs#is-new",
+      "sha256": "eee41ea2d602bbebf324f920982c3cd4c5825d4b37ee2678a6a72e7e2a9558de",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "Time is an input too",
+      "code": "Lectures/Lecture_04/assets/sln/Tests/Domain/RecipeTests.cs#is-new",
+      "sha256": "8629250aa7f35057166278f7bd6d8ae8c6464c34118a2d7a9ad570760b961616",
+      "steps": [
+        [
+          "2: [InlineData(6, true)]",
+          "3: [InlineData(7, false)]"
+        ],
+        [
+          "6: var recipe = CreateRecipe();",
+          "7: ",
+          "8: Assert.Equal(expected, recipe.IsNew(Today.AddDays(days)));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "Assertions you can read",
+      "code": "Lectures/Lecture_04/assets/sln/Tests/Domain/RecipeTests.cs#awesome",
+      "sha256": "de05a2b374f5bcb48c25186d897e72a651e03462364e6adb0e11701b37f18290",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: result.IsSuccess.Should().BeTrue();"
+        ],
+        [
+          "2: recipe.Name.Value.Should().StartWith(\"Lemon\").And.HaveLength(8);"
+        ],
+        [
+          "3: recipe.Ingredients.Should().ContainSingle(\"one of the two was removed\");"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "Assertions you can read",
+      "code": "Lectures/Lecture_04/assets/sln/Tests/Domain/RecipeTests.cs#equivalent",
+      "sha256": "7d34574a61325854f1897f51101d162f436c933f6eeb9418881f48b00c722c98",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "Do both tests pass?",
+      "code": "Lectures/Lecture_04/assets/sln/Tests/XUnit/Lifetime.cs#counter",
+      "sha256": "65fcb675b9616f6384fefe3a9e533fee6f080c7cbe8d0149ad55f834968d33e6",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: private int _counter;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "Constructor before, `Dispose` after",
+      "code": "Lectures/Lecture_04/assets/sln/Tests/XUnit/Lifetime.cs#set-up",
+      "sha256": "70dc481ef82c08ef9005e83deefb0192a384c267ec92ad8819265e69097ac6d9",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: private readonly string _path = Path.GetTempFileName();"
+        ],
+        [
+          "5: [Fact]",
+          "6: public void Export_WritesTheName()",
+          "7: {",
+          "8: File.WriteAllText(_path, \"Lemonade\");",
+          "9: ",
+          "10: Assert.Equal(\"Lemonade\", File.ReadAllText(_path));",
+          "11: }"
+        ],
+        [
+          "13: public void Dispose() => File.Delete(_path);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "Every test has its own database",
+      "code": "Lectures/Lecture_04/assets/sln/Tests/Application/SqliteTest.cs#sqlite",
+      "sha256": "5275caa9e336b3b35b05e8b6cac9a285afa5cae0a7ab73b952808a9780b765a8",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: private readonly SqliteConnection _connection = new(\"Data Source=:memory:\");"
+        ],
+        [
+          "5: protected SqliteTest()",
+          "6: {",
+          "7: _connection.Open();",
+          "8: CreateDbContext().Database.EnsureCreated();",
+          "9: }"
+        ],
+        [
+          "11: protected CookBookDbContext CreateDbContext()",
+          "12: => new(new DbContextOptionsBuilder<CookBookDbContext>()",
+          "13: .UseSqlite(_connection).Options);"
+        ],
+        [
+          "14: public void Dispose() => _connection.Dispose();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "Sharing on purpose: a fixture",
+      "code": "Lectures/Lecture_04/assets/sln/Tests/XUnit/Fixtures.cs#fixture",
+      "sha256": "d6092aa36ab8804a36e525cde7a6af1d4a93049f90087d8c7ec6899b5a8ea8ce",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public class IngredientCatalog",
+          "2: {",
+          "3: // Slow to load, and nobody changes it.",
+          "4: public IReadOnlyList<string> Names { get; } = [\"Lemon\", \"Sugar\", \"Water\"];",
+          "5: }"
+        ],
+        [
+          "7: public class CatalogTests(IngredientCatalog catalog) : IClassFixture<IngredientCatalog>"
+        ],
+        [
+          "9: [Fact]",
+          "10: public void Catalog_ContainsLemon()",
+          "11: => Assert.Contains(\"Lemon\", catalog.Names);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "When tests must not run together",
+      "code": "Lectures/Lecture_04/assets/sln/Tests/XUnit/Fixtures.cs#collection",
+      "sha256": "df3f92ea29bf0c7207ed782b5cfa9d97abcc9261e366d4598e46bf95e0b5af7a",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: [CollectionDefinition(\"Console\")]",
+          "2: public class ConsoleCollection;"
+        ],
+        [
+          "4: [Collection(\"Console\")]",
+          "5: public class ListCommandTests { /* ... */ }",
+          "6: ",
+          "7: [Collection(\"Console\")]",
+          "8: public class HelpCommandTests { /* ... */ }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "Test data are shared too",
+      "code": "inline 1",
+      "sha256": "3460f0543e9e733a1207e2f214aed9649f25bda82f4a6cb3a2aea6727574955b",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: // the same five recipes are prepared for every test",
+          "2: await SeedDatabaseAsync();"
+        ],
+        [
+          "4: // 1. depends on data you do not see",
+          "5: Assert.Equal(5, (await service.GetListAsync()).Count);"
+        ],
+        [
+          "7: // 2. the test creates what it talks about",
+          "8: var soup = await SaveRecipeAsync(\"Soup\");",
+          "9: Assert.Contains(await service.GetListAsync(), recipe => recipe.Id == soup.Id);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "S: how many reasons to change?",
+      "code": "Lectures/Lecture_04/assets/sln/Examples/Solid/SingleResponsibility.cs#manager",
+      "sha256": "95398a410e2e3f23de4e7997c9d88b7705ba48b37fd6e0da5da0cd6dba99c9e9",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: if (name.Length < 3 || minutes <= 0)"
+        ],
+        [
+          "7: Console.WriteLine(\"Error: check the name and the time.\");",
+          "12: Console.WriteLine($\"Saved: {name}\");"
+        ],
+        [
+          "11: File.AppendAllText(\"recipes.csv\", $\"{name};{minutes}\\n\");"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "O: a new case is a new class",
+      "code": "Lectures/Lecture_04/assets/sln/Examples/Solid/OpenClosed.cs#switch",
+      "sha256": "ebd0bf8f070a5959503d5c80994c64dabc44ca2e54ee78448b5865b5714e43ba",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: case \"text\": return string.Join('\\n', names);",
+          "6: case \"json\": return JsonSerializer.Serialize(names);",
+          "7: default: throw new ArgumentException(format);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "O: a new case is a new class",
+      "code": "Lectures/Lecture_04/assets/sln/Examples/Solid/OpenClosed.cs#markdown",
+      "sha256": "14b37bee9a551127ee3ad73bdd13ced4b44e521a19020b74095472714e38f5da",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "L: a derived class keeps the promise",
+      "code": "Lectures/Lecture_04/assets/sln/Tests/Solid/SolidTests.cs#liskov",
+      "sha256": "32a6cf6f0b29176253a60969308e33a0e90a65be56d5ce709a0ee28d7a0e6965",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: IList<string> names = new[] { \"Lemonade\", \"Pancakes\" };"
+        ],
+        [
+          "3: Assert.Throws<NotSupportedException>(() => names.Add(\"Soup\"));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "I: ask only for what you need",
+      "code": "Lectures/Lecture_04/assets/sln/Examples/Solid/InterfaceSegregation.cs#fat",
+      "sha256": "0946df44194c93ec01356873579624676c9eb03d85887d409645b2100c762e79",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: Task<Recipe?> GetRecipeAsync(Guid id);"
+        ],
+        [
+          "4: Task DeleteRecipeAsync(Guid id);",
+          "5: Task<Ingredient?> GetIngredientAsync(Guid id);",
+          "6: Task DeleteIngredientAsync(Guid id);",
+          "7: Task SendByEmailAsync(string address);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "I: ask only for what you need",
+      "code": "Lectures/Lecture_04/assets/sln/Examples/Solid/InterfaceSegregation.cs#small",
+      "sha256": "95ee75c4c3501490474e7f40856776e219e715f6d1974a88315d8f1120808fc1",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "D: this can not be tested",
+      "code": "Lectures/Lecture_04/assets/sln/Examples/Testability/RecipeReport.cs#untestable",
+      "sha256": "e01358562d15a9e21c1fe76590bef827adedc03be12b6b16d682762563a29a0e",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: var source = new FileRecipeSource(\"recipes.txt\");"
+        ],
+        [
+          "6: var now = DateTimeOffset.UtcNow;"
+        ],
+        [
+          "7: var count = source.GetAll().Count(recipe => recipe.IsNew(now));",
+          "8: ",
+          "9: return $\"New this week: {count}\";"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "D: ask in the constructor",
+      "code": "Lectures/Lecture_04/assets/sln/Examples/Testability/RecipeReport.cs#testable",
+      "sha256": "944e3485b98c2d875595cb9e023b293f9e6c5af7d405b5afba0375bb27adc437",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public class RecipeReport(IRecipeSource source, TimeProvider timeProvider)"
+        ],
+        [
+          "5: var now = timeProvider.GetUtcNow();",
+          "6: var count = source.GetAll().Count(recipe => recipe.IsNew(now));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "D: and now it can be tested",
+      "code": "Lectures/Lecture_04/assets/sln/Tests/Application/RecipeReportTests.cs#report",
+      "sha256": "e7399cb3c87afdfbf9861e5537a947af4a216216f6db1d612503b7c92a087fd3",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: var source = Substitute.For<IRecipeSource>();",
+          "5: source.GetAll().Returns([CreatedOn(1), CreatedOn(9)]);"
+        ],
+        [
+          "6: var time = Substitute.For<TimeProvider>();",
+          "7: time.GetUtcNow().Returns(March(10));"
+        ],
+        [
+          "9: var report = new RecipeReport(source, time).Create();",
+          "10: ",
+          "11: Assert.Equal(\"New this week: 1\", report);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "The container builds the objects",
+      "code": "inline 1",
+      "sha256": "3fa1397af5a6a98aab5f376e0b9cc9db54492ffd276e7a28e98e950fe3901f36",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: services.AddSingleton(TimeProvider.System);"
+        ],
+        [
+          "2: services.AddScoped<IRecipeRepository, EfRecipeRepository>();"
+        ],
+        [
+          "3: services.AddTransient<RecipeEditViewModel>();"
+        ],
+        [
+          "5: var service = provider.GetRequiredService<RecipeService>();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "Replace what you do not test",
+      "code": "Lectures/Lecture_04/assets/sln/Tests/Application/RecipeServiceTests.cs#mock",
+      "sha256": "2ed421630ff3d0bf03afedc2275fed1408af903cc718975649dcd78356b7c3aa",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: var repository = Substitute.For<IRecipeRepository>();",
+          "6: repository.GetByIdAsync(recipe.Id).Returns(recipe);"
+        ],
+        [
+          "7: var service = new RecipeService(repository, Substitute.For<ICookBookDbContext>());"
+        ],
+        [
+          "9: var result = await service.RenameAsync(recipe.Id, TestData.Name(\"Pancakes\"));"
+        ],
+        [
+          "11: Assert.True(result.IsSuccess);",
+          "12: Assert.Equal(\"Pancakes\", recipe.Name.Value);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "Was the method called?",
+      "code": "Lectures/Lecture_04/assets/sln/Tests/Application/RecipeServiceTests.cs#received",
+      "sha256": "5d37f15443de526bc35e6e5b90beee1716c03903a4a64f20fecb36c7884aa293",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var dbContext = Substitute.For<ICookBookDbContext>();",
+          "2: var service = new RecipeService(Substitute.For<IRecipeRepository>(), dbContext);"
+        ],
+        [
+          "6: Assert.True(result.IsFailure);",
+          "7: await dbContext.DidNotReceive().SaveChangesAsync();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "The same service, a real database",
+      "code": "Lectures/Lecture_04/assets/sln/Tests/Application/RecipeServiceTests.cs#database",
+      "sha256": "66422527942f17ea33126a8859a5933a3e7d7c68a477be66061b08566ceb316e",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: var recipe = await SaveRecipeAsync();"
+        ],
+        [
+          "6: await using (var dbContext = CreateDbContext())",
+          "7: {",
+          "8: var service = new RecipeService(new EfRecipeRepository(dbContext), dbContext);",
+          "9: await service.RenameAsync(recipe.Id, TestData.Name(\"Pancakes\"));",
+          "10: }"
+        ],
+        [
+          "12: await using var check = CreateDbContext();",
+          "13: Assert.Equal(\"Pancakes\", (await check.Recipes.SingleAsync()).Name.Value);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "Do not use the EF Core InMemory provider",
+      "code": "Lectures/Lecture_04/assets/sln/Tests/Application/InMemoryProviderTests.cs#sqlite",
+      "sha256": "d884c6321059efa269bb794a288932c296feb22dd96fcd8a4aae20d7f07d384b",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "Do not use the EF Core InMemory provider",
+      "code": "Lectures/Lecture_04/assets/sln/Tests/Application/InMemoryProviderTests.cs#in-memory",
+      "sha256": "03eb415007d4160e3ef314ecfcb0666b2c443dd1cff802061926e0297966cbe6",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: await inMemory.SaveChangesAsync(); // passes, the ingredient does not exist"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "A pipeline for your project",
+      "code": "Project/azure-pipelines.yml#basics",
+      "sha256": "84e9cb277193bd75ea1c4660ef23974cba2c0263600a47b4540a199faeb4181e",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: trigger:",
+          "2: branches:",
+          "3: include: ['*']              # after every push to any branch"
+        ],
+        [
+          "5: pool:",
+          "6: vmImage: ubuntu-latest        # phase 3: windows-latest"
+        ],
+        [
+          "8: steps:",
+          "9: - task: UseDotNet@2",
+          "10: displayName: Install .NET",
+          "11: inputs:",
+          "12: version: 11.x"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "Build, test, publish the results",
+      "code": "Project/azure-pipelines.yml#build",
+      "sha256": "b44118d7896db22ba24cdc99549d83b74732ab47c7b3744befade5a65f630bf2",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: - script: dotnet build --configuration Release",
+          "2: displayName: Build"
+        ],
+        [
+          "4: - script: >",
+          "5: dotnet test --no-build --configuration Release",
+          "6: --logger trx --results-directory $(Agent.TempDirectory)",
+          "7: displayName: Test"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "Build, test, publish the results",
+      "code": "Project/azure-pipelines.yml#results",
+      "sha256": "17fb68a00db48ca5e1dc4dce776ce3fd559e2ba89796a2196fed0fc295ccd185",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: condition: succeededOrFailed()   # also when a test has failed"
+        ],
+        [
+          "5: testResultsFormat: VSTest",
+          "6: testResultsFiles: '**/*.trx'",
+          "7: searchFolder: $(Agent.TempDirectory)",
+          "8: failTaskOnMissingResultsFile: true"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "Phase 3: MAUI needs Windows",
+      "code": "inline 1",
+      "sha256": "536272e9d88cfa0feb7c09825314cdc1a92951d006faa2697cd6d3b05fddffc3",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: vmImage: windows-latest"
+        ],
+        [
+          "4: - script: dotnet workload install maui-windows",
+          "5: displayName: Install MAUI"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "Code is read more often than written",
+      "code": "inline 1",
+      "sha256": "8ad6363e02ad9a1fb6225e02f56b52db24b4eb0cd451a01b2316f5254126f317",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var d = GetData();",
+          "2: foreach (var x in d.Where(i => i.T > 30)) // over 30",
+          "3: Process(x);"
+        ],
+        [
+          "5: foreach (var recipe in recipes.Where(recipe => recipe.Duration > MaxDuration))",
+          "6: MarkAsSlow(recipe);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "Leave early",
+      "code": "inline 1",
+      "sha256": "16c532dfc46b5f5c6729e93bb7ffebfa6eb6317b9ca12a8252a44da7d24bd32e",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: if (recipe is not null)",
+          "2: {",
+          "3: var result = recipe.UpdateName(name);",
+          "4: if (result.IsSuccess)",
+          "5: {",
+          "6: await dbContext.SaveChangesAsync();",
+          "7: return Result.Success();",
+          "8: }",
+          "9: }"
+        ],
+        [
+          "11: if (recipe is null) return Result.Failure(/* not found */);",
+          "12: var result = recipe.UpdateName(name);",
+          "13: if (result.IsFailure) return result;",
+          "14: await dbContext.SaveChangesAsync();",
+          "15: return Result.Success();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_04/slides.md",
+      "slide": "Version 3: a test of the architecture",
+      "code": "Lectures/_snippets/L04/v3-architecture-test.cs",
+      "sha256": "80327382ceed309ec32a2463520cec7a7ec7444e801d1a30f987858673dd338c",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: Types().That().Are(DomainLayer).Should()",
+          "5: .NotDependOnAny(InfrastructureLayer)",
+          "6: .Check(Architecture);"
         ]
       ]
     }

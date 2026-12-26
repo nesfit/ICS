@@ -1,0 +1,12 @@
+# Somebody deletes the line that saves the change. Which test finds it?
+@size 96x24
+! cp -r "$SESSION"/../sln/Examples "$SESSION"/../sln/Tests "$SESSION"/../sln/*.props .
+! rm -rf Examples/bin Examples/obj Tests/bin Tests/obj
+! dotnet build Tests
+> grep -n -A9 RenameAsync Examples/Application/RecipeService.cs
+> sed -i '/SaveChangesAsync();/d' Examples/Application/RecipeService.cs
+@only FAIL|Assert|Expected|Actual|Passed!|Failed!
+> dotnet test Tests --filter RecipeServiceTests
+@only FAIL|Assert|Expected|Actual|Passed!|Failed!
+@mark 8
+> dotnet test Tests --filter RecipeServiceSqliteTests

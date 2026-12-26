@@ -26,7 +26,8 @@
     "L02/repository-get.cs": "2-clean-services/src/CookBook.Infrastructure/Repositories/EfRepository.cs#EfRepository.GetByIdAsync",
     "L02/recipe-repository-get.cs": "2-clean-services/src/CookBook.Infrastructure/Repositories/EfRecipeRepository.cs#EfRecipeRepository.GetByIdAsync",
     "L02/settings-load.cs": "2-clean-services/src/CookBook.Presentation.MauiApplication/ViewModels/SettingsViewModel.cs#SettingsViewModel.LoadDataAsync",
-    "L02/recipe-type.cs": "1-simple/src/CookBook.Domain/RecipeType.cs#RecipeType"
+    "L02/recipe-type.cs": "1-simple/src/CookBook.Domain/RecipeType.cs#RecipeType",
+    "L04/v3-architecture-test.cs": "3-clean/tests/CookBook.ArchitectureTests/ArchitectureLayerDependencyTests.cs#ArchitectureLayerDependencyTests.DomainLayer_ShouldNotDependOn_InfrastructureLayer"
   },
   "shortened": {
     "L03/save-button": "2-clean-services/src/CookBook.Presentation.MauiApplication/Controls/Recipe/RecipeFormBaseControl.xaml",
@@ -40,6 +41,10 @@
     "L02/menu-catch": "1-simple/src/CookBook.ConsoleApp/Menu.cs#Menu.Run",
     "L02/read-enum": "1-simple/src/CookBook.ConsoleApp/Menu.cs#Menu.ReadEnum",
     "L02/view-model-base": "2-clean-services/src/CookBook.Presentation.MauiApplication/ViewModels/ViewModelBase.cs#ViewModelBase.OnAppearingAsync,ViewModelBase.LoadDataAsync",
-    "L03/register-services": "2-clean-services/src/CookBook.Infrastructure/Installer.cs#Installer.AddInfraServices"
+    "L03/register-services": "2-clean-services/src/CookBook.Infrastructure/Installer.cs#Installer.AddInfraServices",
+    "L04/comment-redundant": "2-clean-services/src/CookBook.Presentation.MauiApplication/Converters/ValidationResultToErrorMessagesConverter.cs#ValidationResultToErrorMessagesConverter.Convert",
+    "L04/comment-why": "2-clean-services/src/CookBook.Application/Recipes/RecipeService.cs#RecipeService.UpdateAsync",
+    "L04/comment-dead": "2-clean-services/src/CookBook.Infrastructure/Factories/DbContextSqLiteFactory.cs#DbContextSqLiteFactory..ctor",
+    "L04/comment-ids": "2-clean-services/src/CookBook.Infrastructure/Configurations/RecipeConfiguration.cs#RecipeConfiguration.Configure"
   }
 }

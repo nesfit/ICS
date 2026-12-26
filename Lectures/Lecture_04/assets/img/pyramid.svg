@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" font-family="Arial, sans-serif"><rect width="1000" height="380" fill="#fff"/>
+<g stroke="#333" stroke-width="2"><path d="M300 20L375 125H225z" fill="#b5dcee"/><path d="M220 132H380L460 245H140z" fill="#cde98a"/><path d="M135 252H465L550 365H50z" fill="#fefe88"/></g>
+<g font-size="22" font-weight="bold" text-anchor="middle"><text x="300" y="108">UI</text><text x="300" y="198">integration</text><text x="300" y="318">unit</text></g>
+<g font-size="21" fill="#1d2433"><text x="600" y="62" font-weight="bold">The whole application</text><text x="600" y="90" fill="#5b6577">slow, breaks with every new button</text><text x="600" y="178" font-weight="bold">Several classes, often a database</text><text x="600" y="206" fill="#5b6577">CookBook: 48 tests in 1 second</text><text x="600" y="298" font-weight="bold">One class, no database</text><text x="600" y="326" fill="#5b6577">CookBook: 144 tests in 0.3 seconds</text></g>
+<g stroke="#aab3c0" stroke-width="2" stroke-dasharray="5 5"><path d="M375 72H585"/><path d="M430 188H585"/><path d="M520 308H585"/></g>
+</svg>

@@ -97,7 +97,7 @@ Odevzdáváte projekt `Domain` a jeho testy. **Databázi ani UI zatím nepotřeb
 | Wireframy | 2 |
 | Práce s Gitem | 1 |
 
-Přednášky: L02 (OOP), L03 (architektury a doména), L04 (testy a CI).
+Přednášky: L02 (OOP), L03 (architektury a doména), L04 (testy, SOLID a CI).
 
 ---
 
@@ -242,7 +242,7 @@ Společné věci (`Result`, databáze, CI, navigace) si rozdělte zvlášť. Pok
 4. Jako posledního přidejte **uciteliw5@vutbr.cz** s oprávněním **Stakeholder**.
 5. Stejný účet přidejte v nastavení organizace do skupiny **Project Collection Administrators**.
 
-**CI:** překlad a testy se spouští po pushi do libovolné větve. Nové organizace musí o bezplatné spouštění CI požádat formulářem a schválení může trvat i několik dní. Požádejte proto už v 1. fázi.
+**CI:** překlad a testy se spouští po pushi do libovolné větve. Použijte připravenou šablonu [azure-pipelines.yml](azure-pipelines.yml), zkopírujte ji do kořene svého repozitáře. Nové organizace musí o bezplatné spouštění CI požádat formulářem a schválení může trvat i několik dní. Požádejte proto už v 1. fázi.
 
 Návody: [přidání členů](https://learn.microsoft.com/azure/devops/organizations/accounts/add-organization-users), [Azure Pipelines pro .NET](https://learn.microsoft.com/azure/devops/pipelines/ecosystems/dotnet-core), [Scrum v Azure Boards](https://learn.microsoft.com/azure/devops/boards/work-items/guidance/scrum-process-workflow).
 

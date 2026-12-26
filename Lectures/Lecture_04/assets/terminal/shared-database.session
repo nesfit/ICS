@@ -1,0 +1,11 @@
+# Two classes run at the same time and use the same database file
+@size 96x24
+! cp "$SESSION"/database/* .
+! dotnet build
+> grep -n "class\|Source" CookBookDbContext.cs DatabaseTests.cs
+@only FAIL|SqliteException :|Assert|Actual|Passed!|Failed!
+> dotnet test --no-build
+@only FAIL|SqliteException :|Assert|Actual|Passed!|Failed!
+> dotnet test --no-build
+@only FAIL|SqliteException :|Assert|Actual|Passed!|Failed!
+> dotnet test --no-build
