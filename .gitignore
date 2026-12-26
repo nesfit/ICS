@@ -333,8 +333,6 @@ ASALocalRun/
 
 .DS_Store
 
-# Wanted demo database
-!Lectures/Lecture_06/assets/LINQPad_Queries/DemoDB.sdf
 # Slidev lectures
 /out/
 .slidev/
