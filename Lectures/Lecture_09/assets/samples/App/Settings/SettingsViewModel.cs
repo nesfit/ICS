@@ -17,6 +17,6 @@ public partial class SettingsViewModel : ObservableObject
     public partial bool IsDark { get; set; }
 
     partial void OnIsDarkChanged(bool value)
-        => Microsoft.Maui.Controls.Application.Current!.UserAppTheme = value ? AppTheme.Dark : AppTheme.Light;
+        => App.Current!.UserAppTheme = value ? AppTheme.Dark : AppTheme.Light;
     #endregion
 }

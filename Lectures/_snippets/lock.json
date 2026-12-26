@@ -6791,6 +6791,646 @@
           "14: Assert.Equal(\"Butter\", detail.Ingredient!.Name);"
         ]
       ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "Three lifetimes",
+      "code": "Lectures/Lecture_09/assets/samples/Tests/LifetimeTests.cs#register",
+      "sha256": "b21b9eabfc767dabd128b01aa4856726d3599489dae0737b3e51320433559f78",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: services.AddSingleton<Clock>();"
+        ],
+        [
+          "2: services.AddScoped<Database>();"
+        ],
+        [
+          "3: services.AddTransient<Screen>();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "What is a scope",
+      "code": "inline 1",
+      "sha256": "b3a8f7eed4a40a11a77f1b2c6527a0d22c66e853553b5df4d2d9c1ba55ef8883",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: using (var scope = provider.CreateScope())"
+        ],
+        [
+          "3: var recipes = scope.ServiceProvider.GetRequiredService<RecipeService>();",
+          "4: var ingredients = scope.ServiceProvider.GetRequiredService<IngredientService>();"
+        ],
+        [
+          "5: // both services have the same DbContext",
+          "6: }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "A change that was refused",
+      "code": "Lectures/Lecture_09/assets/samples/App/Application/RecipeService.cs#update",
+      "sha256": "d497bbfb7ddfe5cbf7d65d26a7063a888b804ebcad4833d89182ed005758fab4",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: var recipe = await recipes.GetByIdAsync(id);"
+        ],
+        [
+          "7: recipe.UpdateName(name);"
+        ],
+        [
+          "10: var result = recipe.RemoveIngredientByEntryId(entryId);",
+          "11: if (result.IsFailure)",
+          "12: return result;"
+        ],
+        [
+          "15: await dbContext.SaveChangesAsync();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "And then the user adds an ingredient",
+      "code": "Lectures/Lecture_09/assets/samples/Tests/ScopeTests.cs#shared",
+      "sha256": "113fe1aba0d6097565ce7f80603ebae347ba91d920b93ddef41b28aea24823ae",
+      "steps": [
+        [
+          "4: using var window = Services.CreateScope();",
+          "5: var recipes = window.ServiceProvider.GetRequiredService<RecipeService>();",
+          "6: var ingredients = window.ServiceProvider.GetRequiredService<IngredientService>();",
+          "7: var lemonade = await FindAsync(\"Lemonade\");"
+        ],
+        [
+          "9: var result = await recipes.UpdateAsync(lemonade.Id, NewName, AllEntries(lemonade));"
+        ],
+        [
+          "10: await ingredients.CreateAsync(\"Pepper\");"
+        ],
+        [
+          "12: Assert.True(result.IsFailure);"
+        ],
+        [
+          "13: Assert.Equal(\"Orangeade\", (await LoadAsync(lemonade.Id)).Name);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "A runner of services",
+      "code": "Lectures/Lecture_09/assets/samples/App/Services/ServiceRunner.cs#runner",
+      "sha256": "4a9c06c111c578dffbbdaf5a36d2477f284a1ac675221fdfe7d37ef2e3011765",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public class ServiceRunner<TService>(IServiceScopeFactory scopeFactory)"
+        ],
+        [
+          "4: public async Task<TResult> RunAsync<TResult>(Func<TService, Task<TResult>> operation)"
+        ],
+        [
+          "6: await using var scope = scopeFactory.CreateAsyncScope();"
+        ],
+        [
+          "7: var service = scope.ServiceProvider.GetRequiredService<TService>();"
+        ],
+        [
+          "8: return await operation(service);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "The view model hardly changes",
+      "code": "Lectures/Lecture_09/assets/samples/App/Recipes/RecipeFormViewModel.cs#save",
+      "sha256": "ecdd2cc67636d74bf6dbce8980004074b5d87f940c726cfbc4f1f00418885119",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: var name = RecipeName.CreateObject(Name);",
+          "5: NameError = name.IsFailure ? Translator.Instance[\"NameTooShort\"] : null;",
+          "6: if (name.IsFailure)",
+          "7: return;"
+        ],
+        [
+          "9: var result = await recipes.RunAsync(service",
+          "10: => service.UpdateAsync(_id, name.Value, [.. _removedEntries]));"
+        ],
+        [
+          "11: ErrorMessage = result.IsFailure ? Translate(result.Error) : null;"
+        ],
+        [
+          "12: if (result.IsSuccess)",
+          "13: await navigation.GoBackAsync();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "The same story again",
+      "code": "Lectures/Lecture_09/assets/samples/Tests/ScopeTests.cs#own",
+      "sha256": "d2f96d156437f498de287f5b74c3a7d28b88953cd64abe639bf398c927f3fe71",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: var recipes = Services.GetRequiredService<ServiceRunner<RecipeService>>();",
+          "5: var ingredients = Services.GetRequiredService<ServiceRunner<IngredientService>>();"
+        ],
+        [
+          "8: var result = await recipes.RunAsync(x => x.UpdateAsync(lemonade.Id, NewName, AllEntries(lemonade)));"
+        ],
+        [
+          "9: await ingredients.RunAsync(x => x.CreateAsync(\"Pepper\"));"
+        ],
+        [
+          "12: Assert.Equal(\"Lemonade\", (await LoadAsync(lemonade.Id)).Name);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "What we register",
+      "code": "Lectures/Lecture_09/assets/samples/App/MauiProgram.cs#scoped",
+      "sha256": "67fcffcc476adeaaa25bab95b05b286a0247c48a92381cfd1b7bf9d0c4c9f47f",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: services.AddDbContext<CookBookDbContext>(options => options.UseSqlite(connectionString));"
+        ],
+        [
+          "2: services.AddScoped<IRecipeRepository, EfRecipeRepository>();",
+          "3: services.AddScoped<RecipeService>();",
+          "4: services.AddScoped<IngredientService>();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "What we register",
+      "code": "Lectures/Lecture_09/assets/samples/App/MauiProgram.cs#singleton",
+      "sha256": "d07dd4824bb8832da5b19fd1a5cec39a2d7447cb3ab897ea3ab1c9e6b4d531a2",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "all"
+        ],
+        [
+          "all"
+        ],
+        [
+          "1: services.AddSingleton<AppShell>();",
+          "2: services.AddSingleton<INavigationService, NavigationService>();"
+        ],
+        [
+          "3: services.AddSingleton<CurrentUser>();"
+        ],
+        [
+          "4: services.AddSingleton(typeof(ServiceRunner<>));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "Let the container check it",
+      "code": "Lectures/Lecture_09/assets/samples/App/MauiProgram.cs#validate",
+      "sha256": "1dbf2b8f6715193760e6379ed76022aa06a673e27b554bffb5cd10a068aaab79",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: #if DEBUG",
+          "4: #endif"
+        ],
+        [
+          "2: builder.ConfigureContainer(new DefaultServiceProviderFactory("
+        ],
+        [
+          "3: new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = true }));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "Who is the chosen user",
+      "code": "Lectures/Lecture_09/assets/samples/App/Services/CurrentUser.cs#user",
+      "sha256": "896b1ba21c95dc0947148f8293760d411df7d46f104261dabc692a54d3092ee9",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public partial class CurrentUser : ObservableObject"
+        ],
+        [
+          "3: [ObservableProperty]",
+          "4: public partial Guid? Id { get; set; }"
+        ],
+        [
+          "6: [ObservableProperty]",
+          "7: public partial string Name { get; set; } = \"\";"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "The database at the start",
+      "code": "Lectures/Lecture_09/assets/samples/App/MauiProgram.cs#migrate",
+      "sha256": "b60a6b770e028c7fbdee40272569bb74726feb78bb8c8f60a5820daf528e5c08",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: using (var scope = app.Services.CreateScope())"
+        ],
+        [
+          "3: var dbContext = scope.ServiceProvider.GetRequiredService<CookBookDbContext>();"
+        ],
+        [
+          "4: dbContext.Database.EnsureDeleted();"
+        ],
+        [
+          "5: dbContext.Database.Migrate();"
+        ],
+        [
+          "6: SampleData.Add(dbContext);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "Style: values for more controls",
+      "code": "Lectures/Lecture_09/assets/samples/App/Resources/Styles/Styles.xaml#buttons",
+      "sha256": "ee0dafd2ad82675041fb357cdcda3b5b81294be0a51f9714bb27d356ad1d83df",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: <Style TargetType=\"Button\">",
+          "2: <Setter Property=\"CornerRadius\" Value=\"6\" />",
+          "3: <Setter Property=\"Padding\" Value=\"16,8\" />",
+          "4: <Setter Property=\"HorizontalOptions\" Value=\"Start\" />",
+          "5: </Style>"
+        ],
+        [
+          "2: <Setter Property=\"CornerRadius\" Value=\"6\" />"
+        ],
+        [
+          "7: <Style x:Key=\"PrimaryButton\" TargetType=\"Button\">",
+          "8: <Setter Property=\"BackgroundColor\" Value=\"{StaticResource Accent}\" />",
+          "9: <Setter Property=\"TextColor\" Value=\"White\" />",
+          "10: </Style>"
+        ],
+        [
+          "12: <Style x:Key=\"DangerButton\" TargetType=\"Button\" BasedOn=\"{StaticResource PrimaryButton}\">",
+          "13: <Setter Property=\"BackgroundColor\" Value=\"{StaticResource ErrorLight}\" />",
+          "14: </Style>"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "Using a style",
+      "code": "inline 1",
+      "sha256": "74756bdbae23fa2dc6434334b2f69a5aa3cbe9aa16eef0cb1b75ba653843b87d",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: <Button Text=\"Back\" />"
+        ],
+        [
+          "2: <Button Text=\"Save\" Style=\"{StaticResource PrimaryButton}\" />"
+        ],
+        [
+          "3: <Button Text=\"Save\" Style=\"{StaticResource PrimaryButton}\" CornerRadius=\"0\" />"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "Where styles live",
+      "code": "Lectures/Lecture_09/assets/samples/App/App.xaml#resources",
+      "sha256": "f7f9d021988547ef853d9bab887b631931fb95ba3cdf8ebeda33d99a10c520c7",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: <Application.Resources>"
+        ],
+        [
+          "4: <ResourceDictionary Source=\"Resources/Styles/Colors.xaml\" />"
+        ],
+        [
+          "5: <ResourceDictionary Source=\"Resources/Styles/Styles.xaml\" />"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "Where did the text go?",
+      "code": "Lectures/Lecture_09/assets/samples/App/Traps/ResourcesPage.xaml#hard",
+      "sha256": "818215186375af975c4fa88afe52cf28040d256b90dd23e306f7d292c9c89d99",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "Colours for both themes",
+      "code": "Lectures/Lecture_09/assets/samples/App/Resources/Styles/Colors.xaml#colors",
+      "sha256": "8c1ec99ff3045cc84b8ea7a9e831dcbb8df6c73f2169b0c09acd5677cf4a198e",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: <Color x:Key=\"PageLight\">#F3F5F8</Color>",
+          "2: <Color x:Key=\"PageDark\">#1B1B1B</Color>"
+        ],
+        [
+          "3: <Color x:Key=\"CardLight\">#FFFFFF</Color>",
+          "4: <Color x:Key=\"CardDark\">#2D2D2D</Color>"
+        ],
+        [
+          "7: <Color x:Key=\"Accent\">#1F6FB2</Color>"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "Colours for both themes",
+      "code": "Lectures/Lecture_09/assets/samples/App/Resources/Styles/Styles.xaml#page",
+      "sha256": "ecd93cb48eda40482191cad22baf3f8e85a452c4b4db9cf57c7b89f2e7b2fcc6",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "all"
+        ],
+        [
+          "all"
+        ],
+        [
+          "all"
+        ],
+        [
+          "2: <Setter Property=\"BackgroundColor\"",
+          "3: Value=\"{AppThemeBinding Light={StaticResource PageLight}, Dark={StaticResource PageDark}}\" />"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "Switching by the user",
+      "code": "Lectures/Lecture_09/assets/samples/App/Settings/SettingsViewModel.cs#theme",
+      "sha256": "d9bbe9427e95fba040f639ac778b59ad3b7c94806fb68ae883ad4488d96295e3",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: [ObservableProperty]",
+          "2: public partial bool IsDark { get; set; }"
+        ],
+        [
+          "4: partial void OnIsDarkChanged(bool value)"
+        ],
+        [
+          "5: => App.Current!.UserAppTheme = value ? AppTheme.Dark : AppTheme.Light;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "Static or dynamic?",
+      "code": "Lectures/Lecture_09/assets/samples/App/Traps/ResourcesPage.xaml#resources",
+      "sha256": "62ef6ab4bc65d4ec356ba4948025ac5020e3c376c7e448011302514b36b8c2e8",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "Static or dynamic?",
+      "code": "Lectures/Lecture_09/assets/samples/App/Traps/ResourcesPage.xaml.cs#change",
+      "sha256": "9d54c686d710db3e2abb1fa0568d819a9144ea23343e97c5114f5ac01e26657d",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "What we want",
+      "code": "Lectures/Lecture_09/assets/samples/App/Recipes/RecipeFormPage.xaml#field",
+      "sha256": "b327907bfa760a6f06b6158aceb25771c0c170bf276315cac988f1fba737004c",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: Title=\"{services:Translate Name}\""
+        ],
+        [
+          "3: Text=\"{Binding Name}\""
+        ],
+        [
+          "4: Error=\"{Binding NameError}\" />"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "The inside: a small page",
+      "code": "Lectures/Lecture_09/assets/samples/App/Controls/FormField.xaml#view",
+      "sha256": "aa42dee2cfd754ca901c079ef6486895f91062a8bbd5a40401dfaaf409a67432",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: <ContentView xmlns=\"http://schemas.microsoft.com/dotnet/2021/maui\"",
+          "4: x:Class=\"Lecture09.Controls.FormField\" x:Name=\"Root\">"
+        ],
+        [
+          "5: <VerticalStackLayout BindingContext=\"{x:Reference Root}\" x:DataType=\"controls:FormField\"",
+          "6: Spacing=\"4\">"
+        ],
+        [
+          "7: <Label Text=\"{Binding Title}\" />",
+          "8: <Entry x:Name=\"Input\" Text=\"{Binding Text}\" />"
+        ],
+        [
+          "9: <Label x:Name=\"ErrorLabel\" Text=\"{Binding Error}\"",
+          "10: Style=\"{StaticResource ErrorText}\" IsVisible=\"False\" />"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "A property that can be bound",
+      "code": "Lectures/Lecture_09/assets/samples/App/Controls/FormField.xaml.cs#title",
+      "sha256": "047c8e76c8ea9802cacd0ba3065d7c4dac9edb02009fb7485f3800de4065c001",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public static readonly BindableProperty TitleProperty =",
+          "2: BindableProperty.Create(nameof(Title), typeof(string), typeof(FormField), \"\");"
+        ],
+        [
+          "4: public string Title"
+        ],
+        [
+          "6: get => (string)GetValue(TitleProperty);",
+          "7: set => SetValue(TitleProperty, value);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "The user writes, nothing is saved",
+      "code": "Lectures/Lecture_09/assets/samples/App/Controls/FormField.xaml.cs#text",
+      "sha256": "9c21689031ed1ea2c91744cd94e5bf6efe945b8ff2fc935422f5873ee0341ff4",
+      "steps": [
+        [
+          "1: public static readonly BindableProperty TextProperty =",
+          "2: BindableProperty.Create(nameof(Text), typeof(string), typeof(FormField), \"\","
+        ],
+        [
+          "3: defaultBindingMode: BindingMode.TwoWay);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "When a value changes, do something",
+      "code": "Lectures/Lecture_09/assets/samples/App/Controls/FormField.xaml.cs#error",
+      "sha256": "835fcb86c7b5d61b09fe16b387f0dfc7b17bbefffe1adb7e66333c9fb59fe820",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: propertyChanged: (field, _, _) => ((FormField)field).ShowError());"
+        ],
+        [
+          "11: private void ShowError() => ErrorLabel.IsVisible = !string.IsNullOrEmpty(Error);"
+        ],
+        [
+          "7: get => (string?)GetValue(ErrorProperty);",
+          "8: set => SetValue(ErrorProperty, value);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "Why is the field empty?",
+      "code": "Lectures/Lecture_09/assets/samples/App/Traps/BrokenField.cs#context",
+      "sha256": "c30ed94ba786fe3131c7e2dd97e3611201975a6b50e3ce228bba8bcff5b632e1",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: BindingContext = this;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "And a test",
+      "code": "Lectures/Lecture_09/assets/samples/Tests/PageTests.cs#field",
+      "sha256": "0d602ed7c58300d996a8bd06c5551caac577422ffacf282777ac99c232337479",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: var form = await OpenFormAsync();",
+          "5: var field = new RecipeFormPage(form).FindByName<FormField>(\"NameField\");",
+          "6: Assert.Equal(\"Flat bread\", field.Text);"
+        ],
+        [
+          "8: field.FindByName<Entry>(\"Input\").Text = \"X\";"
+        ],
+        [
+          "9: await form.SaveCommand.ExecuteAsync(null);"
+        ],
+        [
+          "11: Assert.Equal(\"X\", form.Name);"
+        ],
+        [
+          "12: Assert.True(field.FindByName<Label>(\"ErrorLabel\").IsVisible);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "Changing the language while running",
+      "code": "Lectures/Lecture_09/assets/samples/App/Services/Translator.cs#translator",
+      "sha256": "0d8876d610d2e1b0ad8f4da40053574340dbf311ece85eb893792d1ee78494a2",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: public static Translator Instance { get; } = new();"
+        ],
+        [
+          "7: public string this[string key] => Texts.ResourceManager.GetString(key, Texts.Culture) ?? key;"
+        ],
+        [
+          "11: Texts.Culture = new CultureInfo(language);"
+        ],
+        [
+          "12: PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(null));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "Errors in the language of the user",
+      "code": "Lectures/Lecture_09/assets/samples/App/Recipes/RecipeFormViewModel.cs#translate",
+      "sha256": "0b27f07f4dca31455e2364ea83fcb644db0dd09341b3536df0738216a708bc71",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: var text = Translator.Instance[error.Code];"
+        ],
+        [
+          "4: return text == error.Code ? error.Message : text;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "The extension Translate",
+      "code": "Lectures/Lecture_09/assets/samples/App/Services/Translator.cs#extension",
+      "sha256": "43c88944b601b0e939a1d9e8202ba5f482ee6ebe5dfaaf565d1976e55f51b288",
+      "steps": []
     }
   ]
 }

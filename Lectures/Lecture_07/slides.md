@@ -1324,9 +1324,9 @@ A `DbContext` can do only one thing at a time:
 > A second operation was started on this context instance before a previous operation completed.
 
 - It happens when two async commands run at once, or when you forget an `await`.
-- In a MAUI application a page does not have its own scope by default, so more view models may share one context.
+- In a MAUI application all pages share one scope, so all view models share one context.
 - **Do not start two loads at once**: `await` the first one, then the second one. No `Task.WhenAll` over one context.
-- For independent operations use `IDbContextFactory` and a new context for each of them.
+- The solution is a **scope for each operation**, so each of them has its own context. We do it in lecture 9.
 
 ---
 class: large-code
