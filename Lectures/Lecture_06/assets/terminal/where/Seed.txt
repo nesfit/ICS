@@ -1,0 +1,9 @@
+using Microsoft.EntityFrameworkCore;
+
+using var dbContext = new CookBookDbContext();
+dbContext.Database.EnsureCreated();
+// One command, otherwise the output would contain ten thousand of them.
+dbContext.Database.ExecuteSql($"""
+    WITH RECURSIVE numbers(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM numbers WHERE i < 10000)
+    INSERT INTO Recipes (Name, Minutes) SELECT 'Recipe ' || i, i FROM numbers
+    """);

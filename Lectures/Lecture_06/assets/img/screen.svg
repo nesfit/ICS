@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 390" font-family="Arial, sans-serif" font-size="18"><rect x="2" y="2" width="696" height="386" rx="10" fill="#fff" stroke="#333" stroke-width="2.5"/>
+<text x="24" y="38" font-size="22" font-weight="bold">Recipes</text>
+<g fill="#fff" stroke="#777" stroke-width="1.5"><rect x="24" y="56" width="300" height="36" rx="5"/><rect x="340" y="56" width="180" height="36" rx="5"/></g><text x="36" y="80">lemon</text><text x="352" y="80">up to 60 min</text>
+<rect x="536" y="56" width="140" height="36" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="606" y="80" text-anchor="middle">Search</text>
+<rect x="24" y="112" width="652" height="38" fill="#e8edf3"/><g font-weight="bold"><text x="36" y="137">Name ▲</text><text x="340" y="137">Duration</text><text x="520" y="137">Ingredients</text></g>
+<g><text x="36" y="178">Lemon cake</text><text x="340" y="178">60 min</text><text x="520" y="178">3</text><text x="36" y="220">Lemonade</text><text x="340" y="220">5 min</text><text x="520" y="220">2</text></g>
+<g stroke="#ccc"><path d="M24 192H676"/><path d="M24 234H676"/></g>
+<text x="350" y="352" text-anchor="middle" fill="#444">◀  page 1 of 1  ▶</text><text x="676" y="352" text-anchor="end" fill="#444">2 recipes</text></svg>

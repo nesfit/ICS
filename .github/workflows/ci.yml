@@ -32,6 +32,8 @@ jobs:
           - { name: Exercise 02, dir: src/Exercise-02-CookBookExport, target: CookBook.slnx }
           - { name: Exercise 03, dir: src/Exercise-03-Domain, target: CookBook.slnx }
           - { name: Exercise 04, dir: src/Exercise-04-Infrastructure, target: CookBook.slnx }
+          - { name: Exercise 05, dir: src/Exercise-05-Application, target: CookBook.slnx }
+          - { name: Lecture 06 queries, dir: Lectures/Lecture_06/assets/samples, target: Lecture06.slnx }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -52,6 +54,7 @@ jobs:
           - { name: Exercise 02, dir: src/Exercise-02-CookBookExport }
           - { name: Exercise 03, dir: src/Exercise-03-Domain }
           - { name: Exercise 04, dir: src/Exercise-04-Infrastructure }
+          - { name: Exercise 05, dir: src/Exercise-05-Application }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4

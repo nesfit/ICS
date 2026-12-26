@@ -1,0 +1,13 @@
+# Who does the filtering? There are 10 000 recipes in the database.
+@size 96x25
+! cp "$SESSION"/App.csproj "$SESSION"/where/*.cs .
+! cp "$SESSION"/where/Seed.txt Program.cs
+! dotnet run
+! cp "$SESSION"/where/Program.cs .
+! dotnet build
+@show Program.cs 3-8 IEnumerable, as for a list
+> dotnet run
+@edit Program.cs change only the type
+- IEnumerable<Recipe> recipes = dbContext.Recipes;
++ IQueryable<Recipe> recipes = dbContext.Recipes;
+> dotnet run

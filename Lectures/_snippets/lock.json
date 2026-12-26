@@ -210,6 +210,14 @@
       "endLine": 18,
       "sha256": "eb817ca56dee31c797bf82d3e273f2323b4fb734745b37259f6a97407a1ef6f9",
       "reviewed": null
+    },
+    "L06/delete-recipe.cs": {
+      "source": "2-clean-services/src/CookBook.Application/Recipes/RecipeService.cs#RecipeService.DeleteAsync",
+      "path": "2-clean-services/src/CookBook.Application/Recipes/RecipeService.cs",
+      "startLine": 170,
+      "endLine": 180,
+      "sha256": "a0e5c1475d4beb8e8c62957f8dcf20807465d46817461d493c7b9939dc5e0d2b",
+      "reviewed": null
     }
   },
   "shortened": {
@@ -356,6 +364,14 @@
       "endLine": 40,
       "sha256": "9d03b9c1b2b98bb67b5e499ffc43666bf0425300c388fc2c79c88affd1c6db70",
       "reviewed": "9d03b9c1b2b98bb67b5e499ffc43666bf0425300c388fc2c79c88affd1c6db70"
+    },
+    "L06/delete-command": {
+      "source": "3-clean/src/CookBook.Application/Recipes/Commands/DeleteRecipeCommand.cs#DeleteRecipeCommand,DeleteRecipeCommandHandler",
+      "path": "3-clean/src/CookBook.Application/Recipes/Commands/DeleteRecipeCommand.cs",
+      "startLine": 10,
+      "endLine": 32,
+      "sha256": "f7de613a37bd0e8daf9cf59f66d6ddcd0e5661a20e10f66c8b8330fcd0c0d3b5",
+      "reviewed": "f7de613a37bd0e8daf9cf59f66d6ddcd0e5661a20e10f66c8b8330fcd0c0d3b5"
     }
   },
   "uses": [
@@ -4989,6 +5005,741 @@
           "5: services.AddScoped<IRecipeRepository, EfRecipeRepository>();"
         ]
       ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "Data for our examples",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/Meal.cs#meal",
+      "sha256": "214faa58e056749482b26d7377018e43e7f350c75476265abc57e7da95ef23e7",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "Data for our examples",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/Meal.cs#data",
+      "sha256": "b0585ea017b1f823b1e6163b58c4602a0ed35a054b7791f5a7be863d25f32435",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: new(\"Lemonade\",   \"Drink\",   5,   [\"Lemon\", \"Water\"]),"
+        ],
+        [
+          "4: new(\"Lemon cake\", \"Dessert\", 60,  [\"Lemon\", \"Water\", \"Flour\"]),"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "The names of quick meals, sorted",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/OperatorTests.cs#by-hand",
+      "sha256": "c6e100a6fd1b77e0a080fcf260c7428eb14bbb28f72924b0a45e2853d070f83c",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var quick = new List<Meal>();",
+          "2: foreach (var meal in meals)",
+          "3: {",
+          "4: if (meal.Minutes <= 30)",
+          "5: quick.Add(meal);",
+          "6: }"
+        ],
+        [
+          "8: quick.Sort((a, b) => a.Minutes.CompareTo(b.Minutes));"
+        ],
+        [
+          "10: var names = new List<string>();",
+          "11: foreach (var meal in quick)",
+          "12: names.Add(meal.Name);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "The same with LINQ",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/OperatorTests.cs#by-linq",
+      "sha256": "6a06c39b48360f10d6d8db6daae964f44cefa79a809ded4db824e83d5d807f5e",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: .Where(meal => meal.Minutes <= 30)"
+        ],
+        [
+          "3: .OrderBy(meal => meal.Minutes)"
+        ],
+        [
+          "4: .Select(meal => meal.Name)"
+        ],
+        [
+          "5: .ToList();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "Where: which ones to keep",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/OperatorTests.cs#where",
+      "sha256": "11a023e374f0601f96ec76abb84dc518f9764751fe74b491b046e8065bc13f86",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var drinks = meals.Where(meal => meal.Type == \"Drink\");"
+        ],
+        [
+          "2: var quickDesserts = meals.Where(meal => meal.Type == \"Dessert\" && meal.Minutes <= 30);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "Select: what to make from it",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/OperatorTests.cs#select",
+      "sha256": "bc6c6b0a24e413a29dc5f93dd8020adb997d495548f61f122fc57986241603a5",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var names = meals.Select(meal => meal.Name);"
+        ],
+        [
+          "2: var texts = meals.Select(meal => $\"{meal.Name} ({meal.Minutes} min)\");"
+        ],
+        [
+          "3: var rows = meals.Select(meal => new { meal.Name, IngredientCount = meal.Ingredients.Length });"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "OrderBy: sorting",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/OperatorTests.cs#order-by",
+      "sha256": "8425035ef8f4d53715ab94368b28ae5ef07b6219203e5673514d54039c4a6265",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: .OrderBy(meal => meal.Type)"
+        ],
+        [
+          "3: .ThenByDescending(meal => meal.Minutes)"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "What does it print?",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/OperatorTests.cs#order-by-twice",
+      "sha256": "0f6acf7f14241f19f735dc5be90192ef7107bce885a4ac07362a50d382b7aa8c",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: .OrderBy(meal => meal.Type)",
+          "3: .OrderBy(meal => meal.Minutes)"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "One item",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/OperatorTests.cs#one-item",
+      "sha256": "a0b7e96ee5a954da38ff734d7eeaf332c996f9a611eb20b1864d847d7fb9da68",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var quickest = meals.OrderBy(meal => meal.Minutes).First();"
+        ],
+        [
+          "2: var soup = meals.FirstOrDefault(meal => meal.Type == \"Soup\");"
+        ],
+        [
+          "3: var bread = meals.Single(meal => meal.Name == \"Bread\");"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "Yes or no, and numbers",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/OperatorTests.cs#any",
+      "sha256": "8f4cdf3273906911ad490851987ce66e460893253b04905f97296e487ace41c7",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: bool hasSoup = meals.Any(meal => meal.Type == \"Soup\");"
+        ],
+        [
+          "2: bool allQuick = meals.All(meal => meal.Minutes < 60);"
+        ],
+        [
+          "3: bool withLemon = meals.Any(meal => meal.Ingredients.Contains(\"Lemon\"));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "Yes or no, and numbers",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/OperatorTests.cs#numbers",
+      "sha256": "dc360d0fc163b2ae8119c9ce15674ef3df70b5f6183a38f34e5405294ca90669",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "Max of an empty list",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/OperatorTests.cs#empty-max",
+      "sha256": "ef1e7a16d5ed55875d4c27039793d01e017e246d3edfefa4c9b7d78eb76f0183",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "GroupBy: statistics",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/OperatorTests.cs#group-by",
+      "sha256": "e86b76c2de3a9d3d25db6445bd5d66bf68338e68b7cec7d0345485b0eeada0f0",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: .GroupBy(meal => meal.Type)"
+        ],
+        [
+          "5: Type = group.Key,"
+        ],
+        [
+          "6: Count = group.Count(),",
+          "7: Longest = group.Max(meal => meal.Minutes)"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "SelectMany: a list of lists",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/OperatorTests.cs#select-many",
+      "sha256": "65b89aca07dea69c27f33ebacdc1f8bc36bb76bb61c67416436a20be15d99002",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var lists = meals.Select(meal => meal.Ingredients);      // five lists"
+        ],
+        [
+          "2: var all = meals.SelectMany(meal => meal.Ingredients);    // one list, 10 items"
+        ],
+        [
+          "3: var shopping = all.Distinct().Order();                   // Flour, Lemon, Water"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "What does it print?",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/ExecutionTests.cs#deferred",
+      "sha256": "91600500e1f77cd63d37f2357240531c5915bb0580009c68080ee430f60c45b2",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: var quick = minutes.Where(value => value <= 30);"
+        ],
+        [
+          "4: minutes.Add(3);"
+        ],
+        [
+          "6: Console.WriteLine(quick.Count());"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "ToList: do it now",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/ExecutionTests.cs#to-list",
+      "sha256": "c48f7c3a487547223c52d09658b7675c5c7a2ba00e7d54a567842713d9d4bfef",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: var quick = minutes.Where(value => value <= 30).ToList();"
+        ],
+        [
+          "6: Console.WriteLine(quick.Count);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "How can a method wait? yield",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/ExecutionTests.cs#yield",
+      "sha256": "fc6c037c360aaafb90182c14d21b1c221f6fdda57330e57b3b399c8cbf5d8747",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: private static IEnumerable<int> Quick(IEnumerable<int> source)"
+        ],
+        [
+          "6: yield return value;"
+        ],
+        [
+          "3: foreach (var value in source)"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "How many meals are tested?",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/ExecutionTests.cs#twice",
+      "sha256": "30b71aae0652a174cdbb77500d093fa212a7e9f016350bbb768c3f34f85bab03",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: if (quick.Any())"
+        ],
+        [
+          "4: Console.WriteLine($\"{quick.Count()} quick meals\");"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "The same query over a database",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/DatabaseTests.cs#in-database",
+      "sha256": "33f070dff1bde41ea47f0a74b6904fe76353f11f9e6e85657545233542899456",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var quick = await dbContext.Recipes"
+        ],
+        [
+          "2: .Where(recipe => recipe.Duration <= limit)"
+        ],
+        [
+          "3: .ToListAsync();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "Where is the work done?",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/DatabaseTests.cs#enumerable",
+      "sha256": "c45339159adefc952b5acec2f1e49d080e3211ec7a7ccd1808835b5306b44c8c",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: IEnumerable<Recipe> query = dbContext.Recipes;"
+        ],
+        [
+          "2: var quick = query.Where(recipe => recipe.Duration <= limit).ToList();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "Not every C# can become SQL",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/DatabaseTests.cs#is-quick",
+      "sha256": "2c824f5165a12788f5ce5037639030e43742f3460e28df37bb9fcbca145ce47c",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "Not every C# can become SQL",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/DatabaseTests.cs#own-method",
+      "sha256": "90f3f3fc3b26b3933d0b4bcc221a65feae9e12365d5ad2e7ac9819756503cbb9",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "Value objects in a query",
+      "code": "src/Exercise-05-Application/CookBook.Domain/Recipes/ValueObjects/RecipeName.cs#to-string",
+      "sha256": "6780ccdef111e8394698f7b7e0af0fd4a0e21b27911f36c96f8ef0e6c58a429f",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "First: what goes to the screen",
+      "code": "src/Exercise-05-Application/steps/1/CookBook.Application/Recipes/RecipeListResponse.cs#response",
+      "sha256": "bcdbe75fc094ed0f8639d0b290a6fb14dd22a95810fefec6d17aa1da4d86382c",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "Projection: load only what you show",
+      "code": "src/Exercise-05-Application/steps/1/CookBook.Application/Recipes/RecipeService.cs#list",
+      "sha256": "f3e7d8e8f47e42b38c47233017321acb74ec6b2ff288acd05e4cff850bba0a3e",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: => await dbContext.Recipes"
+        ],
+        [
+          "4: .Select(recipe => new RecipeListResponse(",
+          "5: recipe.Id,",
+          "6: recipe.Name,",
+          "7: recipe.Duration.Value,",
+          "8: recipe.Ingredients.Count))"
+        ],
+        [
+          "8: recipe.Ingredients.Count))"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "What was sent",
+      "code": "inline 1",
+      "sha256": "e7559ef73b6b36f68d6a77be7d2d7981cee872656be87e374d50c2b3192b5589",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: SELECT \"r\".\"Id\", CAST(\"r\".\"Name\" AS TEXT), \"r\".\"Duration\", (",
+          "2: SELECT COUNT(*)",
+          "3: FROM \"RecipeIngredient\" AS \"r0\"",
+          "4: WHERE \"r\".\"Id\" = \"r0\".\"RecipeId\")"
+        ],
+        [
+          "2: SELECT COUNT(*)",
+          "3: FROM \"RecipeIngredient\" AS \"r0\"",
+          "4: WHERE \"r\".\"Id\" = \"r0\".\"RecipeId\")"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "A filter that is optional",
+      "code": "src/Exercise-05-Application/steps/2/CookBook.Application/Recipes/RecipeFilter.cs#filter",
+      "sha256": "bedbe77c76dc7473916952cab876a19e5aff0bfcd96f806769b148da6e88c842",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "Conditions step by step",
+      "code": "src/Exercise-05-Application/steps/2/CookBook.Application/Recipes/RecipeService.cs#filter",
+      "sha256": "06d3e220342cd86f3702a815c79cd5a0f0c40101c7de89759620e84189e7af82",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: if (!string.IsNullOrWhiteSpace(filter.Name))",
+          "4: query = query.Where(recipe => EF.Functions.Like((string)recipe.Name, $\"%{filter.Name}%\"));"
+        ],
+        [
+          "6: if (filter.MaximalDuration is { } maximum)",
+          "7: query = query.Where(recipe => recipe.Duration <= maximum);"
+        ],
+        [
+          "9: return query;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "Sorting by what the user has clicked",
+      "code": "src/Exercise-05-Application/steps/2/CookBook.Application/Recipes/RecipeService.cs#sorting",
+      "sha256": "b6e369cfe4ebdbbae47a943ed6cc2af1003d0aefc3574dcbcf38ae311f479d85",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: (RecipeSortParameter.Duration, false) => query.OrderBy(recipe => recipe.Duration),",
+          "6: (RecipeSortParameter.Duration, true) => query.OrderByDescending(recipe => recipe.Duration),"
+        ],
+        [
+          "7: (_, false) => query.OrderBy(recipe => recipe.Name),",
+          "8: (_, true) => query.OrderByDescending(recipe => recipe.Name)"
+        ],
+        [
+          "11: return sorted.ThenBy(recipe => recipe.Id);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "Pages",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/DatabaseTests.cs#paging",
+      "sha256": "a84382c54513da4b458ef8641444aefab69ce5b34c38d0778c283db4de00f8f2",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var totalItemsCount = await query.CountAsync();"
+        ],
+        [
+          "4: .OrderBy(recipe => recipe.Name)",
+          "5: .ThenBy(recipe => recipe.Id)"
+        ],
+        [
+          "6: .Skip(pageIndex * pageSize)"
+        ],
+        [
+          "7: .Take(pageSize)"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "How many queries does it send?",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/DatabaseTests.cs#n-plus-one",
+      "sha256": "4f4f1a6692f2466d35d944e1340872defc3220881a190fc3579196de35778d46",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: foreach (var id in ids)",
+          "2: {",
+          "3: if (!await dbContext.Ingredients.AnyAsync(ingredient => ingredient.Id == id))"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "One question for all of them",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/DatabaseTests.cs#one-query",
+      "sha256": "9fcac2b39f57e0eb5be8de9795c8e3dceb516d2cb9d47ca207808467cb1a277f",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: .Where(ingredient => ids.Contains(ingredient.Id))"
+        ],
+        [
+          "3: .Select(ingredient => ingredient.Id)",
+          "4: .ToListAsync();"
+        ],
+        [
+          "6: var missingIds = ids.Except(existingIds);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "Only for reading: AsNoTracking",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/DatabaseTests.cs#tracking",
+      "sha256": "20dea4c785846c2900b1e918cd3a9692343b76f8814b02e763273e66b1f5d5d0",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var tracked = await dbContext.Recipes.ToListAsync();"
+        ],
+        [
+          "2: var onlyForReading = await dbContext.Recipes.AsNoTracking().ToListAsync();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "Create a recipe",
+      "code": "src/Exercise-05-Application/steps/4/CookBook.Application/Recipes/RecipeService.cs#create",
+      "sha256": "9515b35ae5618ca92ef7f5765f4667561dc464524190f8ea5321f68a34664a5c",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public async Task<Result<Guid>> CreateAsync(RecipeCreateRequest request)"
+        ],
+        [
+          "3: var ingredientIds = request.Ingredients.Select(ingredient => ingredient.IngredientId).ToList();",
+          "4: var missingIds = await ingredientRepository.GetMissingIdsAsync(ingredientIds);",
+          "5: if (missingIds.Count > 0)",
+          "6: return Result.Failure<Guid>(IngredientErrors.IngredientNotFoundError(missingIds[0]));"
+        ],
+        [
+          "8: var result = Recipe.Create(request.Name, request.Duration, request.Ingredients);",
+          "9: if (result.IsFailure)",
+          "10: return Result.Failure<Guid>(result.Error);"
+        ],
+        [
+          "12: recipeRepository.Add(result.Value);",
+          "13: await dbContext.SaveChangesAsync();"
+        ],
+        [
+          "15: return Result.Success(result.Value.Id);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "Delete an ingredient",
+      "code": "src/Exercise-05-Application/steps/5/CookBook.Application/Ingredients/IngredientService.cs#delete",
+      "sha256": "3d6f0baa5ab445b3fc8cd0a260a1b120e732043666555aa1e0463ade0c382f5c",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: var ingredient = await ingredientRepository.GetByIdAsync(id);",
+          "4: if (ingredient is null)",
+          "5: return Result.Failure(IngredientErrors.IngredientNotFoundError(id));"
+        ],
+        [
+          "7: var recipeCount = await recipeRepository.GetRecipeCountByIngredientIdAsync(id);",
+          "8: if (recipeCount > 0)",
+          "9: return Result.Failure(IngredientErrors.IngredientIsUsedError(recipeCount));"
+        ],
+        [
+          "11: ingredientRepository.Delete(ingredient);",
+          "12: await dbContext.SaveChangesAsync();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "In your project: is the item free?",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/RentalTests.cs#overlap",
+      "sha256": "a364bc73297ee17891a5c1e586ff1d5d3ae7dd9ae96ec734bbce2fabba34741e",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "A test with a real database",
+      "code": "src/Exercise-05-Application/steps/5/CookBook.IntegrationTests/DeleteIngredientTests.cs#used",
+      "sha256": "022bf2d83742e4970df51a8e25473382359fb4b178760e7abf920eb8c3dc337d",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: await using var dbContext = CreateDbContext();",
+          "5: var result = await CreateIngredientService(dbContext).DeleteAsync(Data.Lemon.Id);"
+        ],
+        [
+          "7: Assert.Equal(\"Ingredients.IsUsed\", result.Error.Code);",
+          "8: Assert.Contains(\"recipes: 2\", result.Error.Message);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "A test that watches queries",
+      "code": "src/Exercise-05-Application/steps/4/CookBook.IntegrationTests/CreateRecipeTests.cs#one-query",
+      "sha256": "cf7ea2b158899cb927e4634c1e5dd3f5fcc594271cdec07c17ef3079f8a33a6f",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: var request = CreateRequest(Data.Lemon.Id, Data.Water.Id, Data.Sugar.Id);"
+        ],
+        [
+          "9: Assert.Single(Commands, command => command.Contains(\"SELECT\"));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "The same operation: a service",
+      "code": "Lectures/_snippets/L06/delete-recipe.cs",
+      "sha256": "a0e5c1475d4beb8e8c62957f8dcf20807465d46817461d493c7b9939dc5e0d2b",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: var recipe = await recipeRepository.GetByIdAsync(id);",
+          "4: if (recipe is null)",
+          "5: return Result.Failure(RecipeErrors.RecipeNotFoundError(id));"
+        ],
+        [
+          "7: recipeRepository.Delete(recipe);"
+        ],
+        [
+          "8: await dbContext.SaveChangesAsync(cancellationToken);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "The same operation: a command",
+      "code": "inline 1",
+      "sha256": "36354a06cccdcc72078a88a67f5913114d66eecb15d842e56ea2e57cdbb498bf",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public record DeleteRecipeCommand(RecipeId Id) : ICommand;"
+        ],
+        [
+          "3: internal sealed class DeleteRecipeCommandHandler(IRepository<Recipe, RecipeId> repository)",
+          "4: : ICommandHandler<DeleteRecipeCommand>"
+        ],
+        [
+          "8: var recipe = await repository.GetByIdAsync(request.Id);",
+          "9: if (recipe is null)",
+          "10: return Result.Failure(RecipeErrors.RecipeNotFoundError(request.Id));",
+          "11: ",
+          "12: repository.Delete(recipe);",
+          "13: return Result.Success();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "Query syntax",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/OperatorTests.cs#query-syntax",
+      "sha256": "7660754b944dce4d74b16c1131d93049425dc65ca658ea0b4f3f33c3a66e4148",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "Join: two lists by the same value",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/DatabaseTests.cs#join-database",
+      "sha256": "6023a892794ad9fa13d64f15cfae7ab45746e67647791f4cf8623ce410df7227",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "Sets",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/OperatorTests.cs#sets",
+      "sha256": "ef55845a00018db22d9dab46672fae22854584a3525537c8a9dc798e99a30709",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "When you search many times",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/OperatorTests.cs#dictionary",
+      "sha256": "d1d953cecb382fade855bf1660b6849df09206762a5edea20d79837b58170f9f",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_06/slides.md",
+      "slide": "Newer operators",
+      "code": "Lectures/Lecture_06/assets/samples/Tests/OperatorTests.cs#newer",
+      "sha256": "9c79887371d0d1bcbd782601ffe9eba41a95ced05493429b4f5f0e0eb3c9b741",
+      "steps": []
     }
   ]
 }

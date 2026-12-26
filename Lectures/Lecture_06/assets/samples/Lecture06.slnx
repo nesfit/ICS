@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../../../../src/Exercise-05-Application/CookBook.Application/CookBook.Application.csproj" />
+  <Project Path="../../../../src/Exercise-05-Application/CookBook.Domain/CookBook.Domain.csproj" />
+  <Project Path="../../../../src/Exercise-05-Application/CookBook.Infrastructure/CookBook.Infrastructure.csproj" />
+  <Project Path="Tests/Tests.csproj" />
+</Solution>
