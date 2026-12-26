@@ -34,6 +34,7 @@ public class RecipeServiceTests
         var result = await service.RenameAsync(Guid.NewGuid(), TestData.Name("Pancakes"));
 
         Assert.True(result.IsFailure);
+        Assert.Equal("Recipe.NotFound", result.Error.Code);
         await dbContext.DidNotReceive().SaveChangesAsync();
         #endregion
     }

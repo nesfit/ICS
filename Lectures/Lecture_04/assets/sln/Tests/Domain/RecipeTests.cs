@@ -17,26 +17,27 @@ public class RecipeTests
         var result = recipe.RemoveIngredient(lemon);
 
         // Assert
-        Assert.True(result.IsFailure);
+        Assert.Equal("Recipe.Ingredients", result.Error.Code);
         Assert.Single(recipe.Ingredients);
     }
     #endregion
 
     #region boundary
     [Theory]
-    [InlineData(0, false)]
-    [InlineData(1, true)]
-    [InlineData(10, true)]
-    [InlineData(11, false)]
-    public void Create_ChecksNumberOfIngredients(int count, bool expected)
-    {
-        Guid[] ingredients = [.. Enumerable.Range(0, count).Select(_ => Guid.NewGuid())];
+    [InlineData(1)]
+    [InlineData(10)]
+    public void Create_AllowedCount_Succeeds(int count)
+        => Assert.True(CreateWith(count).IsSuccess);
 
-        var result = Recipe.Create(Name("Lemonade"), ingredients, Today);
-
-        Assert.Equal(expected, result.IsSuccess);
-    }
+    [Theory]
+    [InlineData(0)]
+    [InlineData(11)]
+    public void Create_WrongCount_Fails(int count)
+        => Assert.Equal("Recipe.Ingredients", CreateWith(count).Error.Code);
     #endregion
+
+    private static Result<Recipe> CreateWith(int count)
+        => Recipe.Create(Name("Lemonade"), [.. Enumerable.Range(0, count).Select(_ => Guid.NewGuid())], Today);
 
     #region is-new
     [Theory]

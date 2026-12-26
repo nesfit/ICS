@@ -2,9 +2,11 @@
 @size 96x21
 ! cp "$SESSION"/Tests.csproj "$SESSION"/duration/*.cs .
 @show RecipeRules.cs the duration has to be positive
+@show RecipeRulesTests.cs 3-8 three cases around the limit
 @only FAIL|Assert|Expected|Actual|Passed!|Failed!
 @mark 4
 > dotnet test
+@clear
 @edit RecipeRules.cs zero is not positive
 - minutes >= 0
 + minutes > 0

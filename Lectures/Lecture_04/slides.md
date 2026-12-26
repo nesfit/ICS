@@ -14,7 +14,7 @@ Jan Pluskal
 <!--
 Two hours, no exercise this week. Break after the part about xUnit.
 
-When time runs out, skip the table of patterns, the slide about collections and the tools for clean code. Do not skip names of tests, isolation and SOLID, students need them in phase 1.
+When time runs out, skip the part about clean code and the slide about MAUI in CI. Do not skip names of tests, isolation and SOLID, students need them in phase 1.
 -->
 
 ---
@@ -23,13 +23,13 @@ When time runs out, skip the table of patterns, the slide about collections and 
 1. Why test, and what
 2. Tests of the domain with xUnit
 3. Fixtures and isolation: shared state, parallel runs, test data
-4. SOLID and dependency injection
+4. SOLID, dependency injection and clean code
 5. Tests of the application layer
 6. CI: tests after every push
-7. Clean code and phase 1 of the project
+7. Phase 1 of the project
 
 <!--
-Phase 1 is due in two weeks and it consists of the domain and its tests. Points 1 to 4 are for phase 1, points 5 and 6 for phase 2.
+Phase 1 is due in two weeks and it consists of the domain and its tests. Points 1 to 4 are for phase 1, points 5 and 6 for phase 2. At the end we return to phase 1.
 -->
 
 ---
@@ -79,9 +79,12 @@ Ask where the crossing is in their project: five people, three phases, one code.
 
 # Kinds of automated tests
 
-![Pyramid of tests](./assets/img/pyramid.svg)
+<img src="./assets/img/pyramid.svg" alt="Pyramid of tests" class="max-h-68">
 
-Most tests at the bottom: they are fast, and they say exactly what is broken.
+- **Unit test:** a small part of the code, usually one class, and nothing outside of it.
+- **Integration test:** more parts together, for example a service with a database.
+
+Most tests are at the bottom: they are fast, and they say exactly what is broken.
 
 <!--
 Unit tests of one class at the bottom, a few tests of the whole application at the top. The numbers are from version 2 of CookBook, measured on my computer.
@@ -152,17 +155,14 @@ class: dense
 | Word | What it means | In xUnit |
 |---|---|---|
 | **test** | checks one behaviour of the code | a method with `[Fact]` |
-| **test case** | one run of a test with given data | a row of `[Theory]` |
 | **test class** | tests of one class | `RecipeTests` for `Recipe` |
 | **test project** | tests of one project | `CookBook.Domain.UnitTests` |
-| **fixture** | everything that is ready before the test starts | constructor, `IClassFixture` |
-| **isolation** | one test can not influence another | a new object for every test |
 | **runner** | finds the tests and runs them | `dotnet test`, the window in the IDE |
 
 <!--
-Do not read the table. Go through the first three rows, you have just seen them in the code.
+The method from the previous slide is one test. It is in the class RecipeNameTests, and the class is in a project of its own.
 
-Fixture and isolation come after the names. For now it is enough that a fixture is the preparation, and isolation is why tests can be trusted.
+The IDE and the command line use the same runner, so the results are the same. Other words come when we need them.
 -->
 
 ---
@@ -178,7 +178,7 @@ class: large-code
 <template #0>Every test has the same three parts.</template>
 <template #1><b>Arrange:</b> a recipe with one ingredient.</template>
 <template #2><b>Act:</b> one operation. Two operations are usually two tests.</template>
-<template #3><b>Assert:</b> it failed, <b>and</b> the recipe has not changed.</template>
+<template #3><b>Assert:</b> it failed, for the right reason, <b>and</b> the recipe has not changed.</template>
 </v-switch>
 </div>
 
@@ -189,7 +189,7 @@ The rule from the last exercise: the last ingredient can not be removed.
 
 [click] The operation we test. Only one, so that we know what has failed.
 
-[click] The second assertion is the one students forget. A failure must not leave the object half changed.
+[click] The last assertion is the one students forget. A failure must not leave the object half changed. The code of the error says that it failed because of our rule and not for another reason. A success has no error, so the test would fail too.
 -->
 
 ---
@@ -268,7 +268,7 @@ class: large-code
 <div class="callout">
 <v-switch at="1">
 <template #0>A theory runs once for every row of data.</template>
-<template #1>Four rows are four tests in the results.</template>
+<template #1>Every row is one <b>test case</b>. Four rows, four results.</template>
 <template #2>The values from the row are the parameters of the method.</template>
 <template #3>The code of the error is checked too. Otherwise the test could pass for a different reason.</template>
 </v-switch>
@@ -294,7 +294,7 @@ A recipe has 1–10 ingredients. Which numbers do you test?
 
 <div v-click="1">
 
-<<< ./assets/sln/Tests/Domain/RecipeTests.cs#boundary {2-5|2,5|3-4}{at:2}
+<<< ./assets/sln/Tests/Domain/RecipeTests.cs#boundary {2-3,8-9|8-9|2-3}{at:2}
 
 </div>
 
@@ -303,16 +303,16 @@ Let students say the numbers first, then click.
 
 [click] Four values are enough. Five or seven would not tell us anything new.
 
-[click] Zero and eleven are just outside.
+[click] Zero and eleven are just outside. They have a test of their own, because there we also check the code of the error.
 
 [click] One and ten are just inside. When somebody writes "less than" instead of "less or equal", exactly one of these rows fails.
 -->
 
 ---
-clicks: 4
+clicks: 5
 ---
 
-# A test that fails is a good test
+# See every test fail once
 
 <script setup>
 import session from './assets/terminal/first-failure.cast?raw'
@@ -321,9 +321,11 @@ import session from './assets/terminal/first-failure.cast?raw'
 <Terminal :cast="session" />
 
 <!--
-A small rule and three tests for it. One click plays one command.
+A small rule and one test with three cases. One click plays one step.
 
 [click] The rule: the duration has to be positive. Ask if somebody sees the mistake.
+
+[click] The test: minus one, zero and one, the values around the limit.
 
 [click] Read the message from the top: which test, with which values, what we expected and what we got. Zero was accepted.
 
@@ -352,6 +354,8 @@ It compares two `TimeSpan`s from .NET. It would pass even if `RecipeDuration` we
 
 <<< ./assets/sln/Tests/Domain/RecipeDurationTests.cs#equality-right {all}
 
+It protects a **decision**: when somebody changes the record to a class, this test fails.
+
 </div>
 
 <!--
@@ -359,7 +363,7 @@ Give them half a minute. A hint: what type do we compare? This test was really i
 
 [click] Value of the result, and then Value of the duration. We have tested the TimeSpan from Microsoft.
 
-[click] One Value less and we compare our objects. Always ask: which mistake in my code would make this test fail?
+[click] One Value less and we compare our objects. The compiler wrote the equality of the record, so we do not test the compiler, we test that it still is a record. Always ask: which mistake in my code would make this test fail?
 -->
 
 ---
@@ -384,6 +388,8 @@ A test then shows only what is **important** for it: `CreateRecipe(lemon)`.
 When creating the object takes five lines, nobody sees what the test is about.
 
 [click] A method with reasonable default values. A test passes only what it cares about. When the constructor changes, you fix one place, not fifty.
+
+Today is static, and it is all right, because nobody can change it. We will see the other case soon.
 -->
 
 ---
@@ -407,38 +413,6 @@ In the project you have the same: is the rental late? Pass today as a parameter.
 -->
 
 ---
-class: large-code
----
-
-# Assertions you can read
-
-<<< ./assets/sln/Tests/Domain/RecipeTests.cs#awesome {all|1|2|3}
-
-<<< ./assets/sln/Tests/Domain/RecipeTests.cs#equivalent {all}{at:4}
-
-<div class="callout" v-click="4">
-
-`BeEquivalentTo` compares **content**, item by item, also for objects that are not equal by `==`.
-
-</div>
-
-The library **AwesomeAssertions** is free. **FluentAssertions 8** and newer needs a paid licence for commercial use, this is its free continuation.
-
-<!--
-The class Assert from xUnit is enough for the project. This library reads better and has better messages, so you may use it. Choose one for the whole team.
-
-[click] Read it as a sentence: result should be true.
-
-[click] Conditions can be connected.
-
-[click] The text says why, and it will be a part of the message.
-
-[click] The most useful method. It compares two objects property by property, lists too. You would write ten assertions otherwise.
-
-You will find FluentAssertions in many tutorials. The code is nearly the same, only the licence has changed.
--->
-
----
 class: dense
 ---
 
@@ -454,8 +428,12 @@ The list has `Lemonade` and `Soup`, the test expects `Pancakes`:
 
 **Use the assertion made for your question.** `Assert.True` knows only yes and no.
 
+The last one is from **AwesomeAssertions**, a free library. More in the part for self-study.
+
 <!--
 Three assertions with the same meaning. Read the messages and ask which one is enough to find the mistake without a debugger.
+
+The third one is from the library AwesomeAssertions. The class Assert is enough for the project, but you may use it. More about it is in the part for self-study.
 
 In CI you often have only this message.
 -->
@@ -476,18 +454,18 @@ The result depends **only on the tested code**. The test passes alone and with o
 
 | What can break it | How to isolate the test |
 |---|---|
-| an object used by more tests | a new object for every test |
+| an object that more tests change | a new object for every test |
 | a database | every test has its own, in memory |
 | a file | a unique name, delete it at the end |
 | the current time | pass it as a parameter, or `TimeProvider` |
-| e-mail, a web service | replace it with a substitute |
+| e-mail, a web service | replace it with a stand-in object |
 
-**Why?** When an isolated test fails, the mistake is in the code it tests. Otherwise you search everywhere.
+**Why?** When it fails, you look in the tested code and in the test, not everywhere.
 
 <!--
-This is the main idea of the whole chapter. Everything that follows is one of the rows of this table.
+This is the main idea of the whole chapter. First we see what breaks isolation, then how to prepare a test so that it is isolated.
 
-You already know the row with time from the previous chapter. Substitutes come after the break.
+You already know the row with time. Stand-in objects come after the break.
 -->
 
 ---
@@ -511,58 +489,6 @@ Vote: both, one of them, or none? Hands up.
 -->
 
 ---
-class: dense
----
-
-# What is a fixture?
-
-**Fixture** = everything that has to be ready before the test starts: objects, data, a file, a database.
-
-| Where you write it | Created | Good for |
-|---|---|---|
-| in the test (**arrange**) | for this test | what is important for the test |
-| constructor and `Dispose` | **for every test** | what all tests in the class need |
-| `IClassFixture<T>` | **once for the class** | slow to create, tests only read it |
-| `ICollectionFixture<T>` | **once for more classes** | the same, for several classes |
-
-**Start at the top.** The lower you go, the faster the tests are, and the less they are isolated.
-
-<!--
-The word comes from workshops: a fixture holds the part in the same position every time.
-
-Go from the top. The first row is the arrange part you know. The second row is on the next slide, the third one a bit later.
-
-The last sentence is the most important one. We share only when we have a reason, and the reason is time.
--->
-
----
-class: large-code
----
-
-# Constructor before, `Dispose` after
-
-<<< ./assets/sln/Tests/XUnit/Lifetime.cs#set-up {all|3|5-11|13}
-
-<div class="callout">
-<v-switch at="1">
-<template #0>For every test: constructor, test, <code>Dispose</code>.</template>
-<template #1><b>Before:</b> what every test in the class needs. Asynchronous code belongs to <code>IAsyncLifetime</code>.</template>
-<template #2><b>The test</b> works with its own file.</template>
-<template #3><b>After:</b> clean up. It runs also when the test has failed.</template>
-</v-switch>
-</div>
-
-<!--
-There is no attribute SetUp as in other libraries, xUnit uses what C# already has.
-
-[click] A field or a constructor. A temporary file with a unique name.
-
-[click] The test itself.
-
-[click] Dispose is from lecture 2. It is called even after a failure, so no files are left behind.
--->
-
----
 clicks: 4
 ---
 
@@ -574,6 +500,12 @@ import session from './assets/terminal/shared-state.cast?raw'
 
 <Terminal :cast="session" />
 
+<div v-click="4">
+
+`readonly` does not help: the list is still the same, but its **content changes**.
+
+</div>
+
 <!--
 Two simple tests, and one word that spoils them.
 
@@ -584,6 +516,8 @@ Two simple tests, and one word that spoils them.
 [click] Somebody renames one of the tests: red is before, green is after. Nothing else.
 
 [click] And a test fails. xUnit does not promise any order, renaming has changed it. The mistake is not in the test that has failed, it is the static list. Such a test is worse than none, because the team stops trusting the results.
+
+Static itself is not the problem. A constant date for all tests is fine, a list that tests change is not.
 -->
 
 ---
@@ -616,6 +550,8 @@ import session from './assets/terminal/shared-database.cast?raw'
 <Terminal :cast="session" />
 
 <!--
+You will learn about DbContext next week. Today it is enough that it represents the database, here a file.
+
 Two classes of tests, both delete and create the same database file before each test. Run alone, each of them is right.
 
 [click] Look at the name of the file. It is always the same.
@@ -630,6 +566,62 @@ Two classes of tests, both delete and create the same database file before each 
 -->
 
 ---
+class: dense
+---
+
+# What is a fixture?
+
+**Fixture** = everything that has to be ready **before the tested code runs**: objects, data, a file, a database.
+
+| Where you write it | Created | Good for |
+|---|---|---|
+| in the test (**arrange**) | for this test | what is important for the test |
+| constructor and `Dispose` | **for every test** | what all tests in the class need |
+| `IClassFixture<T>` | **once for the class** | slow to create, tests only read it |
+| `ICollectionFixture<T>` | **once for more classes** | the same, for several classes |
+
+**Start at the top.** The lower you go, the faster the tests are, and the less they are isolated.
+
+In **NUnit**, *test fixture* is the name of the whole test class. Do not let tutorials confuse you.
+
+<!--
+We have seen what goes wrong, now how to do it right.
+
+The word comes from workshops: a fixture holds the part in the same position every time.
+
+Go from the top. The first row is the arrange part you know. The second row is on the next slide, the third one a bit later, the last one is for self-study.
+
+The last sentence is the most important one. We share only when we have a reason, and the reason is time.
+-->
+
+---
+class: large-code
+---
+
+# Constructor before, `Dispose` after
+
+<<< ./assets/sln/Tests/XUnit/Lifetime.cs#set-up {all|3|5-11|13}
+
+<div class="callout">
+<v-switch at="1">
+<template #0>For every test: constructor, test, <code>Dispose</code>.</template>
+<template #1><b>Before:</b> what every test in the class needs. Asynchronous code belongs to <code>IAsyncLifetime</code>.</template>
+<template #2><b>The test</b> works with its own file.</template>
+<template #3><b>After:</b> clean up. It runs also when the test has failed.</template>
+</v-switch>
+</div>
+
+<!--
+There is no attribute SetUp as in other libraries, xUnit uses what C# already has.
+
+[click] A field or a constructor. A temporary file with a unique name.
+
+[click] The test itself.
+
+[click] Dispose is from lecture 2. It is called even after a failure, so no files are left behind.
+-->
+
+---
 class: large-code
 ---
 
@@ -639,7 +631,7 @@ class: large-code
 
 <div class="callout">
 <v-switch at="1">
-<template #0>Classes with tests inherit from this one.</template>
+<template #0>Test classes inherit from this one. <code>DbContext</code> represents the database.</template>
 <template #1>SQLite in memory: every connection has <b>its own</b> database.</template>
 <template #2>It exists only while the connection is open, so we open it for the whole test.</template>
 <template #3>More contexts can work with one database.</template>
@@ -648,7 +640,7 @@ class: large-code
 </div>
 
 <!--
-A solution you can copy to the project in phase 2. CookBook does the same.
+Back to the two classes and one file, this is the solution. You can copy it to the project in phase 2, you do not need it for phase 1. CookBook does the same.
 
 [click] No file, so there is nothing to share. It is a real SQLite, only in memory. Do not mix it up with the InMemory provider of Entity Framework, we get to it later.
 
@@ -679,6 +671,8 @@ class: large-code
 <!--
 Sometimes we want to share, for example a large file we only read.
 
+The test searches in the list, it does not test the list itself.
+
 [click] The comment is the important part: nobody changes it. The list is read-only.
 
 [click] The interface is empty, it only tells xUnit what to create.
@@ -701,30 +695,6 @@ The picture shows one class with two tests and one class fixture.
 Look at the lower row first: two tests, two objects of the test class. That is the isolation from the beginning of this chapter.
 
 The upper row is the shared part. It lives longer than both tests, so a change made by one test stays there for the other one.
--->
-
----
-class: large-code
----
-
-# When tests must not run together
-
-Some things exist only once: the console, the current directory, a port.
-
-<<< ./assets/sln/Tests/XUnit/Fixtures.cs#collection {all|1-2|4-8}
-
-<div class="callout warning">
-
-First try to **remove** what is shared. Turning parallel runs off hides the mistake and slows down everything.
-
-</div>
-
-<!--
-The last resort.
-
-[click] A collection has a name. The class is empty, it only carries the attribute.
-
-[click] Classes with the same name of the collection never run at the same time. To keep it apart from all other tests as well, there is DisableParallelization on the definition.
 -->
 
 ---
@@ -983,8 +953,8 @@ class: large-code
 
 <div class="callout">
 <v-switch at="1">
-<template #0>No file, and the clock shows what we want.</template>
-<template #1>Two recipes: from the first and from the ninth of March.</template>
+<template #0>No file, and the clock shows what we want. <code>Substitute.For</code> creates a stand-in object.</template>
+<template #1>We say what it returns: two recipes, from the first and from the ninth of March.</template>
 <template #2>Today is the tenth of March.</template>
 <template #3>Only one of them is from the last week.</template>
 </v-switch>
@@ -993,11 +963,31 @@ class: large-code
 <!--
 The test we could not write two slides ago.
 
-[click] The test decides which recipes there are. How Substitute works comes in a minute.
+[click] The test decides which recipes there are. Substitute.For creates an object with the given interface, and Returns says what its method returns. More about it in the part about the application layer.
 
 [click] And what time it is.
 
 [click] The result is the same today and in ten years.
+-->
+
+---
+class: dense
+---
+
+# Three similar names
+
+| Name | What it is | In our example |
+|---|---|---|
+| **Dependency inversion** | a principle: the rules own the interface, the technology implements it | `RecipeReport` knows only `IRecipeSource` |
+| **Dependency injection** | a technique: an object gets what it needs from outside | the constructor with two parameters |
+| **Inversion of control** (IoC) | a general idea: somebody else creates and calls my objects | the container on the next slide |
+
+You can use injection **without** a container: the test on the previous slide has just done it.
+
+<!--
+Students mix these three up, and so do many tutorials. DI usually means the second one, the D in SOLID is the first one.
+
+Inversion says which way the references go, you know it from lecture 3. Injection says how the object gets there. And IoC container is the usual name of the library that does it for you.
 -->
 
 ---
@@ -1006,9 +996,10 @@ class: large-code
 
 # The container builds the objects
 
-```csharp {all|1|2|3|5}
+```csharp {all|1|2-3|4|6}
 services.AddSingleton(TimeProvider.System);
 services.AddScoped<IRecipeRepository, EfRecipeRepository>();
+services.AddScoped<RecipeService>();
 services.AddTransient<RecipeEditViewModel>();
 
 var service = provider.GetRequiredService<RecipeService>();
@@ -1027,33 +1018,11 @@ Dependency injection from lecture 3, now with the lifetime. The container reads 
 
 [click] One for all. It must not have any state that somebody changes.
 
-[click] One for one operation, all repositories inside share one DbContext. In a web application it is one request, in MAUI you create the scope yourself.
+[click] One for one operation: the repository and the service that uses it. All repositories inside share one DbContext. In a web application it is one request, in MAUI you create the scope yourself.
 
 [click] A new one for every screen.
 
 [click] Only the start of the application asks the container. Anywhere else use a constructor, otherwise the dependencies are hidden again.
--->
-
----
-class: dense
----
-
-# Patterns you already use
-
-| Pattern | In CookBook | What it is good for |
-|---|---|---|
-| **Factory method** | `Recipe.Create` | an object that can not be created wrong |
-| **Repository** | `IRecipeRepository` | the application does not know the database |
-| **Strategy** | `IRecipeExporter` in exercise 2 | choose an algorithm when the program runs |
-| **Observer** | `event`, `INotifyPropertyChanged` | tell others and do not know them |
-| **Dependency injection** | constructors, `AddScoped` | replace a part, for example in a test |
-
-A pattern is a **name for a solution**. First you have the problem, then the pattern. More of them in lecture 12.
-
-<!--
-Only names for things you have already seen, so that you understand each other in the team. Lecture 12 has the others.
-
-Do not look for places where to use a pattern. When you have a problem, look if somebody has solved it.
 -->
 
 ---
@@ -1071,6 +1040,115 @@ Do not look for places where to use a pattern. When you have a problem, look if 
 Every year somebody splits the project into three hundred classes. Do not do it.
 
 The best signal is the test. When you need twenty lines of preparation, the class does too much or knows too much.
+-->
+
+---
+layout: section
+---
+
+# Clean Code
+
+---
+class: large-code
+---
+
+# Code is read more often than written
+
+```csharp {all|1-3|5-6}
+var d = GetData();
+foreach (var x in d.Where(i => i.T > 30)) // over 30
+    Process(x);
+
+foreach (var recipe in recipes.Where(recipe => recipe.Duration > MaxDuration))
+    MarkAsSlow(recipe);
+```
+
+- A name says **what it is**: `recipe`, not `x` or `data`.
+- One concept, one word: not `Delete` here and `Remove` there for the same thing.
+- A `bool` answers a question: `IsNew`, `HasReviews`, `CanBeRented`.
+- A number has a name: `Recipe.MaxIngredients`, not `10`.
+
+<!--
+You know most of it from other courses, so only what we see in projects again and again.
+
+[click] Ask what this code does. Nobody knows, and the comment does not help either.
+
+[click] The same code, and no comment is needed.
+-->
+
+---
+class: large-code
+---
+
+# Leave early
+
+```csharp {all|1-10|12-16}
+if (recipe is not null)
+{
+    var result = recipe.RemoveIngredient(ingredientId);
+    if (result.IsSuccess)
+    {
+        await dbContext.SaveChangesAsync();
+        return Result.Success();
+    }
+}
+return Result.Failure(/* what has failed? */);
+
+if (recipe is null) return Result.Failure(/* not found */);
+var result = recipe.RemoveIngredient(ingredientId);
+if (result.IsFailure) return result;
+await dbContext.SaveChangesAsync();
+return Result.Success();
+```
+
+<!--
+The size of a method is not measured in lines but in the number of things you have to remember when you read it.
+
+[click] Every condition moves the code to the right, and what happens in the other case is far away. The last line does not know what has failed, and the error from the domain is lost.
+
+[click] First solve what is wrong and leave. The main way goes straight down: load, decide, save.
+-->
+
+---
+class: dense
+---
+
+# Which comment helps?
+
+All four are from CookBook:
+
+```csharp
+// 1: Return all error messages as a single string
+return string.Join(Environment.NewLine, errorMessages);
+
+// 2: Unlike the other fields, a missing image means that the recipe has no image, ...
+var restResult = recipe.UpdateRest(request.ImageUrl, request.Duration, request.Type);
+
+// 3: _contextOptionsBuilder.LogTo(Console.WriteLine);
+
+// 4: Ids are created in the domain, not by the database.
+builder.Property(x => x.Id).ValueGeneratedNever();
+```
+
+<div class="grid grid-cols-2 gap-x-6">
+<CodeSource name="L04/comment-redundant"> (1)</CodeSource><CodeSource name="L04/comment-why"> (2)</CodeSource>
+<CodeSource name="L04/comment-dead"> (3)</CodeSource><CodeSource name="L04/comment-ids"> (4)</CodeSource>
+</div>
+
+<v-click>
+
+<div class="callout">
+
+**2 and 4:** they say **why**, the code can not say it. **1** repeats the code. **3** is dead code, git remembers it.
+
+</div>
+
+</v-click>
+
+<!--
+Let students vote for each of them. It is our own code, so it does not have to be perfect.
+
+[click] A good comment explains a reason, a surprise or a source. When a comment explains what the code does, try to rename something first.
 -->
 
 ---
@@ -1115,7 +1193,7 @@ class: large-code
 
 # Was the method called?
 
-<<< ./assets/sln/Tests/Application/RecipeServiceTests.cs#received {all|1-2|6-7}
+<<< ./assets/sln/Tests/Application/RecipeServiceTests.cs#received {all|1-2|6-8}
 
 <div v-click="2" class="callout">
 
@@ -1125,7 +1203,7 @@ class: large-code
 
 **Be careful:** a test that lists every call only repeats the code. It breaks with every change, even with a correct one.
 
-You can find **Moq** in many tutorials, it does the same. In this course we use NSubstitute.
+In tutorials you will find the words **mock**, **stub** and **fake**, and the library **Moq**: also stand-ins for a real object. We use NSubstitute.
 
 <!--
 Sometimes the call itself is the result: an e-mail was sent, nothing was saved.
@@ -1354,135 +1432,6 @@ Only so that you know what to expect. The template has these lines prepared in a
 layout: section
 ---
 
-# Clean Code
-
----
-class: large-code
----
-
-# Code is read more often than written
-
-```csharp {all|1-3|5-6}
-var d = GetData();
-foreach (var x in d.Where(i => i.T > 30)) // over 30
-    Process(x);
-
-foreach (var recipe in recipes.Where(recipe => recipe.Duration > MaxDuration))
-    MarkAsSlow(recipe);
-```
-
-- A name says **what it is**: `recipe`, not `x` or `data`.
-- One concept, one word: not `Delete` here and `Remove` there for the same thing.
-- A `bool` answers a question: `IsNew`, `HasReviews`, `CanBeRented`.
-- A number has a name: `Recipe.MaxIngredients`, not `10`.
-
-<!--
-You know most of it from other courses, so only what we see in projects again and again.
-
-[click] Ask what this code does. Nobody knows, and the comment does not help either.
-
-[click] The same code, and no comment is needed.
--->
-
----
-class: large-code
----
-
-# Leave early
-
-```csharp {all|1-9|11-15}
-if (recipe is not null)
-{
-    var result = recipe.UpdateName(name);
-    if (result.IsSuccess)
-    {
-        await dbContext.SaveChangesAsync();
-        return Result.Success();
-    }
-}
-
-if (recipe is null) return Result.Failure(/* not found */);
-var result = recipe.UpdateName(name);
-if (result.IsFailure) return result;
-await dbContext.SaveChangesAsync();
-return Result.Success();
-```
-
-**One method, one level of detail:** load, decide, save.
-
-<!--
-The size of a method is not measured in lines but in the number of things you have to remember when you read it.
-
-[click] Every condition moves the code to the right, and what happens in the other case is far away, or nowhere, as here.
-
-[click] First solve what is wrong and leave. The main way goes straight down.
--->
-
----
-class: dense
----
-
-# Which comment helps?
-
-All four are from CookBook:
-
-```csharp
-// 1: Return all error messages as a single string
-return string.Join(Environment.NewLine, errorMessages);
-
-// 2: Unlike the other fields, a missing image means that the recipe has no image, ...
-var restResult = recipe.UpdateRest(request.ImageUrl, request.Duration, request.Type);
-
-// 3: _contextOptionsBuilder.LogTo(Console.WriteLine);
-
-// 4: Ids are created in the domain, not by the database.
-builder.Property(x => x.Id).ValueGeneratedNever();
-```
-
-<div class="grid grid-cols-2 gap-x-6">
-<CodeSource name="L04/comment-redundant"> (1)</CodeSource><CodeSource name="L04/comment-why"> (2)</CodeSource>
-<CodeSource name="L04/comment-dead"> (3)</CodeSource><CodeSource name="L04/comment-ids"> (4)</CodeSource>
-</div>
-
-<v-click>
-
-<div class="callout">
-
-**2 and 4:** they say **why**, the code can not say it. **1** repeats the code. **3** is dead code, git remembers it.
-
-</div>
-
-</v-click>
-
-<!--
-Let students vote for each of them. It is our own code, so it does not have to be perfect.
-
-[click] A good comment explains a reason, a surprise or a source. When a comment explains what the code does, try to rename something first.
--->
-
----
-
-# Let the tools do it
-
-| Tool | What it does |
-|---|---|
-| `.editorconfig` | rules of the style for the whole team, in the repository |
-| `dotnet format` | formats the code by these rules |
-| `<TreatWarningsAsErrors>` | a warning stops the build |
-| analyzers in the IDE | names, unused code, possible `null` |
-
-**Do not discuss spaces in a review.** Discuss names, tests, and where the code belongs.
-
-<!--
-Agree on the style once, in the first week, take the file from CookBook. Then nobody has to think about it.
-
-Warnings as errors hurt when you turn them on at the end. On the first day it is free.
--->
-
----
-layout: section
----
-
 # Your Project
 
 ---
@@ -1526,7 +1475,7 @@ All of these come from real projects. The third and the fourth one are the harde
 
 - A test has **three parts** and a name that says what is broken.
 - Test **around the limit**, and check that a failure has changed nothing.
-- **Nothing shared:** no static fields, no common file, no hidden data.
+- **Nothing shared:** no static data that change, no common file, no hidden data.
 - What a class needs, it gets **in the constructor**. Then it can be tested.
 - Services are tested against **SQLite**, not against the InMemory provider.
 - **CI** runs the tests, so that people do not have to remember them.
@@ -1559,6 +1508,78 @@ layout: section
 8. Why does the test read the result with another `DbContext`?
 9. What does the InMemory provider not check?
 10. Why are the results of tests published also after a failure?
+
+---
+class: large-code
+---
+
+# When tests must not run together
+
+Some things exist only once: the console, the current directory, a port.
+
+<<< ./assets/sln/Tests/XUnit/Fixtures.cs#collection
+
+<div class="callout warning">
+
+First try to **remove** what is shared. Turning parallel runs off hides the mistake and slows down everything.
+
+</div>
+
+A collection can also share one fixture. Only then you need its definition:
+
+<<< ./assets/sln/Tests/XUnit/Fixtures.cs#collection-fixture
+
+<!--
+The last resort. Classes with the same name of the collection never run at the same time. To keep them apart from all other tests as well, there is DisableParallelization on the definition.
+-->
+
+---
+class: dense
+---
+
+# Assertions of xUnit
+
+| Question | Assertion |
+|---|---|
+| Are they equal? | `Assert.Equal(expected, actual)` |
+| Is there exactly one? | `var item = Assert.Single(list)` |
+| Is it there? | `Assert.Contains(item, list)` |
+| Does it hold for all? | `Assert.All(names, name => Assert.NotEmpty(name))` |
+| Does it throw? | `Assert.Throws<CookBookException>(() => ...)` |
+
+Asynchronous code: `await Assert.ThrowsAsync<...>(...)`, do not forget the `await`.
+
+---
+class: large-code
+---
+
+# Assertions you can read
+
+<<< ./assets/sln/Tests/Domain/RecipeTests.cs#awesome {all|1|2|3}
+
+<<< ./assets/sln/Tests/Domain/RecipeTests.cs#equivalent {all}{at:4}
+
+<div class="callout" v-click="4">
+
+`BeEquivalentTo` compares **content**, item by item, also for objects that are not equal by `==`.
+
+</div>
+
+The library **AwesomeAssertions** is free. **FluentAssertions 8** and newer needs a paid licence for commercial use, this is its free continuation.
+
+<!--
+The class Assert from xUnit is enough for the project. This library reads better and has better messages, so you may use it. Choose one for the whole team.
+
+[click] Read it as a sentence: result should be true.
+
+[click] Conditions can be connected.
+
+[click] The text says why, and it will be a part of the message.
+
+[click] The most useful method. It compares two objects property by property, lists too. You would write ten assertions otherwise.
+
+You will find FluentAssertions in many tutorials. The code is nearly the same, only the licence has changed.
+-->
 
 ---
 
@@ -1609,6 +1630,47 @@ dotnet test --collect:"XPlat Code Coverage"   # needs the package coverlet.colle
 Do not chase 100 %. Look at the rules of the domain that nobody has covered.
 
 ---
+class: dense
+---
+
+# Patterns you already use
+
+| Pattern | In CookBook | What it is good for |
+|---|---|---|
+| **Factory method** | `Recipe.Create` | an object that can not be created wrong |
+| **Repository** | `IRecipeRepository` | the application does not know the database |
+| **Strategy** | `IRecipeExporter` in exercise 2 | choose an algorithm when the program runs |
+| **Observer** | `event`, `INotifyPropertyChanged` | tell others and do not know them |
+| **Dependency injection** | constructors, `AddScoped` | replace a part, for example in a test |
+
+A pattern is a **name for a solution**. First you have the problem, then the pattern. More of them in lecture 12.
+
+<!--
+Only names for things you have already seen, so that you understand each other in the team. Lecture 12 has the others.
+
+Do not look for places where to use a pattern. When you have a problem, look if somebody has solved it.
+-->
+
+---
+
+# Let the tools do it
+
+| Tool | What it does |
+|---|---|
+| `.editorconfig` | rules of the style for the whole team, in the repository |
+| `dotnet format` | formats the code by these rules |
+| `<TreatWarningsAsErrors>` | a warning stops the build |
+| analyzers in the IDE | names, unused code, possible `null` |
+
+**Do not discuss spaces in a review.** Discuss names, tests, and where the code belongs.
+
+<!--
+Agree on the style once, in the first week, take the file from CookBook. Then nobody has to think about it.
+
+Warnings as errors hurt when you turn them on at the end. On the first day it is free.
+-->
+
+---
 class: large-code
 ---
 
@@ -1621,22 +1683,6 @@ class: large-code
 The rule "the domain does not know the infrastructure" is a test too. It uses the library **ArchUnitNET**.
 
 In the project the references between projects do most of this work. **Optional.**
-
----
-class: dense
----
-
-# Assertions of xUnit
-
-| Question | Assertion |
-|---|---|
-| Are they equal? | `Assert.Equal(expected, actual)` |
-| Is there exactly one? | `var item = Assert.Single(list)` |
-| Is it there? | `Assert.Contains(item, list)` |
-| Does it hold for all? | `Assert.All(list, x => Assert.True(x.IsNew))` |
-| Does it throw? | `Assert.Throws<CookBookException>(() => ...)` |
-
-Asynchronous code: `await Assert.ThrowsAsync<...>(...)`, do not forget the `await`.
 
 ---
 class: dense

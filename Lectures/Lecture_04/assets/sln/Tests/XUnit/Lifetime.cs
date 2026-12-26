@@ -1,3 +1,5 @@
+using Examples.Testability;
+
 namespace Lecture04.Tests.XUnit;
 
 #region counter
@@ -14,14 +16,14 @@ public class CounterTests
 #endregion
 
 #region set-up
-public class ExportTests : IDisposable
+public class RecipeFileTests : IDisposable
 {
     private readonly string _path = Path.GetTempFileName();
 
     [Fact]
-    public void Export_WritesTheName()
+    public void Save_OneRecipe_WritesItsName()
     {
-        File.WriteAllText(_path, "Lemonade");
+        RecipeFile.Save(_path, ["Lemonade"]);
 
         Assert.Equal("Lemonade", File.ReadAllText(_path));
     }
