@@ -2,19 +2,19 @@ namespace Lecture07.Final;
 
 public partial class IngredientListPage : ContentPage
 {
-    private readonly IngredientListViewModel viewModel;
+    private readonly IngredientListViewModel _viewModel;
 
     public IngredientListPage(IngredientListViewModel viewModel)
     {
         InitializeComponent();
-        BindingContext = this.viewModel = viewModel;
+        BindingContext = _viewModel = viewModel;
     }
 
     #region appearing
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        await viewModel.OnAppearingAsync();
+        await _viewModel.OnAppearingAsync();
     }
     #endregion
 }

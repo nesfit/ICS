@@ -8,24 +8,24 @@ namespace Lecture07.Final;
 
 public partial class IngredientListViewModel : ObservableObject, IRecipient<IngredientsChangedMessage>
 {
-    private readonly IngredientService service;
-    private readonly INavigationService navigation;
-    private bool isStale = true;
+    private readonly IngredientService _service;
+    private readonly INavigationService _navigation;
+    private bool _isStale = true;
 
     #region subscribe
     public IngredientListViewModel(
         IngredientService service, INavigationService navigation, IMessenger messenger)
     {
-        this.service = service;
-        this.navigation = navigation;
+        _service = service;
+        _navigation = navigation;
         messenger.Register(this);
     }
 
-    public void Receive(IngredientsChangedMessage message) => isStale = true;
+    public void Receive(IngredientsChangedMessage message) => _isStale = true;
 
     public async Task OnAppearingAsync()
     {
-        if (isStale)
+        if (_isStale)
             await LoadCommand.ExecuteAsync(null);
     }
     #endregion
@@ -39,13 +39,13 @@ public partial class IngredientListViewModel : ObservableObject, IRecipient<Ingr
     [RelayCommand]
     private async Task LoadAsync()
     {
-        var items = await service.GetListAsync();
+        var items = await _service.GetListAsync();
 
         Ingredients.Clear();
         foreach (var item in items)
             Ingredients.Add(item);
 
-        isStale = false;
+        _isStale = false;
     }
     #endregion
 
@@ -53,7 +53,7 @@ public partial class IngredientListViewModel : ObservableObject, IRecipient<Ingr
     [RelayCommand]
     private async Task DeleteAsync(Guid id)
     {
-        var result = await service.DeleteAsync(id);
+        var result = await _service.DeleteAsync(id);
         ErrorMessage = result.IsFailure ? result.Error.Message : null;
 
         if (result.IsSuccess)
@@ -62,5 +62,5 @@ public partial class IngredientListViewModel : ObservableObject, IRecipient<Ingr
     #endregion
 
     [RelayCommand]
-    private Task AddAsync() => navigation.GoToAsync("ingredients/new");
+    private Task AddAsync() => _navigation.GoToAsync("ingredients/new");
 }

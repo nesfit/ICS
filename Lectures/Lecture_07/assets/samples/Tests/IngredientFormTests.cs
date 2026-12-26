@@ -6,11 +6,11 @@ namespace Lecture07.Tests;
 
 public class IngredientFormTests
 {
-    private readonly InMemoryIngredientRepository repository = new();
-    private readonly INavigationService navigation = Substitute.For<INavigationService>();
-    private readonly WeakReferenceMessenger messenger = new();
+    private readonly InMemoryIngredientRepository _repository = new();
+    private readonly INavigationService _navigation = Substitute.For<INavigationService>();
+    private readonly WeakReferenceMessenger _messenger = new();
 
-    private IngredientFormViewModel CreateViewModel() => new(new IngredientService(repository), navigation, messenger);
+    private IngredientFormViewModel CreateViewModel() => new(new IngredientService(_repository), _navigation, _messenger);
 
     #region can-save
     [Fact]
@@ -28,14 +28,14 @@ public class IngredientFormTests
     [Fact]
     public async Task Save_ShowsError_WhenNameExists()
     {
-        repository.Add("Lemon", recipeCount: 0);
+        _repository.Add("Lemon", recipeCount: 0);
         var viewModel = CreateViewModel();
         viewModel.Name = "Lemon";
 
         await viewModel.SaveCommand.ExecuteAsync(null);
 
         Assert.Equal("Ingredient Lemon already exists.", viewModel.ErrorMessage);
-        await navigation.DidNotReceive().GoBackAsync();
+        await _navigation.DidNotReceive().GoBackAsync();
     }
     #endregion
 
@@ -47,15 +47,15 @@ public class IngredientFormTests
 
         await viewModel.SaveCommand.ExecuteAsync(null);
 
-        Assert.Equal("Lemon", Assert.Single(await repository.GetListAsync()).Name);
+        Assert.Equal("Lemon", Assert.Single(await _repository.GetListAsync()).Name);
         Assert.Null(viewModel.ErrorMessage);
-        await navigation.Received(1).GoBackAsync();
+        await _navigation.Received(1).GoBackAsync();
     }
 
     [Fact]
     public async Task Page_FollowsTheViewModel()
     {
-        repository.Add("Lemon", recipeCount: 0);
+        _repository.Add("Lemon", recipeCount: 0);
         var viewModel = CreateViewModel();
         var page = new IngredientFormPage(viewModel);
         var button = page.FindByName<Button>("SaveButton");

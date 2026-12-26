@@ -7,19 +7,19 @@ namespace Lecture07.Tests;
 
 public class IngredientListTests
 {
-    private readonly InMemoryIngredientRepository repository = new();
-    private readonly INavigationService navigation = Substitute.For<INavigationService>();
-    private readonly WeakReferenceMessenger messenger = new();
-    private IngredientService Service => new(repository);
+    private readonly InMemoryIngredientRepository _repository = new();
+    private readonly INavigationService _navigation = Substitute.For<INavigationService>();
+    private readonly WeakReferenceMessenger _messenger = new();
+    private IngredientService Service => new(_repository);
 
     private IngredientListViewModel CreateViewModel(IIngredientRepository? other = null)
-        => new(new IngredientService(other ?? repository), navigation, messenger);
+        => new(new IngredientService(other ?? _repository), _navigation, _messenger);
 
     [Fact]
     public async Task Load_FillsTheList()
     {
-        repository.Add("Lemon", recipeCount: 2);
-        repository.Add("Salt", recipeCount: 0);
+        _repository.Add("Lemon", recipeCount: 2);
+        _repository.Add("Salt", recipeCount: 0);
         var viewModel = CreateViewModel();
 
         await viewModel.LoadCommand.ExecuteAsync(null);
@@ -52,7 +52,7 @@ public class IngredientListTests
     [Fact]
     public async Task Delete_ShowsError_WhenIngredientIsUsed()
     {
-        repository.Add("Lemon", recipeCount: 2);
+        _repository.Add("Lemon", recipeCount: 2);
         var viewModel = CreateViewModel();
         await viewModel.LoadCommand.ExecuteAsync(null);
 
@@ -65,7 +65,7 @@ public class IngredientListTests
     [Fact]
     public async Task Delete_RemovesUnusedIngredient()
     {
-        repository.Add("Salt", recipeCount: 0);
+        _repository.Add("Salt", recipeCount: 0);
         var viewModel = CreateViewModel();
         await viewModel.LoadCommand.ExecuteAsync(null);
 
@@ -82,7 +82,7 @@ public class IngredientListTests
         var list = CreateViewModel();
         await list.OnAppearingAsync();
 
-        var form = new IngredientFormViewModel(Service, navigation, messenger);
+        var form = new IngredientFormViewModel(Service, _navigation, _messenger);
         form.Name = "Lemon";
         await form.SaveCommand.ExecuteAsync(null);
         await list.OnAppearingAsync();
@@ -107,8 +107,8 @@ public class IngredientListTests
     [Fact]
     public async Task Page_ShowsColorsByNumberOfRecipes()
     {
-        repository.Add("Lemon", recipeCount: 2);
-        repository.Add("Salt", recipeCount: 0);
+        _repository.Add("Lemon", recipeCount: 2);
+        _repository.Add("Salt", recipeCount: 0);
         var viewModel = CreateViewModel();
         var page = new IngredientListPage(viewModel);
 

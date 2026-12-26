@@ -10,11 +10,11 @@ public class AsyncTests
     /// </summary>
     private class UiThread : SynchronizationContext
     {
-        private readonly ConcurrentQueue<Action> queue = new();
+        private readonly ConcurrentQueue<Action> _queue = new();
 
-        public override void Post(SendOrPostCallback callback, object? state) => queue.Enqueue(() => callback(state));
+        public override void Post(SendOrPostCallback callback, object? state) => _queue.Enqueue(() => callback(state));
 
-        public void Click(Action handler) => queue.Enqueue(handler);
+        public void Click(Action handler) => _queue.Enqueue(handler);
 
         public void Run(Func<bool> isDone)
         {
@@ -23,7 +23,7 @@ public class AsyncTests
             try
             {
                 while (!isDone())
-                    if (queue.TryDequeue(out var action))
+                    if (_queue.TryDequeue(out var action))
                         action();
             }
             finally

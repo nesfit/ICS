@@ -5769,7 +5769,7 @@
       "deck": "Lectures/Lecture_07/slides.md",
       "slide": "And the code behind it",
       "code": "Lectures/Lecture_07/assets/samples/App/CodeBehind/IngredientFormPage.xaml.cs#clicked",
-      "sha256": "c057ee7329eba4586f3b94f2a3d5527ae02e8ab931767bb47cb5682322838593",
+      "sha256": "e8b9635028128c2498a9a5c575dcaacda21dd81026372df543ecb816658cfc9b",
       "steps": [
         [
           "all"
@@ -5782,7 +5782,7 @@
           "7: }"
         ],
         [
-          "9: await service.CreateAsync(NameEntry.Text);"
+          "9: await _service.CreateAsync(NameEntry.Text);"
         ],
         [
           "10: await Navigation.PopAsync();"
@@ -6002,7 +6002,7 @@
       "deck": "Lectures/Lecture_07/slides.md",
       "slide": "A command with a parameter",
       "code": "Lectures/Lecture_07/assets/samples/App/Final/IngredientListViewModel.cs#delete",
-      "sha256": "f12470f73993d02f51f1fc1ad1a801bc55c743ca454cb9daa9fe264e22a562bb",
+      "sha256": "7b45d903b9b775c5732fcadf4c26fdfdb47f3b7803b97d4997cdc0319f139059",
       "steps": [
         [
           "all"
@@ -6011,7 +6011,7 @@
           "2: private async Task DeleteAsync(Guid id)"
         ],
         [
-          "4: var result = await service.DeleteAsync(id);",
+          "4: var result = await _service.DeleteAsync(id);",
           "5: ErrorMessage = result.IsFailure ? result.Error.Message : null;"
         ],
         [
@@ -6079,7 +6079,7 @@
       "deck": "Lectures/Lecture_07/slides.md",
       "slide": "Loading data",
       "code": "Lectures/Lecture_07/assets/samples/App/Final/IngredientListViewModel.cs#load",
-      "sha256": "20503746845f12d510eadc237e3c5d07bfb7916b7c6bb905bfa6b3a1faa0bbb4",
+      "sha256": "5068552fc86042cc19ad1229b9e30da72835349af4fa9a4685fa7abd91be1124",
       "steps": [
         [
           "all"
@@ -6088,7 +6088,7 @@
           "4: private async Task LoadAsync()"
         ],
         [
-          "6: var items = await service.GetListAsync();"
+          "6: var items = await _service.GetListAsync();"
         ],
         [
           "8: Ingredients.Clear();",
@@ -6194,7 +6194,7 @@
       "deck": "Lectures/Lecture_07/slides.md",
       "slide": "Sending and receiving",
       "code": "Lectures/Lecture_07/assets/samples/App/Final/IngredientListViewModel.cs#subscribe",
-      "sha256": "dddc94ed3d7afbf78a38a04e4ef64f2827dece146e9f5466eba57887f6203f37",
+      "sha256": "49371b4e2081d237e273ddb130c0b2cdd1806e46f660e752fa54234dfe43a4d3",
       "steps": [
         [
           "all"
@@ -6203,12 +6203,12 @@
           "6: messenger.Register(this);"
         ],
         [
-          "9: public void Receive(IngredientsChangedMessage message) => isStale = true;"
+          "9: public void Receive(IngredientsChangedMessage message) => _isStale = true;"
         ],
         [
           "11: public async Task OnAppearingAsync()",
           "12: {",
-          "13: if (isStale)",
+          "13: if (_isStale)",
           "14: await LoadCommand.ExecuteAsync(null);",
           "15: }"
         ]
@@ -6218,7 +6218,7 @@
       "deck": "Lectures/Lecture_07/slides.md",
       "slide": "When does the page appear?",
       "code": "Lectures/Lecture_07/assets/samples/App/Final/IngredientListPage.xaml.cs#appearing",
-      "sha256": "eddd1628efe6402554900607ef6415c5b743e0f50f1fd7a6ca6c3c1d51bec262",
+      "sha256": "97fa2ade730985875b2edbc07264ff543da14df734a8a99075deedaa97f9299b",
       "steps": [
         [
           "all"
@@ -6227,7 +6227,7 @@
           "1: protected override async void OnAppearing()"
         ],
         [
-          "4: await viewModel.OnAppearingAsync();"
+          "4: await _viewModel.OnAppearingAsync();"
         ]
       ]
     },
@@ -6259,13 +6259,13 @@
       "deck": "Lectures/Lecture_07/slides.md",
       "slide": "A click in a test",
       "code": "Lectures/Lecture_07/assets/samples/Tests/IngredientFormTests.cs#save-failure",
-      "sha256": "69a6ca87831921ba4e661fc7cc4a566e6338f91b211f1f9534581849c147452f",
+      "sha256": "a5a7faf5561fce854a187cec492802e6ed03e40f669aeb4b64354c9ac112ae7a",
       "steps": [
         [
           "all"
         ],
         [
-          "4: repository.Add(\"Lemon\", recipeCount: 0);",
+          "4: _repository.Add(\"Lemon\", recipeCount: 0);",
           "5: var viewModel = CreateViewModel();",
           "6: viewModel.Name = \"Lemon\";"
         ],
@@ -6274,7 +6274,7 @@
         ],
         [
           "10: Assert.Equal(\"Ingredient Lemon already exists.\", viewModel.ErrorMessage);",
-          "11: await navigation.DidNotReceive().GoBackAsync();"
+          "11: await _navigation.DidNotReceive().GoBackAsync();"
         ]
       ]
     },
@@ -6282,7 +6282,7 @@
       "deck": "Lectures/Lecture_07/slides.md",
       "slide": "Two screens in one test",
       "code": "Lectures/Lecture_07/assets/samples/Tests/IngredientListTests.cs#message",
-      "sha256": "1bb6350bed598e6923578d96ac3cd72edc2df35602c95179fe0eb2cd1967f524",
+      "sha256": "5be1271521854b5f79486f6908ead6c9066b4ef9320e725759d5cc1fdc17a96b",
       "steps": [
         [
           "all"
@@ -6292,7 +6292,7 @@
           "5: await list.OnAppearingAsync();"
         ],
         [
-          "7: var form = new IngredientFormViewModel(Service, navigation, messenger);",
+          "7: var form = new IngredientFormViewModel(Service, _navigation, _messenger);",
           "8: form.Name = \"Lemon\";",
           "9: await form.SaveCommand.ExecuteAsync(null);"
         ],

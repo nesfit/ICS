@@ -867,7 +867,7 @@ The most common method in the whole project: load and show.
 
 [click] Load first, clear the list after that. The other way round the list would blink, and two loads could mix.
 
-[click] A change of a collection from another thread ends with an exception on some platforms. After await you do not have to think about it. The last line, isStale, is for later, when we have more screens.
+[click] A change of a collection from another thread ends with an exception on some platforms. After await you do not have to think about it. The last line, _isStale, is for later, when we have more screens.
 -->
 
 ---
@@ -1334,7 +1334,7 @@ class: large-code
 
 # ObservableRecipient
 
-In CookBook view models inherit from `ObservableRecipient`:
+In CookBook view models inherit from `ObservableRecipient` through `ViewModelBase`. Simplified:
 
 ```csharp
 public partial class IngredientListViewModel

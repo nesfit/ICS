@@ -4,12 +4,12 @@ namespace Lecture07.CodeBehind;
 
 public partial class IngredientFormPage : ContentPage
 {
-    private readonly IngredientService service;
+    private readonly IngredientService _service;
 
     public IngredientFormPage(IngredientService service)
     {
         InitializeComponent();
-        this.service = service;
+        _service = service;
     }
 
     #region clicked
@@ -21,7 +21,7 @@ public partial class IngredientFormPage : ContentPage
             return;
         }
 
-        await service.CreateAsync(NameEntry.Text);
+        await _service.CreateAsync(NameEntry.Text);
         await Navigation.PopAsync();
     }
     #endregion
