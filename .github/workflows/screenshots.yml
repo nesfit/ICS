@@ -1,7 +1,7 @@
 name: Screenshots
 
-# Runs the MAUI sample of lecture 8 in a real window on Windows and saves pictures for the slides.
-# It also checks that the sample builds as an application, the other jobs build it only as a library.
+# Runs the MAUI samples of lectures 8 and 9 in a real window on Windows and saves pictures for the slides.
+# It also checks that the samples build as applications, the other jobs build them only as libraries.
 on:
   workflow_dispatch:
   pull_request:
@@ -9,6 +9,8 @@ on:
       - .github/workflows/screenshots.yml
       - Lectures/Lecture_08/assets/samples/**
       - Lectures/Lecture_08/assets/screenshots.cs
+      - Lectures/Lecture_09/assets/samples/**
+      - Lectures/Lecture_09/assets/screenshots.cs
   push:
     branches: [master, "integration/**"]
     paths: *paths
@@ -22,9 +24,16 @@ concurrency:
 
 jobs:
   screenshots:
-    name: Lecture 08 on Windows
+    name: Lecture ${{ matrix.lecture }} on Windows
     runs-on: windows-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # Lecture 9 checks the registered services only in Debug.
+        include:
+          - { lecture: "08", configuration: Release }
+          - { lecture: "09", configuration: Debug }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -35,13 +44,13 @@ jobs:
       # The Windows App SDK is not installed on the runner, so the application brings its own copy.
       - name: Build the application
         run: >
-          dotnet build Lectures/Lecture_08/assets/samples/App
-          --configuration Release --runtime win-x64
+          dotnet build Lectures/Lecture_${{ matrix.lecture }}/assets/samples/App
+          --configuration ${{ matrix.configuration }} --runtime win-x64
           -p:WindowsAppSDKSelfContained=true --output app
       - name: Take the pictures
-        run: dotnet run Lectures/Lecture_08/assets/screenshots.cs -- app/Lecture08.exe screenshots
+        run: dotnet run Lectures/Lecture_${{ matrix.lecture }}/assets/screenshots.cs -- app/Lecture${{ matrix.lecture }}.exe screenshots
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: screenshots
+          name: screenshots-${{ matrix.lecture }}
           path: screenshots
