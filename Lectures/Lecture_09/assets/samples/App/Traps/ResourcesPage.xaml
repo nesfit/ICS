@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lecture09.Traps.ResourcesPage" Title="Traps">
+    <VerticalStackLayout Spacing="16">
+        <!-- #region hard -->
+        <Border BackgroundColor="#F8F8F8" Padding="12">
+            <Label Text="Description of a recipe" FontSize="20" />
+        </Border>
+        <!-- #endregion -->
+
+        <VerticalStackLayout Spacing="16" x:Name="Panel">
+            <VerticalStackLayout.Resources>
+                <Color x:Key="Highlight">Khaki</Color>
+            </VerticalStackLayout.Resources>
+            <!-- #region resources -->
+            <Label x:Name="StaticLabel" Text="Static" BackgroundColor="{StaticResource Highlight}" />
+            <Label x:Name="DynamicLabel" Text="Dynamic" BackgroundColor="{DynamicResource Highlight}" />
+            <!-- #endregion -->
+        </VerticalStackLayout>
+        <Button Text="Change the color" Clicked="OnChange" />
+    </VerticalStackLayout>
+</ContentPage>

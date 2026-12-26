@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- #region view -->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Lecture09.Controls"
+             x:Class="Lecture09.Controls.FormField" x:Name="Root">
+    <VerticalStackLayout BindingContext="{x:Reference Root}" x:DataType="controls:FormField" Spacing="4">
+        <Label Text="{Binding Title}" />
+        <Entry x:Name="Input" Text="{Binding Text}" />
+        <Label x:Name="ErrorLabel" Text="{Binding Error}" Style="{StaticResource ErrorText}" IsVisible="False" />
+    </VerticalStackLayout>
+</ContentView>
+<!-- #endregion -->

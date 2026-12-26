@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <!-- #region colors -->
+    <Color x:Key="PageLight">#F3F5F8</Color>
+    <Color x:Key="PageDark">#1B1B1B</Color>
+    <Color x:Key="CardLight">#FFFFFF</Color>
+    <Color x:Key="CardDark">#2D2D2D</Color>
+    <Color x:Key="ErrorLight">#C62828</Color>
+    <Color x:Key="ErrorDark">#FF8A80</Color>
+    <Color x:Key="Accent">#1F6FB2</Color>
+    <!-- #endregion -->
+</ResourceDictionary>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:app="clr-namespace:Lecture09.Application"
+             xmlns:recipes="clr-namespace:Lecture09.Recipes"
+             xmlns:services="clr-namespace:Lecture09.Services"
+             x:Class="Lecture09.Recipes.RecipeListPage"
+             x:DataType="recipes:RecipeListViewModel"
+             Title="{services:Translate Recipes}">
+    <CollectionView ItemsSource="{Binding Recipes}">
+        <CollectionView.ItemsLayout>
+            <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+        </CollectionView.ItemsLayout>
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="app:RecipeListResponse">
+                <!-- #region row -->
+                <Border Style="{StaticResource Card}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer CommandParameter="{Binding Id}"
+                            Command="{Binding EditCommand,
+                                      Source={RelativeSource AncestorType={x:Type recipes:RecipeListViewModel}},
+                                      x:DataType=recipes:RecipeListViewModel}" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="{Binding Name}" />
+                        <Label Grid.Column="1" Text="{Binding Duration.TotalMinutes, StringFormat='{0} min'}" />
+                    </Grid>
+                </Border>
+                <!-- #endregion -->
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentPage>

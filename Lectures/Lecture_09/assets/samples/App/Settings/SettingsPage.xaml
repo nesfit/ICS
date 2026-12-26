@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:services="clr-namespace:Lecture09.Services"
+             xmlns:settings="clr-namespace:Lecture09.Settings"
+             x:Class="Lecture09.Settings.SettingsPage"
+             x:DataType="settings:SettingsViewModel"
+             Title="{services:Translate Settings}">
+    <Border Style="{StaticResource Card}" VerticalOptions="Start">
+        <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto" RowSpacing="12">
+            <Label Text="{services:Translate DarkTheme}" VerticalOptions="Center" />
+            <Switch Grid.Column="1" IsToggled="{Binding IsDark}" SemanticProperties.Description="Theme" HorizontalOptions="Start" />
+            <Label Grid.Row="1" Text="{services:Translate Language}" VerticalOptions="Center" />
+            <Picker Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}"
+                    HorizontalOptions="Start" WidthRequest="120" />
+        </Grid>
+    </Border>
+</ContentPage>
