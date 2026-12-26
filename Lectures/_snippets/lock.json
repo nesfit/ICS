@@ -4451,6 +4451,29 @@
     },
     {
       "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "JOIN puts the tables together",
+      "code": "inline 1",
+      "sha256": "d1eb064d635d8ffc11485addf7d9b7060caf2a1dda95d950dac095dc16066d2e",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: FROM RecipeIngredient"
+        ],
+        [
+          "3: JOIN Ingredients ON RecipeIngredient.IngredientId = Ingredients.Id"
+        ],
+        [
+          "4: WHERE RecipeId = 'r1';"
+        ],
+        [
+          "1: SELECT Name, Amount, Unit"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
       "slide": "All, or nothing",
       "code": "inline 1",
       "sha256": "f7d2e7b4d8b6cc17812e414fa54c9e4990f6b92eac538ad497a9b5fe35a2d5d3",
@@ -4495,7 +4518,7 @@
       "deck": "Lectures/Lecture_05/slides.md",
       "slide": "The same query by hand and with EF",
       "code": "Lectures/Lecture_05/assets/sln/Tests/LoadingTests.cs#by-ef",
-      "sha256": "3aee3354d59e8c121ab91f0601407e58efeb710cc8f040d378dbd0be44f18eb7",
+      "sha256": "ac465f2eb01625512172819387de632ceab259d047acd999f647be5b8515e10d",
       "steps": [
         [
           "all"
@@ -4586,16 +4609,23 @@
     },
     {
       "deck": "Lectures/Lecture_05/slides.md",
-      "slide": "Two more lines you will need",
+      "slide": "Three more lines you will need",
       "code": "Lectures/Lecture_05/assets/sln/Infrastructure/RecipeIngredientConfiguration.cs#id",
       "sha256": "8c84000ada9f2bbe5a70e374f099033999904628e2628ca70d5fb270efe30257",
       "steps": []
     },
     {
       "deck": "Lectures/Lecture_05/slides.md",
-      "slide": "Two more lines you will need",
+      "slide": "Three more lines you will need",
       "code": "Lectures/Lecture_05/assets/sln/Infrastructure/RecipeIngredientConfiguration.cs#unit",
       "sha256": "ed33888d1b5b5fcbb4e349230312cbf6f734140ef663a66cb2bfe3a4f278528f",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "Three more lines you will need",
+      "code": "Lectures/Lecture_05/assets/sln/Infrastructure/IngredientConfiguration.cs#unique",
+      "sha256": "8473cc0d7be33739de26cf04db1e88baaa6f02af6016acf2ebe5c1c15b652a22",
       "steps": []
     },
     {
@@ -4798,32 +4828,7 @@
     },
     {
       "deck": "Lectures/Lecture_05/slides.md",
-      "slide": "Seed: data for the beginning",
-      "code": "Lectures/Lecture_05/assets/sln/Infrastructure/DbSeeder.cs#seed",
-      "sha256": "effe78c01917bdb0afd6c24527aa13f9a63d2c91d09361635005d25c686c1562",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "3: if (await dbContext.Recipes.AnyAsync())",
-          "4: return;"
-        ],
-        [
-          "6: var lemon = Ingredient.Create(\"Lemon\").Value;",
-          "7: var water = Ingredient.Create(\"Water\").Value;",
-          "8: var lemonade = CreateRecipe(\"Lemonade\", minutes: 5,",
-          "9: Entry(lemon, 3, MeasurementUnit.Pieces), Entry(water, 500, MeasurementUnit.Ml));"
-        ],
-        [
-          "11: dbContext.AddRange(lemon, water, lemonade);",
-          "12: await dbContext.SaveChangesAsync();"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_05/slides.md",
-      "slide": "The application does not know EF",
+      "slide": "The application says what it needs",
       "code": "inline 1",
       "sha256": "24dd81bbc336721658dd49550c33aaffd7bc61373346c85ab3962945e78cfdc8",
       "steps": [
@@ -4894,36 +4899,20 @@
       "deck": "Lectures/Lecture_05/slides.md",
       "slide": "More repositories, one SaveChanges",
       "code": "inline 1",
-      "sha256": "d46d7911317f3fcee10a6d4aad7613db73d42c0323bfa285d848bfe4dd79dac6",
+      "sha256": "79b93e7ee0a372ed72b26c8ebec2525cb4506971864ec7b8d2eeb6595fe187db",
       "steps": [
         [
           "all"
         ],
         [
-          "1: ingredientRepository.Add(sugar);",
-          "2: recipe.AddIngredient(sugar.Id, amount, MeasurementUnit.G);"
+          "1: public class RecipeService(..., ICookBookDbContext dbContext)"
         ],
         [
-          "4: await dbContext.SaveChangesAsync(cancellationToken);"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_05/slides.md",
-      "slide": "Registration",
-      "code": "inline 1",
-      "sha256": "0cce0e1e8977505edd9618de8a310a4325b137237f6c6b9bbb9dbb6710161c04",
-      "steps": [
-        [
-          "all"
+          "3: ingredientRepository.Add(sugar);",
+          "4: recipe.AddIngredient(sugar.Id, amount, MeasurementUnit.G);"
         ],
         [
-          "1: services.AddDbContext<CookBookDbContext>(options =>",
-          "2: options.UseSqlite($\"Data Source={databaseFilePath}\"));"
-        ],
-        [
-          "4: services.AddScoped(typeof(IRepository<>), typeof(EfRepository<>));",
-          "5: services.AddScoped<IRecipeRepository, EfRecipeRepository>();"
+          "6: await dbContext.SaveChangesAsync(cancellationToken);"
         ]
       ]
     },
@@ -4954,6 +4943,50 @@
         ],
         [
           "2: .Where(recipe => recipe.Name.Value.Contains(\"mon\"))"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "Seed: data for the beginning",
+      "code": "Lectures/Lecture_05/assets/sln/Infrastructure/DbSeeder.cs#seed",
+      "sha256": "effe78c01917bdb0afd6c24527aa13f9a63d2c91d09361635005d25c686c1562",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: if (await dbContext.Recipes.AnyAsync())",
+          "4: return;"
+        ],
+        [
+          "6: var lemon = Ingredient.Create(\"Lemon\").Value;",
+          "7: var water = Ingredient.Create(\"Water\").Value;",
+          "8: var lemonade = CreateRecipe(\"Lemonade\", minutes: 5,",
+          "9: Entry(lemon, 3, MeasurementUnit.Pieces), Entry(water, 500, MeasurementUnit.Ml));"
+        ],
+        [
+          "11: dbContext.AddRange(lemon, water, lemonade);",
+          "12: await dbContext.SaveChangesAsync();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "Registration",
+      "code": "inline 1",
+      "sha256": "0cce0e1e8977505edd9618de8a310a4325b137237f6c6b9bbb9dbb6710161c04",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: services.AddDbContext<CookBookDbContext>(options =>",
+          "2: options.UseSqlite($\"Data Source={databaseFilePath}\"));"
+        ],
+        [
+          "4: services.AddScoped(typeof(IRepository<>), typeof(EfRepository<>));",
+          "5: services.AddScoped<IRecipeRepository, EfRecipeRepository>();"
         ]
       ]
     }

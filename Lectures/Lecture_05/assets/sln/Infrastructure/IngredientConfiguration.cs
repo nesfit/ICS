@@ -10,7 +10,9 @@ public class IngredientConfiguration : IEntityTypeConfiguration<Ingredient>
     public void Configure(EntityTypeBuilder<Ingredient> builder)
     {
         builder.Property(ingredient => ingredient.Name).HasMaxLength(100);
+        #region unique
         builder.HasIndex(ingredient => ingredient.Name).IsUnique();
+        #endregion
     }
 }
 #endregion

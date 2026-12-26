@@ -144,8 +144,8 @@ public class LoadingTests(ITestOutputHelper output) : SqliteTest(output)
         #endregion
         await reader.DisposeAsync();
 
-        var name = RecipeName.CreateObject("Lemonade").Value;
         #region by-ef
+        var name = RecipeName.CreateObject("Lemonade").Value;
         var recipes = await dbContext.Recipes
             .Where(recipe => recipe.Name == name)
             .ToListAsync();

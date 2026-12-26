@@ -14,7 +14,7 @@ Jan Pluskal
 <!--
 100 minutes, then exercise 4. Break after the part about relationships.
 
-When time runs out, skip the slides about seeding and about registration. Do not skip how to show the SQL and Include, students need them the most.
+When time runs out, skip the slide with one implementation for all repositories and the tables with common errors. Seeding, the ER diagram and registration are in the part for self-study. Do not skip how to show the SQL and Include, students need them the most.
 -->
 
 ---
@@ -52,7 +52,7 @@ class: large-code
 var recipes = new List<Recipe>();       // in the memory of the program
 ```
 
-Everything we have written so far lives **only in memory**. When the application ends, the operating system takes the memory back and the recipes are gone.
+The list lives **only in memory**. When the application ends, the operating system takes the memory back and the recipes are gone.
 
 **Persistence** = the data **outlive the program**. They are saved on a disk and the next start reads them again.
 
@@ -80,7 +80,7 @@ There are 10 000 recipes in `recipes.json`. What do we have to do to...
 |---|---|---|
 | change one name | write the whole file again | changes one row |
 | find recipes with lemon | read everything to memory | finds them and returns only those |
-| two programs save at once | the second one overwrites the first | both changes are saved |
+| two programs change two recipes at once | the second one overwrites the first | both changes are saved |
 | the power goes off while saving | half of a file | the old data, or the new ones |
 | save a recipe without a name | nobody notices | refuses it |
 
@@ -88,6 +88,8 @@ There are 10 000 recipes in `recipes.json`. What do we have to do to...
 Go row by row and always ask about the file first.
 
 The second row is the one we will meet all the time: the work is done where the data are, not in our program. In the project you must not load a whole table and search in it in C#.
+
+If both programs change the same recipe, a database alone is not enough either, there is a slide about it in the part for self-study.
 
 All of this could be written by hand over a file. The result would be a database, only a worse one.
 -->
@@ -99,7 +101,7 @@ All of this could be written by hand over a file. The result would be a database
 <img src="./assets/img/database.svg" alt="The application asks in SQL, the database system returns rows and works with files" class="max-h-44">
 
 - **Database:** organised data. **Database system:** the program that takes care of them. In everyday speech, "database" means both.
-- Our program never opens the files. It asks in **SQL** and gets the answer.
+- Our code never works with the files. It asks in **SQL** and gets the answer.
 - **Relational** databases keep data in **tables**. There are other kinds, we use this one.
 
 A database can be a **server** for many applications (PostgreSQL), or a **library** inside one application (**SQLite**).
@@ -179,7 +181,9 @@ This is what everybody would draw first, and in Excel it is even right. Ask the 
 
 <img src="./assets/img/tables.svg" alt="Three tables with example rows" class="max-h-56">
 
-**Foreign key** = a column with the primary key of a row in **another** table. The database checks that the row exists.
+**Foreign key** = a column with the primary key of a row in **another** table.
+
+A row in the middle is an **entry**: one ingredient in one recipe, and its amount.
 
 **Can you read it?** What is in the soup, and how much?
 
@@ -190,7 +194,7 @@ This is what everybody would draw first, and in Excel it is even right. Ask the 
 </div>
 
 <!--
-The same data as on the previous slide, now in three tables. The red arrows show where the foreign keys lead.
+The same data as on the previous slide, now in three tables. The red arrows show where the foreign keys lead. We will use the word entry all the time: lemonade has two entries.
 
 Give them half a minute for the question. They have to go from the soup through the middle table to the ingredients.
 
@@ -224,10 +228,10 @@ DELETE FROM Ingredients WHERE Id = 'i3';
 </v-switch>
 </div>
 
-A command that reads is called a **query**.
+A command that reads is called a **query**. `SELECT *` means all columns.
 
 <!--
-This is all the SQL we need today, plus one word on the next slide. You will not write it, Entity Framework does, but you have to be able to read it.
+This is most of the SQL we need today. JOIN and transactions come on the next slides. You will not write it, Entity Framework does, but you have to be able to read it.
 
 [click] Read it aloud, it is nearly an English sentence.
 
@@ -239,10 +243,47 @@ This is all the SQL we need today, plus one word on the next slide. You will not
 -->
 
 ---
-clicks: 3
+class: large-code
 ---
 
 # JOIN puts the tables together
+
+What is in the lemonade? The names are in one table, the amounts in another one.
+
+```sql {all|2|3|4|1}
+SELECT Name, Amount, Unit
+FROM RecipeIngredient
+JOIN Ingredients ON RecipeIngredient.IngredientId = Ingredients.Id
+WHERE RecipeId = 'r1';
+```
+
+<div class="callout">
+<v-switch at="1">
+<template #0>One query, two tables.</template>
+<template #1>We start with the entries. They have the amounts, but only keys of ingredients.</template>
+<template #2>To each entry <b>add the row</b> of the ingredient whose key it has.</template>
+<template #3>Only entries of the lemonade.</template>
+<template #4>And now we can take columns <b>from both tables</b>.</template>
+</v-switch>
+</div>
+
+<!--
+Go back to the picture with three tables if they are lost. JOIN does what you did with your finger when you were looking for the soup.
+
+[click] The middle table.
+
+[click] ON says which rows belong together: the foreign key is the same as the primary key.
+
+[click] You know WHERE already.
+
+[click] The name comes from the ingredient, the amount and the unit from the entry. Remember the word JOIN, we will look for it in the SQL from Entity Framework.
+-->
+
+---
+clicks: 3
+---
+
+# The same in a real database
 
 <script setup>
 import join from './assets/terminal/join.cast?raw'
@@ -255,9 +296,9 @@ The three tables from the picture in a real SQLite database. The command sqlite3
 
 [click] Recipes shorter than ten minutes. The duration is in seconds.
 
-[click] What is in the lemonade? We get only keys, i1 and i2. For a person it is useless.
+[click] What is in the lemonade, without JOIN. We get only keys, i1 and i2. For a person it is useless.
 
-[click] JOIN adds the table of ingredients. ON says which rows belong together: those where the foreign key is the same as the primary key. Now we can read it: three lemons and half a litre of water. Remember the word JOIN, we will look for it in the SQL from Entity Framework.
+[click] The query from the previous slide, on one line. Now we can read it: three lemons and half a litre of water.
 -->
 
 ---
@@ -368,7 +409,7 @@ Find the recipe called lemonade, first without any ORM.
 
 [click] And then read the columns by their order, one by one.
 
-[click] The same thing in C#. The compiler checks the names, and the result is a list of recipes. How it works inside is a topic of the next lecture.
+[click] The same thing in C#. The name is a value object from our domain, and we compare it as any other value. The compiler checks the names, and the result is a list of recipes. How it works inside is a topic of the next lecture.
 -->
 
 ---
@@ -390,7 +431,7 @@ So today we look at the SQL all the time. You do not have to write it, **you hav
 <!--
 Three things it does for you, and each has its chapter today.
 
-The warning is the most important sentence of this lecture. Every year, a third to a half of students say that they did not know they could display the SQL.
+The warning is the most important sentence of this lecture. In the part about saving and loading you will see three ways to display the SQL.
 -->
 
 ---
@@ -423,7 +464,7 @@ Everybody in the team should be able to open the database and look at the rows. 
 
 <img src="./assets/img/layers.svg" alt="Infrastructure depends on Application, Application depends on Domain" class="max-h-68">
 
-**All of today happens in one project**, `Infrastructure`. We will not change the domain.
+**Nearly all of today happens in one project**, `Infrastructure`. Only the interfaces of repositories are in `Application`. We will not change the domain.
 
 <!--
 The picture from lecture 3, without the presentation. The arrows are references between projects, everything points to the domain.
@@ -654,7 +695,7 @@ When you see advice on the internet to add a public parameterless constructor, i
 class: large-code
 ---
 
-# Two more lines you will need
+# Three more lines you will need
 
 **Ids** are created in the domain, `Guid.NewGuid()`. Tell it to EF:
 
@@ -664,9 +705,13 @@ class: large-code
 
 <<< ./assets/sln/Infrastructure/RecipeIngredientConfiguration.cs#unit
 
+**A unique index**: no two ingredients with the same name.
+
+<<< ./assets/sln/Infrastructure/IngredientConfiguration.cs#unique
+
 <div v-click="1" class="callout warning">
 
-With numbers, adding a new value to the **middle** of the enum changes the meaning of the saved data.
+An enum saved as **numbers**: adding a new value to the **middle** of it changes the meaning of the saved data.
 
 </div>
 
@@ -674,6 +719,8 @@ With numbers, adding a new value to the **middle** of the enum changes the meani
 The first line looks useless. Remember it, in the part about saving it will save us from the strangest error of this lecture.
 
 The second one is a decision: numbers are smaller, text can be read in the database.
+
+The third one is the constraint UNIQUE from the beginning. An index is like the one at the end of a book, the database finds the name without reading the whole table. In the project you need it for the inventory number and the user name.
 
 [click] Zero was pieces, one was millilitres. Somebody adds kilograms between them, and all millilitres in the database are kilograms now. With text it can not happen.
 -->
@@ -757,6 +804,39 @@ Ask where the amount belongs. Not to the recipe, not to the ingredient. It belon
 -->
 
 ---
+
+# In your project: a rental and its items
+
+A rental has more items. The same item is, over time, in more rentals. **M:N.**
+
+**Which data belong to the pair**, not to the rental and not to the item?
+
+<div v-click="1">
+
+| `Rentals` | `RentalItems` | `Items` |
+|---|---|---|
+| who, from, to | **returned on**, state after return | inventory number, name |
+
+- "Returned on" belongs to one item **in one rental**.
+- EF can create a table for M:N by itself, from two lists. It has only two foreign keys, so there is **no place for your data**.
+
+<div class="callout">
+
+M:N in the project has to have **its own entity**, in the domain and in the database.
+
+</div>
+
+</div>
+
+<!--
+The same picture, only the names are different. Let them answer first.
+
+[click] When it was returned, and in what state.
+
+In tutorials you will see two lists that point to each other and nothing more. It is short, and it is enough for tags on an article. Not for a rental.
+-->
+
+---
 class: large-code
 ---
 
@@ -766,10 +846,10 @@ class: large-code
 
 <div class="callout">
 <v-switch at="1">
-<template #0>Read it as a sentence: a recipe has many ingredients, and each has one recipe.</template>
+<template #0>Read it as a sentence: a recipe has many entries, and each entry has one recipe.</template>
 <template #1>The list in the class. EF writes directly to the private field <code>_ingredients</code>.</template>
 <template #2>Empty: an entry has no property with its recipe, and it does not need one.</template>
-<template #3>The foreign key is only in the table, not in the class. It is called a <b>shadow property</b>.</template>
+<template #3>The foreign key is only in the table, not in the class: a <b>shadow property</b>. <code>IsRequired</code>: there is no entry without a recipe, so <code>NOT NULL</code>.</template>
 <template #4>When we delete a recipe, its entries are deleted too.</template>
 </v-switch>
 </div>
@@ -812,32 +892,7 @@ The other direction, from the entry to the ingredient.
 
 [click] You know the reason from exercise 3: who loads a recipe should not be able to change an ingredient. The database still checks that the ingredient exists.
 
-[click] The next slides are about this line.
--->
-
----
-
-# In your project: a rental and its items
-
-A rental has more items. The same item is, over time, in more rentals. **M:N.**
-
-| `Rentals` | `RentalItems` | `Items` |
-|---|---|---|
-| who, from, to | **returned on**, state after return | inventory number, name |
-
-- "Returned on" belongs to one item **in one rental**.
-- EF can create a table for M:N by itself, from two lists. It has only two foreign keys, so there is **no place for your data**.
-
-<div class="callout">
-
-M:N in the project has to have **its own entity**, in the domain and in the database.
-
-</div>
-
-<!--
-The same picture, only the names are different. Ask them which data belong to the middle table before you show it on the slide.
-
-In tutorials you will see two lists that point to each other and nothing more. It is short, and it is enough for tags on an article. Not for a rental.
+[click] The next slide is about this line.
 -->
 
 ---
@@ -931,7 +986,7 @@ A small program: a recipe with two ingredients is already saved. One click plays
 
 [click] We say that we want the ingredients too. The green line is the new one.
 
-[click] LEFT JOIN adds the second table, and there are two ingredients. You know JOIN from the beginning. LEFT means that a recipe without any ingredient stays in the result too. You do not have to be able to write this SQL. You have to see that the table you need is there.
+[click] LEFT JOIN adds the second table, and there are two ingredients. The SELECT in brackets finds the lemonade first, because LIMIT has to count recipes and not their ingredients. You know JOIN from the beginning. LEFT means that a recipe without any ingredient stays in the result too. You do not have to be able to write this SQL. You have to see that the table you need is there.
 -->
 
 ---
@@ -946,6 +1001,8 @@ options.UseSqlite(connectionString)
     .EnableSensitiveDataLogging();      // also values of parameters, only on your computer
 ```
 
+**In MAUI** there is no console: `.LogTo(text => Debug.WriteLine(text), LogLevel.Information)`
+
 **In a test**, to its output: `.LogTo(output.WriteLine, LogLevel.Information)`
 
 **One query**, without running it, also in the debugger:
@@ -954,6 +1011,8 @@ options.UseSqlite(connectionString)
 
 <!--
 Copy the first one to the project on the first day. Without the last line you see question marks instead of values. In a real application it would write personal data to a log, so never leave it on there.
+
+Debug.WriteLine writes to the output window of the IDE, when the application runs with the debugger.
 
 In a test, output is ITestOutputHelper from the constructor of the test class. Exercise 4 uses it.
 
@@ -969,7 +1028,10 @@ class: large-code
 <<< ./assets/sln/Tests/LoadingTests.cs#include {all|2|3}
 
 ```sql
-SELECT ... FROM "Recipes" ... LEFT JOIN "RecipeIngredient" ... WHERE "r"."Id" = @id
+SELECT ... FROM (
+    SELECT ... FROM "Recipes" AS "r" WHERE "r"."Id" = @id LIMIT 2
+) AS "r1"
+LEFT JOIN "RecipeIngredient" AS "r0" ON "r1"."Id" = "r0"."RecipeId"
 ```
 
 <div class="callout">
@@ -988,13 +1050,13 @@ An aggregate loaded without its parts is dangerous: `recipe.AddIngredient(...)` 
 </div>
 
 <!--
-The same thing with our domain.
+The same thing with our domain. The SQL has the same shape as in the recording: first find the recipe, then join its entries.
 
 [click] Say what you want. For a list inside a list there is ThenInclude.
 
 [click] Until this method, nothing is sent. More about it next week.
 
-[click] The recipe would let you add an eleventh ingredient, because it sees none. So the aggregate has to be loaded always as a whole. In the last chapter the repository does it for us.
+[click] The recipe would let you add an eleventh ingredient, because it sees none. So the aggregate has to be loaded always as a whole. In the chapter about repositories we write it only once.
 -->
 
 ---
@@ -1187,7 +1249,7 @@ Version 1 is used by a hundred people. Version 2 adds a description to an ingred
 |---|---|---|
 | no database yet | creates it | creates it |
 | an older database | **does nothing** | changes it and keeps the data |
-| use it for | tests, experiments | **the application** |
+| use it for | experiments, tests before the first migration | **the application**, and then also its tests |
 
 **Migration** = a step from one version of the database to the next one, written in C# and saved in Git.
 
@@ -1195,6 +1257,8 @@ Version 1 is used by a hundred people. Version 2 adds a description to an ingred
 When you develop alone, you delete the database and create it again. Your users can not do that.
 
 The dangerous cell is in the middle: EnsureCreated sees some database, does nothing and says nothing. Then the first query fails.
+
+In lecture 4 the tests used EnsureCreated, because there were no migrations. In exercise 4 we replace it with Migrate, so every test checks the migrations too.
 
 Do not combine them. A database created by EnsureCreated has no history and Migrate fails on it.
 -->
@@ -1273,7 +1337,7 @@ dotnet ef database update --project src/CookBook.Infrastructure
 dotnet ef migrations remove --project src/CookBook.Infrastructure      # the last one, not applied yet
 ```
 
-`dotnet ef` needs to create your context. In a solution without a web application, help it:
+`dotnet ef` needs the package `Microsoft.EntityFrameworkCore.Design` in `Infrastructure`, and it has to create your context. In a solution without a web application, help it:
 
 ```csharp
 public class DesignTimeDbContextFactory : IDesignTimeDbContextFactory<CookBookDbContext>
@@ -1301,7 +1365,8 @@ The factory is used only by the tool, never by the application. A MAUI project c
 1. **One change of the model, one migration, one commit.** Never edit the database by hand.
 2. **Do not change** a migration that somebody else already has. Add a new one.
 3. **Two people created a migration at the same time?** Git shows a conflict in the snapshot:
-   - take the version from `main`, delete **your** migration and create it again.
+   - take the version from `main`, delete **your** migration and create it again,
+   - delete also your **local database**, if your migration was already applied to it.
 4. The database file **does not belong to Git**, migrations do.
 
 A test tells you that somebody has forgotten a migration:
@@ -1321,96 +1386,6 @@ The test takes one line and it is in exercise 4.
 -->
 
 ---
-
-# Seed: data for the beginning
-
-<<< ./assets/sln/Infrastructure/DbSeeder.cs#seed {all|3-4|6-9|11-12}
-
-<div class="callout">
-<v-switch at="1">
-<template #0>For a demonstration, for development, and for the person who marks your project.</template>
-<template #1>Only into an empty database, otherwise there is more lemonade after every start.</template>
-<template #2>Through the domain, so the data follow its rules. Relationships need the ids: first create the ingredients.</template>
-<template #3>One <code>SaveChanges</code> for everything.</template>
-</v-switch>
-</div>
-
-<!--
-An empty application is hard to show and hard to test. Entry and CreateRecipe are small helper methods.
-
-[click] Ask whether there is something already.
-
-[click] Do not write rows, create objects. When a rule changes, the seed fails and you know about it. The entry needs the id of the lemon, and it has it, because ids are created in the domain.
-
-[click] EF finds out the order.
-
-There is also the method HasData, which writes the data to a migration. It can not use private constructors and it needs fixed ids, so we do not use it. And do not use the seed as data for tests, you know why from the last lecture.
--->
-
----
-class: dense
----
-
-# The diagram from the code
-
-<div class="grid grid-cols-[6fr_5fr] gap-6">
-<div>
-
-```text
-erDiagram
-    Ingredients {
-        TEXT Id PK
-        TEXT Name
-    }
-    Recipes {
-        TEXT Id PK
-        REAL Duration
-        TEXT Name
-    }
-    RecipeIngredient { ... }
-    Ingredients ||--o{ RecipeIngredient : "Restrict"
-    Recipes ||--o{ RecipeIngredient : "Cascade"
-```
-
-</div>
-<div>
-
-```mermaid {scale: 0.62}
-erDiagram
-    Recipes {
-        TEXT Id PK
-        REAL Duration
-        TEXT Name
-    }
-    Ingredients {
-        TEXT Id PK
-        TEXT Name
-    }
-    RecipeIngredient {
-        TEXT Id PK
-        TEXT Amount
-        TEXT IngredientId FK
-        TEXT RecipeId FK
-        TEXT Unit
-    }
-    Recipes ||--o{ RecipeIngredient : "Cascade"
-    Ingredients ||--o{ RecipeIngredient : "Restrict"
-```
-
-</div>
-</div>
-
-EF knows the whole model, so [twenty lines of code](https://github.com/nesfit/ICS/blob/master/Lectures/Lecture_05/assets/sln/Infrastructure/ErDiagram.cs) can print it as a **Mermaid** diagram. Save it to `docs`, GitHub and the wiki in Azure DevOps draw it.
-
-<!--
-Phase 2 wants an ER diagram generated from the code, not drawn by hand. A drawn one is out of date the next day.
-
-On the left is the output of the method, on the right the same text drawn. The sign with three lines means many, the one with two lines means exactly one.
-
-The link leads to the code, you may use it in the project. For Visual Studio there is also an extension, EF Core Power Tools. It is also useful for checking yourself: is Cascade only where you want it?
--->
-
----
 layout: section
 ---
 
@@ -1420,7 +1395,7 @@ layout: section
 class: large-code
 ---
 
-# The application does not know EF
+# The application says what it needs
 
 ```csharp {all|1-2|4-7}
 // Application: what we need
@@ -1442,7 +1417,7 @@ Lecture 3, dependency inversion: the interface belongs to the one who needs it.
 
 [click] The interface is in the application layer.
 
-[click] The implementation is the only place that knows Entity Framework.
+[click] The implementation knows Entity Framework and how the recipe is saved.
 
 A repository should look like a list in memory. When you change an object from a list, you do not call Update either.
 -->
@@ -1512,62 +1487,31 @@ class: large-code
 
 # More repositories, one SaveChanges
 
-```csharp {all|1-2|4}
+```csharp {all|1|3-4|6}
+public class RecipeService(..., ICookBookDbContext dbContext)
+
 ingredientRepository.Add(sugar);
 recipe.AddIngredient(sugar.Id, amount, MeasurementUnit.G);
 
 await dbContext.SaveChangesAsync(cancellationToken);
 ```
 
+- `ICookBookDbContext` is an interface in `Application`, our context implements it.
 - All repositories in one operation share **one context**.
 - The context collects the changes, and `SaveChangesAsync` saves them **all, or none**.
 
 This pattern is called **Unit of Work**, and `DbContext` already is one. Do not write your own around it.
 
 <!--
-Why does a repository not have a Save? Here is the reason.
+Why does a repository not have a Save? Here is the reason. The code is shortened, the last lines are inside a method of the service.
+
+[click] The service gets the context through an interface. Be honest about the price: the interface contains DbSet, so the application layer knows a bit of Entity Framework. We said it in lecture 3, it is a practical compromise and you may use it in the project.
 
 [click] Two aggregates change, each has its own repository.
 
 [click] One transaction. If every repository saved by itself, there could be sugar in the database and no sugar in the recipe.
 
-In CookBook the service gets the interface ICookBookDbContext and it is always the last thing it calls.
--->
-
----
-class: large-code
----
-
-# Registration
-
-```csharp {all|1-2|4-5}
-services.AddDbContext<CookBookDbContext>(options =>
-    options.UseSqlite($"Data Source={databaseFilePath}"));
-
-services.AddScoped(typeof(IRepository<>), typeof(EfRepository<>));
-services.AddScoped<IRecipeRepository, EfRecipeRepository>();
-```
-
-<CodeSource name="L05/registration" />
-
-<div class="callout">
-<v-switch at="1">
-<template #0>The method <code>AddInfraServices</code> in the project <code>Infrastructure</code>, the application calls it when it starts.</template>
-<template #1>The context is <b>scoped</b>: one for one operation.</template>
-<template #2>Repositories too, and they get the same context. The first line works for every aggregate.</template>
-</v-switch>
-</div>
-
-The path to the file comes from the settings. **Passwords to a database never belong to Git.**
-
-<!--
-Now put it together, with the container from the last lecture. The code is shortened.
-
-[click] AddDbContext registers it as scoped, you do not have to say it.
-
-[click] Open generic: whoever asks for a repository of ingredients gets EfRepository of ingredients.
-
-SQLite has no password. Any other database does, and it belongs to user secrets or to a variable in the environment.
+In CookBook it is always the last thing the service does.
 -->
 
 ---
@@ -1587,7 +1531,7 @@ class: dense
 | `no suitable constructor was found` | a value object without a conversion, or a different name of a parameter |
 | `no such table`, `no such column` | a migration that is missing or not applied; another database file than you think |
 | `FOREIGN KEY constraint failed` | an id that does not exist, or deleting something that is used |
-| `UNIQUE constraint failed` | two rows with the same value; the seed was run twice |
+| `UNIQUE constraint failed` | two rows with the same value; the initial data were added twice |
 
 <!--
 Do not read all of it now. Open it when you see one of these messages, you will.
@@ -1652,14 +1596,14 @@ From this lecture you need:
 - a unique index for the inventory number and the user name
 - migrations in Git, the application applies them when it starts
 - interfaces of repositories in `Application`, implementations in `Infrastructure`
-- the ER diagram generated from the code in `docs`
+- the ER diagram generated from the code in `docs`, the code is in the part for self-study
 
 **Submission: Sunday 11 April.** Services, filtering and sorting come next week.
 
 <!--
 Phase 1 is due this Sunday, 14 March. So today only take a picture of this slide and return to it on Monday.
 
-For the unique index: HasIndex and IsUnique, you will see it in the exercise. Check it in the service too, because the user needs a nice message, not an exception from the database.
+The unique index: HasIndex and IsUnique, we write it in the exercise too. Check it in the service too, because the user needs a nice message, not an exception from the database.
 -->
 
 ---
@@ -1742,7 +1686,7 @@ The name in the database is `Lemonade`.
 </div>
 
 <!--
-Vote with fingers: three, one, zero?
+Guess first: three, one, zero?
 
 [click] Look at the last name.
 
@@ -1788,6 +1732,132 @@ Find recipes with "mon" in the name. It compiles.
 [click] EF refuses it, when the program runs. Do not solve it by loading the whole table with ToList and filtering in memory. In the project you lose points for it.
 
 [click] The cast to string tells EF to work with the text in the column. Queries are the topic of the next lecture, this is only a preview.
+-->
+
+---
+
+# Seed: data for the beginning
+
+<<< ./assets/sln/Infrastructure/DbSeeder.cs#seed {all|3-4|6-9|11-12}
+
+<div class="callout">
+<v-switch at="1">
+<template #0>For a demonstration, for development, and for the person who marks your project.</template>
+<template #1>Only into an empty database. Without this check the second start fails: names of ingredients are unique.</template>
+<template #2>Through the domain, so the data follow its rules. Relationships need the ids: first create the ingredients.</template>
+<template #3>One <code>SaveChanges</code> for everything.</template>
+</v-switch>
+</div>
+
+<!--
+An empty application is hard to show and hard to test. Entry and CreateRecipe are small helper methods.
+
+[click] Ask whether there is something already.
+
+[click] Do not write rows, create objects. When a rule changes, the seed fails and you know about it. The entry needs the id of the lemon, and it has it, because ids are created in the domain.
+
+[click] EF finds out the order.
+
+There is also the method HasData, which writes the data to a migration. It can not use private constructors and it needs fixed ids, so we do not use it. And do not use the seed as data for tests, you know why from the last lecture.
+-->
+
+---
+class: dense
+---
+
+# The diagram from the code
+
+<div class="grid grid-cols-[6fr_5fr] gap-6">
+<div>
+
+```text
+erDiagram
+    Ingredients {
+        TEXT Id PK
+        TEXT Name
+    }
+    Recipes {
+        TEXT Id PK
+        REAL Duration
+        TEXT Name
+    }
+    RecipeIngredient { ... }
+    Ingredients ||--o{ RecipeIngredient : "Restrict"
+    Recipes ||--o{ RecipeIngredient : "Cascade"
+```
+
+</div>
+<div>
+
+```mermaid {scale: 0.62}
+erDiagram
+    Recipes {
+        TEXT Id PK
+        REAL Duration
+        TEXT Name
+    }
+    Ingredients {
+        TEXT Id PK
+        TEXT Name
+    }
+    RecipeIngredient {
+        TEXT Id PK
+        TEXT Amount
+        TEXT IngredientId FK
+        TEXT RecipeId FK
+        TEXT Unit
+    }
+    Recipes ||--o{ RecipeIngredient : "Cascade"
+    Ingredients ||--o{ RecipeIngredient : "Restrict"
+```
+
+</div>
+</div>
+
+EF knows the whole model, so [twenty lines of code](https://github.com/nesfit/ICS/blob/master/Lectures/Lecture_05/assets/sln/Infrastructure/ErDiagram.cs) can print it as a **Mermaid** diagram. Save it to `docs`, GitHub and the wiki in Azure DevOps draw it.
+
+<!--
+Phase 2 wants an ER diagram generated from the code, not drawn by hand. A drawn one is out of date the next day.
+
+On the left is the output of the method, on the right the same text drawn. The sign with three lines means many, the one with two lines means exactly one.
+
+The link leads to the code, you may use it in the project. For Visual Studio there is also an extension, EF Core Power Tools. It is also useful for checking yourself: is Cascade only where you want it?
+-->
+
+---
+class: large-code
+---
+
+# Registration
+
+```csharp {all|1-2|4-5}
+services.AddDbContext<CookBookDbContext>(options =>
+    options.UseSqlite($"Data Source={databaseFilePath}"));
+
+services.AddScoped(typeof(IRepository<>), typeof(EfRepository<>));
+services.AddScoped<IRecipeRepository, EfRecipeRepository>();
+```
+
+<CodeSource name="L05/registration" />
+
+<div class="callout">
+<v-switch at="1">
+<template #0>The method <code>AddInfraServices</code> in the project <code>Infrastructure</code>, the application calls it when it starts.</template>
+<template #1>The context is <b>scoped</b>: one for one operation.</template>
+<template #2>Repositories too, and they get the same context. The first line works for every aggregate.</template>
+</v-switch>
+</div>
+
+The path to the file comes from the settings. **Passwords to a database never belong to Git.**
+
+<!--
+Now put it together, with the container from the last lecture. The code is shortened.
+
+[click] AddDbContext registers it as scoped, you do not have to say it.
+
+[click] Open generic: whoever asks for a repository of ingredients gets EfRepository of ingredients.
+
+SQLite has no password. Any other database does, and it belongs to user secrets or to a variable in the environment.
 -->
 
 ---
