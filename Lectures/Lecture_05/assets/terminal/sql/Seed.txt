@@ -1,0 +1,4 @@
+using var dbContext = new CookBookDbContext();
+dbContext.Database.EnsureCreated();
+dbContext.Add(new Recipe { Name = "Lemonade", Ingredients = { new() { Name = "Lemon" }, new() { Name = "Water" } } });
+dbContext.SaveChanges();

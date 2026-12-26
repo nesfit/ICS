@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Lecture05.Infrastructure</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+  </ItemGroup>
+
+  <!-- The domain is the result of exercise 3. The lecture and exercise 4 do not change it. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\src\Exercise-04-Infrastructure\CookBook.Domain\CookBook.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

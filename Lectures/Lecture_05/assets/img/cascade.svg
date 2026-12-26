@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" font-family="Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1000" height="300" fill="#fff"/>
+<rect x="400" y="15" width="200" height="52" rx="6" fill="#b5dcee" stroke="#333" stroke-width="2"/><text x="500" y="47.65" text-anchor="middle" font-size="19" font-weight="bold">Category</text>
+<rect x="130" y="120" width="200" height="52" rx="6" fill="#ffd59e" stroke="#333" stroke-width="2"/><text x="230" y="152.65" text-anchor="middle" font-size="19" font-weight="bold">Ingredient</text>
+<rect x="670" y="120" width="200" height="52" rx="6" fill="#ffd59e" stroke="#333" stroke-width="2"/><text x="770" y="152.65" text-anchor="middle" font-size="19" font-weight="bold">Recipe</text>
+<rect x="390" y="230" width="220" height="52" rx="6" fill="#cdea8b" stroke="#333" stroke-width="2"/><text x="500" y="262.65" text-anchor="middle" font-size="19" font-weight="bold">RecipeIngredient</text>
+<path d="M430 67L250 118" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)" />
+<path d="M570 67L750 118" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)" />
+<path d="M240 172L420 228" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)" />
+<path d="M760 172L580 228" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)" />
+<text x="300" y="85" font-size="17" text-anchor="end" fill="#c5002a">Cascade</text>
+<text x="700" y="85" font-size="17" fill="#c5002a">Cascade</text>
+<text x="300" y="215" font-size="17" text-anchor="end" fill="#c5002a">Cascade</text>
+<text x="700" y="215" font-size="17" fill="#c5002a">Cascade</text>
+</svg>

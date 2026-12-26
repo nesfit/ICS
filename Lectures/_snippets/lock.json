@@ -202,6 +202,14 @@
       "endLine": 36,
       "sha256": "80327382ceed309ec32a2463520cec7a7ec7444e801d1a30f987858673dd338c",
       "reviewed": null
+    },
+    "L05/ef-repository.cs": {
+      "source": "2-clean-services/src/CookBook.Infrastructure/Repositories/EfRepository.cs#EfRepository",
+      "path": "2-clean-services/src/CookBook.Infrastructure/Repositories/EfRepository.cs",
+      "startLine": 7,
+      "endLine": 18,
+      "sha256": "eb817ca56dee31c797bf82d3e273f2323b4fb734745b37259f6a97407a1ef6f9",
+      "reviewed": null
     }
   },
   "shortened": {
@@ -332,6 +340,22 @@
       "endLine": 168,
       "sha256": "d06ce8552bf03a5428ca5d61550bceb91649723313a34ab0c40a9954823b0b4a",
       "reviewed": "d06ce8552bf03a5428ca5d61550bceb91649723313a34ab0c40a9954823b0b4a"
+    },
+    "L05/filter-name": {
+      "source": "2-clean-services/src/CookBook.Application/Recipes/RecipeService.cs#RecipeService.ApplyFilter",
+      "path": "2-clean-services/src/CookBook.Application/Recipes/RecipeService.cs",
+      "startLine": 241,
+      "endLine": 297,
+      "sha256": "2f5ea3bbba913b2e7df5f7629dd4107d07b12c6b6da720a978bcef901637cbaf",
+      "reviewed": "2f5ea3bbba913b2e7df5f7629dd4107d07b12c6b6da720a978bcef901637cbaf"
+    },
+    "L05/registration": {
+      "source": "2-clean-services/src/CookBook.Infrastructure/Installer.cs#Installer.AddInfraServices",
+      "path": "2-clean-services/src/CookBook.Infrastructure/Installer.cs",
+      "startLine": 15,
+      "endLine": 40,
+      "sha256": "9d03b9c1b2b98bb67b5e499ffc43666bf0425300c388fc2c79c88affd1c6db70",
+      "reviewed": "9d03b9c1b2b98bb67b5e499ffc43666bf0425300c388fc2c79c88affd1c6db70"
     }
   },
   "uses": [
@@ -4398,6 +4422,494 @@
           "4: Types().That().Are(DomainLayer).Should()",
           "5: .NotDependOnAny(InfrastructureLayer)",
           "6: .Check(Architecture);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "The same query by hand and with EF",
+      "code": "Lectures/Lecture_05/assets/sln/Tests/LoadingTests.cs#by-hand",
+      "sha256": "48a85bd5c87f0f35c294829bb8add9814b652602dc4055467cae61d03cd5d002",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: command.CommandText = \"SELECT Id, Name FROM Recipes WHERE Name = $name\";"
+        ],
+        [
+          "3: command.Parameters.AddWithValue(\"$name\", \"Lemonade\");"
+        ],
+        [
+          "5: await using var reader = await command.ExecuteReaderAsync();",
+          "6: while (await reader.ReadAsync())",
+          "7: found.Add((reader.GetGuid(0), reader.GetString(1)));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "The same query by hand and with EF",
+      "code": "Lectures/Lecture_05/assets/sln/Tests/LoadingTests.cs#by-ef",
+      "sha256": "3aee3354d59e8c121ab91f0601407e58efeb710cc8f040d378dbd0be44f18eb7",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "DbContext represents the database",
+      "code": "Lectures/Lecture_05/assets/sln/Infrastructure/CookBookDbContext.cs#context",
+      "sha256": "8cf8e28c7c1dd401237c672297713cbcc60c46f0cfe5307698e05d53aaffc993",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public class CookBookDbContext(DbContextOptions options) : DbContext(options)"
+        ],
+        [
+          "3: public DbSet<Ingredient> Ingredients => Set<Ingredient>();",
+          "4: public DbSet<Recipe> Recipes => Set<Recipe>();"
+        ],
+        [
+          "6: protected override void OnModelCreating(ModelBuilder modelBuilder)",
+          "7: => modelBuilder.ApplyConfigurationsFromAssembly(typeof(CookBookDbContext).Assembly);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "A value object is one column",
+      "code": "Lectures/Lecture_05/assets/sln/Infrastructure/RecipeConfiguration.cs#name",
+      "sha256": "ae211ddf8d37acb266886e0bab3ca49cf1048d26ca7984d04fd068090c4de9d8",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: builder.Property(recipe => recipe.Name)"
+        ],
+        [
+          "3: name => name.Value,                              // to the database"
+        ],
+        [
+          "4: text => RecipeName.CreateObject(text).Value);    // and back"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "One class for one entity",
+      "code": "inline 1",
+      "sha256": "19f51c6be815698482e8fb428e54f8f45e497464a53c2babefbd1cc73b8af538",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public class RecipeConfiguration : IEntityTypeConfiguration<Recipe>"
+        ],
+        [
+          "3: public void Configure(EntityTypeBuilder<Recipe> builder)"
+        ],
+        [
+          "5: builder.Property(recipe => recipe.Name).HasConversion(...);",
+          "6: builder.Property(recipe => recipe.Duration).HasConversion(...);",
+          "7: ",
+          "8: builder.HasMany(recipe => recipe.Ingredients)..."
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "Private constructors stay private",
+      "code": "inline 1",
+      "sha256": "99d8e2e7a504cf801acc8edb0688742050b283400b39341d27b91ef17a6288b8",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: public RecipeName Name { get; private set; }"
+        ],
+        [
+          "5: private Recipe(Guid id, RecipeName name, RecipeDuration duration) : base(id) { ... }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "Two more lines you will need",
+      "code": "Lectures/Lecture_05/assets/sln/Infrastructure/RecipeIngredientConfiguration.cs#id",
+      "sha256": "8c84000ada9f2bbe5a70e374f099033999904628e2628ca70d5fb270efe30257",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "Two more lines you will need",
+      "code": "Lectures/Lecture_05/assets/sln/Infrastructure/RecipeIngredientConfiguration.cs#unit",
+      "sha256": "ed33888d1b5b5fcbb4e349230312cbf6f734140ef663a66cb2bfe3a4f278528f",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "And this is the result",
+      "code": "inline 1",
+      "sha256": "dd09fcd9d060e1784812d2588dfbf3d4b36cf333ead2f0058f9360c7d4432358",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: \"Id\" TEXT NOT NULL CONSTRAINT \"PK_Recipes\" PRIMARY KEY,"
+        ],
+        [
+          "3: \"Name\" TEXT NOT NULL,"
+        ],
+        [
+          "4: \"Duration\" REAL NOT NULL"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "1:N: a recipe owns its entries",
+      "code": "Lectures/Lecture_05/assets/sln/Infrastructure/RecipeConfiguration.cs#ingredients",
+      "sha256": "53839267b93da2f4c68ad5d8cef750dfb0d1c1f2965a92d99a9672a6357a9aed",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: builder.HasMany(recipe => recipe.Ingredients)"
+        ],
+        [
+          "2: .WithOne()"
+        ],
+        [
+          "3: .HasForeignKey(\"RecipeId\")",
+          "4: .IsRequired()"
+        ],
+        [
+          "5: .OnDelete(DeleteBehavior.Cascade);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "M:N: an entry points to an ingredient",
+      "code": "Lectures/Lecture_05/assets/sln/Infrastructure/RecipeIngredientConfiguration.cs#ingredient",
+      "sha256": "e1ec614c7e09c5256b622c33c7271ed6f54364ac7d7b6ad7744257325e5ba337",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: builder.HasOne<Ingredient>()",
+          "2: .WithMany()"
+        ],
+        [
+          "3: .HasForeignKey(entry => entry.IngredientId)"
+        ],
+        [
+          "4: .OnDelete(DeleteBehavior.Restrict);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "What happens?",
+      "code": "Lectures/Lecture_05/assets/sln/Tests/SavingTests.cs#delete-used",
+      "sha256": "7cd1dc7e7bf8a1de1cc5631ba40eca11b015160c833426ca9bd07e21fb107c76",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: await dbContext.SaveChangesAsync();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "Three ways to see the SQL",
+      "code": "Lectures/Lecture_05/assets/sln/Tests/LoadingTests.cs#to-query-string",
+      "sha256": "2fa4a5363426f96cb37407b3c0ecd18ea573833705d32397e883b4fac6ac9e91",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "Ask for what you need",
+      "code": "Lectures/Lecture_05/assets/sln/Tests/LoadingTests.cs#include",
+      "sha256": "db0b609664febf27a339c1fa6420be193aae1396eded8a5c04320570dd28e449",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: .Include(recipe => recipe.Ingredients)"
+        ],
+        [
+          "3: .SingleAsync(recipe => recipe.Id == id);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "Nothing is saved until SaveChanges",
+      "code": "Lectures/Lecture_05/assets/sln/Tests/SavingTests.cs#add",
+      "sha256": "5ef305e205ca47a34c031d407fb0d76410745ae8a52710199d98af109597f20a",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: dbContext.Ingredients.Add(lemon);"
+        ],
+        [
+          "5: dbContext.Recipes.Add(lemonade);"
+        ],
+        [
+          "6: await dbContext.SaveChangesAsync();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "Where is the update?",
+      "code": "Lectures/Lecture_05/assets/sln/Tests/SavingTests.cs#rename",
+      "sha256": "f368d5ad4772f8037ca88c56a9760444416847f1b1e9cf3d1307012d0ded1bc5",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var recipe = await dbContext.Recipes.SingleAsync(recipe => recipe.Id == id);"
+        ],
+        [
+          "2: recipe.UpdateName(RecipeName.CreateObject(\"Best lemonade\").Value);"
+        ],
+        [
+          "3: await dbContext.SaveChangesAsync();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "How many UPDATEs?",
+      "code": "Lectures/Lecture_05/assets/sln/Tests/SavingTests.cs#three-changes",
+      "sha256": "22c9e98d0dc69c556fb2c6d4c6e85ae3918c8024a9e1533ad1a4f7e3ebc2410a",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: recipe.UpdateName(RecipeName.CreateObject(\"Lemonade 2\").Value);",
+          "3: recipe.UpdateName(RecipeName.CreateObject(\"Lemonade 3\").Value);",
+          "4: recipe.UpdateName(RecipeName.CreateObject(\"Lemonade\").Value);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "True, or false?",
+      "code": "Lectures/Lecture_05/assets/sln/Tests/LoadingTests.cs#same-object",
+      "sha256": "4dbe66a27c7daf7a13c837d233b48e1cab0cbf7a376027479df6f8d2af160bb4",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var first = await dbContext.Recipes.SingleAsync(recipe => recipe.Id == id);",
+          "2: var second = await dbContext.Recipes.SingleAsync(recipe => recipe.Id == id);"
+        ],
+        [
+          "4: Console.WriteLine(ReferenceEquals(first, second));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "The strangest error of today",
+      "code": "Lectures/Lecture_05/assets/sln/Tests/LoadingTests.cs#new-entry",
+      "sha256": "d2f97f0d1a4ef74327f899d77871724c28e5d312be7a97a4eed27b33057a7d3b",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "6: recipe.AddIngredient(sugar.Id, Amount(20), MeasurementUnit.G);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "Not every C# can become SQL",
+      "code": "Lectures/Lecture_05/assets/sln/Tests/LoadingTests.cs#name-value",
+      "sha256": "442add890ee4a81db7b00771797148bdc38ac157753971c3cbb34630476b8cc8",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: .Where(recipe => recipe.Name.Value.Contains(\"mon\"))"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "What is in a migration",
+      "code": "inline 1",
+      "sha256": "17aaed8a01d050e30b16e30d0cfe44159d8533095e88f4626155556cf8e1da21",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: protected override void Up(MigrationBuilder migrationBuilder)",
+          "2: {",
+          "3: migrationBuilder.AddColumn<string>(name: \"Description\", table: \"Ingredients\", ...);",
+          "4: }"
+        ],
+        [
+          "6: protected override void Down(MigrationBuilder migrationBuilder)",
+          "7: {",
+          "8: migrationBuilder.DropColumn(name: \"Description\", table: \"Ingredients\");",
+          "9: }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "Seed: data for the beginning",
+      "code": "Lectures/Lecture_05/assets/sln/Infrastructure/DbSeeder.cs#seed",
+      "sha256": "effe78c01917bdb0afd6c24527aa13f9a63d2c91d09361635005d25c686c1562",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: if (await dbContext.Recipes.AnyAsync())",
+          "4: return;"
+        ],
+        [
+          "6: var lemon = Ingredient.Create(\"Lemon\").Value;",
+          "7: var water = Ingredient.Create(\"Water\").Value;",
+          "8: var lemonade = CreateRecipe(\"Lemonade\", minutes: 5,",
+          "9: Entry(lemon, 3, MeasurementUnit.Pieces), Entry(water, 500, MeasurementUnit.Ml));"
+        ],
+        [
+          "11: dbContext.AddRange(lemon, water, lemonade);",
+          "12: await dbContext.SaveChangesAsync();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "The application does not know EF",
+      "code": "inline 1",
+      "sha256": "24dd81bbc336721658dd49550c33aaffd7bc61373346c85ab3962945e78cfdc8",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: // Application: what we need",
+          "2: public interface IRecipeRepository : IRepository<Recipe> { ... }"
+        ],
+        [
+          "4: // Infrastructure: how it is done",
+          "5: public class EfRecipeRepository(CookBookDbContext dbContext)",
+          "6: : EfRepository<Recipe>(dbContext), IRecipeRepository",
+          "7: { ... }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "One implementation for all",
+      "code": "Lectures/_snippets/L05/ef-repository.cs",
+      "sha256": "eb817ca56dee31c797bf82d3e273f2323b4fb734745b37259f6a97407a1ef6f9",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public class EfRepository<TAggregate>(CookBookDbContext dbContext) : IRepository<TAggregate>",
+          "2: where TAggregate : class, IAggregateRoot"
+        ],
+        [
+          "4: protected readonly DbSet<TAggregate> DbSet = dbContext.Set<TAggregate>();"
+        ],
+        [
+          "6: public virtual async Task<TAggregate?> GetByIdAsync(Guid id)",
+          "7: => await DbSet.SingleOrDefaultAsync(aggregate => aggregate.Id == id);"
+        ],
+        [
+          "9: public void Add(TAggregate aggregate) => DbSet.Add(aggregate);",
+          "10: ",
+          "11: public void Delete(TAggregate aggregate) => DbSet.Remove(aggregate);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "Nobody can forget Include any more",
+      "code": "Lectures/_snippets/L03/ef-recipe-repository.cs",
+      "sha256": "030e1abdc818605c95e43b7c222c27feabfb7e800726cbe303585e53c65c7387",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public override async Task<Recipe?> GetByIdAsync(Guid id)"
+        ],
+        [
+          "3: .Include(recipe => recipe.Ingredients)",
+          "4: .Include(recipe => recipe.Reviews)"
+        ],
+        [
+          "5: .SingleOrDefaultAsync(recipe => recipe.Id == id);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "More repositories, one SaveChanges",
+      "code": "inline 1",
+      "sha256": "d46d7911317f3fcee10a6d4aad7613db73d42c0323bfa285d848bfe4dd79dac6",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: ingredientRepository.Add(sugar);",
+          "2: recipe.AddIngredient(sugar.Id, amount, MeasurementUnit.G);"
+        ],
+        [
+          "4: await dbContext.SaveChangesAsync(cancellationToken);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "Registration",
+      "code": "inline 1",
+      "sha256": "0cce0e1e8977505edd9618de8a310a4325b137237f6c6b9bbb9dbb6710161c04",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: services.AddDbContext<CookBookDbContext>(options =>",
+          "2: options.UseSqlite($\"Data Source={databaseFilePath}\"));"
+        ],
+        [
+          "4: services.AddScoped(typeof(IRepository<>), typeof(EfRepository<>));",
+          "5: services.AddScoped<IRecipeRepository, EfRecipeRepository>();"
         ]
       ]
     }

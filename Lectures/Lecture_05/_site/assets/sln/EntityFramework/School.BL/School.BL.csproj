@@ -1,9 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-
-  <ItemGroup>
-    <PackageReference Include="Nemesis.Essentials" />
-
-    <ProjectReference Include="..\School.DAL\School.DAL.csproj" />
-  </ItemGroup>
-
-</Project>

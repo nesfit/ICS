@@ -10,9 +10,11 @@
 //   > command      is typed and runs, one step of the recording
 //   @show file 5-12 What it is
 //                  lists lines of a file, one step of the recording. Without the lines the whole file.
+//                  The name may contain *, but only one file may match.
 //   @edit file What we change
 //   - old text     replaces the text, which has to be in the file exactly once, and shows the change as in an editor,
 //   + new text     one step of the recording. An empty new text deletes the line. Use it instead of sed.
+//   + old text\nnew line   adds a new line under the old one, \n is written as two characters
 //   @only text     the next command shows only lines with this regular expression, without repetition
 //   @mark 2,6,9    highlights these lines of the last listed file, after the output of the next command.
 //                  The file has to be listed by the first command on a clear screen.
@@ -21,7 +23,7 @@
 //
 // Files .cs and .csproj listed by cat or grep have the same colours of the syntax as the code on the slides.
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { globSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { codeToTokens } from 'shiki'
@@ -175,7 +177,11 @@ for (const session of process.argv.slice(2).map(file => path.resolve(file))) {
         play(command, output, await highlight(file, output), line)
       }
       else if (line.startsWith('@show ')) {
-        const [, file, from, to, text] = line.match(/^@show (\S+)(?: (\d+)-(\d+))?(?: (.+))?$/)
+        const [, pattern, from, to, text] = line.match(/^@show (\S+)(?: (\d+)-(\d+))?(?: (.+))?$/)
+        const found = pattern.includes('*') ? globSync(pattern, { cwd: folder }) : [pattern]
+        if (found.length !== 1)
+          throw new Error(`${pattern} matches ${found.length} files, it has to be one`)
+        const [file] = found
         const lines = await list(file, readFileSync(path.join(folder, file), 'utf8'))
         const part = from ? lines.slice(from - 1, to) : lines
         play(caption(file, text), part.join('\r\n'), part, line)
@@ -188,6 +194,8 @@ for (const session of process.argv.slice(2).map(file => path.resolve(file))) {
         edit.old = line.slice(2)
       }
       else if (edit?.old && /^\+(?: |$)/.test(line)) {
+        const text = line.slice(2).replaceAll('\\n', '\n')
+        const inserted = text.startsWith(`${edit.old}\n`) ? text.split('\n').length - 1 : 0
         const target = path.join(folder, edit.file)
         const before = readFileSync(target, 'utf8')
         const parts = before.split(edit.old)
@@ -196,16 +204,16 @@ for (const session of process.argv.slice(2).map(file => path.resolve(file))) {
         const row = parts[0].split('\n').length - 1
         const after = line === '+'
           ? before.split('\n').filter((_, index) => index !== row).join('\n')
-          : parts.join(line.slice(2))
+          : parts.join(text)
         writeFileSync(target, after)
         const old = await list(edit.file, before)
         const now = await list(edit.file, after)
         const sign = (content, character) => content.replace(/^((?:\x1b\[[0-9;]*m)?) (\s*\d+)/, `$1${character}$2`) // eslint-disable-line no-control-regex
         const diff = [
           ...(row > 0 ? [old[row - 1]] : []),
-          `${removed}\x1b[2K${sign(old[row], '-')}\x1b[0m`,
-          ...(line === '+' ? [] : [`${added}\x1b[2K${sign(now[row], '+')}\x1b[0m`]),
-          ...(before.split('\n')[row + 1]?.trim() ? [old[row + 1]] : []),
+          ...(inserted ? [old[row]] : [`${removed}\x1b[2K${sign(old[row], '-')}\x1b[0m`]),
+          ...(line === '+' ? [] : now.slice(inserted ? row + 1 : row, row + 1 + inserted).map(content => `${added}\x1b[2K${sign(content, '+')}\x1b[0m`)),
+          ...(before.split('\n')[row + 1]?.trim() ? [inserted ? now[row + 1 + inserted] : old[row + 1]] : []),
         ]
         play(caption(edit.file, edit.text), diff.join('\r\n'), diff, line)
         edit = undefined

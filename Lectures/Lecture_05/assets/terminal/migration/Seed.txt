@@ -1,0 +1,3 @@
+using var dbContext = new CookBookDbContext();
+dbContext.AddRange(new Ingredient { Name = "Lemon" }, new Ingredient { Name = "Water" });
+dbContext.SaveChanges();

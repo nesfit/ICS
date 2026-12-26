@@ -1,0 +1,19 @@
+# The model has changed, but the database with data has not
+@size 96x27
+! cp "$SESSION"/App.csproj "$SESSION"/migration/*.cs .
+! mkdir .config && cp "$SESSION"/../../../../src/Exercise-04-Infrastructure/.config/dotnet-tools.json .config/ && dotnet tool restore
+! dotnet restore && dotnet ef migrations add Init && dotnet ef database update
+! cp "$SESSION"/migration/Seed.txt Program.cs && dotnet run && cp "$SESSION"/migration/Program.cs .
+! dotnet build
+> dotnet run
+@edit Ingredient.cs a new property
+- public required string Name { get; set; }
++ public required string Name { get; set; }\n    public string? Description { get; set; }
+@only Unhandled
+> dotnet run
+@clear
+> dotnet ef migrations add AddDescription
+@show Migrations/*_AddDescription.cs 11-18 what has changed in the model
+@only ^(Build|Applying|Done)
+> dotnet ef database update
+> dotnet run

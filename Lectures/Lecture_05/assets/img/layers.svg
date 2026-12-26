@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" font-family="Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1000" height="300" fill="#fff"/>
+<rect x="330" y="15" width="340" height="56" rx="6" fill="#ffd59e" stroke="#333" stroke-width="2"/><text x="500" y="49.65" text-anchor="middle" font-size="19" font-weight="bold">Domain</text>
+<rect x="330" y="122" width="340" height="56" rx="6" fill="#cdea8b" stroke="#333" stroke-width="2"/><text x="500" y="156.65" text-anchor="middle" font-size="19" font-weight="bold">Application</text>
+<rect x="330" y="229" width="340" height="56" rx="6" fill="#b5dcee" stroke="#333" stroke-width="2"/><text x="500" y="263.65" text-anchor="middle" font-size="19" font-weight="bold">Infrastructure</text>
+<path d="M500 122V73" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)" />
+<path d="M500 229V180" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)" />
+<text x="690" y="48" font-size="17" >Recipe, RecipeName</text>
+<text x="690" y="155" font-size="17" >IRecipeRepository</text>
+<text x="690" y="252" font-size="17" >CookBookDbContext,</text>
+<text x="690" y="274" font-size="17" >EfRecipeRepository, migrations</text>
+<text x="310" y="48" font-size="17" text-anchor="end" fill="#5a6478">knows no database</text>
+<text x="310" y="155" font-size="17" text-anchor="end" fill="#5a6478">says what it needs</text>
+<text x="310" y="262" font-size="17" text-anchor="end" fill="#5a6478">Entity Framework is here</text>
+</svg>

@@ -1,0 +1,15 @@
+# What does the query really do? The recipe was saved with two ingredients.
+@size 96x25
+! cp "$SESSION"/App.csproj "$SESSION"/sql/*.cs .
+! cp "$SESSION"/sql/Seed.txt Program.cs
+! dotnet run
+! cp "$SESSION"/sql/Program.cs .
+! dotnet build
+@show CookBookDbContext.cs 8-11 LogTo prints every SQL command
+@show Program.cs 5-8 lemonade was saved with two ingredients
+> dotnet run
+@clear
+@edit Program.cs load the ingredients too
+- var recipe = dbContext.Recipes
++ var recipe = dbContext.Recipes\n    .Include(recipe => recipe.Ingredients)
+> dotnet run

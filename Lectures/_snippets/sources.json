@@ -27,9 +27,12 @@
     "L02/recipe-repository-get.cs": "2-clean-services/src/CookBook.Infrastructure/Repositories/EfRecipeRepository.cs#EfRecipeRepository.GetByIdAsync",
     "L02/settings-load.cs": "2-clean-services/src/CookBook.Presentation.MauiApplication/ViewModels/SettingsViewModel.cs#SettingsViewModel.LoadDataAsync",
     "L02/recipe-type.cs": "1-simple/src/CookBook.Domain/RecipeType.cs#RecipeType",
-    "L04/v3-architecture-test.cs": "3-clean/tests/CookBook.ArchitectureTests/ArchitectureLayerDependencyTests.cs#ArchitectureLayerDependencyTests.DomainLayer_ShouldNotDependOn_InfrastructureLayer"
+    "L04/v3-architecture-test.cs": "3-clean/tests/CookBook.ArchitectureTests/ArchitectureLayerDependencyTests.cs#ArchitectureLayerDependencyTests.DomainLayer_ShouldNotDependOn_InfrastructureLayer",
+    "L05/ef-repository.cs": "2-clean-services/src/CookBook.Infrastructure/Repositories/EfRepository.cs#EfRepository"
   },
   "shortened": {
+    "L05/registration": "2-clean-services/src/CookBook.Infrastructure/Installer.cs#Installer.AddInfraServices",
+    "L05/filter-name": "2-clean-services/src/CookBook.Application/Recipes/RecipeService.cs#RecipeService.ApplyFilter",
     "L03/save-button": "2-clean-services/src/CookBook.Presentation.MauiApplication/Controls/Recipe/RecipeFormBaseControl.xaml",
     "L03/save-recipe": "2-clean-services/src/CookBook.Presentation.MauiApplication/ViewModels/Recipe/RecipeEditViewModel.cs#RecipeEditViewModel.SaveRecipeAsync",
     "L03/service-update": "2-clean-services/src/CookBook.Application/Recipes/RecipeService.cs#RecipeService.UpdateAsync",
