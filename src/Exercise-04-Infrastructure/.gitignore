@@ -1,0 +1,4 @@
+# The database created by dotnet ef database update.
+*.db
+*.db-shm
+*.db-wal
