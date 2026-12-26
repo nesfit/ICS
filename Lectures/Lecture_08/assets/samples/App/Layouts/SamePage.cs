@@ -8,21 +8,17 @@ public class SamePage : ContentPage
     public SamePage()
     {
         Title = "Stacks";
+
         #region code
-        Content = new VerticalStackLayout
-        {
-            Spacing = 10,
-            Children =
-            {
-                new Label { Text = "Milk", BackgroundColor = Colors.LightBlue },
-                new Label { Text = "Flour", BackgroundColor = Colors.Khaki },
-                new HorizontalStackLayout
-                {
-                    Spacing = 10,
-                    Children = { new Button { Text = "Save" }, new Button { Text = "Cancel" } }
-                }
-            }
-        };
+        var buttons = new HorizontalStackLayout { Spacing = 10 };
+        buttons.Add(new Button { Text = "Save" });
+        buttons.Add(new Button { Text = "Cancel" });
+
+        var page = new VerticalStackLayout { Spacing = 10 };
+        page.Add(new Label { Text = "Milk", BackgroundColor = Colors.LightBlue });
+        page.Add(buttons);
         #endregion
+
+        Content = page;
     }
 }

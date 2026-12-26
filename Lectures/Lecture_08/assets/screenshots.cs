@@ -34,7 +34,7 @@ try
     window = app.GetMainWindow(automation, TimeSpan.FromSeconds(90))
         ?? throw new InvalidOperationException("The application did not open a window.");
     window.Patterns.Transform.PatternOrDefault?.Move(0, 0);
-    window.Patterns.Transform.PatternOrDefault?.Resize(820, 560);
+    window.Patterns.Transform.PatternOrDefault?.Resize(640, 520);
     window.SetForeground();
 
     Find("Add");
@@ -56,7 +56,9 @@ try
     Click("Back");
     Click("Layouts");
 
-    foreach (var sample in new[] { "Stacks", "Grid", "Columns", "Overlap", "Button", "Alignment", "Spacing", "StackList", "GridList" })
+    // A small window, so that the text on a small picture is large enough.
+    window.Patterns.Transform.PatternOrDefault?.Resize(520, 420);
+    foreach (var sample in new[] { "Grid", "Overlap", "Button", "Alignment", "Spacing", "StackList", "GridList" })
     {
         Click(sample);
         Save($"layout-{sample}");
@@ -64,6 +66,9 @@ try
     }
 
     window.Patterns.Transform.PatternOrDefault?.Resize(820, 760);
+    Click("Columns");
+    Save("layout-Columns");
+    ClickBack();
     Click("Controls");
     Save("controls");
 

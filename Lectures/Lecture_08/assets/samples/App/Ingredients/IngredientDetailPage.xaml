@@ -5,7 +5,6 @@
              x:Class="Lecture08.Ingredients.IngredientDetailPage"
              x:DataType="local:IngredientDetailViewModel"
              Title="{Binding Ingredient.Name}">
-    <!-- #region page -->
     <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto" Padding="20" ColumnSpacing="20" RowSpacing="20">
         <Image Source="ingredient.png" HeightRequest="120" />
         <VerticalStackLayout Grid.Column="1" Spacing="6">
@@ -19,5 +18,4 @@
             <Button Text="Back" Command="{Binding GoBackCommand}" />
         </HorizontalStackLayout>
     </Grid>
-    <!-- #endregion -->
 </ContentPage>

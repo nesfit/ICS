@@ -12,11 +12,10 @@
         <Entry Grid.Column="1" x:Name="NameEntry" Text="{Binding Name}" />
 
         <Label Grid.Row="1" Text="Category" VerticalOptions="Center" />
-        <!-- #region picker -->
         <Picker Grid.Row="1" Grid.Column="1" x:Name="CategoryPicker"
                 ItemsSource="{Binding Categories}"
                 SelectedItem="{Binding Category}" />
-        <!-- #endregion -->
+    <!-- #endregion -->
 
         <Label Grid.Row="2" Text="Description" />
         <Editor Grid.Row="2" Grid.Column="1" HeightRequest="100" Text="{Binding Description}" />
@@ -25,5 +24,4 @@
         <Button Grid.Row="4" Grid.Column="1" x:Name="SaveButton" Text="Save"
                 Command="{Binding SaveCommand}" HorizontalOptions="Start" />
     </Grid>
-    <!-- #endregion -->
 </ContentPage>

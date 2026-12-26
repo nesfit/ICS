@@ -6,7 +6,6 @@
              x:Class="Lecture08.Ingredients.IngredientListPage"
              x:DataType="local:IngredientListViewModel"
              Title="Ingredients">
-    <!-- #region page -->
     <Grid RowDefinitions="Auto,*,Auto" Padding="20" RowSpacing="10">
         <Label Grid.Row="0" Text="{Binding ErrorMessage}" TextColor="Red" />
 
@@ -16,7 +15,7 @@
                 <Label Text="No ingredients yet." />
             </CollectionView.EmptyView>
             <CollectionView.ItemTemplate>
-                <!-- #region row -->
+                <!-- #endregion -->
                 <DataTemplate x:DataType="app:IngredientListResponse">
                     <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Padding="0,4">
                         <!-- #region tap -->
@@ -39,12 +38,9 @@
                         <!-- #endregion -->
                     </Grid>
                 </DataTemplate>
-                <!-- #endregion -->
             </CollectionView.ItemTemplate>
         </CollectionView>
-        <!-- #endregion -->
 
         <Button Grid.Row="2" Text="Add" Command="{Binding CreateCommand}" HorizontalOptions="Start" />
     </Grid>
-    <!-- #endregion -->
 </ContentPage>

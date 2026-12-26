@@ -6,7 +6,6 @@
     <!-- #region stacks -->
     <VerticalStackLayout Spacing="10">
         <Label Text="Milk" BackgroundColor="LightBlue" />
-        <Label Text="Flour" BackgroundColor="Khaki" />
         <HorizontalStackLayout Spacing="10">
             <Button Text="Save" />
             <Button Text="Cancel" />

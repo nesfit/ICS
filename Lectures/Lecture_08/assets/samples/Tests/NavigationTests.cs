@@ -88,6 +88,22 @@ public class NavigationTests
     }
 
     [Fact]
+    public async Task TwoPagesBack_LeadsToTheList()
+    {
+        Routing.RegisterRoute("//two/detail", typeof(DetailPage));
+        Routing.RegisterRoute("//two/detail/edit", typeof(EditPage));
+        var shell = new Shell();
+        shell.Items.Add(new ShellContent { Route = "two", ContentTemplate = new DataTemplate(typeof(ContentPage)) });
+        await shell.GoToAsync("//two", false);
+        await shell.GoToAsync("/detail", false);
+        await shell.GoToAsync("/edit", false);
+
+        await shell.GoToAsync("../..", false);
+
+        Assert.Equal("//two", shell.CurrentState.Location.ToString());
+    }
+
+    [Fact]
     public async Task Shell_RefusesAnUnknownRoute()
     {
         var shell = new Shell();
