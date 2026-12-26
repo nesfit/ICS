@@ -70,6 +70,10 @@ Některá pravidla ověří výpůjčka sama, jiná potřebují znát i ostatní
 Všechny závislosti míří k doméně. Doména nezná databázi, UI ani žádný framework.
 
 - **N-tier (UI → BL → DAL), kde logika závisí na databázové vrstvě, není přípustný.** Totéž platí pro řešení s jediným projektem.
+- **Aplikační vrstva smí používat EF Core, ale jen přes rozhraní kontextu**, jako `ICookBookDbContext` ve složce `2-clean-services`. Rozhraní je v `Application`, implementuje ho kontext v `Infrastructure`.
+  - **Čtení:** služba se ptá přes toto rozhraní a vybírá z databáze rovnou odpovědi (DTO).
+  - **Změny:** agregát načte repozitář, změní ho metoda domény a služba nakonec zavolá `SaveChangesAsync`.
+  - Třída kontextu, konfigurace entit, migrace a balíček pro konkrétní databázi (SQLite) patří jen do `Infrastructure`.
 - **Jinou architekturu musí předem schválit garant předmětu.** Napište na [pluskal@vut.cz](mailto:pluskal@vut.cz) ještě před odevzdáním 1. fáze a odpověď uložte do `docs`.
 - MediatR, CQRS, doménové události a silně typovaná id (složka `3-clean`) jsou dobrovolné rozšíření. Použijte je, jen když umíte vysvětlit, co vám přinesly.
 
