@@ -6303,6 +6303,494 @@
           "12: Assert.Equal(\"Lemon\", Assert.Single(list.Ingredients).Name);"
         ]
       ]
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "MauiProgram: the first C# that runs",
+      "code": "Lectures/Lecture_08/assets/samples/App/MauiProgram.cs#program",
+      "sha256": "21bfee87fa30fd404c9feddc5014d41906e55566eb9c962f654ee426eb9b2ab9",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: var builder = MauiApp.CreateBuilder();"
+        ],
+        [
+          "6: builder.UseMauiApp<App>();"
+        ],
+        [
+          "8: AddServices(builder.Services);"
+        ],
+        [
+          "10: return builder.Build();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "What to register",
+      "code": "Lectures/Lecture_08/assets/samples/App/MauiProgram.cs#services",
+      "sha256": "761b37e4b6a8b753d69f21211194b573008b9124dded77bc4bb7198c50d514c6",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: services.AddSingleton<AppShell>();"
+        ],
+        [
+          "2: services.AddSingleton<INavigationService, NavigationService>();",
+          "3: services.AddSingleton<IMessenger>(new WeakReferenceMessenger());"
+        ],
+        [
+          "5: services.AddTransient<IngredientListPage>();",
+          "6: services.AddTransient<IngredientListViewModel>();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "From the program to the first page",
+      "code": "Lectures/Lecture_08/assets/samples/App/App.xaml.cs#app",
+      "sha256": "78a7c2aae0cac8d1203517e323cc600ab22ecb317430d8a989ffc35f83fd122b",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: public App(AppShell shell)"
+        ],
+        [
+          "11: protected override Window CreateWindow(IActivationState? activationState)",
+          "12: => new(_shell);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "The same page twice",
+      "code": "Lectures/Lecture_08/assets/samples/App/Layouts/StacksPage.xaml#stacks",
+      "sha256": "6ef7ffd82f48192680dae79013fa0de2758f6460f9c5895c0d15d59b159e0d4c",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: <Label Text=\"Milk\" BackgroundColor=\"LightBlue\" />"
+        ],
+        [
+          "3: <HorizontalStackLayout Spacing=\"10\">",
+          "4: <Button Text=\"Save\" />",
+          "5: <Button Text=\"Cancel\" />",
+          "6: </HorizontalStackLayout>"
+        ],
+        [
+          "1: <VerticalStackLayout Spacing=\"10\">"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "The same page twice",
+      "code": "Lectures/Lecture_08/assets/samples/App/Layouts/SamePage.cs#code",
+      "sha256": "5165deb2c9338026e163814673ba6d6cb568b70e7bab6c8ac9b843a4997d50ad",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "6: page.Add(new Label { Text = \"Milk\", BackgroundColor = Colors.LightBlue });"
+        ],
+        [
+          "1: var buttons = new HorizontalStackLayout { Spacing = 10 };",
+          "2: buttons.Add(new Button { Text = \"Save\" });",
+          "3: buttons.Add(new Button { Text = \"Cancel\" });",
+          "7: page.Add(buttons);"
+        ],
+        [
+          "5: var page = new VerticalStackLayout { Spacing = 10 };"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "How text becomes a value",
+      "code": "inline 1",
+      "sha256": "2506b8707f82b9a0a40ac985600bb2570cd1b945cd1df721c2b4e5eace5abafb",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: <Label Text=\"Milk\" FontSize=\"24\" TextColor=\"Red\" />"
+        ],
+        [
+          "2: <Label Margin=\"10,5\" />"
+        ],
+        [
+          "3: <Label Text=\"{Binding Name}\" />"
+        ],
+        [
+          "4: <CollectionView>",
+          "5: <CollectionView.EmptyView>",
+          "6: <Label Text=\"Nothing here\" />",
+          "7: </CollectionView.EmptyView>",
+          "8: </CollectionView>"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "Rows and columns",
+      "code": "Lectures/Lecture_08/assets/samples/App/Layouts/GridPage.xaml#grid",
+      "sha256": "d0bea1f534478ea5e58a6eae67fcd75771158ed6b2b5649d43c02e532620087e",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: <Grid RowDefinitions=\"Auto,*,Auto\" ColumnDefinitions=\"200,*\">"
+        ],
+        [
+          "2: <Label Grid.ColumnSpan=\"2\" Text=\"Header\" BackgroundColor=\"LightBlue\" />"
+        ],
+        [
+          "3: <Label Grid.Row=\"1\" Text=\"Filter\" BackgroundColor=\"Khaki\" />",
+          "4: <Label Grid.Row=\"1\" Grid.Column=\"1\" Text=\"Items\" BackgroundColor=\"LightGreen\" />"
+        ],
+        [
+          "5: <Label Grid.Row=\"2\" Grid.ColumnSpan=\"2\" Text=\"Footer\" BackgroundColor=\"LightPink\" />"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "How wide are the columns?",
+      "code": "Lectures/Lecture_08/assets/samples/App/Layouts/ColumnsPage.xaml#columns",
+      "sha256": "660a4df4a76229a5e9ceda277e0b9d1a041cd8dc739e4be1dce235250f93b3fe",
+      "steps": [
+        [
+          "1: <Grid WidthRequest=\"700\" ColumnDefinitions=\"100,*,2*\">"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "What do you see?",
+      "code": "Lectures/Lecture_08/assets/samples/App/Layouts/OverlapPage.xaml#overlap",
+      "sha256": "4160b9da19e95c0279f9dbae79372038fdea3951f5dbb3f733ad0b47556ca09c",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "How big is the button?",
+      "code": "Lectures/Lecture_08/assets/samples/App/Layouts/ButtonPage.xaml#button",
+      "sha256": "e6ebce18bea3fa5cbd5f55d66f828a394b416d2840363ed0ef77b619cdafbc1e",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "Position inside the space",
+      "code": "Lectures/Lecture_08/assets/samples/App/Layouts/AlignmentPage.xaml#alignment",
+      "sha256": "27017432662abe787403db7e02988e7e888b3b5929172bbe10c6cd42497b1374",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: <Button Text=\"Fill\" />"
+        ],
+        [
+          "3: <Button Text=\"Start\" HorizontalOptions=\"Start\" />",
+          "4: <Button Text=\"Center\" HorizontalOptions=\"Center\" />",
+          "5: <Button Text=\"End\" HorizontalOptions=\"End\" />"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "Margin, Padding, Spacing",
+      "code": "Lectures/Lecture_08/assets/samples/App/Layouts/SpacingPage.xaml#spacing",
+      "sha256": "3de0f454b07bd5eb04462ecefb49cf835458c694326983a1147b15e5f7e1f10b",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: <Border Margin=\"40\" Padding=\"20\" BackgroundColor=\"Khaki\">"
+        ],
+        [
+          "2: <VerticalStackLayout Spacing=\"10\" BackgroundColor=\"White\">"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "Why can the list not be scrolled?",
+      "code": "Lectures/Lecture_08/assets/samples/App/Layouts/StackListPage.xaml#wrong",
+      "sha256": "f6b673d985d2ef910398cc67ffacfa4444fdc29b6950c4da49e38a1e79edcdd7",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "A list belongs into a star",
+      "code": "Lectures/Lecture_08/assets/samples/App/Layouts/GridListPage.xaml#right",
+      "sha256": "ee78af291c1d6a001685351602e1829c2adf383769dd32031e7e4eae4c4065c9",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: <Grid RowDefinitions=\"Auto,*,Auto\">"
+        ],
+        [
+          "3: <CollectionView Grid.Row=\"1\" x:Name=\"List\" />"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "The form from our example",
+      "code": "Lectures/Lecture_08/assets/samples/App/Ingredients/IngredientFormPage.xaml#form",
+      "sha256": "64abb4ef220542210391a39f6143e0b9a8476fa2513f4826a96a9244f019c840",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: <Grid ColumnDefinitions=\"Auto,*\" RowDefinitions=\"Auto,Auto,Auto,Auto,Auto\"",
+          "2: Padding=\"20\" ColumnSpacing=\"20\" RowSpacing=\"10\">"
+        ],
+        [
+          "3: <Label Text=\"Name\" VerticalOptions=\"Center\" />",
+          "4: <Entry Grid.Column=\"1\" x:Name=\"NameEntry\" Text=\"{Binding Name}\" />"
+        ],
+        [
+          "7: <Picker Grid.Row=\"1\" Grid.Column=\"1\" x:Name=\"CategoryPicker\"",
+          "8: ItemsSource=\"{Binding Categories}\"",
+          "9: SelectedItem=\"{Binding Category}\" />"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "Picker: one of a few values",
+      "code": "inline 1",
+      "sha256": "0090eb10ebd59ac39b346f69af1e5184630d43f1f57add16be511a713bc2b5ad",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: <Picker ItemsSource=\"{Binding Categories}\""
+        ],
+        [
+          "2: SelectedItem=\"{Binding Category}\" />"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "Picker: one of a few values",
+      "code": "Lectures/Lecture_08/assets/samples/App/Ingredients/IngredientFormViewModel.cs#picker",
+      "sha256": "376380caf0483214649e05b7a95b1d17f03f239d9ff480821397dff51a98b38d",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public IngredientCategory[] Categories { get; } = Enum.GetValues<IngredientCategory>();"
+        ],
+        [
+          "3: [ObservableProperty]",
+          "4: public partial IngredientCategory Category { get; set; } = IngredientCategory.Other;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "CollectionView",
+      "code": "Lectures/Lecture_08/assets/samples/App/Ingredients/IngredientListPage.xaml#list",
+      "sha256": "6fcf8987c799f3869e9b521ca5dae03d9104142abdaaa2402e88ab1aa8372003",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: <CollectionView x:Name=\"List\" Grid.Row=\"1\" ItemsSource=\"{Binding Ingredients}\">"
+        ],
+        [
+          "2: <CollectionView.EmptyView>",
+          "3: <Label Text=\"No ingredients yet.\" />",
+          "4: </CollectionView.EmptyView>"
+        ],
+        [
+          "5: <CollectionView.ItemTemplate>"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "A command of the page in a row",
+      "code": "Lectures/Lecture_08/assets/samples/App/Ingredients/IngredientListPage.xaml#delete",
+      "sha256": "9b360ca55c7edcec798842f0ecb32e76c99e7e3dad4d83d6a8c17fcd4ad86c53",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: Source={RelativeSource AncestorType={x:Type local:IngredientListViewModel}},"
+        ],
+        [
+          "4: x:DataType=local:IngredientListViewModel}\" />"
+        ],
+        [
+          "1: <Button Grid.Column=\"2\" Text=\"Delete\" CommandParameter=\"{Binding Id}\""
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "From a row to its detail",
+      "code": "Lectures/Lecture_08/assets/samples/App/Ingredients/IngredientListPage.xaml#tap",
+      "sha256": "a24fc86e6d3e6ccf525764dcaf754913e5a07b93be8b9d43bfe530e0555ab710",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: <Label.GestureRecognizers>",
+          "3: <TapGestureRecognizer CommandParameter=\"{Binding Id}\""
+        ],
+        [
+          "4: Command=\"{Binding GoToDetailCommand,",
+          "5: Source={RelativeSource AncestorType={x:Type local:IngredientListViewModel}},",
+          "6: x:DataType=local:IngredientListViewModel}\" />"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "Shell: the frame of the application",
+      "code": "Lectures/Lecture_08/assets/samples/App/AppShell.xaml#shell",
+      "sha256": "f14518c5d6ed9d8132bc980449d8dcfd9136864e13667ea078304c75c064e0a4",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "6: <TabBar>",
+          "11: </TabBar>"
+        ],
+        [
+          "7: <ShellContent Title=\"Ingredients\" Route=\"ingredients\"",
+          "9: <ShellContent Title=\"Layouts\" Route=\"layouts\""
+        ],
+        [
+          "8: ContentTemplate=\"{DataTemplate ingredients:IngredientListPage}\" />",
+          "10: ContentTemplate=\"{DataTemplate layouts:GalleryPage}\" />"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "Pages outside of the menu",
+      "code": "Lectures/Lecture_08/assets/samples/App/AppShell.xaml.cs#routes",
+      "sha256": "c277a9ac1013da315fc2665680cb6b86bc25dacf248aa46cc2018f3c70c5e92c",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: Routing.RegisterRoute(\"//ingredients/detail\", typeof(IngredientDetailPage));"
+        ],
+        [
+          "6: Routing.RegisterRoute(\"//ingredients/detail/edit\", typeof(IngredientFormPage));"
+        ],
+        [
+          "7: Routing.RegisterRoute(\"//ingredients/create\", typeof(IngredientFormPage));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "Which ingredient? Sending a parameter",
+      "code": "Lectures/Lecture_08/assets/samples/App/Ingredients/IngredientListViewModel.cs#detail",
+      "sha256": "c929ed0332d4f89b0b99a29a049358e69c16d4f023aff561cff80c2e19d6452f",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: private Task GoToDetailAsync(Guid id)"
+        ],
+        [
+          "3: => _navigation.GoToAsync(\"/detail\", new Dictionary<string, object> { [\"Id\"] = id });"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "Receiving a parameter",
+      "code": "Lectures/Lecture_08/assets/samples/App/Ingredients/IngredientDetailViewModel.cs#query",
+      "sha256": "6c564e0ab18bc80031d962ad1fda5751d5792313dab2182d6f0dc0026739326a",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: : ObservableObject, IQueryAttributable"
+        ],
+        [
+          "6: public void ApplyQueryAttributes(IDictionary<string, object> query)"
+        ],
+        [
+          "8: if (query.TryGetValue(\"Id\", out var value) && value is Guid id)",
+          "9: _id = id;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "When does it come?",
+      "code": "Lectures/Lecture_08/assets/samples/App/Ingredients/IngredientDetailViewModel.cs#load",
+      "sha256": "1906cdcfb9555656e071568a322324196ac31d326806f7bc82a8f97ca0465ea4",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "9: var result = await service.GetDetailAsync(_id);"
+        ],
+        [
+          "10: Ingredient = result.IsSuccess ? result.Value : null;",
+          "11: ErrorMessage = result.IsFailure ? result.Error.Message : null;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_08/slides.md",
+      "slide": "A test of the journey",
+      "code": "Lectures/Lecture_08/assets/samples/Tests/NavigationTests.cs#parameters",
+      "sha256": "266084236075c0dca3aa5aeb314db923a68b930da09188784efc3fe05fe9a8e9",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: await _navigation.GoToAsync(\"/detail\", Arg.Do<IDictionary<string, object>>(x => sent = x));"
+        ],
+        [
+          "9: await list.GoToDetailCommand.ExecuteAsync(list.Ingredients[0].Id);"
+        ],
+        [
+          "11: detail.ApplyQueryAttributes(sent);"
+        ],
+        [
+          "14: Assert.Equal(\"Butter\", detail.Ingredient!.Name);"
+        ]
+      ]
     }
   ]
 }
