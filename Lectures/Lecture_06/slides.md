@@ -1519,7 +1519,7 @@ The recipe knows only the id of an ingredient. Where do we get its name?
 
 - For each entry it finds the ingredient with the same id. In SQL it is `INNER JOIN`.
 - What has no counterpart **disappears** from the result. When you do not want that, use `LeftJoin` (from .NET 10).
-- With a navigation property, for example `rental.Item.Name`, you do not need `Join`. EF writes it for you. In CookBook the entry has only the id, because an ingredient is another aggregate.
+- With a navigation property, for example `rental.Item.Name`, you do not need `Join`. EF writes it for you. In the exercise the entry has only the id, because an ingredient is another aggregate.
 
 ---
 class: large-code
