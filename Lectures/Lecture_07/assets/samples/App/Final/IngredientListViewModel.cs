@@ -62,5 +62,5 @@ public partial class IngredientListViewModel : ObservableObject, IRecipient<Ingr
     #endregion
 
     [RelayCommand]
-    private Task AddAsync() => _navigation.GoToAsync("ingredients/new");
+    private Task AddAsync() => _navigation.GoToAsync("/create");
 }

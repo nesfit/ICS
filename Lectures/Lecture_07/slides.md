@@ -1121,7 +1121,7 @@ class: large-code
 - The same for everything that needs a window: dialogs, choosing a file, clipboard.
 
 <!--
-Shell is the navigation in MAUI, and it exists only in a running application. How to define the addresses and pass parameters comes in lecture 8.
+Shell is the navigation in MAUI, and it exists only in a running application. CookBook has the same service, it only also passes parameters and keeps the list of addresses. We come to both in lecture 8.
 
 [click] A page has an address, similar to a web.
 
@@ -1347,6 +1347,26 @@ public partial class IngredientListViewModel
 - It is an `ObservableObject` with a messenger inside.
 - After `IsActive = true` it subscribes to all messages for which it has `IRecipient<T>`, after `false` it unsubscribes.
 - It does the same as `messenger.Register(this)` in our example.
+
+---
+class: dense
+---
+
+# Messenger and MediatR
+
+Both have `Send`, but each solves something else:
+
+| | **Messenger** | **MediatR** |
+|---|---|---|
+| Where | between view models that are open | between the screen and the application layer |
+| What it sends | "the ingredients have changed" | commands, queries and domain events |
+| Who receives it | an object that already exists | a handler created by the DI container |
+| In CookBook | versions 2 and 3 | only `3-clean` |
+
+- MediatR **does not reach an open screen**: it would create a new view model for the message.
+- Messenger does not replace a service: it returns no `Result`.
+- In the project the messenger is enough. MediatR is **optional**, see lecture 6.
+
 
 ---
 
