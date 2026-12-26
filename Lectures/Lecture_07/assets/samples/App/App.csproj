@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Pages and view models without a platform: they compile and can be tested on any system, but there is no window. -->
+  <PropertyGroup>
+    <RootNamespace>Lecture07</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Maui.Controls" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\src\Exercise-05-Application\CookBook.Domain\CookBook.Domain.csproj" />
+    <Using Include="CookBook.Domain" />
+    <Using Include="CookBook.Domain.Ingredients" />
+    <Using Include="Microsoft.Maui.Controls" />
+    <Using Include="Microsoft.Maui.Graphics" />
+  </ItemGroup>
+
+</Project>

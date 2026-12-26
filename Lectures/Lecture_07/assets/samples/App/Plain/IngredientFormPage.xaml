@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- #region page -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Lecture07.Plain"
+             x:Class="Lecture07.Plain.IngredientFormPage"
+             x:DataType="local:IngredientFormViewModel">
+    <VerticalStackLayout>
+        <Entry x:Name="NameEntry" Text="{Binding Name}" />
+        <Label x:Name="NameLabel" Text="{Binding Name}" />
+    </VerticalStackLayout>
+</ContentPage>
+<!-- #endregion -->

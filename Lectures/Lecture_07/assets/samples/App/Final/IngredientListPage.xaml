@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Lecture07.Final"
+             xmlns:app="clr-namespace:Lecture07.Application"
+             x:Class="Lecture07.Final.IngredientListPage"
+             x:DataType="local:IngredientListViewModel">
+    <!-- #region resources -->
+    <ContentPage.Resources>
+        <local:RecipeCountToColorConverter x:Key="RecipeCountToColor" />
+    </ContentPage.Resources>
+    <!-- #endregion -->
+    <VerticalStackLayout>
+        <!-- #region loading -->
+        <ActivityIndicator x:Name="Loading" IsRunning="{Binding LoadCommand.IsRunning}" />
+        <Button x:Name="RefreshButton" Text="Refresh" Command="{Binding LoadCommand}" />
+        <!-- #endregion -->
+        <Label x:Name="ErrorLabel" Text="{Binding ErrorMessage}" TextColor="Red" />
+        <!-- #region list -->
+        <VerticalStackLayout x:Name="List" BindableLayout.ItemsSource="{Binding Ingredients}">
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="app:IngredientListResponse">
+                    <Label Text="{Binding Name}"
+                           TextColor="{Binding RecipeCount, Converter={StaticResource RecipeCountToColor}}" />
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </VerticalStackLayout>
+        <!-- #endregion -->
+        <Button Text="Add" Command="{Binding AddCommand}" />
+    </VerticalStackLayout>
+</ContentPage>

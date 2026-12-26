@@ -28,6 +28,7 @@ jobs:
           - { name: Lecture 04, dir: Lectures/Lecture_04/assets/sln, target: Lecture04.slnx }
           - { name: Lecture 05, dir: Lectures/Lecture_05/assets/sln, target: Lecture05.slnx }
           - { name: Lecture 06, dir: Lectures/Lecture_06/assets/samples, target: Lecture06.slnx }
+          - { name: Lecture 07, dir: Lectures/Lecture_07/assets/samples, target: Lecture07.slnx }
           - { name: Exercise 01, dir: src/Exercise-01-CookBookCli, target: CookBook.slnx }
           - { name: Exercise 02, dir: src/Exercise-02-CookBookExport, target: CookBook.slnx }
           - { name: Exercise 03, dir: src/Exercise-03-Domain, target: CookBook.slnx }

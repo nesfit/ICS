@@ -5740,6 +5740,569 @@
       "code": "Lectures/Lecture_06/assets/samples/Tests/OperatorTests.cs#newer",
       "sha256": "9c79887371d0d1bcbd782601ffe9eba41a95ced05493429b4f5f0e0eb3c9b741",
       "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "How to write a screen: XAML",
+      "code": "Lectures/Lecture_07/assets/samples/App/CodeBehind/IngredientFormPage.xaml#form",
+      "sha256": "0631ec884824e096cb5961c705348b52fc9bf9d4c770396992fb3c92e9816ca1",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: <VerticalStackLayout>",
+          "5: </VerticalStackLayout>"
+        ],
+        [
+          "2: <Entry x:Name=\"NameEntry\" Placeholder=\"Name\" />"
+        ],
+        [
+          "3: <Label x:Name=\"ErrorLabel\" TextColor=\"Red\" />"
+        ],
+        [
+          "4: <Button Text=\"Save\" Clicked=\"OnSaveClicked\" />"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "And the code behind it",
+      "code": "Lectures/Lecture_07/assets/samples/App/CodeBehind/IngredientFormPage.xaml.cs#clicked",
+      "sha256": "c057ee7329eba4586f3b94f2a3d5527ae02e8ab931767bb47cb5682322838593",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: if (NameEntry.Text == \"\")",
+          "4: {",
+          "5: ErrorLabel.Text = \"The name is empty.\";",
+          "6: return;",
+          "7: }"
+        ],
+        [
+          "9: await service.CreateAsync(NameEntry.Text);"
+        ],
+        [
+          "10: await Navigation.PopAsync();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "The first view model",
+      "code": "Lectures/Lecture_07/assets/samples/App/Plain/IngredientFormViewModel.cs#plain",
+      "sha256": "ab9a16bfe92876afcab6fed4bafaf9ff92a288e179a3d6d80499a9de845e7295",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: public string Name { get; set; } = \"\";"
+        ],
+        [
+          "5: public void Clear() => Name = \"\";"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "Binding: a value of a control = a property",
+      "code": "Lectures/Lecture_07/assets/samples/App/Plain/IngredientFormPage.xaml#page",
+      "sha256": "8b889a753976a869c59d9b4afe1ab4090e58ff41a452237a0d60b43d291526f1",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: x:Class=\"Lecture07.Plain.IngredientFormPage\""
+        ],
+        [
+          "7: <Entry x:Name=\"NameEntry\" Text=\"{Binding Name}\" />"
+        ],
+        [
+          "8: <Label x:Name=\"NameLabel\" Text=\"{Binding Name}\" />"
+        ],
+        [
+          "5: x:DataType=\"local:IngredientFormViewModel\">"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "Whose property is it? BindingContext",
+      "code": "Lectures/Lecture_07/assets/samples/App/Plain/IngredientFormPage.xaml.cs#context",
+      "sha256": "5de1325e0ca85e7e367756b70283af97d05c2776266282586d96cc0bca9958d2",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: public IngredientFormPage(IngredientFormViewModel viewModel)"
+        ],
+        [
+          "6: BindingContext = viewModel;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "What is on the screen?",
+      "code": "Lectures/Lecture_07/assets/samples/App/Plain/IngredientFormViewModel.cs#plain",
+      "sha256": "ab9a16bfe92876afcab6fed4bafaf9ff92a288e179a3d6d80499a9de845e7295",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: public void Clear() => Name = \"\";"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "By hand",
+      "code": "Lectures/Lecture_07/assets/samples/App/Manual/IngredientFormViewModel.cs#manual",
+      "sha256": "93443f96dfe4187941a42659409f459c9c73f0e4c004d09269788946419859bb",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public class IngredientFormViewModel : INotifyPropertyChanged",
+          "3: public event PropertyChangedEventHandler? PropertyChanged;"
+        ],
+        [
+          "10: if (field == value) return;"
+        ],
+        [
+          "11: field = value;"
+        ],
+        [
+          "12: PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Name)));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "The same thing, generated",
+      "code": "Lectures/Lecture_07/assets/samples/App/Generated/IngredientFormViewModel.cs#generated",
+      "sha256": "6446904d45a287f3bbb84c0bff37c23514add1cf53926e7e120ef35c3d1d33cf",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: [ObservableProperty]",
+          "4: public partial string Name { get; set; } = \"\";"
+        ],
+        [
+          "1: public partial class IngredientFormViewModel : ObservableObject"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "What has been generated",
+      "code": "inline 1",
+      "sha256": "b17bac7636eec354ea6028d5518da32b36f3c3b02e5044c851aa42c2f30a8061",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "6: if (!EqualityComparer<string>.Default.Equals(field, value))"
+        ],
+        [
+          "8: field = value;"
+        ],
+        [
+          "9: OnNameChanged(value);"
+        ],
+        [
+          "10: OnPropertyChanged(\"Name\");"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "What does the title show?",
+      "code": "Lectures/Lecture_07/assets/samples/App/Generated/IngredientFormViewModel.cs#computed-wrong",
+      "sha256": "3ad900d2e01f3495da95079b3dc59c578df7ad22e4d37ddf6f1bb073a7f79a59",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "6: public string Title => $\"New ingredient: {Name}\";"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "A change of one property changes another",
+      "code": "Lectures/Lecture_07/assets/samples/App/Generated/IngredientFormViewModel.cs#computed",
+      "sha256": "367115d0e7fb652db83fdec8f9b1da9e08bae437093a74e71081c6e8054fde31",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: [NotifyPropertyChangedFor(nameof(Title))]"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "RelayCommand: a command from a method",
+      "code": "inline 1",
+      "sha256": "38f8548d00090e9b09401c23d33213e721ac46e4e604ebdddf25e6b92f05e567",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: [RelayCommand]"
+        ],
+        [
+          "2: private void Clear() => Name = \"\";"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "RelayCommand: a command from a method",
+      "code": "inline 2",
+      "sha256": "1652297022915162938ded243c0d41d16c7a9e90de1b04c56fdbf23e90c68c1b",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "When is Save possible?",
+      "code": "Lectures/Lecture_07/assets/samples/App/Final/IngredientFormViewModel.cs#name",
+      "sha256": "a39636ccafc2dbd8ece856fc224324dbc474d0d5cc5512d70cbeccc0c298f172",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: private bool CanSave() => Name != \"\";"
+        ],
+        [
+          "2: [NotifyCanExecuteChangedFor(nameof(SaveCommand))]"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "A command with a parameter",
+      "code": "Lectures/Lecture_07/assets/samples/App/Final/IngredientListViewModel.cs#delete",
+      "sha256": "f12470f73993d02f51f1fc1ad1a801bc55c743ca454cb9daa9fe264e22a562bb",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: private async Task DeleteAsync(Guid id)"
+        ],
+        [
+          "4: var result = await service.DeleteAsync(id);",
+          "5: ErrorMessage = result.IsFailure ? result.Error.Message : null;"
+        ],
+        [
+          "7: if (result.IsSuccess)",
+          "8: await LoadAsync();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "How many rows are on the screen?",
+      "code": "inline 1",
+      "sha256": "c841e8a73b277dc074ec8966986d9e1eee6b8cfe5795f9e9f3a267659d11acca",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: [RelayCommand]",
+          "4: private void Add() => Names.Add(\"Salt\");"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "A list in XAML",
+      "code": "Lectures/Lecture_07/assets/samples/App/Final/IngredientListPage.xaml#list",
+      "sha256": "3903e3930be11b2d07d0aaf25ccd59064a2cc2f12155fbc04dd3ab308fd990e7",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: <VerticalStackLayout x:Name=\"List\" BindableLayout.ItemsSource=\"{Binding Ingredients}\">"
+        ],
+        [
+          "3: <DataTemplate x:DataType=\"app:IngredientListResponse\">"
+        ],
+        [
+          "4: <Label Text=\"{Binding Name}\"",
+          "5: TextColor=\"{Binding RecipeCount, Converter={StaticResource RecipeCountToColor}}\" />"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "Converter: from a value to its look",
+      "code": "Lectures/Lecture_07/assets/samples/App/Final/RecipeCountToColorConverter.cs#converter",
+      "sha256": "7fb178646c37a3890b7338e859855b93d7043f7030f241f05303872b6ab51e83",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)",
+          "4: => value is > 0 ? Colors.Black : Colors.Gray;"
+        ],
+        [
+          "6: public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)",
+          "7: => throw new NotSupportedException();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "Loading data",
+      "code": "Lectures/Lecture_07/assets/samples/App/Final/IngredientListViewModel.cs#load",
+      "sha256": "20503746845f12d510eadc237e3c5d07bfb7916b7c6bb905bfa6b3a1faa0bbb4",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: private async Task LoadAsync()"
+        ],
+        [
+          "6: var items = await service.GetListAsync();"
+        ],
+        [
+          "8: Ingredients.Clear();",
+          "9: foreach (var item in items)",
+          "10: Ingredients.Add(item);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "The user clicks twice",
+      "code": "Lectures/Lecture_07/assets/samples/App/Final/IngredientListPage.xaml#loading",
+      "sha256": "38b4a21b610f2d8172b9e70d0cbbcbd8c0a3222040e5eb85a45b99429139ce11",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: <Button x:Name=\"RefreshButton\" Text=\"Refresh\" Command=\"{Binding LoadCommand}\" />"
+        ],
+        [
+          "1: <ActivityIndicator x:Name=\"Loading\" IsRunning=\"{Binding LoadCommand.IsRunning}\" />"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "Where does the exception go?",
+      "code": "inline 1",
+      "sha256": "d6754adca77543c439a24af018ddeaac59f4a2a34b33e543d5e66c1d1085a0bd",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: private async void SaveVoid()",
+          "4: throw new InvalidOperationException(\"Not saved.\");"
+        ],
+        [
+          "9: try { SaveVoid(); }",
+          "10: catch (InvalidOperationException) { ShowError(); }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "Saving, this time properly",
+      "code": "Lectures/Lecture_07/assets/samples/App/Final/IngredientFormViewModel.cs#save",
+      "sha256": "7a07b416ed1b59a29a29eb4f5c5c7b37bfd1be8069dc48aa307ffa792560d3b8",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: [RelayCommand(CanExecute = nameof(CanSave))]"
+        ],
+        [
+          "4: var result = await service.CreateAsync(Name);"
+        ],
+        [
+          "5: if (result.IsFailure)",
+          "6: {",
+          "7: ErrorMessage = result.Error.Message;",
+          "8: return;",
+          "9: }"
+        ],
+        [
+          "11: messenger.Send(new IngredientsChangedMessage());"
+        ],
+        [
+          "12: await navigation.GoBackAsync();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "And its view",
+      "code": "Lectures/Lecture_07/assets/samples/App/Final/IngredientFormPage.xaml#form",
+      "sha256": "69ad5e41ac4ab9f2c7e1ab1287f95a2e7afc35252f38b8e229c89556e33d61d0",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: <Entry x:Name=\"NameEntry\" Text=\"{Binding Name}\" Placeholder=\"Name\" />"
+        ],
+        [
+          "3: <Label x:Name=\"ErrorLabel\" Text=\"{Binding ErrorMessage}\" TextColor=\"Red\" />"
+        ],
+        [
+          "4: <Button x:Name=\"SaveButton\" Text=\"Save\" Command=\"{Binding SaveCommand}\" />"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "Sending and receiving",
+      "code": "Lectures/Lecture_07/assets/samples/App/Final/Messages.cs#message",
+      "sha256": "e01941eb5b3db54c453152c85af47d943c2da739b80305de9c1b7a9aa306c9d2",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "Sending and receiving",
+      "code": "Lectures/Lecture_07/assets/samples/App/Final/IngredientListViewModel.cs#subscribe",
+      "sha256": "dddc94ed3d7afbf78a38a04e4ef64f2827dece146e9f5466eba57887f6203f37",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "6: messenger.Register(this);"
+        ],
+        [
+          "9: public void Receive(IngredientsChangedMessage message) => isStale = true;"
+        ],
+        [
+          "11: public async Task OnAppearingAsync()",
+          "12: {",
+          "13: if (isStale)",
+          "14: await LoadCommand.ExecuteAsync(null);",
+          "15: }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "When does the page appear?",
+      "code": "Lectures/Lecture_07/assets/samples/App/Final/IngredientListPage.xaml.cs#appearing",
+      "sha256": "eddd1628efe6402554900607ef6415c5b743e0f50f1fd7a6ca6c3c1d51bec262",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: protected override async void OnAppearing()"
+        ],
+        [
+          "4: await viewModel.OnAppearingAsync();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "Navigation behind an interface",
+      "code": "Lectures/Lecture_07/assets/samples/App/Final/Messages.cs#navigation",
+      "sha256": "433eb22c7477be89e2625b594c17d19360d3b709fbc1bdd3a9a267943bd96958",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "Navigation behind an interface",
+      "code": "Lectures/Lecture_07/assets/samples/App/Final/NavigationService.cs#shell",
+      "sha256": "c7d284a064ac4e7374f57be728862016856585733a67b74206ba94761a6278ab",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: public Task GoToAsync(string route) => Shell.Current.GoToAsync(route);"
+        ],
+        [
+          "5: public Task GoBackAsync() => Shell.Current.GoToAsync(\"..\");"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "A click in a test",
+      "code": "Lectures/Lecture_07/assets/samples/Tests/IngredientFormTests.cs#save-failure",
+      "sha256": "69a6ca87831921ba4e661fc7cc4a566e6338f91b211f1f9534581849c147452f",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: repository.Add(\"Lemon\", recipeCount: 0);",
+          "5: var viewModel = CreateViewModel();",
+          "6: viewModel.Name = \"Lemon\";"
+        ],
+        [
+          "8: await viewModel.SaveCommand.ExecuteAsync(null);"
+        ],
+        [
+          "10: Assert.Equal(\"Ingredient Lemon already exists.\", viewModel.ErrorMessage);",
+          "11: await navigation.DidNotReceive().GoBackAsync();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "Two screens in one test",
+      "code": "Lectures/Lecture_07/assets/samples/Tests/IngredientListTests.cs#message",
+      "sha256": "1bb6350bed598e6923578d96ac3cd72edc2df35602c95179fe0eb2cd1967f524",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: var list = CreateViewModel();",
+          "5: await list.OnAppearingAsync();"
+        ],
+        [
+          "7: var form = new IngredientFormViewModel(Service, navigation, messenger);",
+          "8: form.Name = \"Lemon\";",
+          "9: await form.SaveCommand.ExecuteAsync(null);"
+        ],
+        [
+          "10: await list.OnAppearingAsync();"
+        ],
+        [
+          "12: Assert.Equal(\"Lemon\", Assert.Single(list.Ingredients).Name);"
+        ]
+      ]
     }
   ]
 }
