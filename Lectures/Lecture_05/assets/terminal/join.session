@@ -1,0 +1,6 @@
+# The tables from the slide in a real database. Needs the command sqlite3.
+@size 96x25
+! sqlite3 cookbook.db < "$SESSION"/join.sql
+> sqlite3 -box cookbook.db "SELECT * FROM Recipes WHERE Duration < 600"
+> sqlite3 -box cookbook.db "SELECT * FROM RecipeIngredient WHERE RecipeId = 'r1'"
+> sqlite3 -box cookbook.db "SELECT Name, Amount, Unit FROM RecipeIngredient JOIN Ingredients ON RecipeIngredient.IngredientId = Ingredients.Id WHERE RecipeId = 'r1'"

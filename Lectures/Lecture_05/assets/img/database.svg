@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 150" font-family="Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1000" height="150" fill="#fff"/>
+<rect x="15" y="35" width="200" height="80" rx="6" fill="#ffd59e" stroke="#333" stroke-width="2"/><text x="115" y="72" text-anchor="middle" font-size="19" font-weight="bold">Application</text><text x="115" y="95" text-anchor="middle" font-size="15" fill="#5a6478">our C#</text>
+<rect x="405" y="35" width="240" height="80" rx="6" fill="#cdea8b" stroke="#333" stroke-width="2"/><text x="525" y="72" text-anchor="middle" font-size="19" font-weight="bold">Database system</text><text x="525" y="95" text-anchor="middle" font-size="15" fill="#5a6478">SQLite, PostgreSQL...</text>
+<rect x="815" y="35" width="170" height="80" rx="6" fill="#b5dcee" stroke="#333" stroke-width="2"/><text x="900" y="72" text-anchor="middle" font-size="19" font-weight="bold">Data</text><text x="900" y="95" text-anchor="middle" font-size="15" fill="#5a6478">files on the disk</text>
+<path d="M215 58H403" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/><text x="309" y="48" text-anchor="middle" font-size="16">question in SQL</text>
+<path d="M405 95H217" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/><text x="311" y="117" text-anchor="middle" font-size="16">rows</text>
+<path d="M645 58H813" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/><text x="729" y="48" text-anchor="middle" font-size="16">writes</text>
+<path d="M815 95H647" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/><text x="731" y="117" text-anchor="middle" font-size="16">reads</text>
+</svg>

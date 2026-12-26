@@ -14,69 +14,312 @@ Jan Pluskal
 <!--
 100 minutes, then exercise 4. Break after the part about relationships.
 
-When time runs out, skip the slides about seeding and about cycles. Do not skip how to show the SQL and Include, students need them the most.
+When time runs out, skip the slides about seeding and about registration. Do not skip how to show the SQL and Include, students need them the most.
 -->
 
 ---
 
 # Lecture Outline
-1. Why a database, and what Entity Framework does
-2. From the domain to tables
-3. Relationships and deleting
-4. Saving and loading: look at the SQL
-5. Migrations
-6. Repositories
+1. Persistence: why a file is not enough
+2. Databases in short: tables, keys, SQL
+3. Entity Framework: from the domain to tables
+4. Relationships and deleting
+5. Saving and loading: look at the SQL
+6. Migrations and repositories
 7. Common errors and phase 2 of the project
 
 <!--
 In lecture 4 we used a database in tests and I said: more next week. So here it is.
 
 Phase 1 is due on Sunday. Today is for phase 2.
+
+Most students have the course about databases in the same semester. They have probably seen tables there, but not queries, joins and transactions. So points 1 and 2 start from zero. Ask who has already written a SELECT and go faster if it is most of them.
 -->
 
 ---
 layout: section
 ---
 
-# Why a Database?
+# Persistence
 
 ---
+class: large-code
+---
 
-# Where are the recipes when the application is closed?
+# What is left when the program ends?
 
-| Where | What is the problem |
-|---|---|
-| **A list in memory** | gone |
-| **A file**, for example JSON from exercise 2 | one change = write everything again; two users overwrite each other |
-| **A database** | finds and changes one record, more users, and it checks the data |
+```csharp
+var recipes = new List<Recipe>();       // in the memory of the program
+```
 
-**Database** = organised data and a program that manages them. It refuses what does not make sense.
+Everything we have written so far lives **only in memory**. When the application ends, the operating system takes the memory back and the recipes are gone.
+
+**Persistence** = the data **outlive the program**. They are saved on a disk and the next start reads them again.
+
+<div v-click="1" class="callout">
+
+You already did it once: in exercise 2 we saved recipes to a **JSON file**. Is it enough?
+
+</div>
 
 <!--
-Go down the table. In exercise 2 we exported recipes to a file. That is fine for sending them to a friend.
+Start from what they know: a list of recipes in CookBook. Ask what happens to it when they close the console.
 
-Ask what happens to the JSON when the power goes off in the middle of writing. A database survives it: a change is either complete, or it did not happen.
+[click] Let them think for a moment. For one user and twenty recipes it is enough, and many small applications do it that way.
+-->
+
+---
+class: dense
+---
+
+# Why is a file not enough?
+
+There are 10 000 recipes in `recipes.json`. What do we have to do to...
+
+| Task | A JSON file | A database |
+|---|---|---|
+| change one name | write the whole file again | changes one row |
+| find recipes with lemon | read everything to memory | finds them and returns only those |
+| two programs save at once | the second one overwrites the first | both changes are saved |
+| the power goes off while saving | half of a file | the old data, or the new ones |
+| save a recipe without a name | nobody notices | refuses it |
+
+<!--
+Go row by row and always ask about the file first.
+
+The second row is the one we will meet all the time: the work is done where the data are, not in our program. In the project you must not load a whole table and search in it in C#.
+
+All of this could be written by hand over a file. The result would be a database, only a worse one.
 -->
 
 ---
 
-# Words we will use
+# What is a database?
+
+<img src="./assets/img/database.svg" alt="The application asks in SQL, the database system returns rows and works with files" class="max-h-44">
+
+- **Database:** organised data. **Database system:** the program that takes care of them. In everyday speech, "database" means both.
+- Our program never opens the files. It asks in **SQL** and gets the answer.
+- **Relational** databases keep data in **tables**. There are other kinds, we use this one.
+
+A database can be a **server** for many applications (PostgreSQL), or a **library** inside one application (**SQLite**).
+
+<!--
+Go through the picture from the left. The application sends a question, the system finds the data in its files and returns rows.
+
+SQL is a language, we look at it in a moment.
+
+SQLite is in every phone and in every browser. It is one file and nothing has to be installed, so we use it in the course. A server is needed when more computers work with the same data.
+-->
+
+---
+layout: section
+---
+
+# Databases in Short
+
+---
+
+# A table
+
+| Id | Name | Duration |
+|---|---|---|
+| r1 | Lemonade | 300 |
+| r2 | Soup | 1800 |
+| r3 | Lemonade | 600 |
+
+- **Row** = one recipe. **Column** = one property, and it has a **type**: text, number...
+- All rows have the same columns. The list of tables and columns is called the **schema**.
+
+<div v-click="1" class="callout">
+
+There are two lemonades. How do we say which one we want to delete? By the **primary key**: a column that is **different in every row**. Here it is `Id`.
+
+</div>
+
+<!--
+A table is similar to a sheet in Excel, only with strict rules. Compare it with C#: the table is a class, the row is an object, the column is a property.
+
+[click] The name is not enough, it can be the same twice, and it can change. You know this from lecture 3: an entity has an identity. The primary key is the same thing in a database. In our domain it is a Guid, here the ids are short to be readable.
+-->
+
+---
+class: dense
+---
+
+# Why not everything in one table?
+
+| Recipe | Duration | Ingredient | Amount | Unit |
+|---|---|---|---|---|
+| Lemonade | 300 | Lemon | 3 | Pieces |
+| Lemonade | 300 | Water | 500 | Ml |
+| Soup | 1800 | Water | 1000 | Ml |
+
+What happens when we want to...
+
+- rename `Water`? We have to find **all rows**, and when we miss one, there are two different waters.
+- add `Sugar` that no recipe uses yet? **There is no row for it.**
+- delete the soup? If it were the only recipe with water, **water would disappear** too.
+
+<div v-click="1" class="callout">
+
+**Every fact should be written only once.** So we make a table for each kind of thing and connect them.
+
+</div>
+
+<!--
+This is what everybody would draw first, and in Excel it is even right. Ask the three questions one by one.
+
+[click] You know the rule from code: do not repeat yourself. In the course about databases it is called normalisation and there is much more about it. For us it is enough to have one table for one kind of thing.
+-->
+
+---
+
+# Tables connected by keys
 
 <img src="./assets/img/tables.svg" alt="Three tables with example rows" class="max-h-56">
 
-- **Table** has **columns** and **rows**. One recipe is one row.
-- **Primary key** (`Id`) is different for every row.
-- **Foreign key** contains the primary key of a row in another table. The database checks that it exists.
+**Foreign key** = a column with the primary key of a row in **another** table. The database checks that the row exists.
 
-**SQL** is the language of these databases: `SELECT`, `INSERT`, `UPDATE`, `DELETE`.
+**Can you read it?** What is in the soup, and how much?
+
+<div v-click="1" class="callout">
+
+`r2` → the entry `e3` → `i2`: **1000 ml of water.** Water is written only once.
+
+</div>
 
 <!--
-You know this from the course about databases, so only a quick reminder.
+The same data as on the previous slide, now in three tables. The red arrows show where the foreign keys lead.
 
-Read one row of the middle table together: entry e2 says that lemonade r1 has 500 millilitres of water i2. In reality the ids are Guids, here they are short to be readable.
+Give them half a minute for the question. They have to go from the soup through the middle table to the ingredients.
 
-We come back to this picture several times.
+[click] First find r2 in the middle table, then i2 on the right. A database does exactly the same when it answers. We come back to this picture several times.
 -->
+
+---
+class: large-code
+---
+
+# Four commands of SQL
+
+```sql {all|1-2|4|6|8}
+SELECT Name, Duration FROM Recipes
+WHERE Duration < 600;
+
+INSERT INTO Ingredients (Id, Name) VALUES ('i3', 'Sugar');
+
+UPDATE Recipes SET Name = 'Best lemonade' WHERE Id = 'r1';
+
+DELETE FROM Ingredients WHERE Id = 'i3';
+```
+
+<div class="callout">
+<v-switch at="1">
+<template #0>We say <b>what</b> we want, not how to find it. Capital letters are only a habit.</template>
+<template #1><b>Read:</b> which columns, from which table, and only rows for which the condition is true.</template>
+<template #2><b>Add</b> a row: the columns, and then their values in the same order.</template>
+<template #3><b>Change</b> a column in the rows that match.</template>
+<template #4><b>Delete</b> the rows that match. Without <code>WHERE</code> it would be <b>all of them</b>.</template>
+</v-switch>
+</div>
+
+A command that reads is called a **query**.
+
+<!--
+This is all the SQL we need today, plus one word on the next slide. You will not write it, Entity Framework does, but you have to be able to read it.
+
+[click] Read it aloud, it is nearly an English sentence.
+
+[click] One new row in one table.
+
+[click] The key in the condition, so exactly one recipe changes.
+
+[click] The sugar goes away again. Nothing points to it, so the database allows it. Ask what the last command does without WHERE. Everybody does this mistake once.
+-->
+
+---
+clicks: 3
+---
+
+# JOIN puts the tables together
+
+<script setup>
+import join from './assets/terminal/join.cast?raw'
+</script>
+
+<Terminal :cast="join" />
+
+<!--
+The three tables from the picture in a real SQLite database. The command sqlite3 sends one query and prints the result as a table.
+
+[click] Recipes shorter than ten minutes. The duration is in seconds.
+
+[click] What is in the lemonade? We get only keys, i1 and i2. For a person it is useless.
+
+[click] JOIN adds the table of ingredients. ON says which rows belong together: those where the foreign key is the same as the primary key. Now we can read it: three lemons and half a litre of water. Remember the word JOIN, we will look for it in the SQL from Entity Framework.
+-->
+
+---
+
+# A database guards the data
+
+| Rule | What it says |
+|---|---|
+| `NOT NULL` | the value must not be missing |
+| `PRIMARY KEY` | every row has a different one |
+| `UNIQUE` | no two rows with the same value, for example a user name |
+| `FOREIGN KEY` | the row it points to exists |
+
+These rules are called **constraints**. A command that breaks one of them **fails and changes nothing**.
+
+<div v-click="1" class="callout">
+
+"A recipe has 1 to 10 ingredients" is not here. **Rules of the domain stay in the domain**, the database is only the last check.
+
+</div>
+
+<!--
+You write them once and they hold for everybody who works with the database, also for a colleague who changes the data by hand.
+
+NULL means that there is no value. It is not zero and it is not an empty text. It is the same as null in C#.
+
+[click] Do not move the logic from the domain to the database. Both have their place: the domain knows why, the database is the last check.
+-->
+
+---
+class: large-code
+---
+
+# All, or nothing
+
+A lemonade with two ingredients means **three rows in two tables**. What if the program crashes after the second one?
+
+```sql {all|1,5|2-4}
+BEGIN TRANSACTION;
+INSERT INTO Recipes ...;
+INSERT INTO RecipeIngredient ...;     -- lemon
+INSERT INTO RecipeIngredient ...;     -- water
+COMMIT;
+```
+
+**Transaction** = commands that belong together. Until `COMMIT` nothing is final, and when something fails, the database returns to the state **before the first one**.
+
+<!--
+Without a transaction there would be a lemonade without water in the database, and nobody would know that it is not complete.
+
+[click] The beginning and the end. In the examples you will usually see a transfer of money: take it from one account, add it to another one.
+
+[click] These three are saved together, or none of them is.
+
+You will not write this either. Entity Framework does it every time you save, but you should know what it promises you.
+-->
+
+---
+layout: section
+---
+
+# Entity Framework
 
 ---
 
@@ -154,7 +397,7 @@ The warning is the most important sentence of this lecture. Every year, a third 
 
 # Which database?
 
-**SQLite:** one file, no server, nothing to install. It is in every phone, and it is enough for the project.
+**SQLite:** one file, no server, nothing to install. It is enough for the project.
 
 | | Package |
 |---|---|
@@ -167,7 +410,7 @@ The package for one database is called a **provider**. EF is the same, the SQL i
 **Open the file and look inside:** Rider and Visual Studio Code can do it, or [DB Browser for SQLite](https://sqlitebrowser.org).
 
 <!--
-The application and the database are one process, so a MAUI application can have its own database in the phone.
+SQLite is a library inside our application, so a MAUI application can have its own database in the phone. The other two are separate programs, usually on a server.
 
 Do not think that you can change the database by changing one line. Most of the code stays, but the migrations have to be created again.
 
@@ -655,27 +898,6 @@ Vote: the lemon is deleted, the recipe is deleted, nothing happens, or an except
 [click] An exception, and it says nothing useful. Read the inner one: a foreign key.
 
 In the application, ask first how many recipes use the ingredient and return a Result with a nice error. The database is the last line of defence. CookBook does both.
--->
-
----
-
-# Cycles and more ways to delete
-
-<img src="./assets/img/cascade.svg" alt="Deleting a category reaches the same entry in two ways" class="max-h-52">
-
-- Deleting a category reaches the entry **in two ways**. SQL Server refuses to create such tables, SQLite allows it.
-- **A cycle:** a recipe requires its best review and a review requires its recipe. Which one do you save first?
-
-**Solution:** `Cascade` only inside one aggregate, `Restrict` everywhere else. No cycles: go in **one direction**.
-
-<!--
-Category is not in our example, imagine that ingredients and recipes belong to it.
-
-Two arrows come to the same row. Some databases do not want to decide and give you an error about multiple cascade paths.
-
-The second point is a real cycle. Neither of them can be saved first, because each needs the key of the other one. If you have it in the project, ask which direction you really need.
-
-With one direction, just like in our diagrams, you never meet either of them.
 
 Then a break.
 -->
@@ -709,7 +931,7 @@ A small program: a recipe with two ingredients is already saved. One click plays
 
 [click] We say that we want the ingredients too. The green line is the new one.
 
-[click] LEFT JOIN adds the second table, and there are two ingredients. You do not have to be able to write this SQL. You have to see that the table you need is there.
+[click] LEFT JOIN adds the second table, and there are two ingredients. You know JOIN from the beginning. LEFT means that a recipe without any ingredient stays in the result too. You do not have to be able to write this SQL. You have to see that the table you need is there.
 -->
 
 ---
@@ -805,7 +1027,7 @@ We have not written a single INSERT.
 
 [click] We have not added the entry, it is a part of the recipe.
 
-[click] A transaction: when the third one fails, the first two do not stay in the database. So call SaveChanges once at the end of the operation, not after every line.
+[click] The transaction from the beginning of the lecture: when the third one fails, the first two do not stay in the database. So call SaveChanges once at the end of the operation, not after every line.
 -->
 
 ---
@@ -855,30 +1077,6 @@ Ask what is missing. Nothing.
 [click] The context compares the current values with the original ones.
 
 [click] Only the changed column is there. The method Update exists too, but it marks all columns as changed. You need it only for an object that did not come from this context.
--->
-
----
-class: large-code
----
-
-# How many UPDATEs?
-
-The name in the database is `Lemonade`.
-
-<<< ./assets/sln/Tests/SavingTests.cs#three-changes {all|2-4}
-
-<div v-click="2" class="callout">
-
-**None.** The context compares the value at the beginning with the value at the end, and they are the same.
-
-</div>
-
-<!--
-Vote with fingers: three, one, zero?
-
-[click] Look at the last name.
-
-[click] Zero. It does not record the steps, it compares the values when saving.
 -->
 
 ---
@@ -971,47 +1169,6 @@ Load a recipe, add sugar, save. Everything looks right.
 [click] The message talks about concurrency, as if somebody else had changed the data. Nobody else is here, and people look for hours.
 
 [click] By default, EF expects that it creates the ids itself. An object with an id must be an old one. So it updates a row that does not exist. One line in the configuration says: ids come from us. It is the line from the chapter about tables, and CookBook has it for every entity.
--->
-
----
-class: large-code
----
-
-# Not every C# can become SQL
-
-<<< ./assets/sln/Tests/LoadingTests.cs#name-value {all|2}
-
-<div v-click="2">
-
-```text
-InvalidOperationException: The LINQ expression '...r.Name.Value.Contains("mon")'
-could not be translated.
-```
-
-For the database, the name is one column with text. It does not know any `Value`.
-
-</div>
-
-<div v-click="3">
-
-CookBook has a conversion to `string` in `RecipeName`, and uses it in queries:
-
-```csharp
-queryable.Where(r => EF.Functions.Like((string)r.Name, nameFilter));
-```
-
-<CodeSource name="L05/filter-name" />
-
-</div>
-
-<!--
-Find recipes with "mon" in the name. It compiles.
-
-[click] What will the database do with Value?
-
-[click] EF refuses it, when the program runs. Do not solve it by loading the whole table with ToList and filtering in memory. In the project you lose points for it.
-
-[click] The cast to string tells EF to work with the text in the column. Queries are the topic of the next lecture, this is only a preview.
 -->
 
 ---
@@ -1452,7 +1609,7 @@ class: dense
 | `could not be translated` | a method that SQL does not know |
 
 <!--
-You have seen three of the four today.
+You have seen two of them today, the last one is in the part for self-study.
 
 The second one: an object from another context is passed to Update, while this context already has its own object for the same row. Load, change, save, and it can not happen.
 -->
@@ -1536,8 +1693,8 @@ layout: section
 
 # Check your understanding
 
-1. Why does the domain have no attributes from Entity Framework?
-2. A model with a value object fails, and the message talks about a constructor. Why?
+1. What would you lose if the recipes were in one JSON file?
+2. What does a foreign key protect you from?
 3. Where does the amount of an ingredient belong, and where would "returned on" belong in the project?
 4. What happens to the entries when you delete a recipe? And when you delete an ingredient?
 5. When is the `INSERT` sent?
@@ -1546,6 +1703,92 @@ layout: section
 8. What is the difference between `EnsureCreated` and `Migrate`?
 9. Two colleagues have created a migration at the same time. What do you do?
 10. Why does a test read the result with another context?
+
+---
+
+# Cycles and more ways to delete
+
+<img src="./assets/img/cascade.svg" alt="Deleting a category reaches the same entry in two ways" class="max-h-52">
+
+- Deleting a category reaches the entry **in two ways**. SQL Server refuses to create such tables, SQLite allows it.
+- **A cycle:** a recipe requires its best review and a review requires its recipe. Which one do you save first?
+
+**Solution:** `Cascade` only inside one aggregate, `Restrict` everywhere else. No cycles: go in **one direction**.
+
+<!--
+Category is not in our example, imagine that ingredients and recipes belong to it.
+
+Two arrows come to the same row. Some databases do not want to decide and give you an error about multiple cascade paths.
+
+The second point is a real cycle. Neither of them can be saved first, because each needs the key of the other one. If you have it in the project, ask which direction you really need.
+
+With one direction, just like in our diagrams, you never meet either of them.
+-->
+
+---
+class: large-code
+---
+
+# How many UPDATEs?
+
+The name in the database is `Lemonade`.
+
+<<< ./assets/sln/Tests/SavingTests.cs#three-changes {all|2-4}
+
+<div v-click="2" class="callout">
+
+**None.** The context compares the value at the beginning with the value at the end, and they are the same.
+
+</div>
+
+<!--
+Vote with fingers: three, one, zero?
+
+[click] Look at the last name.
+
+[click] Zero. It does not record the steps, it compares the values when saving.
+-->
+
+---
+class: large-code
+---
+
+# Not every C# can become SQL
+
+<<< ./assets/sln/Tests/LoadingTests.cs#name-value {all|2}
+
+<div v-click="2">
+
+```text
+InvalidOperationException: The LINQ expression '...r.Name.Value.Contains("mon")'
+could not be translated.
+```
+
+For the database, the name is one column with text. It does not know any `Value`.
+
+</div>
+
+<div v-click="3">
+
+CookBook has a conversion to `string` in `RecipeName`, and uses it in queries:
+
+```csharp
+queryable.Where(r => EF.Functions.Like((string)r.Name, nameFilter));
+```
+
+<CodeSource name="L05/filter-name" />
+
+</div>
+
+<!--
+Find recipes with "mon" in the name. It compiles.
+
+[click] What will the database do with Value?
+
+[click] EF refuses it, when the program runs. Do not solve it by loading the whole table with ToList and filtering in memory. In the project you lose points for it.
+
+[click] The cast to string tells EF to work with the text in the column. Queries are the topic of the next lecture, this is only a preview.
+-->
 
 ---
 class: dense

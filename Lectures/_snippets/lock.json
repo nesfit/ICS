@@ -4427,6 +4427,50 @@
     },
     {
       "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "Four commands of SQL",
+      "code": "inline 1",
+      "sha256": "d2752f4fe8c8d40288b0c1b10f34ede666cc247f2cd458a49a0da3f8b17bcf5d",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: SELECT Name, Duration FROM Recipes",
+          "2: WHERE Duration < 600;"
+        ],
+        [
+          "4: INSERT INTO Ingredients (Id, Name) VALUES ('i3', 'Sugar');"
+        ],
+        [
+          "6: UPDATE Recipes SET Name = 'Best lemonade' WHERE Id = 'r1';"
+        ],
+        [
+          "8: DELETE FROM Ingredients WHERE Id = 'i3';"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "All, or nothing",
+      "code": "inline 1",
+      "sha256": "f7d2e7b4d8b6cc17812e414fa54c9e4990f6b92eac538ad497a9b5fe35a2d5d3",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: BEGIN TRANSACTION;",
+          "5: COMMIT;"
+        ],
+        [
+          "2: INSERT INTO Recipes ...;",
+          "3: INSERT INTO RecipeIngredient ...;     -- lemon",
+          "4: INSERT INTO RecipeIngredient ...;     -- water"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
       "slide": "The same query by hand and with EF",
       "code": "Lectures/Lecture_05/assets/sln/Tests/LoadingTests.cs#by-hand",
       "sha256": "48a85bd5c87f0f35c294829bb8add9814b652602dc4055467cae61d03cd5d002",
@@ -4699,22 +4743,6 @@
     },
     {
       "deck": "Lectures/Lecture_05/slides.md",
-      "slide": "How many UPDATEs?",
-      "code": "Lectures/Lecture_05/assets/sln/Tests/SavingTests.cs#three-changes",
-      "sha256": "22c9e98d0dc69c556fb2c6d4c6e85ae3918c8024a9e1533ad1a4f7e3ebc2410a",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "2: recipe.UpdateName(RecipeName.CreateObject(\"Lemonade 2\").Value);",
-          "3: recipe.UpdateName(RecipeName.CreateObject(\"Lemonade 3\").Value);",
-          "4: recipe.UpdateName(RecipeName.CreateObject(\"Lemonade\").Value);"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_05/slides.md",
       "slide": "True, or false?",
       "code": "Lectures/Lecture_05/assets/sln/Tests/LoadingTests.cs#same-object",
       "sha256": "4dbe66a27c7daf7a13c837d233b48e1cab0cbf7a376027479df6f8d2af160bb4",
@@ -4742,20 +4770,6 @@
         ],
         [
           "6: recipe.AddIngredient(sugar.Id, Amount(20), MeasurementUnit.G);"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_05/slides.md",
-      "slide": "Not every C# can become SQL",
-      "code": "Lectures/Lecture_05/assets/sln/Tests/LoadingTests.cs#name-value",
-      "sha256": "442add890ee4a81db7b00771797148bdc38ac157753971c3cbb34630476b8cc8",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "2: .Where(recipe => recipe.Name.Value.Contains(\"mon\"))"
         ]
       ]
     },
@@ -4910,6 +4924,36 @@
         [
           "4: services.AddScoped(typeof(IRepository<>), typeof(EfRepository<>));",
           "5: services.AddScoped<IRecipeRepository, EfRecipeRepository>();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "How many UPDATEs?",
+      "code": "Lectures/Lecture_05/assets/sln/Tests/SavingTests.cs#three-changes",
+      "sha256": "22c9e98d0dc69c556fb2c6d4c6e85ae3918c8024a9e1533ad1a4f7e3ebc2410a",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: recipe.UpdateName(RecipeName.CreateObject(\"Lemonade 2\").Value);",
+          "3: recipe.UpdateName(RecipeName.CreateObject(\"Lemonade 3\").Value);",
+          "4: recipe.UpdateName(RecipeName.CreateObject(\"Lemonade\").Value);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "Not every C# can become SQL",
+      "code": "Lectures/Lecture_05/assets/sln/Tests/LoadingTests.cs#name-value",
+      "sha256": "442add890ee4a81db7b00771797148bdc38ac157753971c3cbb34630476b8cc8",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: .Where(recipe => recipe.Name.Value.Contains(\"mon\"))"
         ]
       ]
     }
