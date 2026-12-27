@@ -14,7 +14,7 @@ Jan Pluskal
 <!--
 110 minutes. Break after lifetimes.
 
-When time runs out, skip the switching of the language, students can read it. Do not skip the DbContext in a window: nearly every project makes this mistake and nobody sees it.
+When time runs out, skip static and dynamic resources, students can read them. Do not skip the DbContext in a window: nearly every project makes this mistake and nobody sees it.
 -->
 
 ---
@@ -174,7 +174,7 @@ The user renames a recipe and removes all its ingredients. **What is in the data
 </div>
 
 <!--
-The service from exercise 5. A recipe needs at least one ingredient, the domain watches it.
+A service as in exercise 5. A recipe needs at least one ingredient, the domain watches it.
 
 [click] Load the recipe.
 
@@ -302,7 +302,7 @@ This class is also in CookBook, you may copy it to your project.
 
 [click] A lambda from lecture 2.
 
-[click] Dispose at the end of the method, you know it from lecture 6.
+[click] Dispose at the end of the method, you know it from lecture 2.
 
 [click] From this scope, not from the window.
 
@@ -320,7 +320,7 @@ This class is also in CookBook, you may copy it to your project.
 <!--
 Only the type in the constructor and one line are different.
 
-[click] First what the form can check itself.
+[click] First what the form can check itself. The view model may create a value object for the request. Translator gives a text in the language of the user, later today.
 
 [click] Instead of service.UpdateAsync we say: run UpdateAsync on a new service. The view model still knows nothing about scopes and databases.
 
@@ -456,7 +456,7 @@ ASP.NET Core does this by default during development. MAUI does not, we have tri
 <!--
 You can copy this table to your project.
 
-A page of the main menu is created only once anyway, Shell remembers it. That is why the list is loaded in OnAppearing.
+A page of the main menu is created only once anyway, Shell remembers it. That is why the list is loaded in OnAppearing. In lecture 7 it was loaded only after a message, that saves queries. Loading every time is simpler and never shows old data, take it when you are not sure.
 -->
 
 ---
@@ -483,7 +483,7 @@ When you stored the entity, you would hold an object from a context that no long
 -->
 
 ---
-class: large-code
+class: dense
 ---
 
 # The database at the start
@@ -491,6 +491,9 @@ class: large-code
 <<< ./assets/samples/App/MauiProgram.cs#migrate {all|1|3|4|5|6}
 
 At the start there is no window and no scope. **Create one.**
+
+- The file of the database belongs to `FileSystem.AppDataDirectory`. The folder of the program may be read-only.
+- Add the first data **only to an empty table**, `Any()`, otherwise they come again at every start.
 
 <div class="callout warning">
 
@@ -510,6 +513,8 @@ The last place where you need a scope.
 [click] Migrations from lecture 5.
 
 [click] Data for the first start. In your project it is the categories.
+
+On the slide is no path, the sample uses a temporary file. In your project write Path.Combine with AppDataDirectory and the name of the file. A name alone would create the file wherever the program was started.
 -->
 
 ---
@@ -731,29 +736,6 @@ All colours are in one file, and only styles use them.
 [click] One colour may be enough for both, try it.
 
 [click] The style chooses. Pages then contain no colours at all, only names of styles.
--->
-
----
-class: large-code
----
-
-# Switching by the user
-
-<<< ./assets/samples/App/Settings/SettingsViewModel.cs#theme {all|1-2|4|5}
-
-- `UserAppTheme` changes **all open pages**.
-- Without it the application follows the system.
-
-<!--
-A switch in the settings of the sample.
-
-[click] An ordinary property, the Switch is bound to it.
-
-[click] The generator calls this method after each change, you know it from lecture 7.
-
-[click] That is all. AppThemeBinding everywhere takes the other value.
-
-It is not required in the project. But try your application in both themes.
 -->
 
 ---
@@ -1124,30 +1106,6 @@ In the project one language is enough and translations are an extension. But eve
 
 ---
 
-# Changing the language while running
-
-<<< ./assets/samples/App/Services/Translator.cs#translator {all|3|7|11|12}
-
-```xml
-<Button Text="{services:Translate Save}" />
-```
-
-<!--
-x:Static is read once, so open pages would keep the old language. We need something a binding can watch.
-
-[click] One for the whole application.
-
-[click] An indexer: a key in, a text out. When the text is missing, we see the key, not an empty button.
-
-[click] The new language.
-
-[click] Null means: everything has changed. All bindings ask again.
-
-The Translate extension only shortens the binding, its code is in the self-study part. CookBook has the same thing under the name DynamicTranslate.
--->
-
----
-
 # Errors in the language of the user
 
 The domain returns a **code** and a text for programmers:
@@ -1166,7 +1124,7 @@ The user interface finds a translation **by the code**:
 <!--
 Why does an error have a code? In lecture 3 we said that it is for the computer. Here is the use.
 
-[click] The code is a key into the table of texts.
+[click] The code is a key into the table of texts. Translator only reads the table, and it can change the language while the application runs. It is in the part for self-study.
 
 [click] When it is not there, the original text is better than nothing.
 
@@ -1214,7 +1172,7 @@ A switch of themes, more languages and own controls are not required. A readable
 <!--
 If you remember only one thing: the scope.
 
-In exercise 7 we work with CookBook, look at its ServiceRunner before it.
+CookBook has the same ServiceRunner, look at it and at the sample of this lecture.
 -->
 
 ---
@@ -1258,6 +1216,53 @@ dotnet test Lecture09.slnx          # tests, on Linux without the workload
 3. Delete `TwoWay` in `FormField`. Which test fails?
 4. Add a third theme with high contrast. What do you have to change?
 5. Make `FormField` able to hide the text, for a password.
+
+---
+class: large-code
+---
+
+# Switching by the user
+
+<<< ./assets/samples/App/Settings/SettingsViewModel.cs#theme {all|1-2|4|5}
+
+- `UserAppTheme` changes **all open pages**.
+- Without it the application follows the system.
+
+<!--
+A switch in the settings of the sample. To be short, the view model talks to App directly. In a bigger application it would be behind an interface, as navigation is.
+
+[click] An ordinary property, the Switch is bound to it.
+
+[click] The generator calls this method after each change, you know it from lecture 7.
+
+[click] That is all. AppThemeBinding everywhere takes the other value.
+
+It is not required in the project. But try your application in both themes.
+-->
+
+---
+
+# Changing the language while running
+
+<<< ./assets/samples/App/Services/Translator.cs#translator {all|3|7|11|12}
+
+```xml
+<Button Text="{services:Translate Save}" />
+```
+
+<!--
+x:Static is read once, so open pages would keep the old language. We need something a binding can watch.
+
+[click] One for the whole application.
+
+[click] An indexer: a key in, a text out. When the text is missing, we see the key, not an empty button.
+
+[click] The new language.
+
+[click] Null means: everything has changed. All bindings ask again.
+
+The Translate extension only shortens the binding, its code is in the self-study part. CookBook has the same thing under the name DynamicTranslate.
+-->
 
 ---
 class: dense

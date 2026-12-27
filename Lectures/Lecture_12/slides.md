@@ -28,7 +28,7 @@ When time runs out, skip Abstract Factory and Visitor. Do not skip Decorator, St
 5. When not to use a pattern
 
 <!--
-The last lecture. There is almost nothing new in it, and that is good news: you have already written most of these patterns, only nobody told you their names.
+The last lecture. There is almost nothing new in it, and that is good news: you have already written most of these patterns, only you do not know all the names. A few of them you heard in lecture 4, today come the others.
 
 For every pattern we ask the same: what is the problem, how does the code look, where have you seen it, and when not to use it.
 -->
@@ -252,7 +252,7 @@ One object creates **more things that belong together**:
 </div>
 
 <!--
-This is a real class from .NET. Entity Framework stands on it.
+This is a real class from .NET, a part of ADO.NET. Entity Framework uses its connections and commands too.
 
 [click] For PostgreSQL the call would have NpgsqlFactory, and nothing would change here.
 
@@ -293,7 +293,7 @@ Imagine a constructor with twelve parameters and nine of them the same in every 
 <<< ./assets/samples/Tests/Creating.cs#builder-use {all}
 
 ```csharp
-var builder = MauiApp.CreateBuilder();       // lecture 7
+var builder = MauiApp.CreateBuilder();       // lecture 8
 builder.UseMauiApp<App>();
 builder.Services.AddSingleton<AppShell>();
 var app = builder.Build();
@@ -443,7 +443,7 @@ public async Task SendEmailAsync(string to, string from, string subject, string 
 </div>
 
 <!--
-All of the infrastructure layer is made of adapters. In lecture 3 you heard another name of Clean Architecture: ports and adapters.
+All of the infrastructure layer is made of adapters. In lecture 3 you heard about a relative of Clean Architecture that has it in its name: ports and adapters.
 
 [click] The interface is in the application layer.
 
@@ -808,7 +808,7 @@ protected virtual Task LoadDataAsync() => Task.CompletedTask;
 
 <div class="callout">
 <v-switch at="1">
-<template #0>You know this from lecture 2: the base class of all screens in CookBook.</template>
+<template #0>The base class of all screens in CookBook.</template>
 <template #1>The parent decides <b>when</b>. It calls a method and does not know what it does.</template>
 <template #2>A child decides <b>what</b> to load.</template>
 </v-switch>
@@ -947,7 +947,7 @@ Pattern matching from lecture 2 with two values at once.
 
 [click] The last line catches everything else.
 
-[click] For your project, for example a rental that is reserved, lent and returned, the table is enough.
+[click] Before you write either of them, ask if you need to store the state at all. In your project it can be computed: a rental is closed when all items have the day of their return. What is computed can never be wrong.
 -->
 
 ---
@@ -1015,7 +1015,7 @@ What they have in common: **a request is an object**. So it can be stored, put i
 <!--
 The same word three times, and it is not a coincidence.
 
-The first one contains the code. The third one contains only an id, and the code is in another class. That is why it can be saved to a database: the outbox in the version 3 does exactly this with events.
+The first one contains the code. The third one contains only an id, and the code is in another class. That is why it can be saved to a database: version 3 does exactly this with events, it saves them and sends them later. It is called an outbox.
 -->
 
 ---
@@ -1221,7 +1221,7 @@ The caller sees a row of steps, not a tree.
 
 [click] Recursion again.
 
-[click] Nothing is done in advance. LINQ works in the same way, it is called deferred execution.
+[click] Nothing is done in advance. You know it from lecture 6 as deferred execution.
 -->
 
 ---
@@ -1292,6 +1292,7 @@ The visitor also remembers the result.
 
 - **Visitor:** many operations, and the compiler has to watch that none of the types is missing.
 - **`switch`:** a few operations, or classes you can not change.
+- A fixed set of types? `union` from lecture 2: a `switch`, **and** the compiler watches it.
 
 </div>
 
@@ -1494,7 +1495,7 @@ A recipe, how else.
 <!--
 This is the end of the lectures. At the beginning you wrote an application in one file. Now you have a domain, a database, tests, screens and a package for users, and you know the names of what you did.
 
-Good luck with the last phase of the project and at the defence. Ask there what the names of your patterns are, and be ready to say why you use them.
+Good luck with the last phase of the project and at the defence. We may ask you there which patterns you have used, so be ready to say why.
 -->
 
 ---
@@ -1553,7 +1554,7 @@ class: dense
 
 # Run the samples
 
-The folder [`Lectures/Lecture_12/assets/samples`](https://github.com/nesfit/ICS/tree/integration/2026_2027/Lectures/Lecture_12/assets/samples) contains the samples from the slides with tests. The code of CookBook is linked under each slide.
+The folder [`Lectures/Lecture_12/assets/samples`](https://github.com/nesfit/ICS/tree/master/Lectures/Lecture_12/assets/samples) contains the samples from the slides with tests. The code of CookBook is linked under each slide.
 
 ```sh
 dotnet test Lecture12.slnx

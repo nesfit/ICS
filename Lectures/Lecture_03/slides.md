@@ -36,7 +36,7 @@ First the whole application from above, then why it looks like this, then its mo
 | Folder | What it shows | Use it for |
 |---|---|---|
 | `1-simple` | classes, rules and a console | the first two lectures and exercises |
-| `2-clean-services` | Clean Architecture, database, MAUI | **the mandatory base of your project** |
+| `2-clean-services` | Clean Architecture, database, MAUI | **the model for your project** |
 | `3-clean` | MediatR, CQRS, domain events | optional extensions |
 
 This lecture uses the code of `2-clean-services`. Slides about the extensions are marked **Version 3**.
@@ -142,6 +142,8 @@ if (result.IsFailure)
 ```
 
 The return type tells the caller that the operation may fail. An exception is not visible in the signature.
+
+**`Result<T>`** has `IsSuccess`, then a `Value`, or `IsFailure`, then an `Error` with a code and a message.
 
 <!--
 In the second lecture we threw an exception for a broken rule. Version 2 returns a value instead, and you will see it on each of the next slides.
@@ -721,7 +723,7 @@ class: dense
 | Checks | rules between its values | its own value |
 | In CookBook | `Recipe`, `RecipeIngredient`, `RecipeReview`, `Ingredient` | `RecipeName`, `RecipeDuration`, `IngredientAmount`, `ImageUrl` |
 
-A renamed recipe is still the same recipe. Two recipes called "Pancakes" are two recipes, but two names "Pancakes" are the same name.
+A renamed recipe is still the same recipe. Two recipes called "Pancakes" are two recipes, but two names "Pancakes" are the same name. **Compare entities by `Id`, not by `==`.**
 
 <!--
 You know the technical part from lecture 2: EntityBase with an Id, and records compared by value. Here is the reason for it.
@@ -806,6 +808,37 @@ The type communicates meaning and guarantees that its creation rules passed.
 
 <!--
 Read only the signatures. In the first one you have to look inside, or trust the caller. The second one answers both questions.
+-->
+
+---
+class: large-code
+---
+
+# A value object with two values
+
+For how many people is a meal? **From – to**:
+
+<<< ../Lecture_05/assets/sln/Tests/PortionsTests.cs#portions {all|3-4|6-9|11}
+
+<div class="callout">
+<v-switch at="1">
+<template #0>One number alone is right or wrong. Two numbers can be wrong <b>together</b>.</template>
+<template #1>Both values are in one object, one without the other makes no sense.</template>
+<template #2>The rule <b>between them</b> is checked in one place: the lower number first.</template>
+<template #3>A question about the value belongs to the value.</template>
+</v-switch>
+</div>
+
+<!--
+So far each value object had one value inside. Then somebody could say that it is only a number with a check.
+
+[click] The numbers belong together, like a start and an end.
+
+[click] Without this type, every method with two numbers would have to check their order. And one day somebody would swap them.
+
+[click] The knowledge is next to the data, not in a service.
+
+Look for something like this in your assignment. How to save it to a database comes in lecture 5.
 -->
 
 ---

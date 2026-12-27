@@ -12,7 +12,7 @@ layout: cover
 Jan Pluskal
 
 <!--
-Two hours and one hour. Break after the part about inheritance, the third hour starts with exceptions. When time runs out, skip partial types and the three kinds of polymorphism.
+Two hours and one hour. Break after the part about inheritance, the third hour starts with exceptions. When time runs out, skip partial types.
 
 The first half (classes, inheritance, interfaces) is needed for the domain in lecture 3. The second half (delegates, events, lambdas) is needed for LINQ in lecture 6 and MVVM in lecture 7.
 -->
@@ -705,22 +705,6 @@ Let students vote before the click: "radius 5", "radius 0", or an exception?
 -->
 
 ---
-
-# Three kinds of polymorphism
-
-| Kind | One name works for… | In C# |
-|---|---|---|
-| **Subtype** | derived types | `virtual`, `abstract`, interfaces |
-| **Parametric** | any type | generics: `List<T>` |
-| **Ad hoc** | listed types | overloading of methods and operators |
-
-In object-oriented programming, "polymorphism" usually means the first kind.
-
-<!--
-Only the names, you will meet them in books. We have just seen the first row, generics come later today, overloading we already know. Skip this slide when time runs out.
--->
-
----
 class: large-code
 ---
 
@@ -970,75 +954,9 @@ Now the same ideas in the application you will start from.
 
 [click] Abstract, because there is no such thing as "an entity" alone. Everything with an identity has an Id.
 
-[click] When it was created and changed. Written once, and all entities have it.
+[click] When it was created and changed. Written once, and all entities have it. These are technical data for the database, that is why they have a public setter. Do not write the data of your own entities like this, in lecture 3 only methods change them.
 
 [click] The same base as in the circle, only with an Id instead of a name.
--->
-
----
-class: large-code
----
-
-# CookBook: one method is different
-
-Every repository loads an object by its `Id`:
-
-<<< ../_snippets/L02/repository-get.cs {all|1}
-
-<CodeSource name="L02/repository-get.cs" />
-
-A recipe needs its ingredients and reviews too:
-
-<<< ../_snippets/L02/recipe-repository-get.cs {all|1|3-4}{at:2}
-
-<CodeSource name="L02/recipe-repository-get.cs" />
-
-<!--
-A repository loads and saves objects. Do not explain Entity Framework.
-
-[click] Virtual: this is enough for most objects, but somebody may need more.
-
-[click] A recipe does. The method has the same name, the caller does not see any difference.
-
-[click] These two lines are the difference. Adding, updating and deleting are inherited without a change.
--->
-
----
-class: dense
----
-
-# CookBook: the parent calls the child
-
-The base class of all screens decides **when** to load the data:
-
-```csharp {all|4|7}
-public async Task OnAppearingAsync()
-{
-    if (_forceDataRefresh)
-        await LoadDataAsync();
-}
-
-protected virtual Task LoadDataAsync() => Task.CompletedTask;
-```
-
-<CodeSource name="L02/view-model-base"> (shortened)</CodeSource>
-
-A screen decides **what** to load:
-
-<<< ../_snippets/L02/settings-load.cs {all|1|4-5}{at:3}
-
-<CodeSource name="L02/settings-load.cs" />
-
-<!--
-Until now the child called the parent by base. Here it is the other way round.
-
-[click] The parent decides when. It calls a method and does not know what it does.
-
-[click] It is virtual and empty, because some screens have nothing to load.
-
-[click] The screen with settings replaces it.
-
-[click] And decides what to load. This is the design pattern Template method. You will meet these classes again in lecture 7.
 -->
 
 ---
@@ -1133,7 +1051,7 @@ How much code would this be as a class? About thirty lines.
 # When to use a record
 
 - **Good for:** requests and responses, value objects, settings, messages
-- **Not for:** entities with an identity. Two recipes with the same name are still two recipes.
+- **Not for:** entities with an identity. Two recipes with the same name are still two recipes. In CookBook they are records only to be short, so compare `Id`, not `==`.
 
 Beware of collections inside a record:
 
@@ -1162,7 +1080,7 @@ New in C# 15. The result is a shape, or the information that there is none:
 
 <<< ./assets/sln/Tests/Unions.cs#union-use {all|3|4}{at:2}
 
-- No `_` is needed. If you forget one of the types, the compiler gives a warning.
+- `Find` returns `FindResult`. No `_` is needed. If you forget one of the types, the compiler gives a warning.
 - In lecture 3 you will see `Result`, a solution of the same problem without a union.
 
 <!--
@@ -1352,36 +1270,6 @@ The same class with one change.
 [click] The same mistake as before, now it does not compile.
 
 [click] And we get a number, without a cast.
--->
-
----
-class: large-code
----
-
-# Open and closed types
-
-<<< ./assets/sln/Tests/Generics.cs#open-closed {all|1-2|3|5|6}
-
-<div class="callout">
-<v-switch at="1">
-<template #0><code>SimpleStack&lt;T&gt;</code> is an <b>open</b> type: a template with a free place.</template>
-<template #1>A <b>closed</b> type has the place filled in. Only closed types have objects.</template>
-<template #2>Outside of a generic class or method there is no <code>T</code>.</template>
-<template #3>Two closed types are two different types.</template>
-<template #4>Since C# 14, <code>nameof</code> accepts an open type.</template>
-</v-switch>
-</div>
-
-<!--
-Two words that you will meet in documentation and in error messages.
-
-[click] The template is filled in, we can create objects.
-
-[click] Nobody has said what T is.
-
-[click] A stack of numbers and a stack of texts have nothing in common except the template.
-
-[click] A detail for logs and error messages.
 -->
 
 ---
@@ -2355,6 +2243,118 @@ class: large-code
 `transform(3)` is a short form of `transform.Invoke(3)`, and `transform = Square` of `transform = new Transformer(Square)`.
 
 ---
+class: large-code
+---
+
+# CookBook: one method is different
+
+Every repository loads an object by its `Id`:
+
+<<< ../_snippets/L02/repository-get.cs {all|1}
+
+<CodeSource name="L02/repository-get.cs" />
+
+A recipe needs its ingredients and reviews too:
+
+<<< ../_snippets/L02/recipe-repository-get.cs {all|1|3-4}{at:2}
+
+<CodeSource name="L02/recipe-repository-get.cs" />
+
+<!--
+A repository loads and saves objects, more in lecture 5. Read `aggregate => aggregate.Id == id` as a condition, it is a lambda.
+
+[click] Virtual: this is enough for most objects, but somebody may need more.
+
+[click] A recipe does. The method has the same name, the caller does not see any difference.
+
+[click] These two lines are the difference. Adding, updating and deleting are inherited without a change.
+-->
+
+---
+class: dense
+---
+
+# CookBook: the parent calls the child
+
+The base class of all screens decides **when** to load the data:
+
+```csharp {all|4|7}
+public async Task OnAppearingAsync()
+{
+    if (_forceDataRefresh)
+        await LoadDataAsync();
+}
+
+protected virtual Task LoadDataAsync() => Task.CompletedTask;
+```
+
+<CodeSource name="L02/view-model-base"> (shortened)</CodeSource>
+
+A screen decides **what** to load:
+
+<<< ../_snippets/L02/settings-load.cs {all|1|4-5}{at:3}
+
+<CodeSource name="L02/settings-load.cs" />
+
+<!--
+Until now the child called the parent by base. Here it is the other way round.
+
+[click] The parent decides when. It calls a method and does not know what it does.
+
+[click] It is virtual and empty, because some screens have nothing to load.
+
+[click] The screen with settings replaces it.
+
+[click] And decides what to load. This is the design pattern Template method. You will meet these classes again in lecture 7.
+-->
+
+---
+
+# Three kinds of polymorphism
+
+| Kind | One name works for… | In C# |
+|---|---|---|
+| **Subtype** | derived types | `virtual`, `abstract`, interfaces |
+| **Parametric** | any type | generics: `List<T>` |
+| **Ad hoc** | listed types | overloading of methods and operators |
+
+In object-oriented programming, "polymorphism" usually means the first kind.
+
+<!--
+Only the names, you will meet them in books. We have just seen the first row, generics come later today, overloading we already know. Skip this slide when time runs out.
+-->
+
+---
+class: large-code
+---
+
+# Open and closed types
+
+<<< ./assets/sln/Tests/Generics.cs#open-closed {all|1-2|3|5|6}
+
+<div class="callout">
+<v-switch at="1">
+<template #0><code>SimpleStack&lt;T&gt;</code> is an <b>open</b> type: a template with a free place.</template>
+<template #1>A <b>closed</b> type has the place filled in. Only closed types have objects.</template>
+<template #2>Outside of a generic class or method there is no <code>T</code>.</template>
+<template #3>Two closed types are two different types.</template>
+<template #4>Since C# 14, <code>nameof</code> accepts an open type.</template>
+</v-switch>
+</div>
+
+<!--
+Two words that you will meet in documentation and in error messages.
+
+[click] The template is filled in, we can create objects.
+
+[click] Nobody has said what T is.
+
+[click] A stack of numbers and a stack of texts have nothing in common except the template.
+
+[click] A detail for logs and error messages.
+-->
+
+---
 class: dense
 ---
 
@@ -2362,7 +2362,7 @@ class: dense
 
 | Version | What you can meet |
 |---|---|
-| C# 12 | primary constructors, collection expressions `[1, 2, ..others]`, default values of lambda parameters, `using Points = List<(int X, int Y)>;` |
+| C# 12 | primary constructors, collection expressions `[1, 2, ..others]`, default values of lambda parameters, `using Point = (int X, int Y);` |
 | C# 13 | `params` for any collection, partial properties, `[^1] = 0` in an object initializer |
 | C# 14 | `field` in properties, extension members, `recipe?.Note = "…"`, `nameof(List<>)`, partial constructors and events, your own `+=` |
 | C# 15 | `union` |

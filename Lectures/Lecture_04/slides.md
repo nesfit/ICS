@@ -404,12 +404,14 @@ class: large-code
 
 With `DateTimeOffset.Now` inside, the result would depend on the day when the test runs.
 
+When only whole days matter, as in your project, use **`DateOnly`**.
+
 <!--
 Read the method: a recipe is new for seven days. The current time is a parameter, the domain does not look at the clock.
 
 [click] So we can test the sixth and the seventh day, again just around the limit.
 
-In the project you have the same: is the rental late? Pass today as a parameter.
+In the project you have the same: is the rental late? Pass today as a parameter. A rental counts days, so a type with hours and time zones would only cause trouble.
 -->
 
 ---

@@ -61,7 +61,7 @@ You develop on Windows, the tests run on Linux in CI, and the user has a Mac. **
 <!--
 Two different questions: where do you write the code, and where does it run?
 
-[click] You already know this situation. The tests of your project run in CI, and that is a computer with Linux.
+[click] You already know this situation. The tests of your project run in CI, and that is a computer with Linux. For phase 3 you change it to Windows, because of MAUI. Have you done it?
 -->
 
 ---
@@ -301,6 +301,8 @@ Let them think for a moment, somebody will find it.
 | temporary files | `Path.GetTempPath()` |
 
 <!--
+Check the database of your project today: which folder is it in? We said it in lecture 9.
+
 Ask the system, do not invent a path.
 
 [click] On Windows it is AppData Local, on Linux dot local share, on Android a private folder of the application.
@@ -885,7 +887,7 @@ Three things that were in Linux before Docker. Docker made them easy to use.
 </div>
 
 <!--
-Two words that are often mixed. You know this relation from the first lecture.
+Two words that are often mixed. You know this relation from the second lecture.
 
 [click] So where do we put a database? Wait for the volume.
 -->
@@ -1276,7 +1278,7 @@ All of them were in the lecture. Go through the left column and let them say the
 **Next time:** design patterns.
 
 <!--
-Phase 3 of the project is in three weeks. Before you hand it in, try the simplest test of today: clone the repository to another folder, or better to a computer of a colleague, and run it.
+Phase 3 of the project is in three weeks. Before you hand it in, try the simplest test of today: publish it, copy the published files to a computer of a colleague, and run them there. Cloning the repository shows another mistake: a file you forgot to add to Git.
 -->
 
 ---
@@ -1308,7 +1310,7 @@ class: dense
 
 # Run the samples
 
-The folder [`Lectures/Lecture_11/assets`](https://github.com/nesfit/ICS/tree/integration/2026_2027/Lectures/Lecture_11/assets) contains the code from the slides.
+The folder [`Lectures/Lecture_11/assets`](https://github.com/nesfit/ICS/tree/master/Lectures/Lecture_11/assets) contains the code from the slides.
 
 ```sh
 dotnet test samples/Lecture11.slnx         # what differs between systems

@@ -166,10 +166,10 @@ class: large-code
 
 <div class="callout">
 <v-switch at="1">
-<template #0>You know this from console applications: a <b>builder</b>, services, and then the application.</template>
+<template #0>A <b>builder</b>, services, and then the application.</template>
 <template #1>The builder collects the settings.</template>
 <template #2><b>Which class is the application.</b> We look at it in a moment.</template>
-<template #3>Registration in the <b>DI container</b>, the next slide.</template>
+<template #3>Registration in the <b>DI container</b>, <code>AddScoped</code> from lecture 4. More on the next slide.</template>
 <template #4>From now on the container can not be changed.</template>
 </v-switch>
 </div>
@@ -177,7 +177,7 @@ class: large-code
 <!--
 Each platform starts in its own way, and each of them calls this method.
 
-[click] The same idea as in exercise 5.
+[click] A builder is an object that puts another one together step by step. You will see the same shape in a web application.
 
 [click] MAUI creates App through the container.
 
@@ -753,6 +753,8 @@ class: dense
 Do not read it, students return to it when they write the project. The picture shows how they look on Windows.
 
 A number: Entry with Keyboard="Numeric" shows a numeric keyboard on a phone. On Windows the user can still type letters, so you have to check it.
+
+DatePicker has a DateTime with a question mark. When your domain uses DateOnly, change it in the view model, a binding does not do it.
 -->
 
 ---
@@ -1136,7 +1138,7 @@ So write `ApplyQueryAttributes` so that **it does not matter when it runs twice*
 <!--
 Vote: the old name, or the new one?
 
-[click] The page of the detail was not created again, it was lying under the form. When you load data only once, the old name stays.
+[click] The page of the detail was not created again, it was lying under the form. When you load data only once, the old name stays. A list has to load again too, and it needs a button Refresh: another running application may have changed the data.
 
 [click] Shell repeats the parameters. It is tested in the sample. Whoever loads or adds something in ApplyQueryAttributes does it twice.
 -->

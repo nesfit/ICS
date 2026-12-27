@@ -736,7 +736,8 @@ class: large-code
 <div v-click="2">
 
 - EF sees only the **name** of the method, not what is inside. The database does not have it.
-- Write the condition directly in the lambda.
+- The same with a **computed property**, for example `rental.IsClosed`: it is C#, not a column.
+- Write the condition directly in the lambda, from what is in the table.
 - The message offers `AsEnumerable`. **Do not take it**: it loads the whole table.
 
 </div>
@@ -744,7 +745,7 @@ class: large-code
 <!--
 The compiler has nothing against it. When do we find out?
 
-[click] When the query runs, not when it is written down. So every query needs a test with a real database.
+[click] When the query runs, not when it is written down. So every query needs a test with a real database. In the project you will meet it with the state of a rental: ask if all items have the day of their return.
 
 [click] Do not take the advice from the message without thinking. AsEnumerable means: from now on, in memory. That is the error from the previous slide.
 -->
@@ -778,7 +779,7 @@ You will meet it in the project as soon as you start with searching.
 
 The column contains a text, the property is an object. In the configuration we have written how to go from one to the other, and EF does it only for the whole object.
 
-The operator is the only thing we add to the domain because of queries. It is one line and it does not know anything about a database.
+Because of queries we add two things to the domain: this conversion, and the operators for comparing two durations. They are single lines and they do not know anything about a database.
 -->
 
 ---
@@ -862,7 +863,7 @@ This is the query from exercise 5.
 
 [click] The application must not know that there is SQLite. The interface has only the tables and SaveChangesAsync. AsNoTracking on the next line says that we only read, we come back to it.
 
-[click] A name, a duration, a number. The amounts stay where they are.
+[click] A name, a duration, a number. The amounts stay where they are. Why may we write Value here? Because the last Select is finished in C#, from a loaded column. In Where or OrderBy it would be an exception.
 
 [click] Include is needed when you want to have the list in memory. When you only ask about it inside of a query, EF finds out by itself. On the next slide is the SQL.
 -->
@@ -1175,33 +1176,31 @@ Remember the vote about deleting a lemon last week. Restrict has thrown DbUpdate
 -->
 
 ---
-class: large-code
----
 
 # In your project: is the item free?
 
-The item is rented **from the 5th to the 10th**. Somebody wants it from the 9th to the 12th.
+The item is rented **from the 5th to the 10th**, both days count. When can somebody else have it?
 
 <div v-click="1">
 
-<<< ./assets/samples/Tests/RentalTests.cs#overlap
+<<< ./assets/samples/Tests/RentalTests.cs#overlap {all|2|3}{at:2}
 
 </div>
 
-| Wanted | Overlap |
+| Wanted | Taken? |
 |---|---|
-| 1st to 5th | no, it ends on the day the other one starts |
-| 9th to 12th | **yes** |
-| 6th to 8th | **yes**, it is inside |
-| 1st to 12th | **yes**, it is around |
-| 10th to 12th | no, the item is returned on the 10th |
+| 1st to 4th, 11th to 12th | no |
+| 1st to 5th, 10th to 12th | **yes**, one day is common |
+| 6th to 8th, 1st to 12th | **yes**, inside and around |
 
 <!--
 This is the most important rule of the project, and it needs other rentals, so it belongs to the service. Let them write the condition first, most people start with four cases and or between them.
 
-[click] One condition is enough: each of them starts before the other one ends. Write it as a query, not over a loaded list.
+[click] One query. It runs in the database, no rental is loaded.
 
-Whether the day of return is already free is your decision. If not, use less or equal. Write it down and test the borders.
+[click] Each of them starts before the other one ends. Less or equal, because the assignment counts the first and the last day. A rental can take one day, with less than two people would get the same item on the same day.
+
+[click] A question about the items of the rental. A returned item does not block anybody, even when the rental has not ended. Test the borders and the returned item.
 -->
 
 ---
@@ -1491,7 +1490,7 @@ layout: section
 7. Why can EF not translate your own method?
 8. Why does `recipe.Ingredients.Count` in `Select` work without `Include`?
 9. Why do you count before `Take`?
-10. Does the rule "a user can have at most 3 active rentals" belong to the domain, or to a service?
+10. Does the rule "a user can have at most 5 rentals that are not closed" belong to the domain, or to a service?
 
 ---
 class: large-code

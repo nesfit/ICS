@@ -919,7 +919,7 @@ class: large-code
 
 <<< ./assets/samples/Tests/Tpl.cs#plinq {all|2|3-4|5}
 
-- `AsParallel` turns LINQ from lecture 2 into a parallel query. **Nothing else changes.**
+- `AsParallel` turns LINQ from lecture 6 into a parallel query. **Nothing else changes.**
 - The results come **in any order**. `AsOrdered` keeps the original one, for a price.
 
 <div v-click="4" class="callout warning">
@@ -1389,7 +1389,7 @@ class: large-code
 </div>
 
 <!--
-You already have CancellationToken in the methods of your services, now we see what it is for.
+You have seen a CancellationToken in SaveChangesAsync, now we see what it is for.
 
 [click] Two objects, so that the worker can not cancel the others.
 
@@ -1406,7 +1406,7 @@ You already have CancellationToken in the methods of your services, now we see w
 
 <<< ./assets/samples/Tests/Async.cs#token {all|1|5|6}
 
-`RecipeListViewModel` → `RecipeService` → repository → Entity Framework: everybody **passes it on**.
+`RecipeListViewModel` → `RecipeService` → repository → Entity Framework: everybody **should pass it on**. In our samples it was left out, to keep them short.
 
 <!--
 The other side: how to write an operation that can be cancelled.

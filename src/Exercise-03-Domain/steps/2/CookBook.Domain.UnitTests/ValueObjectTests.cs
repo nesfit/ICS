@@ -8,6 +8,7 @@ public class ValueObjectTests
     [InlineData("")]
     [InlineData("   ")]
     [InlineData("ab")]
+    [InlineData("a  ")]
     public void RecipeName_TooShort_Fails(string name)
     {
         Assert.True(RecipeName.CreateObject(name).IsFailure);

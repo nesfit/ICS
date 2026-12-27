@@ -182,6 +182,8 @@ Most samples are **automated tests**, so what you see compiles and runs.
 </v-switch>
 </div>
 
+You will also see `Assert.Throws<X>(() => code)`: this code has to end with the exception `X`.
+
 Try them: `dotnet test` in the folder `Lectures/Lecture_01/assets/sln`.
 
 <!--
@@ -1647,7 +1649,7 @@ class: dense
 | **patch** `1` | an error is fixed | `fix` |
 
 - **[semantic-release](https://semantic-release.gitbook.io/semantic-release/)** computes the version from the commits and publishes the package. It removes the connection between human emotions and version numbers.
-- **Branches:** GitFlow has long-lived branches `develop` and `release`. For your project it is enough to have one main branch and a short branch for every change.
+- **Branches:** GitFlow has two long-lived branches, `main` and `develop`, and short ones for features, releases and fixes. For your project it is enough to have one main branch and a short branch for every change.
 
 ---
 class: large-code

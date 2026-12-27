@@ -2167,73 +2167,6 @@
     },
     {
       "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "CookBook: one method is different",
-      "code": "Lectures/_snippets/L02/repository-get.cs",
-      "sha256": "53aa3e7ce7aa649fd2b136163d4a5719d8ffdbb5b31f883a7ef9fad673c526a8",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: public virtual async Task<TAggregate?> GetByIdAsync(Guid id)"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "CookBook: one method is different",
-      "code": "Lectures/_snippets/L02/recipe-repository-get.cs",
-      "sha256": "030e1abdc818605c95e43b7c222c27feabfb7e800726cbe303585e53c65c7387",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: public override async Task<Recipe?> GetByIdAsync(Guid id)"
-        ],
-        [
-          "3: .Include(recipe => recipe.Ingredients)",
-          "4: .Include(recipe => recipe.Reviews)"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "CookBook: the parent calls the child",
-      "code": "inline 1",
-      "sha256": "9576318ea60a42d0ae80f690f8642c1e46ad6a8917bb6d2833b8a63462f481e8",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "4: await LoadDataAsync();"
-        ],
-        [
-          "7: protected virtual Task LoadDataAsync() => Task.CompletedTask;"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "CookBook: the parent calls the child",
-      "code": "Lectures/_snippets/L02/settings-load.cs",
-      "sha256": "5013c5600f74f3ee60a675347cc48d8bf91916eaf85231c72b35a9b1f2d66834",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: protected override async Task LoadDataAsync()"
-        ],
-        [
-          "4: LoadLanguageSettings();",
-          "5: LoadThemeSettings();"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
       "slide": "CookBook: why is there no `Soup : Recipe`?",
       "code": "Lectures/_snippets/L02/recipe-type.cs",
       "sha256": "267dad765cc23791657ce0ed53454e73c19294ad2264d6e97115afd100970d5a",
@@ -2515,30 +2448,6 @@
         ],
         [
           "5: int number = stack.Pop();   // no cast"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_02/slides.md",
-      "slide": "Open and closed types",
-      "code": "Lectures/Lecture_02/assets/sln/Tests/Generics.cs#open-closed",
-      "sha256": "75ef59db052cb925c150fd2f322efbe43c07e0bebc4b4e4a92e5824d5a36985d",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: var numbers = new SimpleStack<int>();        // closed types: T is known",
-          "2: var texts = new SimpleStack<string>();"
-        ],
-        [
-          "3: // var stack = new SimpleStack<T>();         // error: what is T here?"
-        ],
-        [
-          "5: Assert.NotEqual(numbers.GetType(), texts.GetType());"
-        ],
-        [
-          "6: Assert.Equal(\"SimpleStack\", nameof(SimpleStack<>));"
         ]
       ]
     },
@@ -3328,6 +3237,97 @@
       ]
     },
     {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "CookBook: one method is different",
+      "code": "Lectures/_snippets/L02/repository-get.cs",
+      "sha256": "53aa3e7ce7aa649fd2b136163d4a5719d8ffdbb5b31f883a7ef9fad673c526a8",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public virtual async Task<TAggregate?> GetByIdAsync(Guid id)"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "CookBook: one method is different",
+      "code": "Lectures/_snippets/L02/recipe-repository-get.cs",
+      "sha256": "030e1abdc818605c95e43b7c222c27feabfb7e800726cbe303585e53c65c7387",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public override async Task<Recipe?> GetByIdAsync(Guid id)"
+        ],
+        [
+          "3: .Include(recipe => recipe.Ingredients)",
+          "4: .Include(recipe => recipe.Reviews)"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "CookBook: the parent calls the child",
+      "code": "inline 1",
+      "sha256": "9576318ea60a42d0ae80f690f8642c1e46ad6a8917bb6d2833b8a63462f481e8",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: await LoadDataAsync();"
+        ],
+        [
+          "7: protected virtual Task LoadDataAsync() => Task.CompletedTask;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "CookBook: the parent calls the child",
+      "code": "Lectures/_snippets/L02/settings-load.cs",
+      "sha256": "5013c5600f74f3ee60a675347cc48d8bf91916eaf85231c72b35a9b1f2d66834",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: protected override async Task LoadDataAsync()"
+        ],
+        [
+          "4: LoadLanguageSettings();",
+          "5: LoadThemeSettings();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_02/slides.md",
+      "slide": "Open and closed types",
+      "code": "Lectures/Lecture_02/assets/sln/Tests/Generics.cs#open-closed",
+      "sha256": "75ef59db052cb925c150fd2f322efbe43c07e0bebc4b4e4a92e5824d5a36985d",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var numbers = new SimpleStack<int>();        // closed types: T is known",
+          "2: var texts = new SimpleStack<string>();"
+        ],
+        [
+          "3: // var stack = new SimpleStack<T>();         // error: what is T here?"
+        ],
+        [
+          "5: Assert.NotEqual(numbers.GetType(), texts.GetType());"
+        ],
+        [
+          "6: Assert.Equal(\"SimpleStack\", nameof(SimpleStack<>));"
+        ]
+      ]
+    },
+    {
       "deck": "Lectures/Lecture_03/slides.md",
       "slide": "Step 1: the view binds a button",
       "code": "inline 1",
@@ -3516,6 +3516,30 @@
           "11: ? Result.Failure<RecipeName>(RecipeValueObjectsErrors.RecipeNameNotInvalidError())",
           "12: : Result.Success(new RecipeName(value));",
           "13: }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_03/slides.md",
+      "slide": "A value object with two values",
+      "code": "Lectures/Lecture_05/assets/sln/Tests/PortionsTests.cs#portions",
+      "sha256": "d1b1e6f8f308753b87f7a3161e74b6a3fbe0882ddd76d00750f279488e38f54a",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: public int From { get; private init; }",
+          "4: public int To { get; private init; }"
+        ],
+        [
+          "6: public static Result<Portions> Create(int from, int to)",
+          "7: => from < 1 || to < from",
+          "8: ? Result.Failure<Portions>(PortionsErrors.Invalid)",
+          "9: : Result.Success(new Portions { From = from, To = to });"
+        ],
+        [
+          "11: public bool IsEnoughFor(int people) => people <= To;"
         ]
       ]
     },
@@ -4609,6 +4633,44 @@
     },
     {
       "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "A value object with two values",
+      "code": "Lectures/Lecture_05/assets/sln/Tests/PortionsTests.cs#complex-property",
+      "sha256": "8c196a4a27bec3341f1cb3d281bf238bc81b1c64d069324443d1de32245b3579",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "A value object with two values",
+      "code": "Lectures/Lecture_05/assets/sln/Tests/PortionsTests.cs#complex-query",
+      "sha256": "d5d14c99c43028f44c662d6c1029af982b716a084461b1f6db64baaf8c2974ea",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: .Where(meal => meal.Portions.To >= people)"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "A value object with two values",
+      "code": "inline 1",
+      "sha256": "2fc217f279bf432228946d7ab7d76b9589aa8eeb7994c4f405f5a197cf3e8890",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "all"
+        ],
+        [
+          "1: WHERE \"m\".\"Portions_To\" >= @people"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
       "slide": "One class for one entity",
       "code": "inline 1",
       "sha256": "19f51c6be815698482e8fb428e54f8f45e497464a53c2babefbd1cc73b8af538",
@@ -4889,33 +4951,6 @@
     },
     {
       "deck": "Lectures/Lecture_05/slides.md",
-      "slide": "One implementation for all",
-      "code": "Lectures/_snippets/L05/ef-repository.cs",
-      "sha256": "eb817ca56dee31c797bf82d3e273f2323b4fb734745b37259f6a97407a1ef6f9",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: public class EfRepository<TAggregate>(CookBookDbContext dbContext) : IRepository<TAggregate>",
-          "2: where TAggregate : class, IAggregateRoot"
-        ],
-        [
-          "4: protected readonly DbSet<TAggregate> DbSet = dbContext.Set<TAggregate>();"
-        ],
-        [
-          "6: public virtual async Task<TAggregate?> GetByIdAsync(Guid id)",
-          "7: => await DbSet.SingleOrDefaultAsync(aggregate => aggregate.Id == id);"
-        ],
-        [
-          "9: public void Add(TAggregate aggregate) => DbSet.Add(aggregate);",
-          "10: ",
-          "11: public void Delete(TAggregate aggregate) => DbSet.Remove(aggregate);"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_05/slides.md",
       "slide": "Nobody can forget Include any more",
       "code": "Lectures/_snippets/L03/ef-recipe-repository.cs",
       "sha256": "030e1abdc818605c95e43b7c222c27feabfb7e800726cbe303585e53c65c7387",
@@ -4974,20 +5009,6 @@
     },
     {
       "deck": "Lectures/Lecture_05/slides.md",
-      "slide": "Not every C# can become SQL",
-      "code": "Lectures/Lecture_05/assets/sln/Tests/LoadingTests.cs#name-value",
-      "sha256": "442add890ee4a81db7b00771797148bdc38ac157753971c3cbb34630476b8cc8",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "2: .Where(recipe => recipe.Name.Value.Contains(\"mon\"))"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_05/slides.md",
       "slide": "Seed: data for the beginning",
       "code": "Lectures/Lecture_05/assets/sln/Infrastructure/DbSeeder.cs#seed",
       "sha256": "effe78c01917bdb0afd6c24527aa13f9a63d2c91d09361635005d25c686c1562",
@@ -5027,6 +5048,33 @@
         [
           "4: services.AddScoped(typeof(IRepository<>), typeof(EfRepository<>));",
           "5: services.AddScoped<IRecipeRepository, EfRecipeRepository>();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_05/slides.md",
+      "slide": "One implementation for all",
+      "code": "Lectures/_snippets/L05/ef-repository.cs",
+      "sha256": "eb817ca56dee31c797bf82d3e273f2323b4fb734745b37259f6a97407a1ef6f9",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public class EfRepository<TAggregate>(CookBookDbContext dbContext) : IRepository<TAggregate>",
+          "2: where TAggregate : class, IAggregateRoot"
+        ],
+        [
+          "4: protected readonly DbSet<TAggregate> DbSet = dbContext.Set<TAggregate>();"
+        ],
+        [
+          "6: public virtual async Task<TAggregate?> GetByIdAsync(Guid id)",
+          "7: => await DbSet.SingleOrDefaultAsync(aggregate => aggregate.Id == id);"
+        ],
+        [
+          "9: public void Add(TAggregate aggregate) => DbSet.Add(aggregate);",
+          "10: ",
+          "11: public void Delete(TAggregate aggregate) => DbSet.Remove(aggregate);"
         ]
       ]
     },
@@ -5643,8 +5691,18 @@
       "deck": "Lectures/Lecture_06/slides.md",
       "slide": "In your project: is the item free?",
       "code": "Lectures/Lecture_06/assets/samples/Tests/RentalTests.cs#overlap",
-      "sha256": "a364bc73297ee17891a5c1e586ff1d5d3ae7dd9ae96ec734bbce2fabba34741e",
-      "steps": []
+      "sha256": "89be02c0778df8a8217325ab6f64b1c0d631571fb50e457654d08f3f53173773",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: rental.From <= to && from <= rental.To"
+        ],
+        [
+          "3: && rental.Items.Any(item => item.EquipmentId == equipmentId && item.ReturnedOn == null));"
+        ]
+      ]
     },
     {
       "deck": "Lectures/Lecture_06/slides.md",
@@ -5928,29 +5986,6 @@
     },
     {
       "deck": "Lectures/Lecture_07/slides.md",
-      "slide": "What has been generated",
-      "code": "inline 1",
-      "sha256": "b17bac7636eec354ea6028d5518da32b36f3c3b02e5044c851aa42c2f30a8061",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "6: if (!EqualityComparer<string>.Default.Equals(field, value))"
-        ],
-        [
-          "8: field = value;"
-        ],
-        [
-          "9: OnNameChanged(value);"
-        ],
-        [
-          "10: OnPropertyChanged(\"Name\");"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_07/slides.md",
       "slide": "What does the title show?",
       "code": "Lectures/Lecture_07/assets/samples/App/Generated/IngredientFormViewModel.cs#computed-wrong",
       "sha256": "3ad900d2e01f3495da95079b3dc59c578df7ad22e4d37ddf6f1bb073a7f79a59",
@@ -6101,6 +6136,13 @@
     },
     {
       "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "Converter: from a value to its look",
+      "code": "Lectures/Lecture_07/assets/samples/App/Final/IngredientListPage.xaml#resources",
+      "sha256": "04b524231269213426a840e398995307bf49c064b2e340b6c1b785b6b7709ce6",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
       "slide": "Loading data",
       "code": "Lectures/Lecture_07/assets/samples/App/Final/IngredientListViewModel.cs#load",
       "sha256": "5068552fc86042cc19ad1229b9e30da72835349af4fa9a4685fa7abd91be1124",
@@ -6154,6 +6196,27 @@
         [
           "9: try { SaveVoid(); }",
           "10: catch (InvalidOperationException) { ShowError(); }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "One place for exceptions",
+      "code": "Lectures/Lecture_07/assets/samples/App/Safe/ViewModelBase.cs#run",
+      "sha256": "ce8b7a5c7033cefd59e6b9cd58361b9ab23c013bc59f14c5c92a09223e9a4a6c",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "6: await operation();"
+        ],
+        [
+          "8: catch (Exception exception)",
+          "9: {",
+          "10: logger.LogError(exception, \"An operation of a screen has failed.\");",
+          "11: ErrorMessage = \"Something went wrong. Please try it again.\";",
+          "12: }"
         ]
       ]
     },
@@ -6325,6 +6388,29 @@
         ],
         [
           "12: Assert.Equal(\"Lemon\", Assert.Single(list.Ingredients).Name);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_07/slides.md",
+      "slide": "What has been generated",
+      "code": "inline 1",
+      "sha256": "b17bac7636eec354ea6028d5518da32b36f3c3b02e5044c851aa42c2f30a8061",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "6: if (!EqualityComparer<string>.Default.Equals(field, value))"
+        ],
+        [
+          "8: field = value;"
+        ],
+        [
+          "9: OnNameChanged(value);"
+        ],
+        [
+          "10: OnPropertyChanged(\"Name\");"
         ]
       ]
     },
@@ -7229,27 +7315,6 @@
     },
     {
       "deck": "Lectures/Lecture_09/slides.md",
-      "slide": "Switching by the user",
-      "code": "Lectures/Lecture_09/assets/samples/App/Settings/SettingsViewModel.cs#theme",
-      "sha256": "d9bbe9427e95fba040f639ac778b59ad3b7c94806fb68ae883ad4488d96295e3",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "1: [ObservableProperty]",
-          "2: public partial bool IsDark { get; set; }"
-        ],
-        [
-          "4: partial void OnIsDarkChanged(bool value)"
-        ],
-        [
-          "5: => App.Current!.UserAppTheme = value ? AppTheme.Dark : AppTheme.Light;"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_09/slides.md",
       "slide": "Static or dynamic?",
       "code": "Lectures/Lecture_09/assets/samples/App/Traps/ResourcesPage.xaml#resources",
       "sha256": "62ef6ab4bc65d4ec356ba4948025ac5020e3c376c7e448011302514b36b8c2e8",
@@ -7411,6 +7476,44 @@
     },
     {
       "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "Errors in the language of the user",
+      "code": "Lectures/Lecture_09/assets/samples/App/Recipes/RecipeFormViewModel.cs#translate",
+      "sha256": "0b27f07f4dca31455e2364ea83fcb644db0dd09341b3536df0738216a708bc71",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: var text = Translator.Instance[error.Code];"
+        ],
+        [
+          "4: return text == error.Code ? error.Message : text;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
+      "slide": "Switching by the user",
+      "code": "Lectures/Lecture_09/assets/samples/App/Settings/SettingsViewModel.cs#theme",
+      "sha256": "d9bbe9427e95fba040f639ac778b59ad3b7c94806fb68ae883ad4488d96295e3",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: [ObservableProperty]",
+          "2: public partial bool IsDark { get; set; }"
+        ],
+        [
+          "4: partial void OnIsDarkChanged(bool value)"
+        ],
+        [
+          "5: => App.Current!.UserAppTheme = value ? AppTheme.Dark : AppTheme.Light;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_09/slides.md",
       "slide": "Changing the language while running",
       "code": "Lectures/Lecture_09/assets/samples/App/Services/Translator.cs#translator",
       "sha256": "0d8876d610d2e1b0ad8f4da40053574340dbf311ece85eb893792d1ee78494a2",
@@ -7429,23 +7532,6 @@
         ],
         [
           "12: PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(null));"
-        ]
-      ]
-    },
-    {
-      "deck": "Lectures/Lecture_09/slides.md",
-      "slide": "Errors in the language of the user",
-      "code": "Lectures/Lecture_09/assets/samples/App/Recipes/RecipeFormViewModel.cs#translate",
-      "sha256": "0b27f07f4dca31455e2364ea83fcb644db0dd09341b3536df0738216a708bc71",
-      "steps": [
-        [
-          "all"
-        ],
-        [
-          "3: var text = Translator.Instance[error.Code];"
-        ],
-        [
-          "4: return text == error.Code ? error.Message : text;"
         ]
       ]
     },

@@ -13,7 +13,7 @@ public record RecipeName : IValueObject<string>
     }
 
     public static Result<RecipeName> CreateObject(string value)
-        => string.IsNullOrWhiteSpace(value) || value.Length < 3
+        => string.IsNullOrWhiteSpace(value) || value.Trim().Length < 3
             ? Result.Failure<RecipeName>(RecipeValueObjectsErrors.RecipeNameTooShortError())
             : Result.Success(new RecipeName(value));
 

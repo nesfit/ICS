@@ -37,7 +37,6 @@
     "L12/unit-of-work": "3-clean/src/CookBook.Application/Behaviors/UnitOfWorkBehavior.cs#UnitOfWorkBehavior.Handle",
     "L06/delete-command": "3-clean/src/CookBook.Application/Recipes/Commands/DeleteRecipeCommand.cs#DeleteRecipeCommand,DeleteRecipeCommandHandler",
     "L05/registration": "2-clean-services/src/CookBook.Infrastructure/Installer.cs#Installer.AddInfraServices",
-    "L05/filter-name": "2-clean-services/src/CookBook.Application/Recipes/RecipeService.cs#RecipeService.ApplyFilter",
     "L03/save-button": "2-clean-services/src/CookBook.Presentation.MauiApplication/Controls/Recipe/RecipeFormBaseControl.xaml",
     "L03/save-recipe": "2-clean-services/src/CookBook.Presentation.MauiApplication/ViewModels/Recipe/RecipeEditViewModel.cs#RecipeEditViewModel.SaveRecipeAsync",
     "L03/service-update": "2-clean-services/src/CookBook.Application/Recipes/RecipeService.cs#RecipeService.UpdateAsync",

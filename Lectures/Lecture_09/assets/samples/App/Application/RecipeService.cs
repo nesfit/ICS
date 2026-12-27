@@ -12,18 +12,16 @@ public record RecipeDetailResponse(Guid Id, string Name, IReadOnlyList<RecipeEnt
 public record RecipeEntryResponse(Guid EntryId, string IngredientName);
 
 /// <summary>
-/// A shorter version of the service from exercise 5.
+/// A shorter version of the service from exercise 5. In your project the service takes the interface
+/// of the context, ICookBookDbContext, so that the application layer does not depend on the infrastructure.
 /// </summary>
 public class RecipeService(CookBookDbContext dbContext, IRecipeRepository recipes)
 {
-    public async Task<List<RecipeListResponse>> GetListAsync()
-    {
-        var list = await dbContext.Recipes.AsNoTracking().Include(x => x.Ingredients).ToListAsync();
-        return list
-            .Select(x => new RecipeListResponse(x.Id, x.Name.Value, x.Duration.Value, x.Ingredients.Count))
-            .OrderBy(x => x.Name)
-            .ToList();
-    }
+    public Task<List<RecipeListResponse>> GetListAsync()
+        => dbContext.Recipes
+            .OrderBy(x => (string)x.Name)
+            .Select(x => new RecipeListResponse(x.Id, x.Name, x.Duration.Value, x.Ingredients.Count))
+            .ToListAsync();
 
     public async Task<Result<RecipeDetailResponse>> GetDetailAsync(Guid id)
     {

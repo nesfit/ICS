@@ -14,7 +14,7 @@ Jan Pluskal
 <!--
 100 minutes, then exercise 4. Break after the part about relationships.
 
-When time runs out, skip the slide with one implementation for all repositories and the tables with common errors. Seeding, the ER diagram and registration are in the part for self-study. Do not skip how to show the SQL and Include, students need them the most.
+When time runs out, skip the slide about dates in SQLite, students can read it. Seeding, the ER diagram, registration and the messages of errors are in the part for self-study. Do not skip how to show the SQL and Include, students need them the most.
 -->
 
 ---
@@ -460,6 +460,26 @@ Everybody in the team should be able to open the database and look at the rows. 
 
 ---
 
+# Dates in SQLite
+
+SQLite has no type for a date, it saves a **text**. So it depends on what you choose:
+
+| Type in C# | Compare and sort in the database |
+|---|---|
+| **`DateOnly`**: a day | yes |
+| `DateTime`: a day and a time | yes |
+| `DateTimeOffset`: also a time zone | **no**, the query ends with an exception |
+
+For a day of a rental take `DateOnly`.
+
+<!--
+A small table that saves an evening. The domain compiles, saving works, and the first filter by a date ends with an exception.
+
+The reason: the same moment can be written with different time zones, and texts can not be compared then. In PostgreSQL it works.
+-->
+
+---
+
 # Where it belongs
 
 <img src="./assets/img/layers.svg" alt="Infrastructure depends on Application, Application depends on Domain" class="max-h-68">
@@ -589,6 +609,36 @@ The domain does not change, we only explain it to Entity Framework.
 [click] When saving, take the text out.
 
 [click] When loading, the same method as everywhere else. If somebody writes a name with two letters directly to the database, Value throws an exception. That is good, we learn about broken data at once.
+-->
+
+---
+class: large-code
+---
+
+# A value object with two values
+
+`Portions` from lecture 3 has `From` and `To`. That is **two columns**:
+
+<<< ./assets/sln/Tests/PortionsTests.cs#complex-property
+
+<<< ./assets/sln/Tests/PortionsTests.cs#complex-query {all|2}
+
+```sql {all|all|1}{at:1}
+WHERE "m"."Portions_To" >= @people
+```
+
+<div v-click="2" class="callout">
+
+Do not save two values as **one text**. A query could not ask for only one of them.
+
+</div>
+
+<!--
+Not everything fits into one column. ComplexProperty says: this object has no table and no id, its values belong to the table of the meal.
+
+[click] In a query we go inside the object, and EF knows the column.
+
+[click] It is tempting to write a conversion to "4-6". It works until the first question about the numbers.
 -->
 
 ---
@@ -1423,36 +1473,6 @@ A repository should look like a list in memory. When you change an object from a
 -->
 
 ---
-
-# One implementation for all
-
-<<< ../_snippets/L05/ef-repository.cs {all|1-2|4|6-7|9-11}
-
-<CodeSource name="L05/ef-repository.cs" />
-
-<div class="callout">
-<v-switch at="1">
-<template #0>From CookBook. Is it worth it, when <code>DbSet</code> can do all of this?</template>
-<template #1>A generic class only for aggregate roots, the compiler does not allow anything else.</template>
-<template #2>The table for this type.</template>
-<template #3><code>virtual</code>, because some aggregates have to load more.</template>
-<template #4>One line each. Nothing is saved yet.</template>
-</v-switch>
-</div>
-
-<!--
-Four lines of code, so why do we have it?
-
-[click] Because of this constraint nobody can ask for an entry without its recipe.
-
-[click] Set returns the same DbSet as the property in the context.
-
-[click] The recipe overrides this method, on the next slide.
-
-[click] The application does not see anything else. The interface says what it may do with the data.
--->
-
----
 class: large-code
 ---
 
@@ -1465,7 +1485,7 @@ class: large-code
 <div class="callout">
 <v-switch at="1">
 <template #0>The repository of recipes. An aggregate is always loaded <b>as a whole</b>.</template>
-<template #1>It replaces the general method. It returns <code>null</code> when there is no such recipe.</template>
+<template #1>A general method would load only the recipe. This one returns <code>null</code> when there is no such recipe.</template>
 <template #2>Everything that belongs to the recipe.</template>
 <template #3><code>OrDefault</code>: a missing recipe is an ordinary situation, not an exception.</template>
 </v-switch>
@@ -1521,44 +1541,6 @@ layout: section
 # Common Errors
 
 ---
-class: dense
----
-
-# What the message really means
-
-| You see | Look for |
-|---|---|
-| `no suitable constructor was found` | a value object without a conversion, or a different name of a parameter |
-| `no such table`, `no such column` | a migration that is missing or not applied; another database file than you think |
-| `FOREIGN KEY constraint failed` | an id that does not exist, or deleting something that is used |
-| `UNIQUE constraint failed` | two rows with the same value; the initial data were added twice |
-
-<!--
-Do not read all of it now. Open it when you see one of these messages, you will.
-
-The second one has a hidden trap: SQLite creates an empty file when it can not find yours. So the program works with another database than the one you are looking at. Print the whole path.
--->
-
----
-class: dense
----
-
-# And these come from the context
-
-| You see | Look for |
-|---|---|
-| `expected to affect 1 row(s), but actually affected 0` | missing `ValueGeneratedNever()` |
-| `cannot be tracked because another instance...` | two objects with the same id in one context, usually after `Update` |
-| `a second operation was started` | a missing `await` |
-| `could not be translated` | a method that SQL does not know |
-
-<!--
-You have seen two of them today, the last one is in the part for self-study.
-
-The second one: an object from another context is passed to Update, while this context already has its own object for the same row. Load, change, save, and it can not happen.
--->
-
----
 
 # No message, only a wrong result
 
@@ -1577,7 +1559,7 @@ The second one: an object from another context is passed to Update, while this c
 </div>
 
 <!--
-These are worse, nothing tells you that something is wrong.
+An error with a message is the better case: read it, and look into the tables in the part for self-study. These are worse, nothing tells you that something is wrong.
 
 The three steps solve nearly everything. Was the command sent? Was it the right one? What is in the table? Only then ask a colleague or an AI, and give them the SQL, not just the code.
 
@@ -1649,6 +1631,44 @@ layout: section
 10. Why does a test read the result with another context?
 
 ---
+class: dense
+---
+
+# What the message really means
+
+| You see | Look for |
+|---|---|
+| `no suitable constructor was found` | a value object without a conversion, or a different name of a parameter |
+| `no such table`, `no such column` | a migration that is missing or not applied; another database file than you think |
+| `FOREIGN KEY constraint failed` | an id that does not exist, or deleting something that is used |
+| `UNIQUE constraint failed` | two rows with the same value; the initial data were added twice |
+
+<!--
+Open it when you see one of these messages, you will.
+
+The second one has a hidden trap: SQLite creates an empty file when it can not find yours. So the program works with another database than the one you are looking at. Print the whole path.
+-->
+
+---
+class: dense
+---
+
+# And these come from the context
+
+| You see | Look for |
+|---|---|
+| `expected to affect 1 row(s), but actually affected 0` | missing `ValueGeneratedNever()` |
+| `cannot be tracked because another instance...` | two objects with the same id in one context, usually after `Update` |
+| `a second operation was started` | a missing `await` |
+| `could not be translated` | a method that SQL does not know, see lecture 6; or a `DateTimeOffset` in SQLite |
+
+<!--
+You have seen two of them in the lecture, the last one is a topic of lecture 6.
+
+The second one: an object from another context is passed to Update, while this context already has its own object for the same row. Load, change, save, and it can not happen.
+-->
+
+---
 
 # Cycles and more ways to delete
 
@@ -1691,47 +1711,6 @@ Guess first: three, one, zero?
 [click] Look at the last name.
 
 [click] Zero. It does not record the steps, it compares the values when saving.
--->
-
----
-class: large-code
----
-
-# Not every C# can become SQL
-
-<<< ./assets/sln/Tests/LoadingTests.cs#name-value {all|2}
-
-<div v-click="2">
-
-```text
-InvalidOperationException: The LINQ expression '...r.Name.Value.Contains("mon")'
-could not be translated.
-```
-
-For the database, the name is one column with text. It does not know any `Value`.
-
-</div>
-
-<div v-click="3">
-
-CookBook has a conversion to `string` in `RecipeName`, and uses it in queries:
-
-```csharp
-queryable.Where(r => EF.Functions.Like((string)r.Name, nameFilter));
-```
-
-<CodeSource name="L05/filter-name" />
-
-</div>
-
-<!--
-Find recipes with "mon" in the name. It compiles.
-
-[click] What will the database do with Value?
-
-[click] EF refuses it, when the program runs. Do not solve it by loading the whole table with ToList and filtering in memory. In the project you lose points for it.
-
-[click] The cast to string tells EF to work with the text in the column. Queries are the topic of the next lecture, this is only a preview.
 -->
 
 ---
@@ -1884,6 +1863,36 @@ await transaction.CommitAsync();
 ```
 
 ---
+
+# One implementation for all
+
+<<< ../_snippets/L05/ef-repository.cs {all|1-2|4|6-7|9-11}
+
+<CodeSource name="L05/ef-repository.cs" />
+
+<div class="callout">
+<v-switch at="1">
+<template #0>From CookBook. Is it worth it, when <code>DbSet</code> can do all of this?</template>
+<template #1>A generic class only for aggregate roots, the compiler does not allow anything else.</template>
+<template #2>The table for this type.</template>
+<template #3><code>virtual</code>, because some aggregates have to load more.</template>
+<template #4>One line each. Nothing is saved yet.</template>
+</v-switch>
+</div>
+
+<!--
+Four lines of code, so why do we have it?
+
+[click] Because of this constraint nobody can ask for an entry without its recipe.
+
+[click] Set returns the same DbSet as the property in the context.
+
+[click] The recipe overrides this method, because it loads its ingredients too.
+
+[click] The application does not see anything else. The interface says what it may do with the data.
+-->
+
+---
 class: large-code
 ---
 
@@ -1913,7 +1922,6 @@ class: dense
 | `HasIndex(x => x.Name).IsUnique()` | no two rows with the same value |
 | `HasMaxLength(100)` | length of a text, but SQLite does not check it |
 | `Ignore(x => x.AverageMark)` | do not save it |
-| `ComplexProperty(x => x.Address)` | a value object with more values, as more columns |
 | `HasQueryFilter(x => !x.IsDeleted)` | a condition added to every query |
 
 All of them: [Creating and configuring a model](https://learn.microsoft.com/ef/core/modeling/).

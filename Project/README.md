@@ -33,7 +33,7 @@ Výpůjčka obsahuje více kusů a stejný kus se během času objeví ve více 
 | **Výpůjčka** | uživatel, první a poslední den, seznam kusů | poznámka |
 | **Kus ve výpůjčce** | výpůjčka, vybavení, datum vrácení (dokud není vrácen, je prázdné) | stav při vrácení |
 
-Rozmyslete si, co ukládat a co spočítat. Je třeba potřeba ukládat stav výpůjčky, když znáte data vrácení?
+Rozmyslete si, co ukládat a co spočítat. Je potřeba ukládat stav výpůjčky, když znáte data vrácení?
 
 ### Povinná pravidla
 
@@ -132,7 +132,7 @@ Odevzdáváte projekty `Application` a `Infrastructure`. UI ještě nemáte, pro
 | ER diagram | 1 |
 | Neopravené připomínky z 1. fáze | až −10 |
 
-Přednášky: L05 (databáze a infrastruktura), L06 (LINQ a aplikační vrstva).
+Přednášky: L04 (testy služeb, CI), L05 (databáze a infrastruktura), L06 (LINQ a aplikační vrstva).
 
 ---
 
@@ -155,7 +155,7 @@ Odevzdáváte hotovou aplikaci.
 Kategorie stačí naplnit počátečními daty. Jejich správa je rozšíření.
 
 **Požadavky**
-- MVVM a data binding. View modely volají jen aplikační vrstvu.
+- MVVM a data binding. View modely volají jen aplikační vrstvu. Smí vytvořit value object do požadavku, s entitami nepracují.
 - Porušené pravidlo aplikace oznámí srozumitelnou zprávou. Nespadne ani nezamrzne.
 - Data zůstanou uložená po restartu. Změny z jiné spuštěné instance se projeví nejpozději po obnovení seznamu.
 - Přihlašování heslem nedělejte.

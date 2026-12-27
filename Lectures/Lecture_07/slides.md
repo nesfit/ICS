@@ -193,7 +193,7 @@ Vote on each row before you click.
 
 - The view and the view model are both in the **presentation** project.
 - The view model calls **services from the application layer**, nothing below them.
-- It gets **responses** and sends **requests**. No entity, no `DbContext`, no repository.
+- It gets **responses** and sends **requests**. No entity, no `DbContext`, no repository. It may create a **value object** for a request.
 - The rules stay in the domain, so they hold for every screen, and also for a Web API.
 
 <div v-click class="callout warning">
@@ -487,42 +487,6 @@ The same behaviour as on the last slide. The toolkit is from Microsoft, and it w
 class: large-code
 ---
 
-# What has been generated
-
-```csharp {all|6|8|9|10}
-public partial string Name
-{
-    get => field;
-    set
-    {
-        if (!EqualityComparer<string>.Default.Equals(field, value))
-        {
-            field = value;
-            OnNameChanged(value);
-            OnPropertyChanged("Name");
-        }
-    }
-}
-```
-
-No magic. In the editor press **F12** on the property and you can read it.
-
-<!--
-Shortened: the real code has a few more calls of the same kind.
-
-[click] The same check as ours.
-
-[click] Store.
-
-[click] An empty partial method. Write its body when you want to do something after a change, for example search again.
-
-[click] Announce. The same four steps as by hand.
--->
-
----
-class: large-code
----
-
 # What does the title show?
 
 <<< ./assets/samples/App/Generated/IngredientFormViewModel.cs#computed-wrong {all|6}
@@ -557,31 +521,6 @@ class: large-code
 The only difference is one line.
 
 [click] When Name changes, announce Title too. The attribute is on the source, not on the computed property. If the title used two properties, both would need it.
--->
-
----
-
-# Announcing a change: check
-
-A `Label` is bound to `Name`. Is it redrawn?
-
-| | |
-|---|---|
-| `[ObservableProperty]`, a new value is assigned | <span v-click="1">**yes**</span> |
-| `{ get; set; }`, a new value is assigned | <span v-click="2">**no**, nobody announced it</span> |
-| `[ObservableProperty]`, the same value is assigned | <span v-click="3">**no**, and it is not needed</span> |
-| `{ get; } = "Salt"`, it never changes | <span v-click="4">shown once, **that is enough**</span> |
-
-<!--
-A short repetition before the break. Ask, then click.
-
-[click] The usual case.
-
-[click] The first trap of today.
-
-[click] Equal value, no event.
-
-[click] Not everything has to be observable. What does not change while the page is open can be an ordinary property.
 -->
 
 ---
@@ -807,6 +746,10 @@ The view model knows the **number of recipes**. That unused ingredients are grey
 
 <<< ./assets/samples/App/Final/RecipeCountToColorConverter.cs#converter {all|3-4|6-7}
 
+The converter gets a name in the resources of the page, and a binding uses it:
+
+<<< ./assets/samples/App/Final/IngredientListPage.xaml#resources xml
+
 ```xml
 TextColor="{Binding RecipeCount, Converter={StaticResource RecipeCountToColor}}"
 ```
@@ -817,6 +760,8 @@ A colour in the view model would mean that the view model knows controls. So we 
 [click] From the view model to the control: a number goes in, a colour comes out.
 
 [click] The opposite direction is needed only for TwoWay. Nobody edits a colour here.
+
+StaticResource means: find an object with this key. More about resources in lecture 9, together with black text on a dark background.
 
 When is a computed property enough? When the result is not about the look, for example "is there any error".
 -->
@@ -950,7 +895,32 @@ An exception that leaves a command **ends the application**, also with `[RelayCo
 <!--
 We know the left column from lecture 3. The right one is new: in a service we let exceptions pass, but above a view model there is nobody else.
 
-[click] The assignment says the application must not crash. Do not catch everything everywhere, one place for all commands is enough, for example a method in the base class of view models.
+[click] The assignment says the application must not crash. Do not catch everything everywhere, one place for all commands is enough.
+-->
+
+---
+class: large-code
+---
+
+# One place for exceptions
+
+<<< ./assets/samples/App/Safe/ViewModelBase.cs#run {all|6|8-12}
+
+<div v-click="3">
+
+It is in the **base class**. Every command puts its work inside:
+`RunSafelyAsync(async () => { … })`
+
+</div>
+
+<!--
+You need this in the project once, and then every screen has it.
+
+[click] The operation comes as a function. Nothing is wrong, so we clear the old message.
+
+[click] Anything unexpected ends here. The log has everything for a programmer, the user gets a sentence they understand. Never show them the text of the exception.
+
+[click] The body of the command is a lambda, look at the class Safe/IngredientListViewModel in the sample. An expected failure still comes as a Result, this is only for the rest.
 -->
 
 ---
@@ -1288,6 +1258,67 @@ layout: section
 10. When do you write a converter, and when a computed property?
 
 ---
+class: large-code
+---
+
+# What has been generated
+
+```csharp {all|6|8|9|10}
+public partial string Name
+{
+    get => field;
+    set
+    {
+        if (!EqualityComparer<string>.Default.Equals(field, value))
+        {
+            field = value;
+            OnNameChanged(value);
+            OnPropertyChanged("Name");
+        }
+    }
+}
+```
+
+No magic. In the editor press **F12** on the property and you can read it.
+
+<!--
+Shortened: the real code has a few more calls of the same kind.
+
+[click] The same check as ours.
+
+[click] Store.
+
+[click] An empty partial method. Write its body when you want to do something after a change, for example search again.
+
+[click] Announce. The same four steps as by hand.
+-->
+
+---
+
+# Announcing a change: check
+
+A `Label` is bound to `Name`. Is it redrawn?
+
+| | |
+|---|---|
+| `[ObservableProperty]`, a new value is assigned | <span v-click="1">**yes**</span> |
+| `{ get; set; }`, a new value is assigned | <span v-click="2">**no**, nobody announced it</span> |
+| `[ObservableProperty]`, the same value is assigned | <span v-click="3">**no**, and it is not needed</span> |
+| `{ get; } = "Salt"`, it never changes | <span v-click="4">shown once, **that is enough**</span> |
+
+<!--
+A short repetition: say the answer first, then click.
+
+[click] The usual case.
+
+[click] The first trap of today.
+
+[click] Equal value, no event.
+
+[click] Not everything has to be observable. What does not change while the page is open can be an ordinary property.
+-->
+
+---
 
 # Run the code of this lecture
 
@@ -1323,10 +1354,7 @@ A `DbContext` can do only one thing at a time:
 
 > A second operation was started on this context instance before a previous operation completed.
 
-- It happens when two async commands run at once, or when you forget an `await`.
-- In a MAUI application all pages share one scope, so all view models share one context.
-- **Do not start two loads at once**: `await` the first one, then the second one. No `Task.WhenAll` over one context.
-- The solution is a **scope for each operation**, so each of them has its own context. We do it in lecture 9.
+**Do not start two loads at once**, and do not forget `await`. In MAUI all pages share one context, the solution is in lecture 9.
 
 ---
 class: large-code
