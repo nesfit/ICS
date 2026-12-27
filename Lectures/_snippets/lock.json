@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/nesfit/ICS_IW5_CookBook",
-  "commit": "0fbafa10a9bf5ad015efe33bcb1aadb024cd64e7",
+  "commit": "a70694c0f316e1d940aeb25aea0b4bd67471f033",
   "linkToSource": true,
   "imports": {
     "L01/measurement-unit.cs": {
@@ -136,7 +136,7 @@
       "path": "2-clean-services/src/CookBook.Domain/Recipes/ValueObjects/RecipeName.cs",
       "startLine": 8,
       "endLine": 20,
-      "sha256": "c7e2acc32c5e8451b8bbe1149c24b08a1302addb3b69633538d6cfb522519def",
+      "sha256": "379ef073f7407bcd37d6ac69c7f7e8ceaf66a9ecd5b81548c499f6c666c3351e",
       "reviewed": null
     },
     "L03/recipe-repository.cs": {
@@ -348,14 +348,6 @@
       "endLine": 169,
       "sha256": "d06ce8552bf03a5428ca5d61550bceb91649723313a34ab0c40a9954823b0b4a",
       "reviewed": "d06ce8552bf03a5428ca5d61550bceb91649723313a34ab0c40a9954823b0b4a"
-    },
-    "L05/filter-name": {
-      "source": "2-clean-services/src/CookBook.Application/Recipes/RecipeService.cs#RecipeService.ApplyFilter",
-      "path": "2-clean-services/src/CookBook.Application/Recipes/RecipeService.cs",
-      "startLine": 242,
-      "endLine": 298,
-      "sha256": "2f5ea3bbba913b2e7df5f7629dd4107d07b12c6b6da720a978bcef901637cbaf",
-      "reviewed": "2f5ea3bbba913b2e7df5f7629dd4107d07b12c6b6da720a978bcef901637cbaf"
     },
     "L05/registration": {
       "source": "2-clean-services/src/CookBook.Infrastructure/Installer.cs#Installer.AddInfraServices",
@@ -3495,7 +3487,7 @@
       "deck": "Lectures/Lecture_03/slides.md",
       "slide": "A value object makes invalid input explicit",
       "code": "Lectures/_snippets/L03/recipe-name.cs",
-      "sha256": "c7e2acc32c5e8451b8bbe1149c24b08a1302addb3b69633538d6cfb522519def",
+      "sha256": "379ef073f7407bcd37d6ac69c7f7e8ceaf66a9ecd5b81548c499f6c666c3351e",
       "steps": [
         [
           "all"
@@ -3512,7 +3504,7 @@
         [
           "8: public static Result<RecipeName> CreateObject(string value)",
           "9: {",
-          "10: return string.IsNullOrWhiteSpace(value) || value.Length < 3",
+          "10: return string.IsNullOrWhiteSpace(value) || value.Trim().Length < 3",
           "11: ? Result.Failure<RecipeName>(RecipeValueObjectsErrors.RecipeNameNotInvalidError())",
           "12: : Result.Success(new RecipeName(value));",
           "13: }"
