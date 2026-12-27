@@ -5,6 +5,7 @@
     "export json": { "commandName": "Project", "commandLineArgs": "export json" },
     "export pdf": { "commandName": "Project", "commandLineArgs": "export pdf" },
     "import soup": { "commandName": "Project", "commandLineArgs": "import ../../data/soup.json", "workingDirectory": "$(ProjectDir)" },
-    "import broken": { "commandName": "Project", "commandLineArgs": "import ../../data/broken.json", "workingDirectory": "$(ProjectDir)" }
+    "import broken": { "commandName": "Project", "commandLineArgs": "import ../../data/broken.json", "workingDirectory": "$(ProjectDir)" },
+    "import README": { "commandName": "Project", "commandLineArgs": "import ../../README.md", "workingDirectory": "$(ProjectDir)" }
   }
 }

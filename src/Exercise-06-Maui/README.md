@@ -74,8 +74,8 @@ Ask: the form has a field for minutes. Which type has the property in the view m
 ### 1. List
 
 1. In `RecipeListViewModel` add `ServiceRunner<RecipeService>`, the collection `Recipes` and the command `LoadAsync`.
-2. In `RecipeListPage.xaml` write the `CollectionView`. **First without the template**, and run it: every row shows the record as a text. Then add the template.
-3. In `RecipeListPage.xaml.cs` load the data in `OnAppearing`.
+2. In `RecipeListPage.xaml.cs` load the data in `OnAppearing`.
+3. In `RecipeListPage.xaml` write the `CollectionView`. **First without the template**, and run it: every row shows the record as a text. Then add the template.
 4. Add the button **Refresh**. It is the same command.
 
 Ask: why do we load in `OnAppearing` and not in the constructor? A constructor can not wait, and the page appears again after the return from the form.
@@ -108,7 +108,7 @@ Nothing is saved to the database before **Save**. When the user goes back, nothi
 
 Ask: what happens when the name is empty? Nothing at all, and the user does not know why. That is the next step.
 
-Show: the test `Save_RecipeWithTwoIngredients_IsInTheList`. It does the whole work of the user without a window.
+Apply step 3 to get the tests and show `Save_RecipeWithTwoIngredients_IsInTheList`. It does the whole work of the user without a window.
 
 ### 4. Errors
 
@@ -121,9 +121,9 @@ There are three kinds of errors, and each has its place:
 | nobody expected it | the database can not be read | the same sentence everywhere |
 
 1. Add `NameError`, `MinutesError` and `EntryError`, and labels under the fields. Check **all fields at once**, not one after another.
-2. Show the error of the service in `ErrorMessage`. The rule about ingredients is in the domain, the form does not repeat it.
+2. Show the error of the service in `ErrorMessage`, for now a property of the form. The rule about ingredients is in the domain, the form does not repeat it.
 3. Write `throw new InvalidOperationException("Test");` on the first line of `RecipeService.GetListAsync` and run the application **without the debugger**. The page opens with "No recipe found.", which is not true. Press **Search** and the application ends.
-4. Write `ViewModelBase` with `RunSafelyAsync` and use it in both view models. Run it again: there is a message in both cases and the application works. The exception itself is in the window Output, when you run with the debugger.
+4. Write `ViewModelBase` with `RunSafelyAsync`, move `ErrorMessage` to it and use it in both view models. Run it again: there is a message in both cases and the application works. The exception itself is in the window Output, when you run with the debugger.
 5. Delete the `throw`.
 
 Ask: why not `ErrorMessage = exception.Message`? The user does not understand it, and it can contain things that the user should not see.

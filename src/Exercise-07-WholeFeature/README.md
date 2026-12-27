@@ -28,7 +28,7 @@ dotnet test CookBook.slnx
 dotnet run --project CookBook.Presentation --framework net11.0-windows10.0.19041.0
 ```
 
-The code after each step is in the folder [steps](steps). When time runs out, jump to any step. It **overwrites** your changes in the files of the exercise. A migration that you have created stays.
+The code after each step is in the folder [steps](steps). When time runs out, jump to any step. It **overwrites** your changes in the files of the exercise. A migration that you have created stays, unless you go back before step 2.
 
 ```sh
 dotnet run steps/apply.cs -- 3      # the code after step 3
@@ -72,7 +72,7 @@ Before the exercise build and run the application once. The first build takes lo
 1. First write the test `MarkCooked_AcceptsOnlyTodayAndThePast`. Three lines of data: yesterday, today, tomorrow.
 2. Write `Cooking` and `Recipe.MarkCooked`. Run the tests of the domain.
 3. Write the test for the same day twice, then the condition.
-4. **Run all tests.** The ones with the database fail: EF found the new collection and says that the model has changed. Add `Ignore` to `RecipeConfiguration`, the next step removes it.
+4. **Run all tests.** The ones with the database fail: EF found the new collection and does not know how to create a `Cooking` ("No suitable constructor was found"). Add `Ignore` to `RecipeConfiguration`, the next step removes it.
 5. Commit.
 
 Ask: why does `MarkCooked` get `today`, and does not take it from `DateTime.Now`? The test would give another result tomorrow.
@@ -89,44 +89,45 @@ Ask: why does `MarkCooked` get `today`, and does not take it from `DateTime.Now`
    ```
 
 4. Add `Include(recipe => recipe.Cookings)` to the repository.
-5. Run the tests and commit.
+5. Apply step 2 to get the tests, your migration stays. Run them and commit.
 
-Ask: what happens without `Include`? The recipe has an empty history, so it allows the same day again. **The rule is correct and it does not work.** Only a test with a new `DbContext` finds it.
+Ask: what happens without `Include`? The recipe has an empty history, so it allows the same day again. **The rule is correct and it does not work.** The unique index still stops it, but the user gets a general message instead of ours. Only a test with a new `DbContext` finds it.
 
 Show: `SameDay_FromTwoWindows_IsRefusedByTheDatabase`. The domain said yes twice, the index says no.
 
 ### 3. Service
 
 1. Write `RecipeDetailResponse`. Start from the screen: what does the user see?
-2. Write `GetDetailAsync`. The entry knows only the id of an ingredient, so its name comes from `Join`. It was in the homework of exercise 5.
+2. Write `GetDetailAsync`. The entry knows only the id of an ingredient, so its name comes from `Join`. It was in the homework of exercise 5. For a recipe that does not exist add the error `RecipeNotFoundError`.
 3. Write `MarkCookedAsync`: load, let the domain decide, save. **There is no rule in it.**
-4. The service needs the time. Add `TimeProvider` to the constructor and to `MauiProgram`. Tests use `FixedTime`.
-5. Run the tests and commit.
+4. The service needs the time. Add `TimeProvider` to the constructor and to `MauiProgram`. The tests do not compile now, because they create the service by hand.
+5. Apply step 3 to get the tests. `FixedTime` always returns the same day, and `ServiceTest` and `PresentationTest` give it to the service.
+6. Run the tests and commit.
 
 Ask: why does the first method use the `DbContext` and the second one a repository? Reading wants only what is on the screen, a change needs the whole aggregate with its rules.
 
 ### 4. Screen
 
 1. Write `RecipeDetailViewModel`. It gets the id in `ApplyQueryAttributes` and loads the detail when the page appears.
-2. Write the page. Start with the name and the ingredients, run it, and then add the part for marking.
-3. Register the page, the view model and the address. **When you forget one, the application says it only when the page opens.**
-4. In the list, add a tap on a row and the command `GoToDetailAsync`.
+2. Create an empty page and register the page, the view model and the address. A forgotten view model is found at the start in Debug (lecture 9), **a forgotten page or address only when the page opens.**
+3. In the list, add a tap on a row and the command `GoToDetailAsync`.
+4. Write the page. Start with the name and the ingredients, run it, and then add the part for marking.
 5. Mark today, and then once more. The message comes from the domain.
 6. Close the application and start it again. The history is still there.
-7. Run the tests and commit.
+7. Apply step 4 to get the tests, run them and commit.
 
 Ask: `DatePicker` could forbid the future by `MaximumDate`. Would we still need the rule in the domain? Yes. The control only helps the user, the next screen may not have it.
 
 ### Before you submit
 
-**The application works on your computer. Does it work on ours?** Go through this list, it takes ten minutes:
+**The application works on your computer. Does it work on ours?** Now we only read this list. Go through it in your team before you submit, it takes about ten minutes:
 
 1. `git status` is empty. A file that is not in the commit does not exist for us.
 2. Clone the repository to a **new folder**, build it without warnings and run the tests there.
 3. Delete the database and start the application. It has to create everything itself.
 4. Go through all required screens. Try an empty form, letters in a number, and a rule that is broken.
 5. `docs/rules.md` is true: every rule has its place in the code and its test.
-6. Remarks from phases 1 and 2 are fixed, they cost up to 10 points.
+6. Remarks from phase 2 are fixed, otherwise they cost up to 10 points.
 7. The tag `review3` is on the last commit, and CI is green.
 
 In the defence, a random member of the team answers. Try it on the code that we have just written:
@@ -145,5 +146,5 @@ In the defence, a random member of the team answers. Try it on the code that we 
 
 - Remove a day that was marked by mistake. In what order will you write it, and how many commits will it have?
 - Show in the list of recipes when each one was cooked last. Where does the SQL change?
-- The user marks the same day in two windows and gets "Something went wrong". Return the error of the domain instead. In which layer will you catch the exception of the database?
+- Two windows mark the same day at the same moment and the user of one of them gets "Something went wrong". You can hardly do it by hand, `SameDay_FromTwoWindows_IsRefusedByTheDatabase` shows how to do it in a test. Return the error of the domain instead. In which layer will you catch the exception of the database?
 - Write the five questions of the defence for a feature of your project, and ask them a colleague who did not write it.

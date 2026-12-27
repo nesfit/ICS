@@ -17,7 +17,7 @@ On this task we show an interface, an abstract class, a record, our own exceptio
 ```
 CookBook.ConsoleApp   reads the arguments and prints    the end of exercise 1
 CookBook.Export       formats                           empty, we write it
-CookBook.Domain       recipes and their rules           finished, we add an event
+CookBook.Domain       recipes and their rules           finished, we add an event and a cause of an error
 ```
 
 The arrows go only down: the application knows the formats and the domain, the domain knows nobody.
@@ -81,10 +81,11 @@ Show: `JsonExporter` is not derived from `LineExporter`. It has nothing in commo
 ### 5. Import
 
 1. In `RecipeBook` add the event `RecipeAdded` and raise it in `Add`, after the change.
-2. Write `JsonImporter`. The constructors of the domain check every recipe.
-3. Add the command `import`. Before the import, subscribe to the event and print every new recipe.
-4. Run `import data/soup.json`, then `import data/broken.json`: the name `Te` is too short.
-5. Run `import README.md`. The user reads a clear message. The original `JsonException` is in `InnerException`, show it with a breakpoint in `catch`.
+2. In `CookBookException` add the optional parameter `innerException` and pass it to `Exception`. An error of another library can then be the cause of ours.
+3. Write `JsonImporter`. The constructors of the domain check every recipe.
+4. Add the command `import`. Before the import, subscribe to the event and print every new recipe.
+5. Run `import data/soup.json`, then `import data/broken.json`: the name `Te` is too short.
+6. Run `import README.md`, in the IDE with the profile **import README**. The user reads a clear message. The original `JsonException` is in `InnerException`, show it with a breakpoint in `catch`.
 
 Ask: who prints the line `+ Tomato soup`? The domain only announces the change, it knows nothing about the console.
 

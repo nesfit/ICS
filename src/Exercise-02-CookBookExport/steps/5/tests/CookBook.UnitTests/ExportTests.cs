@@ -37,6 +37,12 @@ public class ExportTests
         Assert.NotNull(exception.InnerException);
     }
 
+    [Theory]
+    [InlineData("[null]")]
+    [InlineData("""[{ "Name": "Lemonade", "Type": "Drink", "Minutes": 5, "Ingredients": [null] }]""")]
+    public void Import_EmptyItem_IsRefused(string json)
+        => Assert.Throws<CookBookException>(() => new JsonImporter().Import(json));
+
     [Fact]
     public void LineExporters_DifferOnlyInTheFormOfLines()
     {

@@ -9,9 +9,9 @@ We continue where [exercise 4](../Exercise-04-Infrastructure/README.md) ended: t
 ## The solution
 
 ```
-CookBook.Domain              the result of exercise 3          finished
+CookBook.Domain              the result of exercise 3          we add two errors
 CookBook.Application         services, responses, filters      we write it
-CookBook.Infrastructure      the result of exercise 4          we add two queries
+CookBook.Infrastructure      the result of exercise 4          we add queries and a repository
 CookBook.IntegrationTests    tests with a real SQLite          we write some of them
 ```
 
@@ -59,8 +59,9 @@ Ask: which columns of the database do we need for one row? Not a single amount, 
 
 1. Write `ICookBookDbContext` in the application and add it to the header of `CookBookDbContext`. The context already has everything, so **nothing else changes**.
 2. Write `RecipeListResponse`, one row of the table.
-3. Write `RecipeService.GetListAsync`. First return `dbContext.Recipes.Include(...).ToListAsync()` and look at the SQL: all entries with amounts and units. Then add `Select` and look again.
-4. Apply step 1 to get the tests.
+3. Write `RecipeService.GetListAsync`. **First write it in the wrong way**: load whole recipes by `Include(...)` and `ToListAsync()`, and make the responses in memory.
+4. Copy the file `RecipeListTests.cs` from [step 1](steps/1/CookBook.IntegrationTests) to `CookBook.IntegrationTests` (`apply.cs` would overwrite our service). Run the tests and look at the SQL: all entries with amounts and units.
+5. Move `Select` before `ToListAsync()`, run the tests again and compare the SQL.
 
 Ask: we use `recipe.Ingredients.Count` and there is no `Include`. Why does it work? The list is not loaded at all, the database counts the rows.
 
@@ -73,6 +74,8 @@ Ask: we use `recipe.Ingredients.Count` and there is no `Include`. Why does it wo
 
 Try: write `recipe.Name.Value.Contains(filter.Name)` instead of `Like`. It compiles, and the test fails: the database does not know any `Value`.
 
+The characters `%` and `_` have a special meaning in `Like`, so a user who writes `_` finds all recipes. It does not matter here; there is also `Like` with a third parameter, a character that turns the meaning off.
+
 ### 3. Pages
 
 1. Write `PagingOptions` and `PagedResult`.
@@ -84,30 +87,32 @@ Ask: how many queries does one page need? Two, for any number of recipes.
 ### 4. Create a recipe
 
 1. Write `RecipeCreateRequest`. Value objects are already valid, so the service does not check the name again.
-2. Write `CreateAsync`. Does the ingredient exist? The domain can not know it, only the database does. So this rule belongs to the service.
-3. **First write it in the wrong way**, load the ingredients in a `foreach` by `dbContext.Ingredients.FirstOrDefaultAsync`. Look at the SQL: three ingredients, three queries. This is N+1.
-4. Write `IIngredientRepository.GetMissingIdsAsync` and use it. Now there is one query with `IN`.
-5. Apply step 4 to get the tests. `ServiceTest` creates the service by hand, in the application dependency injection does it.
+2. Write `CreateAsync`. Does the ingredient exist? The domain can not know it, only the database does. So this rule belongs to the service, and its error `IngredientNotFoundError` to the domain.
+3. Write `IIngredientRepository.GetMissingIdsAsync` in the application and `EfIngredientRepository` in the infrastructure.
+4. Apply step 4 to get the tests. `ServiceTest` creates the service by hand, in the application dependency injection does it.
+5. Run `Create_MoreIngredients_AreCheckedByOneQuery` and find `IN` in the SQL.
+6. **Now try the way that comes to mind first**: instead of `GetMissingIdsAsync`, look for the ingredients in a `foreach` by `dbContext.Ingredients.FirstOrDefaultAsync`. The test fails: three ingredients, three queries. This is N+1. Return the code back.
 
 Show: `Create_WithoutIngredients_ReturnsErrorOfTheDomain`. There is no such condition in the service, the rule is in `Recipe.Create`.
 
 ### 5. Delete an ingredient
 
-1. Run `DeleteAsync` without any check. The database refuses it with `DbUpdateException`, because we have `Restrict`. The user can not do anything with such a message.
-2. Count the recipes that use it, and return an error with the number.
-3. Apply step 5 to get the tests.
+1. Add `GetByIdAsync` and `Delete` to the repository of ingredients, and write `IngredientService.DeleteAsync`: load, delete, save.
+2. Add `GetRecipeCountByIngredientIdAsync` to the repository of recipes. When the ingredient is used, return the error `IngredientIsUsedError` with the number of recipes.
+3. Apply step 5 to get the tests and run them.
+4. Delete the check and run `Delete_UsedIngredient_ReturnsErrorWithNumberOfRecipes`. The database refuses it with `DbUpdateException`, because we have `Restrict`. The user can not do anything with such a message. Return the check back.
 
 Ask: do we still need `Restrict` in the database? Yes. Somebody can add the ingredient to a recipe between our question and our `DELETE`.
 
 ### What to do in the project
 
-Phase 2 of the [project](../../Project/README.md) needs the same: a list with a filter, sorting and pages, services that return responses and never entities, and one rule that needs other data. In the project it is the overlap of two rentals. Copy the shape of `RecipeService`, write the queries yourself.
+Phase 2 of the [project](../../Project/README.md) needs the same: a list with a filter and sorting (pages are voluntary), services that return responses and never entities, and the rules that need other data, for example the overlap of two rentals. There are more of them, find them in the assignment. Copy the shape of `RecipeService`, write the queries yourself.
 
 ## Homework
 
 Compare your solution with CookBook afterwards.
 
-- Write `GetDetailAsync` that returns a recipe with names of its ingredients. The entry knows only the id, so you need `Join`, or a subquery in `Select`.
+- Write `GetDetailAsync` that returns a recipe with names of its ingredients. The entry knows only the id, so you need `Join`, or a query inside of `Select`.
 - Write `UpdateAsync`: load the recipe from the repository, let the domain change it, save.
 - Add a filter "contains the ingredient" to the list. How does the SQL change?
 - Write the query for your project that finds rentals overlapping with a given period. Test the borders: what if one ends on the day when the other one starts?

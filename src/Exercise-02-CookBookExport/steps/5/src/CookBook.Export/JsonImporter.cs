@@ -19,8 +19,8 @@ public class JsonImporter
         {
             List<Recipe> recipes = [];
 
-            foreach (var record in JsonSerializer.Deserialize<List<RecipeRecord>>(json, Options) ?? [])
-                recipes.Add(ToRecipe(record));
+            foreach (var record in JsonSerializer.Deserialize<List<RecipeRecord?>>(json, Options) ?? [])
+                recipes.Add(ToRecipe(record ?? throw new CookBookException("The file contains an empty recipe.")));
 
             return recipes;
         }
@@ -35,8 +35,13 @@ public class JsonImporter
     {
         List<RecipeIngredient> ingredients = [];
 
-        foreach (var item in record.Ingredients)
+        foreach (IngredientRecord? item in record.Ingredients)
+        {
+            if (item is null)
+                throw new CookBookException("The file contains an empty ingredient.");
+
             ingredients.Add(new RecipeIngredient(new Ingredient(item.Name), item.Amount, item.Unit));
+        }
 
         return new Recipe(record.Name, record.Type, TimeSpan.FromMinutes(record.Minutes), ingredients);
     }

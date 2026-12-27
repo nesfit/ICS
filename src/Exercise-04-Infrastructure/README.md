@@ -58,8 +58,8 @@ Ask: which tables do we need? Three of them, and the middle one has an amount an
 ### 1. DbContext
 
 1. Write `CookBookDbContext` with one `DbSet<Ingredient>`.
-2. Apply step 1 to get `SqliteTest`. You know it from lecture 4, only the line with `LogTo` is new.
-3. Write the test: save an ingredient in one context, read it in another one.
+2. Apply step 1 to get the tests. You know `SqliteTest` from lecture 4, only the output of the SQL is new.
+3. Show the test in `IngredientTests`: it saves an ingredient in one context and reads it in another one.
 4. Run it and read the output: `CREATE TABLE`, `INSERT`, `SELECT`. **We have not written any of it.**
 
 Ask: why two contexts? The first one would return the object it already has in memory.
@@ -80,8 +80,9 @@ Ask: what happens when somebody writes a name with two letters directly to the d
 1. Replace `Ignore` with `HasMany`. The recipe owns its entries, so they are deleted with it: `Cascade`.
 2. Write `RecipeIngredientConfiguration`. An entry points to an ingredient and the ingredient does not know about it: `HasOne<Ingredient>().WithMany()`.
 3. `Restrict`: an ingredient used in a recipe can not be deleted.
-4. Apply step 3 to get the tests. Run `Ingredients_WithoutInclude_AreEmpty`. **It passes, and that is the trap:** no exception, only an empty list. Compare the SQL with the next test, which has `Include`.
-5. Run the two tests with deleting.
+4. In the same configuration: `Unit` is saved as a text, `Amount` has a conversion as in part 2, and the id has `ValueGeneratedNever()`, because the domain creates it. We will see in part 5 what happens without it.
+5. Apply step 3 to get the tests. Run `Ingredients_WithoutInclude_AreEmpty`. **It passes, and that is the trap:** no exception, only an empty list. Compare the SQL with the next test, which has `Include`.
+6. Run the two tests with deleting.
 
 Try: change `Restrict` to `Cascade`. The ingredient is deleted, and the recipe is left without ingredients, although our domain does not allow it.
 
@@ -106,7 +107,7 @@ Try: change `Restrict` to `Cascade`. The ingredient is deleted, and the recipe i
 5. The second migration contains only the difference, one index. Look at the database again.
 6. In `SqliteTest`, replace `EnsureCreated` with `Migrate`. The tests now check the migrations too. Apply step 4 to get `MigrationTests`.
 
-Show: `Model_HasNoChangesWithoutMigration` fails when somebody changes the model and forgets the migration.
+Try: change `IsUnique()` to `IsUnique(false)` and run the tests. **All of them fail**, because `Migrate` refuses a model with changes that are not in any migration. The message says what to do. The test `Model_HasNoChangesWithoutMigration` checks the same and has a name that explains it.
 
 ### 5. Repository
 
@@ -126,7 +127,7 @@ The application layer comes next week.
 
 Compare your solution with CookBook afterwards.
 
-- Add a description to an ingredient, at most 200 characters. First the domain and its test, then the configuration, and the migration at the end. Look at what is in it.
+- Add a description to an ingredient, at most 200 characters. First the domain and its test (it can be in `CookBook.IntegrationTests`, there is no other project with tests here), then the configuration, and the migration at the end. Look at what is in it.
 - Add reviews of a recipe from the homework of exercise 3. Are they deleted with the recipe?
 - Write a repository for ingredients. What do both repositories have in common?
-- Draw the tables of your project: which relationships are M:N and which data do they have? What must not be deleted?
+- Sketch the tables of your project on paper (the diagram that you submit has to be generated from the code): which relationships are M:N and which data do they have? What must not be deleted?

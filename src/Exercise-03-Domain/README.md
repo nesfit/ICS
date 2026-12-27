@@ -16,7 +16,7 @@ CookBook.Domain.UnitTests    tests of the rules                  we write some o
 
 There is no application, only tests. We do not need anything else to find out that the rules work.
 
-These files are ready, because there is nothing interesting in writing them: `Error`, the lists of errors, `MeasurementUnit` and the folder `Shared` with `EntityBase` and three small interfaces. Show them when we need them.
+These files are ready, because there is nothing interesting in writing them: `Error`, the lists of errors for ingredients and value objects, `MeasurementUnit` and the folder `Shared` with `EntityBase` and three small interfaces. Show them when we need them.
 
 The code after each step is in the folder [steps](steps). When time runs out, jump to any step. It **overwrites** your changes in the files of the exercise:
 
@@ -75,18 +75,20 @@ Ask: `Duration = 5` was unclear in the bad design. What does `TimeSpan` solve, a
 1. Write `Ingredient` with a private constructor and `Create`. It gets its `Id` from `EntityBase`.
 2. Its name is an ordinary `string`: one rule in one place does not need its own type.
 3. Write `RecipeIngredient`. The constructor is `internal`, only the domain can call it.
+4. Take `RecipeIngredientData` from [step 3](steps/3/CookBook.Domain/Recipes/RecipeIngredientData.cs). It is the same data without an id: other layers can not create a `RecipeIngredient`, so they pass this record to the recipe.
 
 Show: the test with two lemons. They have the same name and they are not the same ingredient.
 
-`EntityBase` is a record, as in CookBook. Records compare all values, so to find out whether two objects are the same entity, compare their `Id`.
+`EntityBase` is a record, as in CookBook. Records compare all values, so to find out whether two objects are the same entity, compare their `Id`. For the same reason never copy an entity by `with`: both copies would share one list of ingredients.
 
 ### 4. Recipe
 
-1. The private list and the read-only `Ingredients`. Say aloud what would happen with a public `List`.
-2. The private constructor and `Create`. A recipe without ingredients is a failure.
-3. `AddIngredient`: at most ten. `Create` uses it too, so the rule is written only once.
-4. `UpdateName`: there is no check, the type `RecipeName` has done it.
-5. Run the tests with 0, 1, 10 and 11 ingredients. **Test the values around the limit**, mistakes are usually there.
+1. Take the list of errors `RecipeErrors` from [step 4](steps/4/CookBook.Domain/Recipes/Errors/RecipeErrors.cs). It uses the limits of the recipe, so it compiles only with the next point.
+2. The limits `MinIngredients` and `MaxIngredients`, the private list and the read-only `Ingredients`. Say aloud what would happen with a public `List`.
+3. The private constructor and `Create`. A recipe without ingredients is a failure.
+4. `AddIngredient`: at most ten. `Create` uses it too, so the rule is written only once.
+5. `UpdateName`: there is no check, the type `RecipeName` has done it.
+6. Apply step 4 to get the tests. Run them with 0, 1, 10 and 11 ingredients. **Test the values around the limit**, mistakes are usually there.
 
 Ask: why does the recipe remember `IngredientId` and not the whole `Ingredient`? It belongs to another aggregate.
 
@@ -106,9 +108,7 @@ Go back to the bad design and compare it with `Recipe`. Phase 1 of the [project]
 
 ## Homework
 
-Compare your solution with CookBook afterwards.
-
-- The same ingredient can not be added to a recipe twice. Start with a test.
-- `UpdateIngredientAmount` changes the amount of one entry.
-- A recipe can have reviews with a mark from 1 to 5 and a required description. Is a review an entity, or a value object?
+- The same ingredient can not be added to a recipe twice. Start with a test. CookBook does not have this rule, there one recipe can use lemon twice.
+- `UpdateIngredientEntry` changes the amount and the unit of one entry. Compare your solution with CookBook.
+- A recipe can have reviews with a mark from 1 to 5 and a required description. In the lecture a review was an entity. Explain why, write it and compare it with CookBook.
 - Write down the entities, value objects and aggregates of your project and discuss them in the team.
