@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net11.0;netstandard2.0</TargetFrameworks>
+    <RootNamespace>Lecture11.Portable</RootNamespace>
+  </PropertyGroup>
+
+</Project>

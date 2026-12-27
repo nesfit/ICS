@@ -1,0 +1,10 @@
+# A class that is known only by its name does not survive trimming.
+@size 104x20
+! cp "$SESSION"/../samples/{Directory.Build.props,Trimming/Program.cs,Trimming/Trimming.csproj} .
+> cat -n Program.cs
+@clear
+> dotnet publish --runtime linux-x64 --self-contained --output full
+> full/Trimming TextExporter
+@only Trim analysis
+> dotnet publish --runtime linux-x64 -p:PublishTrimmed=true --output small
+> small/Trimming TextExporter

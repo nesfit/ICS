@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" font-family="Arial, sans-serif" font-size="18" fill="#1d2433"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1000" height="360" fill="#fff"/>
+<rect x="360" y="10" width="280" height="42" rx="5" fill="#eceff3" stroke="#333" stroke-width="1.5"/><text x="500" y="37" text-anchor="middle">your browser</text>
+<path d="M500 52V112" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="515" y="70" >localhost:8083</text>
+<rect x="180" y="74" width="640" height="208" rx="8" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="200" y="104" font-weight="bold">network recipes_default</text>
+<rect x="360" y="116" width="280" height="46" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="500" y="145" text-anchor="middle">app: port 8080</text>
+<path d="M500 162V208" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="515" y="192" >Host=db, port 5432</text>
+<rect x="360" y="212" width="280" height="46" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="500" y="241" text-anchor="middle">db: PostgreSQL</text>
+<path d="M500 258V300" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="360" y="304" width="280" height="46" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="500" y="333" text-anchor="middle">volume data</text>
+</svg>

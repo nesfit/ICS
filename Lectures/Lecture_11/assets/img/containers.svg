@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 370" font-family="Arial, sans-serif" font-size="18" fill="#1d2433"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1000" height="370" fill="#fff"/>
+<text x="240" y="30" text-anchor="middle" font-weight="bold" font-size="20">Virtual machines</text>
+<text x="760" y="30" text-anchor="middle" font-weight="bold" font-size="20">Containers</text>
+<rect x="20" y="45" width="215" height="168" rx="8" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="7 5"/>
+<rect x="32" y="57" width="191" height="40" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="127" y="83" text-anchor="middle">application 1</text>
+<rect x="32" y="103" width="191" height="40" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="127" y="129" text-anchor="middle">libraries</text>
+<rect x="32" y="149" width="191" height="52" rx="5" fill="#f3b6ad" stroke="#333" stroke-width="1.5"/><text x="127" y="181" text-anchor="middle">its own system</text>
+<rect x="245" y="45" width="215" height="168" rx="8" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="7 5"/>
+<rect x="257" y="57" width="191" height="40" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="352" y="83" text-anchor="middle">application 2</text>
+<rect x="257" y="103" width="191" height="40" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="352" y="129" text-anchor="middle">libraries</text>
+<rect x="257" y="149" width="191" height="52" rx="5" fill="#f3b6ad" stroke="#333" stroke-width="1.5"/><text x="352" y="181" text-anchor="middle">its own system</text>
+<rect x="20" y="222" width="440" height="40" rx="5" fill="#eceff3" stroke="#333" stroke-width="1.5"/><text x="240" y="248" text-anchor="middle">hypervisor</text>
+<rect x="20" y="268" width="440" height="40" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="240" y="294" text-anchor="middle">system with its kernel</text>
+<rect x="20" y="314" width="440" height="40" rx="5" fill="#eceff3" stroke="#333" stroke-width="1.5"/><text x="240" y="340" text-anchor="middle">hardware</text>
+<rect x="540" y="45" width="140" height="116" rx="8" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="7 5"/>
+<rect x="550" y="57" width="120" height="40" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="610" y="83" text-anchor="middle">app 1</text>
+<rect x="550" y="109" width="120" height="40" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="610" y="135" text-anchor="middle">libraries</text>
+<rect x="690" y="45" width="140" height="116" rx="8" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="7 5"/>
+<rect x="700" y="57" width="120" height="40" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="760" y="83" text-anchor="middle">app 2</text>
+<rect x="700" y="109" width="120" height="40" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="760" y="135" text-anchor="middle">libraries</text>
+<rect x="840" y="45" width="140" height="116" rx="8" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="7 5"/>
+<rect x="850" y="57" width="120" height="40" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="910" y="83" text-anchor="middle">app 3</text>
+<rect x="850" y="109" width="120" height="40" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="910" y="135" text-anchor="middle">libraries</text>
+<rect x="540" y="222" width="440" height="40" rx="5" fill="#eceff3" stroke="#333" stroke-width="1.5"/><text x="760" y="248" text-anchor="middle">Docker or Podman</text>
+<rect x="540" y="268" width="440" height="40" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="760" y="294" text-anchor="middle">system with one kernel for all</text>
+<rect x="540" y="314" width="440" height="40" rx="5" fill="#eceff3" stroke="#333" stroke-width="1.5"/><text x="760" y="340" text-anchor="middle">hardware</text>
+</svg>

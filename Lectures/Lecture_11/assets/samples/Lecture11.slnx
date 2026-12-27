@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Portable/Portable.csproj" />
+  <Project Path="Tests/Tests.csproj" />
+  <Project Path="Trimming/Trimming.csproj" />
+  <Project Path="Where/Where.csproj" />
+</Solution>

@@ -1,0 +1,11 @@
+# The order of the lines in a Dockerfile decides what is repeated
+@size 92x22
+! cp "$SESSION"/../docker/2-cache/{Dockerfile,Program.cs,Recipes.csproj,.dockerignore} . && docker build -t recipes .
+> cat -n Dockerfile
+@clear
+@edit Program.cs We change the code
+- "Recipes"
++ "Our recipes"
+@only CACHED|\] (COPY|RUN)|DONE [1-9]
+> docker build --progress plain -t recipes .
+! docker rmi recipes

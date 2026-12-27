@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" font-family="Arial, sans-serif" font-size="18" fill="#1d2433"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1000" height="360" fill="#fff"/>
+<rect x="60" y="15" width="280" height="40" rx="5" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="200" y="41" text-anchor="middle">container 1: its changes</text>
+<rect x="360" y="15" width="280" height="40" rx="5" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="500" y="41" text-anchor="middle">container 2: its changes</text>
+<rect x="660" y="15" width="280" height="40" rx="5" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="800" y="41" text-anchor="middle">container 3: its changes</text>
+<path d="M200 55V86" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<path d="M500 55L330 86" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<path d="M800 55V86" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="60" y="90" width="580" height="44" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="350" y="118" text-anchor="middle">layer: recipes, 8 MB</text>
+<rect x="660" y="90" width="280" height="44" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="800" y="118" text-anchor="middle">layer: another application</text>
+<path d="M350 134V166" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<path d="M800 134V166" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="60" y="170" width="880" height="44" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="500" y="198" text-anchor="middle">layers: .NET and ASP.NET Core, 112 MB</text>
+<path d="M500 214V246" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="60" y="250" width="880" height="44" rx="5" fill="#eceff3" stroke="#333" stroke-width="1.5"/><text x="500" y="278" text-anchor="middle">layers: Ubuntu and system libraries, 147 MB</text>
+<text x="500" y="335" text-anchor="middle" font-weight="bold">Only the white part can be changed, and it disappears with the container.</text>
+</svg>

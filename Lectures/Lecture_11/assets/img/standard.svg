@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" font-family="Arial, sans-serif" font-size="18" fill="#1d2433"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1000" height="330" fill="#fff"/>
+<rect x="300" y="15" width="400" height="56" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="500" y="49" text-anchor="middle">.NET Standard 2.0: a list of types and methods</text>
+<path d="M180 126L400 75" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="40" y="130" width="280" height="46" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="180" y="159" text-anchor="middle">.NET Framework 4.7.2+</text>
+<path d="M500 126L500 75" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="360" y="130" width="280" height="46" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="500" y="159" text-anchor="middle">.NET 5 and newer</text>
+<path d="M820 126L600 75" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="680" y="130" width="280" height="46" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="820" y="159" text-anchor="middle">Unity, Mono</text>
+<text x="515" y="108" >implement it</text>
+<path d="M500 236V180" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="515" y="215" >runs on any of them</text>
+<rect x="300" y="240" width="400" height="46" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="500" y="269" text-anchor="middle">a library built for netstandard2.0</text>
+</svg>

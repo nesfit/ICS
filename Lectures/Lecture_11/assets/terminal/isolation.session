@@ -1,0 +1,9 @@
+# What a container sees and what the computer sees
+@size 92x20
+! docker rm -f soup; docker pull alpine:3
+> docker run --detach --name soup alpine:3 sleep 1000
+> docker exec soup ps
+> docker top soup -o pid,comm
+> docker exec soup uname -r
+> uname -r
+! docker rm -f soup

@@ -1,0 +1,16 @@
+# The data survive the containers
+@size 92x22
+! cp -r "$SESSION"/../docker/3-compose recipes
+! cd recipes && docker compose build && docker compose pull db
+@only Started|Healthy
+> docker compose up --detach
+! sleep 3
+> curl -X POST localhost:8083/Soup
+> curl localhost:8083
+@only Removed
+> docker compose down
+@only Started|Healthy
+> docker compose up --detach
+! sleep 3
+> curl localhost:8083
+! docker compose down --volumes

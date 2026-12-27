@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" font-family="Arial, sans-serif" font-size="18" fill="#1d2433"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1000" height="350" fill="#fff"/>
+<text x="165" y="30" text-anchor="middle" font-weight="bold" font-size="20">Needs .NET</text>
+<text x="500" y="30" text-anchor="middle" font-weight="bold" font-size="20">Self-contained</text>
+<text x="835" y="30" text-anchor="middle" font-weight="bold" font-size="20">Native AOT</text>
+<rect x="25" y="48" width="280" height="190" rx="8" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="7 5"/>
+<rect x="360" y="48" width="280" height="190" rx="8" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="7 5"/>
+<rect x="695" y="48" width="280" height="190" rx="8" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="7 5"/>
+<rect x="45" y="66" width="240" height="44" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="165" y="94" text-anchor="middle">your code (IL)</text>
+<rect x="45" y="118" width="240" height="44" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="165" y="146" text-anchor="middle">libraries (IL)</text>
+<rect x="380" y="66" width="240" height="44" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="500" y="94" text-anchor="middle">your code (IL)</text>
+<rect x="380" y="118" width="240" height="44" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="500" y="146" text-anchor="middle">libraries (IL)</text>
+<rect x="380" y="170" width="240" height="50" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="500" y="201" text-anchor="middle">.NET runtime</text>
+<rect x="715" y="66" width="240" height="154" rx="5" fill="#ffd9a0" stroke="#333" stroke-width="1.5"/><text x="835" y="149" text-anchor="middle">one native program</text>
+<rect x="45" y="255" width="240" height="40" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="165" y="281" text-anchor="middle">.NET runtime</text>
+<text x="500" y="281" text-anchor="middle">nothing</text>
+<text x="835" y="281" text-anchor="middle">nothing</text>
+<text x="165" y="330" text-anchor="middle" font-weight="bold" font-size="20">0.1 MB</text>
+<text x="500" y="330" text-anchor="middle" font-weight="bold" font-size="20">84 MB</text>
+<text x="835" y="330" text-anchor="middle" font-weight="bold" font-size="20">1.5 MB</text>
+</svg>

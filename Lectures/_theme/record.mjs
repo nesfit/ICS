@@ -75,7 +75,7 @@ for (const session of process.argv.slice(2).map(file => path.resolve(file))) {
   const run = (command) => {
     // The folder is remembered, so that cd works for the next command.
     const code = `stty cols ${columns} rows ${rows}; cd "${folder}" || exit 1; ${command}\ncode=$?; pwd > "${work}/.folder"; exit $code`
-    const { stdout, status, error } = spawnSync('script', ['-qec', `bash -c '${code.replaceAll('\'', '\'\\\'\'')}'`, '/dev/null'], {
+    let { stdout, status, error } = spawnSync('script', ['-qec', `bash -c '${code.replaceAll('\'', '\'\\\'\'')}'`, '/dev/null'], {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'inherit'],
       env: {
@@ -92,6 +92,8 @@ for (const session of process.argv.slice(2).map(file => path.resolve(file))) {
     if (error)
       throw error
     folder = readFileSync(path.join(work, '.folder'), 'utf8').trim()
+    // An output without the end of the line, for example of curl, would share the line with the next prompt.
+    stdout &&= stdout.replace(/([^\n])$/, '$1\r\n')
     // Without the keypad mode and byte order marks, the player does not need them. The summary of dotnet test is
     // without the name of the library, which only wraps the line.
     return { output: stdout.replaceAll(work, '~').replace(/ - \S+\.dll \(net[\d.]+\)/g, '').replace(/\S*\/sdk\/[\d.]+\//g, '').replace(/\x1b[=>]|\uFEFF|\x1b\[\?1[hl]/g, ''), status }

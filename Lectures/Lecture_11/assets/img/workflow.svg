@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" font-family="Arial, sans-serif" font-size="18" fill="#1d2433"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1000" height="400" fill="#fff"/>
+<rect x="350" y="12" width="300" height="44" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="500" y="40" text-anchor="middle">Dockerfile and source code</text>
+<path d="M500 56V90" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="515" y="78" >docker build</text>
+<rect x="350" y="94" width="300" height="44" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="500" y="122" text-anchor="middle">image</text>
+<path d="M500 138V172" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="515" y="160" >docker push</text>
+<rect x="300" y="176" width="400" height="44" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="500" y="204" text-anchor="middle">registry: Docker Hub, ghcr.io</text>
+<path d="M500 220L210 266" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="90" y="270" width="240" height="44" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="210" y="298" text-anchor="middle">image: colleague</text>
+<path d="M210 314V342" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="90" y="346" width="240" height="44" rx="5" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="210" y="374" text-anchor="middle">container</text>
+<path d="M500 220L500 266" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="380" y="270" width="240" height="44" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="500" y="298" text-anchor="middle">image: CI</text>
+<path d="M500 314V342" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="380" y="346" width="240" height="44" rx="5" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="500" y="374" text-anchor="middle">container</text>
+<path d="M500 220L790 266" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="670" y="270" width="240" height="44" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="790" y="298" text-anchor="middle">image: server</text>
+<path d="M790 314V342" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="670" y="346" width="240" height="44" rx="5" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="790" y="374" text-anchor="middle">container</text>
+<text x="700" y="246" >docker pull</text>
+<text x="240" y="334" >docker run</text>
+</svg>

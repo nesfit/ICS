@@ -1,0 +1,9 @@
+# An image without a Dockerfile
+@size 100x24
+! cp "$SESSION"/../samples/{Directory.Build.props,Where/Program.cs,Where/Where.csproj} . && dotnet build
+@only Building|Pushed
+> dotnet publish -t:PublishContainer
+> docker images where
+> docker run --rm where
+> docker run --rm --memory 200m where
+! docker rmi where

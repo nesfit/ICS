@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" font-family="Arial, sans-serif" font-size="18" fill="#1d2433"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1000" height="350" fill="#fff"/>
+<rect x="330" y="15" width="340" height="46" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="500" y="44" text-anchor="middle">your code in C#</text>
+<path d="M500 61V96" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="515" y="84" >dotnet build</text>
+<rect x="330" y="100" width="340" height="46" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="500" y="129" text-anchor="middle">assembly .dll with IL, the same for all</text>
+<path d="M500 146L140 196" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="40" y="200" width="200" height="46" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="140" y="229" text-anchor="middle">.NET for Windows</text>
+<path d="M140 246V276" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="40" y="280" width="200" height="46" rx="5" fill="#eceff3" stroke="#333" stroke-width="1.5"/><text x="140" y="309" text-anchor="middle">Windows</text>
+<path d="M500 146L380 196" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="280" y="200" width="200" height="46" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="380" y="229" text-anchor="middle">.NET for Linux</text>
+<path d="M380 246V276" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="280" y="280" width="200" height="46" rx="5" fill="#eceff3" stroke="#333" stroke-width="1.5"/><text x="380" y="309" text-anchor="middle">Linux</text>
+<path d="M500 146L620 196" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="520" y="200" width="200" height="46" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="620" y="229" text-anchor="middle">.NET for macOS</text>
+<path d="M620 246V276" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="520" y="280" width="200" height="46" rx="5" fill="#eceff3" stroke="#333" stroke-width="1.5"/><text x="620" y="309" text-anchor="middle">macOS</text>
+<path d="M500 146L860 196" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="760" y="200" width="200" height="46" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="860" y="229" text-anchor="middle">.NET for Android</text>
+<path d="M860 246V276" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="760" y="280" width="200" height="46" rx="5" fill="#eceff3" stroke="#333" stroke-width="1.5"/><text x="860" y="309" text-anchor="middle">Android</text>
+</svg>

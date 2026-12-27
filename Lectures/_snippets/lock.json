@@ -8250,6 +8250,280 @@
       "code": "Lectures/Lecture_10/assets/samples/Tests/MoreOperations.cs#when-each",
       "sha256": "f863809e5229443c69febb8676ad2b0393ee4e6a9a0f67ad3efa5bcbd0ca42d9",
       "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_11/slides.md",
+      "slide": "For what is a project built",
+      "code": "inline 1",
+      "sha256": "7437c901291969789e22a46e90779a05e205485bd9100f8e37842c9d3e1b59c7",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: <TargetFramework>net11.0</TargetFramework>"
+        ],
+        [
+          "2: <TargetFramework>net11.0-android</TargetFramework>"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_11/slides.md",
+      "slide": "One library for two platforms",
+      "code": "Lectures/Lecture_11/assets/samples/Portable/RecipeName.cs#condition",
+      "sha256": "9abb35c63be8e5864ba11a4a19c15a7c0d1efc25443c59826d5604f1f8fefe32",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: #if NET",
+          "4: ReadOnlySpan<char> forbidden = \"<>|\";",
+          "5: return !name.AsSpan().ContainsAny(forbidden);   // fast, only in new .NET"
+        ],
+        [
+          "6: #else",
+          "7: return name.IndexOfAny(['<', '>', '|']) < 0;    // works everywhere",
+          "8: #endif"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_11/slides.md",
+      "slide": "Code for one system",
+      "code": "Lectures/Lecture_11/assets/samples/Portable/Notifier.cs#platform",
+      "sha256": "2097671971a0d0b1cda35d473c51525c55e3aba1abbb28b2192839dd6c61047a",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: if (OperatingSystem.IsWindows())"
+        ],
+        [
+          "6: Console.Beep(440, 200);         // exists only on Windows"
+        ],
+        [
+          "10: return \"nothing\";"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_11/slides.md",
+      "slide": "It works on my computer",
+      "code": "Lectures/Lecture_11/assets/samples/Portable/DatabaseFolder.cs#source",
+      "sha256": "90b9b2fd803717c3d441e41610f7364887b664b389510fddf8f93fa34f5ee3bb",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public static string NextToSource([CallerFilePath] string sourceFile = \"\")"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_11/slides.md",
+      "slide": "Where to store data",
+      "code": "Lectures/Lecture_11/assets/samples/Portable/DatabaseFolder.cs#user",
+      "sha256": "198c08e832c8ed4a09d16dfbc92d969a3f9a8266fa3d4446fb0ad3ea4070922f",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: var data = Environment.GetFolderPath(",
+          "4: Environment.SpecialFolder.LocalApplicationData,",
+          "5: Environment.SpecialFolderOption.Create);"
+        ],
+        [
+          "7: return Directory.CreateDirectory(Path.Combine(data, \"CookBook\")).FullName;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_11/slides.md",
+      "slide": "Paths and names of files",
+      "code": "Lectures/Lecture_11/assets/samples/Tests/DifferentSystems.cs#path",
+      "sha256": "e1ecf1517322abb25d48c7cb7a7a787f33d0c01afb4b7e22a506ef57c8689138",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var wrong = \"images\\\\soup.jpg\";"
+        ],
+        [
+          "2: var right = Path.Combine(\"images\", \"soup.jpg\");"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_11/slides.md",
+      "slide": "Numbers, dates and text",
+      "code": "Lectures/Lecture_11/assets/samples/Tests/DifferentSystems.cs#culture",
+      "sha256": "fdc19902860edb01c7c4c8d414cc30c4b79d504896605d7c0faa1d24e3588687",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var text = 1.5.ToString();                                  // \"1,5\" in Czech"
+        ],
+        [
+          "2: var data = 1.5.ToString(CultureInfo.InvariantCulture);      // \"1.5\" everywhere"
+        ],
+        [
+          "4: var parsed = double.TryParse(\"1.5\", out _);                 // false in Czech"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_11/slides.md",
+      "slide": "Ends of lines and time",
+      "code": "Lectures/Lecture_11/assets/samples/Tests/DifferentSystems.cs#lines",
+      "sha256": "1fed9d4c636034f92e2154cb7d3130f613118898d12fb934e2fc38bb6c85280c",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: var wrong = fromWindows.Split(Environment.NewLine);     // on Linux \"soup\\r\" and \"cake\""
+        ],
+        [
+          "4: var right = fromWindows.ReplaceLineEndings(\"\\n\").Split('\\n');"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_11/slides.md",
+      "slide": "Ends of lines and time",
+      "code": "Lectures/Lecture_11/assets/samples/Tests/DifferentSystems.cs#zone",
+      "sha256": "88d8bb8f5234a03f32ef1663aec022c806b997f59c54205c6e9ce508c38e7fd2",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "all"
+        ],
+        [
+          "all"
+        ],
+        [
+          "1: var utc = new DateTimeOffset(2027, 4, 26, 15, 0, 0, TimeSpan.Zero);"
+        ],
+        [
+          "2: var prague = TimeZoneInfo.FindSystemTimeZoneById(\"Europe/Prague\");"
+        ],
+        [
+          "4: var lecture = TimeZoneInfo.ConvertTime(utc, prague);        // 17:00"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_11/slides.md",
+      "slide": "A MAUI application",
+      "code": "inline 1",
+      "sha256": "3149f89b4a87e8a51fd47fc59cbea054a50c19892ba14ae2dc7777237cd45032",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: - run: >",
+          "3: dotnet publish src/CookBook.Presentation.MauiApplication",
+          "4: --runtime win-x64 --self-contained -p:WindowsAppSDKSelfContained=true"
+        ],
+        [
+          "6: - run: dotnet workload install maui-android",
+          "7: - run: dotnet build $project -t:InstallAndroidDependencies $options",
+          "8: - run: dotnet publish $project -p:BuildAndroid=true $options"
+        ],
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_11/slides.md",
+      "slide": "What a Dockerfile says",
+      "code": "Lectures/Lecture_11/assets/docker/2-cache/Dockerfile",
+      "sha256": "edb91333e0bd559286ca94c64645e22943fade474f874cb3c1983b5083daf97d",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build",
+          "2: WORKDIR /src"
+        ],
+        [
+          "3: COPY Recipes.csproj ./",
+          "4: RUN dotnet restore"
+        ],
+        [
+          "5: COPY . ./",
+          "6: RUN dotnet publish --no-restore -o /app"
+        ],
+        [
+          "8: FROM mcr.microsoft.com/dotnet/aspnet:11.0",
+          "9: WORKDIR /app",
+          "10: COPY --from=build /app ./"
+        ],
+        [
+          "11: USER $APP_UID"
+        ],
+        [
+          "12: ENTRYPOINT [\"dotnet\", \"Recipes.dll\"]"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_11/slides.md",
+      "slide": "Settings from the outside",
+      "code": "Lectures/Lecture_11/assets/docker/3-compose/Program.cs#database",
+      "sha256": "668999347f6ea0f13850370acb0b461904f83806ef6bef898549bb1af617c0b7",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_11/slides.md",
+      "slide": "More containers: Compose",
+      "code": "inline 1",
+      "sha256": "d4fbb0ec702995cadf36471251c3c221319d0d421c26bc92d81b7ed2ff8484a7",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: app:",
+          "3: build: .",
+          "4: ports: [\"8083:8080\"]",
+          "5: environment:",
+          "6: ConnectionStrings__Recipes: Host=db;Database=recipes;Username=app;Password=${DB_PASSWORD:-soup}",
+          "7: depends_on: { db: { condition: service_healthy } }"
+        ],
+        [
+          "5: environment:",
+          "6: ConnectionStrings__Recipes: Host=db;Database=recipes;Username=app;Password=${DB_PASSWORD:-soup}"
+        ],
+        [
+          "7: depends_on: { db: { condition: service_healthy } }"
+        ],
+        [
+          "9: db:",
+          "10: image: postgres:18-alpine",
+          "11: environment: { POSTGRES_DB: recipes, POSTGRES_USER: app, POSTGRES_PASSWORD: \"${DB_PASSWORD:-soup}\" }",
+          "12: healthcheck: { test: [\"CMD\", \"pg_isready\", \"--username=app\"], interval: 2s }",
+          "13: volumes:",
+          "14: - data:/var/lib/postgresql"
+        ],
+        [
+          "13: volumes:",
+          "14: - data:/var/lib/postgresql"
+        ]
+      ]
     }
   ]
 }

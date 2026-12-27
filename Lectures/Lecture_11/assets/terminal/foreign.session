@@ -1,0 +1,13 @@
+# The same program on computers without .NET. The option -v shows a folder of this computer to the clean system.
+# Executables made by the SDK from Nix run only on NixOS, use the official SDK to record this session.
+@size 92x16
+! cp "$SESSION"/../samples/{Directory.Build.props,Where/Program.cs,Where/Where.csproj} . && dotnet publish -o warm && rm -rf warm bin obj
+> cat -n Program.cs
+@clear
+> dotnet publish --output small
+@only install .NET|host version|NET location
+> docker run --rm -v ./small:/app debian:13-slim /app/Where
+@clear
+> dotnet publish --runtime linux-x64 --self-contained --output full
+> docker run --rm -v ./full:/app debian:13-slim /app/Where
+> docker run --rm -v ./full:/app alpine:3 /app/Where

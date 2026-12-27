@@ -212,6 +212,11 @@
   padding-left: 1.2rem;
 }
 
+.ics-section h1 code {
+  background: rgb(255 255 255 / 0.12);
+  color: inherit;
+}
+
 .ics-section p {
   color: #b8c2d0;
   padding-left: calc(1.2rem + 10px);
