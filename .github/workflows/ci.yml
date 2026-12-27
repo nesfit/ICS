@@ -21,7 +21,6 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Not included yet: src/CookBook.
         include:
           - { name: Lecture 01, dir: Lectures/Lecture_01/assets/sln, target: Lecture01.slnx }
           - { name: Lecture 02, dir: Lectures/Lecture_02/assets/sln, target: Lecture02.slnx }
