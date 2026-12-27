@@ -51,7 +51,7 @@ try
     Mouse.Click(blocking);
     Thread.Sleep(1000);
     Save("window-result-1");
-    // Windows says that a window does not respond when it ignores the user for five seconds.
+    // The download takes three seconds. After eleven the clock still shows the time of the click.
     Mouse.Click(waiting);
     Thread.Sleep(8000);
     Mouse.Click(waiting);

@@ -14,13 +14,11 @@ var download = Task.Run(async () =>
     }
     channel.Writer.Complete();
 });
-
 await foreach (var picture in channel.Reader.ReadAllAsync())
 {
     Thread.SpinWait(8_000_000);                         // computes
     Print($"                shrunk {picture}");
 }
-
 await download;
 
 void Print(string text) => Console.WriteLine($"{clock.ElapsedMilliseconds,5} ms  {text}");

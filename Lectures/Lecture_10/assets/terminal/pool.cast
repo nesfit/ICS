@@ -1,4 +1,4 @@
-{"version":2,"width":100,"height":20}
+{"version":2,"width":114,"height":19}
 [0,"o","\u001b[1;32m>\u001b[0m "]
 [0.5,"m","cat -n pool.cs"]
 [0.5,"o","c"]
@@ -38,5 +38,5 @@
 [3.25,"o","c"]
 [3.295,"o","s"]
 [3.64,"o","\r\n"]
-[4.24,"o","8 processors\r\nblocking: 11006 ms, 11 threads\r\nwaiting : 1002 ms, 11 threads\r\n"]
+[4.24,"o","8 processors\r\nblocking: 10506 ms, 12 threads\r\nwaiting : 1002 ms, 12 threads\r\n"]
 [4.34,"o","\u001b[1;32m>\u001b[0m "]

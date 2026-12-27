@@ -5,7 +5,7 @@ namespace Lecture10.Tests;
 public class SharedData(ITestOutputHelper output)
 {
     [Fact]
-    public void Without_a_lock_some_changes_are_lost()
+    public void Without_a_lock_some_changes_may_be_lost()
     {
         #region race
         var counter = new Counter();
@@ -15,9 +15,30 @@ public class SharedData(ITestOutputHelper output)
 
         output.WriteLine($"{counter.Count} of 1 000 000");
 
-        // On a computer with one processor nothing has to be lost, so there is nothing to check.
-        if (Environment.ProcessorCount > 1)
-            Assert.NotEqual(1_000_000, counter.Count);
+        // Nearly always less than a million, but nobody guarantees it: once it was exactly a million on a server.
+        // A race can not be tested by luck, see the next test.
+        Assert.InRange(counter.Count, 1, 1_000_000);
+    }
+
+    [Fact]
+    public void Two_threads_that_meet_lose_a_change()
+    {
+        var count = 5;
+
+        #region meeting
+        using var bothHaveRead = new Barrier(2);
+
+        void Increment()
+        {
+            var read = count;
+            bothHaveRead.SignalAndWait();       // both wait here for each other
+            count = read + 1;
+        }
+
+        Parallel.Invoke(Increment, Increment);
+        #endregion
+
+        Assert.Equal(6, count);     // and it should be 7
     }
 
     [Fact]

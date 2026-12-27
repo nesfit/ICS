@@ -7431,6 +7431,825 @@
       "code": "Lectures/Lecture_09/assets/samples/App/Services/Translator.cs#extension",
       "sha256": "43c88944b601b0e939a1d9e8202ba5f482ee6ebe5dfaaf565d1976e55f51b288",
       "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "Run a program",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/Processes.cs#run",
+      "sha256": "ed977dacc4627fdc7c074cd41d257fee6deda5539777a05ceb50c5d9b0ab14d2",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var result = await Process.RunAndCaptureTextAsync(\"dotnet\", [\"--version\"]);"
+        ],
+        [
+          "3: output.WriteLine($\"Exit code: {result.ExitStatus.ExitCode}\");"
+        ],
+        [
+          "4: output.WriteLine($\"Output:    {result.StandardOutput}\");"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "Reading while it runs",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/Processes.cs#lines",
+      "sha256": "f6bd74efdd9ce53632dc34cb73b379ce39dc3cbfff95f66eb5d6a6042fa819e6",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: using var process = Process.Start(new ProcessStartInfo(\"dotnet\", [\"--info\"])"
+        ],
+        [
+          "3: RedirectStandardOutput = true,",
+          "4: RedirectStandardError = true,"
+        ],
+        [
+          "7: await foreach (var line in process.ReadAllLinesAsync())"
+        ],
+        [
+          "9: output.WriteLine($\"{++lines}: {line.Content}\");"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "How it looks in older code",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/Processes.cs#events",
+      "sha256": "6dadaabdc8e48d32d5f008be5f84d9fef145ede3a0990042d7c1682e84f4276a",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "6: process.OutputDataReceived += (_, e) =>",
+          "7: {",
+          "8: if (e.Data is not null)",
+          "9: Interlocked.Increment(ref lines);",
+          "10: };"
+        ],
+        [
+          "12: process.Start();"
+        ],
+        [
+          "13: process.BeginOutputReadLine();"
+        ],
+        [
+          "14: process.WaitForExit();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "Writing to a program",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/Processes.cs#input",
+      "sha256": "d7ec1500dbfa5e815d951d6c7d96a5869f036df8c570eb428a1aaad8f59cd3df",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: RedirectStandardInput = true,"
+        ],
+        [
+          "7: process.StandardInput.WriteLine(\"Lemonade\");",
+          "8: process.StandardInput.WriteLine(\"Pancakes\");"
+        ],
+        [
+          "9: process.StandardInput.Close();"
+        ],
+        [
+          "11: var found = process.StandardOutput.ReadToEnd();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "Stop a program",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/Processes.cs#kill",
+      "sha256": "dcabeb6362b9911cad63c1677e9b5a54e1d9b98bfdb645c07831377613bf434a",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: if (!process.WaitForExit(TimeSpan.FromMilliseconds(200)))"
+        ],
+        [
+          "5: process.Kill(entireProcessTree: true);"
+        ],
+        [
+          "6: await process.WaitForExitAsync();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "Create a thread",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/Threads.cs#thread",
+      "sha256": "07399aded031f9906e8e4ec353de1f423fd362d3504f00274986bf80df9eb358",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var thread = new Thread(() =>",
+          "2: {",
+          "3: Thread.Sleep(200);          // some work",
+          "4: log.Add(\"thread\");",
+          "5: });"
+        ],
+        [
+          "7: thread.Start();"
+        ],
+        [
+          "8: log.Add(\"main\");"
+        ],
+        [
+          "9: thread.Join();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "Work for the pool",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/Threads.cs#pool",
+      "sha256": "dfc32b4ec13962e957da9e6f7f11025bda70db0387c2ff2e718c97684d5f06f7",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: ThreadPool.QueueUserWorkItem(_ => output.WriteLine(\"Hello from the pool\"));"
+        ],
+        [
+          "3: Task<int> work = Task.Run(() => CountLetters(\"Lemonade\"));"
+        ],
+        [
+          "4: int letters = await work;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "A counter",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/Counters.cs#counter",
+      "sha256": "897c053cdbbe11051c88096e4f55cee41cf9e95740b023fafeaf3b37fc2e8004",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: public void Increment()",
+          "6: {",
+          "7: Count++;",
+          "8: }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "A counter",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/SharedData.cs#race",
+      "sha256": "3f07184de8b9987363924f5865f6dbaae4854017d740b8957ac1ac62722f33f1",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "all"
+        ],
+        [
+          "3: Parallel.For(0, 1_000_000, _ => counter.Increment());"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "`lock`",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/Counters.cs#locked",
+      "sha256": "f0732542291a59504d0acc6134db9dd11c71cf86417ff3acbeb59a00d384df98",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: private readonly Lock _lock = new();"
+        ],
+        [
+          "9: lock (_lock)"
+        ],
+        [
+          "11: Count++;"
+        ],
+        [
+          "10: {",
+          "11: Count++;",
+          "12: }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "`Interlocked`",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/Counters.cs#interlocked",
+      "sha256": "c7ac09f03014ab62ebabc46d0445a6ed65c795d634046d2df9c5192c2d3c9f66",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "7: public void Increment() => Interlocked.Increment(ref _count);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "And what about a list?",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/SharedData.cs#concurrent",
+      "sha256": "d9aa23616df57dcfc65314513612fef0747644d033441fb358b656d75aab8de5",
+      "steps": [
+        [
+          "1: var results = new ConcurrentBag<int>();",
+          "2: Parallel.For(0, 100_000, i => results.Add(i));"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "A safe collection is not enough",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/SharedData.cs#get-or-add",
+      "sha256": "f7b353280600d99bb6f91d2af08c693cfb9d4f43a6a3c353fab08f9a0350be2e",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: if (!prices.ContainsKey(\"lemon\"))",
+          "3: prices[\"lemon\"] = LoadPrice(\"lemon\");"
+        ],
+        [
+          "6: var price = prices.GetOrAdd(\"lemon\", LoadPrice);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "`SemaphoreSlim`: a lock you can await",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/SharedData.cs#semaphore",
+      "sha256": "96ee323c2af27bf97eab671ee9497b274be4806b370906921a7dbcc308b4e6c6",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: private readonly SemaphoreSlim _gate = new(1);"
+        ],
+        [
+          "5: await _gate.WaitAsync();"
+        ],
+        [
+          "6: try",
+          "10: finally"
+        ],
+        [
+          "8: await WriteAsync(line);"
+        ],
+        [
+          "12: _gate.Release();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "`Mutex`: only one running application",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/SharedData.cs#mutex",
+      "sha256": "41d6f7312ba13a99b91aa706418d4f5e93cca9072df315427dd05ad545bb1517",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: using var mutex = new Mutex(initiallyOwned: true, name, out var isFirst);"
+        ],
+        [
+          "3: if (!isFirst)",
+          "4: return;     // the application is already running"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "`Parallel.ForEach`",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/Tpl.cs#foreach",
+      "sha256": "835503625c89bf5b8283bb61d9b367bddf0846d52cbc8bed1c302a714d793cd7",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: Parallel.ForEach(Pictures, picture =>"
+        ],
+        [
+          "1: var results = new ConcurrentBag<int>();",
+          "5: results.Add(Shrink(picture));"
+        ],
+        [
+          "3: Parallel.ForEach(Pictures, picture =>",
+          "4: {",
+          "5: results.Add(Shrink(picture));",
+          "6: });"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "Without shared data",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/Tpl.cs#for",
+      "sha256": "0c3c93760effde24a9e1a06f2e7405f9fac8da0b6a520e44d053e0721978a120",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var results = new int[Pictures.Length];"
+        ],
+        [
+          "5: results[i] = Shrink(Pictures[i]);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "PLINQ",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/Tpl.cs#plinq",
+      "sha256": "798132ea91ed8b080a0b882f60ac11e1008be1c646f07d55156e8482bbce125c",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: .AsParallel()"
+        ],
+        [
+          "3: .Where(picture => picture % 2 == 0)",
+          "4: .Select(Shrink)"
+        ],
+        [
+          "5: .ToList();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "When something goes wrong",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/Tpl.cs#aggregate",
+      "sha256": "546a8fe10ea593874f821c2cabf6dfcf91f3053d01f138c2ce873805bf85289b",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: if (picture == 13)",
+          "5: throw new InvalidDataException($\"Picture {picture} is damaged.\");"
+        ],
+        [
+          "1: var exception = Assert.Throws<AggregateException>(() =>"
+        ],
+        [
+          "8: Assert.IsType<InvalidDataException>(exception.InnerExceptions[0]);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "In what order?",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/Async.cs#order",
+      "sha256": "6685d3389e84dc17669c0f149c43b50782eaf671651631767556eaad45d353c9",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "8: log.Add(\"A\");"
+        ],
+        [
+          "9: var task = LoadAsync();"
+        ],
+        [
+          "3: log.Add(\"B\");"
+        ],
+        [
+          "4: await network.Task;"
+        ],
+        [
+          "10: log.Add(\"D\");"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "What the compiler makes of it",
+      "code": "inline 1",
+      "sha256": "92c3d0252aa05d975fbcb071b5ccdb6c374d8035861d9bb4484cbc0dd69816f2",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: var page = await LoadAsync();"
+        ],
+        [
+          "4: var pictures = await FindAsync(page);"
+        ],
+        [
+          "5: return pictures.Count;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "What the compiler makes of it",
+      "code": "inline 2",
+      "sha256": "50e37b43d57a3c589b806bba1f3b5d4a29dccc1a0c5250bd0161203f7338858f",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: case 0: task1 = LoadAsync();",
+          "4: step = 1; return;"
+        ],
+        [
+          "5: case 1: task2 = FindAsync(task1.Result);",
+          "6: step = 2; return;"
+        ],
+        [
+          "7: case 2: SetResult(task2.Result.Count);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "`Result` in a window",
+      "code": "Lectures/Lecture_10/assets/samples/App/Import/ImportViewModel.cs#result",
+      "sha256": "4be8da08331bcc8ebd519fa4672eceada05c0f606ac736c282107aac2c75dabf",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: var count = pictures.DownloadAsync().Result;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "The correct way",
+      "code": "Lectures/Lecture_10/assets/samples/App/Import/ImportViewModel.cs#await",
+      "sha256": "8d0872a710cf2d0d9d4328085513fa33b6f951343c2a91bd618cd7d583ba252d",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "2: private async Task DownloadAsync(CancellationToken cancellationToken)"
+        ],
+        [
+          "7: var count = await pictures.DownloadAsync(cancellationToken);"
+        ],
+        [
+          "8: Status = $\"Downloaded {count} pictures\";"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "A computation in a window",
+      "code": "Lectures/Lecture_10/assets/samples/App/Import/ImportViewModel.cs#compute",
+      "sha256": "10f51043770f83a5390c35b3ae767711388327fdf12bf0883bb5798a548c026f",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: pictures.ShrinkAll();"
+        ],
+        [
+          "8: [RelayCommand]",
+          "9: private async Task ShrinkAsync()",
+          "10: {",
+          "11: Status = \"Shrinking…\";",
+          "12: await Task.Run(() => pictures.ShrinkAll());",
+          "13: Status = \"Shrunk on another thread\";",
+          "14: }"
+        ],
+        [
+          "12: await Task.Run(() => pictures.ShrinkAll());"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "Exceptions",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/Async.cs#exception",
+      "sha256": "9d8fb4e06d38271487cb49b4e04598cdb8143655b28bda80a61c4df0c7788e0a",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var task = LoadAsync();             // nothing is thrown here"
+        ],
+        [
+          "5: await task;                     // here"
+        ],
+        [
+          "7: catch (HttpRequestException e)"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "Cancellation",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/Async.cs#source",
+      "sha256": "3959428c7312c82aae61c69c50b62df51c989737c3cce1cdca4ba699a90e11a0",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: using var cancellation = new CancellationTokenSource();"
+        ],
+        [
+          "3: var import = ImportAsync(cancellation.Token);"
+        ],
+        [
+          "4: cancellation.Cancel();"
+        ],
+        [
+          "6: await Assert.ThrowsAnyAsync<OperationCanceledException>(() => import);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "The token goes through all layers",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/Async.cs#token",
+      "sha256": "245390340ebe81f972bdb9532ee0df2120dca28ca846312fda9fdea0120de19a",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: private static async Task ImportAsync(CancellationToken cancellationToken)"
+        ],
+        [
+          "5: await DownloadAsync(picture, cancellationToken);"
+        ],
+        [
+          "6: cancellationToken.ThrowIfCancellationRequested();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "A time limit",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/Async.cs#limit",
+      "sha256": "15b0718f86df1521410c1b97c5d3fba953b24a460f315dfbc0091c60b1bb4876",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: using var limit = new CancellationTokenSource(TimeSpan.FromMilliseconds(50));"
+        ],
+        [
+          "5: await SlowDownloadAsync(url, limit.Token);"
+        ],
+        [
+          "7: catch (OperationCanceledException) when (limit.IsCancellationRequested)"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "The new search cancels the old one",
+      "code": "Lectures/Lecture_10/assets/samples/App/Search/RecipeSearch.cs#search",
+      "sha256": "f5d061757015b371bc64afd1d2f93e2eb231c7906d53221a568b4b0091edd0d2",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: _last?.Cancel();"
+        ],
+        [
+          "6: var token = (_last = new CancellationTokenSource()).Token;"
+        ],
+        [
+          "9: await Task.Delay(typingDelay, token);"
+        ],
+        [
+          "10: var found = await recipes.FindAsync(text, token);"
+        ],
+        [
+          "11: token.ThrowIfCancellationRequested();"
+        ],
+        [
+          "14: catch (OperationCanceledException) { }      // the user typed another letter"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "`ValueTask`",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/Async.cs#value-task",
+      "sha256": "c1979b3305f4329d37e6981afaa0e66e350db98983fba130817914d2eee1ac61",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: if (_cache.TryGetValue(id, out var name))",
+          "6: return name;                    // no waiting, no new object"
+        ],
+        [
+          "8: return _cache[id] = await LoadNameAsync(id);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "`Task.WhenAll`",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/MoreOperations.cs#when-all",
+      "sha256": "37faa1fa7fe6322c084a6f043d3c461cd145b31dfa7218db6c9be5595947a567",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var soup = DownloadAsync(\"soup.jpg\");",
+          "2: var cake = DownloadAsync(\"cake.jpg\");",
+          "3: var lemonade = DownloadAsync(\"lemonade.jpg\");"
+        ],
+        [
+          "5: string[] pictures = await Task.WhenAll(soup, cake, lemonade);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "Too many at once",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/MoreOperations.cs#for-each-async",
+      "sha256": "7067c783eaf9e046f0d9595e90f4fffc1e8c2644b3a5d068ff221f63b75383b8",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: MaxDegreeOfParallelism = 4,"
+        ],
+        [
+          "7: await Parallel.ForEachAsync(names, options, async (name, token) =>"
+        ],
+        [
+          "9: await DownloadAsync(name, token);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "When some of them fail",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/MoreOperations.cs#failures",
+      "sha256": "608308dc0644e1307c334572eb19bbc284be274621b8fecc311ad831fad3bb08",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: Task[] downloads = [DownloadAsync(\"soup.jpg\"), DownloadAsync(\"!cake.jpg\"), DownloadAsync(\"!tea.jpg\")];"
+        ],
+        [
+          "5: await Task.WhenAll(downloads);"
+        ],
+        [
+          "7: catch (HttpRequestException)            // only the first one"
+        ],
+        [
+          "9: foreach (var failed in downloads.Where(download => download.IsFaulted))",
+          "10: output.WriteLine(failed.Exception!.InnerException!.Message);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "One failure must not destroy the rest",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/MoreOperations.cs#aggregator",
+      "sha256": "d429c615b9d4baa48af4c49879cd0e10f496aec4e5546d2f5a33bdcbd22fc842",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: private record Answer(string Name, string? Picture, string? Error);"
+        ],
+        [
+          "7: return new Answer(name, await DownloadAsync(name, cancellationToken), Error: null);"
+        ],
+        [
+          "9: catch (Exception e) when (e is HttpRequestException or OperationCanceledException)"
+        ],
+        [
+          "11: return new Answer(name, Picture: null, e.Message);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "One failure must not destroy the rest",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/MoreOperations.cs#aggregate",
+      "sha256": "66c401d36d1e881edb657721e917199a85c34add6af85524e84e0151bcd3f56b",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "all"
+        ],
+        [
+          "all"
+        ],
+        [
+          "all"
+        ],
+        [
+          "all"
+        ],
+        [
+          "1: using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(2));"
+        ],
+        [
+          "3: Answer[] answers = await Task.WhenAll(names.Select(name => TryDownloadAsync(name, limit.Token)));"
+        ],
+        [
+          "5: var pictures = answers.Where(answer => answer.Error is null).ToList();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "`Channel<T>`",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/MoreOperations.cs#channel",
+      "sha256": "29e01d9022c0e26797a6d59cca7a47f147be129d98f7a8bf79d949b0005b6055",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: var channel = Channel.CreateBounded<string>(capacity: 10);"
+        ],
+        [
+          "6: await channel.Writer.WriteAsync(await DownloadAsync(name));"
+        ],
+        [
+          "7: channel.Writer.Complete();"
+        ],
+        [
+          "10: var consumers = Enumerable.Range(0, 4).Select(_ => Task.Run(async () =>"
+        ],
+        [
+          "12: await foreach (var picture in channel.Reader.ReadAllAsync())"
+        ],
+        [
+          "15: await Task.WhenAll([producer, .. consumers]);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "How a test replaces a window",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/UiThread.cs#ui-thread",
+      "sha256": "42fbcd191ff9823abd543f37eeef5f5dd35c9b7df33098f86156f58240015aeb",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "A limit with a semaphore",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/MoreOperations.cs#gate",
+      "sha256": "6570ee27233f1203866f970e592558f96e985f093f3396acd4f18f93673c077e",
+      "steps": []
+    },
+    {
+      "deck": "Lectures/Lecture_10/slides.md",
+      "slide": "Results as they come",
+      "code": "Lectures/Lecture_10/assets/samples/Tests/MoreOperations.cs#when-each",
+      "sha256": "f863809e5229443c69febb8676ad2b0393ee4e6a9a0f67ad3efa5bcbd0ca42d9",
+      "steps": []
     }
   ]
 }

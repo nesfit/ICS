@@ -1,5 +1,6 @@
 # When it pays off to compute on more processors
-@size 105x26
+@size 105x23
 ! cp "$SESSION/speed.cs" . && dotnet build speed.cs
 > cat -n speed.cs
+@clear
 > dotnet run speed.cs
