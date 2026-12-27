@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" font-family="Arial, sans-serif" font-size="18" fill="#1d2433"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1000" height="350" fill="#fff"/>
+<rect x="390" y="10" width="220" height="46" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="500" y="39" text-anchor="middle">Waiting</text>
+<path d="M500 56V140" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="515" y="104" >Next</text>
+<rect x="390" y="144" width="220" height="46" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="500" y="173" text-anchor="middle">Cooking</text>
+<path d="M500 190V274" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="515" y="238" >Next</text>
+<rect x="390" y="278" width="220" height="46" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="500" y="307" text-anchor="middle">Served</text>
+<path d="M610 33L756 160" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="700" y="86" >Cancel</text>
+<rect x="700" y="164" width="220" height="46" rx="5" fill="#f3b6ad" stroke="#333" stroke-width="1.5"/><text x="810" y="193" text-anchor="middle">Cancelled</text>
+</svg>

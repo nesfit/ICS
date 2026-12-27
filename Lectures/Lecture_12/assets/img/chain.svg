@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" font-family="Arial, sans-serif" font-size="18" fill="#1d2433"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1000" height="350" fill="#fff"/>
+<rect x="330" y="8" width="340" height="46" rx="5" fill="#eceff3" stroke="#333" stroke-width="1.5"/><text x="500" y="37" text-anchor="middle">Send(new DeleteRecipeCommand(id))</text>
+<path d="M420 54V84" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="330" y="88" width="340" height="46" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="500" y="117" text-anchor="middle">logging</text>
+<path d="M420 134V164" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="330" y="168" width="340" height="46" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="500" y="197" text-anchor="middle">saving to the database</text>
+<path d="M420 214V244" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="330" y="248" width="340" height="46" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="500" y="277" text-anchor="middle">handler: delete the recipe</text>
+<path d="M580 248V218" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<path d="M580 168V138" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<path d="M580 88V58" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="340" y="154" >next</text>
+<text x="340" y="234" >next</text>
+<text x="595" y="154" >result</text>
+<text x="595" y="234" >result</text>
+</svg>

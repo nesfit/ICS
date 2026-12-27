@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" font-family="Arial, sans-serif" font-size="18" fill="#1d2433"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1000" height="330" fill="#fff"/>
+<rect x="390" y="8" width="220" height="64" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="500" y="35" text-anchor="middle" font-weight="bold">Svíčková</text><text x="500" y="59" text-anchor="middle" font-size="16">200 min</text>
+<path d="M500 72L190 122" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<path d="M500 72L500 122" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<path d="M500 72L810 122" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="80" y="126" width="220" height="64" rx="5" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="190" y="153" text-anchor="middle" font-weight="bold">Fry the meat</text><text x="190" y="177" text-anchor="middle" font-size="16">100 min</text>
+<rect x="390" y="126" width="220" height="64" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="500" y="153" text-anchor="middle" font-weight="bold">Sauce</text><text x="500" y="177" text-anchor="middle" font-size="16">70 min</text>
+<rect x="700" y="126" width="220" height="64" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="810" y="153" text-anchor="middle" font-weight="bold">Dumplings</text><text x="810" y="177" text-anchor="middle" font-size="16">30 min</text>
+<path d="M500 190L380 240" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<path d="M500 190L620 240" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<path d="M810 190V240" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="270" y="244" width="220" height="64" rx="5" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="380" y="271" text-anchor="middle" font-weight="bold">Cook the vegetables</text><text x="380" y="295" text-anchor="middle" font-size="16">60 min</text>
+<rect x="510" y="244" width="220" height="64" rx="5" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="620" y="271" text-anchor="middle" font-weight="bold">Mix</text><text x="620" y="295" text-anchor="middle" font-size="16">10 min</text>
+<rect x="750" y="244" width="220" height="64" rx="5" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="860" y="271" text-anchor="middle" font-weight="bold">Boil</text><text x="860" y="295" text-anchor="middle" font-size="16">30 min</text>
+</svg>

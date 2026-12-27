@@ -202,10 +202,10 @@ private async Task SaveRecipeAsync()
     var request = new RecipeUpdateWithIngredientsRequest(
         /* form values */);
     var updateResult = await recipeService.UpdateAsync(request);
-    if (!updateResult.IsSuccess)
-        return;
+    if (updateResult.IsFailure)
+        return;    // and show the error
 
-    NavigationService.SendBackButtonPressed();
+    await NavigationService.GoBackAsync();
 }
 ```
 

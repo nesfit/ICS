@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/nesfit/ICS_IW5_CookBook",
-  "commit": "24a8e125127547332ab780d0373dbfc0a000c76f",
+  "commit": "0fbafa10a9bf5ad015efe33bcb1aadb024cd64e7",
   "linkToSource": true,
   "imports": {
     "L03/add-ingredient.cs": "2-clean-services/src/CookBook.Domain/Recipes/Recipe.cs#Recipe.AddIngredient",
@@ -32,6 +32,9 @@
     "L06/delete-recipe.cs": "2-clean-services/src/CookBook.Application/Recipes/RecipeService.cs#RecipeService.DeleteAsync"
   },
   "shortened": {
+    "L12/scoped-sender": "3-clean/src/CookBook.Presentation.MauiApplication/Services/ScopedSender.cs#ScopedSender",
+    "L12/email-sender": "3-clean/src/CookBook.Infrastructure/Email/MimeKitEmailSender.cs#MimeKitEmailSender.SendEmailAsync",
+    "L12/unit-of-work": "3-clean/src/CookBook.Application/Behaviors/UnitOfWorkBehavior.cs#UnitOfWorkBehavior.Handle",
     "L06/delete-command": "3-clean/src/CookBook.Application/Recipes/Commands/DeleteRecipeCommand.cs#DeleteRecipeCommand,DeleteRecipeCommandHandler",
     "L05/registration": "2-clean-services/src/CookBook.Infrastructure/Installer.cs#Installer.AddInfraServices",
     "L05/filter-name": "2-clean-services/src/CookBook.Application/Recipes/RecipeService.cs#RecipeService.ApplyFilter",

@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/nesfit/ICS_IW5_CookBook",
-  "commit": "24a8e125127547332ab780d0373dbfc0a000c76f",
+  "commit": "0fbafa10a9bf5ad015efe33bcb1aadb024cd64e7",
   "linkToSource": true,
   "imports": {
     "L01/measurement-unit.cs": {
@@ -296,10 +296,10 @@
     "L03/save-recipe": {
       "source": "2-clean-services/src/CookBook.Presentation.MauiApplication/ViewModels/Recipe/RecipeEditViewModel.cs#RecipeEditViewModel.SaveRecipeAsync",
       "path": "2-clean-services/src/CookBook.Presentation.MauiApplication/ViewModels/Recipe/RecipeEditViewModel.cs",
-      "startLine": 145,
-      "endLine": 177,
-      "sha256": "cf767ca1466e7a25245a17276c5baf9c4f342b29d29dc67434fd861f38ddf198",
-      "reviewed": "cf767ca1466e7a25245a17276c5baf9c4f342b29d29dc67434fd861f38ddf198"
+      "startLine": 153,
+      "endLine": 188,
+      "sha256": "7064142957e61c252bdee1c76281536f38dd88ccfec45094ee99dbb70d4e706e",
+      "reviewed": "7064142957e61c252bdee1c76281536f38dd88ccfec45094ee99dbb70d4e706e"
     },
     "L03/service-update": {
       "source": "2-clean-services/src/CookBook.Application/Recipes/RecipeService.cs#RecipeService.UpdateAsync",
@@ -372,6 +372,30 @@
       "endLine": 32,
       "sha256": "f7de613a37bd0e8daf9cf59f66d6ddcd0e5661a20e10f66c8b8330fcd0c0d3b5",
       "reviewed": "f7de613a37bd0e8daf9cf59f66d6ddcd0e5661a20e10f66c8b8330fcd0c0d3b5"
+    },
+    "L12/email-sender": {
+      "source": "3-clean/src/CookBook.Infrastructure/Email/MimeKitEmailSender.cs#MimeKitEmailSender.SendEmailAsync",
+      "path": "3-clean/src/CookBook.Infrastructure/Email/MimeKitEmailSender.cs",
+      "startLine": 12,
+      "endLine": 29,
+      "sha256": "577725c7651dfd8dfd4cf6e5607f3c089c8379e853aea03f57c9eed2cad7a157",
+      "reviewed": "577725c7651dfd8dfd4cf6e5607f3c089c8379e853aea03f57c9eed2cad7a157"
+    },
+    "L12/scoped-sender": {
+      "source": "3-clean/src/CookBook.Presentation.MauiApplication/Services/ScopedSender.cs#ScopedSender",
+      "path": "3-clean/src/CookBook.Presentation.MauiApplication/Services/ScopedSender.cs",
+      "startLine": 11,
+      "endLine": 51,
+      "sha256": "9f65a7c478968acc5435cb7c38a61879007e5d9052d2609833fbf6945bef977e",
+      "reviewed": "9f65a7c478968acc5435cb7c38a61879007e5d9052d2609833fbf6945bef977e"
+    },
+    "L12/unit-of-work": {
+      "source": "3-clean/src/CookBook.Application/Behaviors/UnitOfWorkBehavior.cs#UnitOfWorkBehavior.Handle",
+      "path": "3-clean/src/CookBook.Application/Behaviors/UnitOfWorkBehavior.cs",
+      "startLine": 19,
+      "endLine": 35,
+      "sha256": "4aeb370c9899649efa41d1befe4446c4368df37167fbeb56724a19921d1ef8e5",
+      "reviewed": "4aeb370c9899649efa41d1befe4446c4368df37167fbeb56724a19921d1ef8e5"
     }
   },
   "uses": [
@@ -3322,7 +3346,7 @@
       "deck": "Lectures/Lecture_03/slides.md",
       "slide": "Step 2: the view model calls a service",
       "code": "inline 1",
-      "sha256": "fc6913c4942e394baabf88fda8f72b16dbf21707ea8b3d56873025a13a3f36e7",
+      "sha256": "d53cc9492b62c4da8b139dc62568c0dba8b1236cfd2a431d1150b38d3e08c47a",
       "steps": [
         [
           "all"
@@ -3337,11 +3361,11 @@
           "9: var updateResult = await recipeService.UpdateAsync(request);"
         ],
         [
-          "10: if (!updateResult.IsSuccess)",
-          "11: return;"
+          "10: if (updateResult.IsFailure)",
+          "11: return;    // and show the error"
         ],
         [
-          "13: NavigationService.SendBackButtonPressed();"
+          "13: await NavigationService.GoBackAsync();"
         ]
       ]
     },
@@ -8524,6 +8548,732 @@
           "14: - data:/var/lib/postgresql"
         ]
       ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "What is wrong with `new`?",
+      "code": "inline 1",
+      "sha256": "5d30c127a719a16b06593e00de9bf8eee9a5a2af3497ec54a0090d8179d5a28f",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: var exporter = new MarkdownExporter();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Factory Method",
+      "code": "Lectures/Lecture_12/assets/samples/Patterns/FactoryMethod.cs#parent",
+      "sha256": "d349c0866b5f448d7034cd7aabc97531e61c8b398432c2a5553cba8fbe23cbc2",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: var exporter = CreateExporter();",
+          "6: return exporter.Export(recipe);"
+        ],
+        [
+          "9: protected abstract IRecipeExporter CreateExporter();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Factory Method",
+      "code": "Lectures/Lecture_12/assets/samples/Patterns/FactoryMethod.cs#child",
+      "sha256": "0811b865d605a53f6d184bdb2791e6da6f3551b37c556eaf275106b4d59244b9",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "all"
+        ],
+        [
+          "all"
+        ],
+        [
+          "3: protected override IRecipeExporter CreateExporter() => new MarkdownExporter();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Abstract Factory",
+      "code": "Lectures/Lecture_12/assets/samples/Tests/Creating.cs#abstract-factory",
+      "sha256": "177a4f619d3abb37ccea16d6fff0c5e643a2e513e928d92e3e3d2efeb0994bba",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: private static string? ReadSum(DbProviderFactory factory)"
+        ],
+        [
+          "3: using var connection = factory.CreateConnection()!;",
+          "7: using var command = factory.CreateCommand()!;"
+        ],
+        [
+          "10: return command.ExecuteScalar()?.ToString();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Builder",
+      "code": "Lectures/Lecture_12/assets/samples/Patterns/Builder.cs#builder",
+      "sha256": "f0140a1624504d16ffc384f2de3512dbe0dc9d9f5515df398834c92b6fe8a16f",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: private string _name = \"Soup\";",
+          "4: private int _minutes = 30;",
+          "5: private readonly List<string> _ingredients = [];"
+        ],
+        [
+          "7: public RecipeBuilder Named(string name) { _name = name; return this; }",
+          "8: public RecipeBuilder Taking(int minutes) { _minutes = minutes; return this; }",
+          "9: public RecipeBuilder With(string ingredient) { _ingredients.Add(ingredient); return this; }"
+        ],
+        [
+          "11: public Recipe Build() => new(_name, _minutes, [.. _ingredients]);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Where you have seen a builder",
+      "code": "Lectures/Lecture_12/assets/samples/Tests/Creating.cs#builder-use",
+      "sha256": "6d11d7281c78cd8b138ee10f8816d468d095caeebf8d06ccdbdbb16f00c32c75",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Singleton",
+      "code": "Lectures/Lecture_12/assets/samples/Patterns/Singleton.cs#classic",
+      "sha256": "83e347321c4bf52573e4b7ddc141e29a1c93105686ffb3bd0be08ecd3f0121f5",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: private Settings() { }"
+        ],
+        [
+          "3: public static Settings Instance { get; } = new();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Adapter in code",
+      "code": "Lectures/Lecture_12/assets/samples/Patterns/Adapter.cs#library",
+      "sha256": "593962875e8007883052ce774775c47d95608fe226586345dcbc431a6488f9f7",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Adapter in code",
+      "code": "Lectures/Lecture_12/assets/samples/Patterns/Adapter.cs#adapter",
+      "sha256": "d44c4af85584be6fa82637991fef5d53261e7de7b2bc745030a0e95c5aed7c2b",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public interface IScale",
+          "2: {",
+          "3: int Grams { get; }",
+          "4: }"
+        ],
+        [
+          "6: public class ScaleAdapter(AmericanScale scale) : IScale"
+        ],
+        [
+          "8: public int Grams => (int)Math.Round(scale.ReadOunces() * 28.35);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "CookBook: an adapter for e-mails",
+      "code": "inline 1",
+      "sha256": "4ad9948b35b9e007f3175816c78d6e97c0d50695d0b5586c7beab762993e7f91",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public async Task SendEmailAsync(string to, string from, string subject, string body)"
+        ],
+        [
+          "3: using var client = new MailKit.Net.Smtp.SmtpClient();",
+          "4: await client.ConnectAsync(hostname, port, false);"
+        ],
+        [
+          "6: var message = new MimeMessage();",
+          "7: message.To.Add(new MailboxAddress(to, to));"
+        ],
+        [
+          "9: await client.SendAsync(message);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Facade",
+      "code": "Lectures/Lecture_12/assets/samples/Tests/Composing.cs#facade",
+      "sha256": "2e04b9a5937f8574967ffdbf613c186c9df32883b0c636a2c85dcc3c46102991",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: using var stream = new MemoryStream();",
+          "2: using (var writer = new Utf8JsonWriter(stream))",
+          "3: {",
+          "4: writer.WriteStartObject();",
+          "5: writer.WriteString(\"Name\", recipe.Name);",
+          "6: writer.WriteNumber(\"Minutes\", recipe.Minutes);",
+          "7: writer.WriteEndObject();",
+          "8: }",
+          "9: var byHand = Encoding.UTF8.GetString(stream.ToArray());"
+        ],
+        [
+          "11: var byFacade = JsonSerializer.Serialize(recipe);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Decorator",
+      "code": "Lectures/Lecture_12/assets/samples/Patterns/Decorator.cs#cached",
+      "sha256": "3c224f41c845d950e6dc76f1c4580ef368290a69d187cb165e1f0807112db749",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public class CachedRecipes(IRecipeSource inner) : IRecipeSource"
+        ],
+        [
+          "7: if (!_cache.TryGetValue(name, out var recipe))"
+        ],
+        [
+          "8: _cache[name] = recipe = inner.Find(name);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Decorators can be put together",
+      "code": "Lectures/Lecture_12/assets/samples/Patterns/Decorator.cs#logged",
+      "sha256": "cb634838a52905dab0effc9c772ad9dd290fe4e9e9e9e9ea1cc3bddbfbbc40b4",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Decorators can be put together",
+      "code": "Lectures/Lecture_12/assets/samples/Tests/Composing.cs#decorator-use",
+      "sha256": "9b9d0e2c9d3a9a9cabb77525a4e3aae97047a8cb1564feec5cf0f800811e719c",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: IRecipeSource recipes = new CachedRecipes(new LoggedRecipes(slow, log));"
+        ],
+        [
+          "3: recipes.Find(\"Soup\");",
+          "4: recipes.Find(\"Soup\");"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Decorators in .NET",
+      "code": "Lectures/Lecture_12/assets/samples/Tests/Composing.cs#stream",
+      "sha256": "8fbb49cf7b1b60e6a347d5bd7593b2476039ca243b0344fe0965217d23e9ca6b",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: using (Stream stream = new GZipStream(memory, CompressionLevel.Optimal, leaveOpen: true))"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Proxy",
+      "code": "Lectures/Lecture_12/assets/samples/Patterns/Proxy.cs#proxy",
+      "sha256": "86ae7feee9727825d1c132ef7ce0603f1116f15afc421f41356f90c2c54c853f",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public class PictureProxy(string title) : IPicture",
+          "3: private Picture? _picture;"
+        ],
+        [
+          "5: public string Title => title;"
+        ],
+        [
+          "7: public byte[] Content => (_picture ??= new Picture(title)).Content;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Decorator, or proxy?",
+      "code": "inline 1",
+      "sha256": "23d04dfc4d1f55d339dcd1409f14933f20ef9102d36f558d55a8b1366c8cfbd1",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public class ScopedSender(IServiceScopeFactory scopeFactory) : ISender"
+        ],
+        [
+          "5: await using var scope = scopeFactory.CreateAsyncScope();"
+        ],
+        [
+          "6: return await GetMediator(scope).Send(request, token);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Composite",
+      "code": "Lectures/Lecture_12/assets/samples/Patterns/Composite.cs#composite",
+      "sha256": "8bd2ae07890e2c5ad8e07c3d44bcef4c47335b4aaf0f1935e08e016589b65cda",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public interface IStep",
+          "2: {",
+          "3: int Minutes { get; }",
+          "4: }"
+        ],
+        [
+          "6: public record Work(string Text, int Minutes) : IStep;"
+        ],
+        [
+          "8: public record Group(string Name, params IReadOnlyList<IStep> Steps) : IStep"
+        ],
+        [
+          "10: public int Minutes => Steps.Sum(step => step.Minutes);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Strategy",
+      "code": "Lectures/Lecture_12/assets/samples/Patterns/Strategy.cs#interface",
+      "sha256": "3f5a8798cb11609071c559e9b3a97bd7a509a57be796a3f58c6b806d07b6c2c9",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public interface IRecipeExporter",
+          "2: {",
+          "3: string Export(Recipe recipe);",
+          "4: }"
+        ],
+        [
+          "6: public class TextExporter : IRecipeExporter",
+          "7: {",
+          "8: public string Export(Recipe recipe) => $\"{recipe.Name} ({recipe.Minutes} min)\";",
+          "9: }",
+          "10: ",
+          "11: public class MarkdownExporter : IRecipeExporter",
+          "12: {",
+          "13: public string Export(Recipe recipe) => $\"# {recipe.Name}\";",
+          "14: }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Choosing a strategy",
+      "code": "Lectures/Lecture_12/assets/samples/Tests/Behaving.cs#strategy-use",
+      "sha256": "63c1b6c1852afda74e71c971f82c9135413a6b1846e1141e771b741deb51cb15",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: Dictionary<string, IRecipeExporter> exporters = new()",
+          "2: {",
+          "3: [\".txt\"] = new TextExporter(),",
+          "4: [\".md\"] = new MarkdownExporter()",
+          "5: };"
+        ],
+        [
+          "7: var text = exporters[Path.GetExtension(\"soup.md\")].Export(_soup);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Choosing a strategy",
+      "code": "Lectures/Lecture_12/assets/samples/Tests/Behaving.cs#strategy-lambda",
+      "sha256": "0a23fe492edb8934bd4fda0b93601f8692bce9b7c7772ecf275c8674e8e98201",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "all"
+        ],
+        [
+          "all"
+        ],
+        [
+          "1: Func<Recipe, string> exporter = recipe => $\"* {recipe.Name}\";"
+        ],
+        [
+          "3: var fastest = recipes.MinBy(recipe => recipe.Minutes);",
+          "4: var byName = recipes.OrderBy(recipe => recipe.Name);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Template Method",
+      "code": "inline 1",
+      "sha256": "9576318ea60a42d0ae80f690f8642c1e46ad6a8917bb6d2833b8a63462f481e8",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: await LoadDataAsync();"
+        ],
+        [
+          "7: protected virtual Task LoadDataAsync() => Task.CompletedTask;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "State as classes",
+      "code": "Lectures/Lecture_12/assets/samples/Patterns/State.cs#classes",
+      "sha256": "76525e3fe4f9aacdef07358f686e6b7d9c71692d0cfba3f08b63e7996b788833",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: IOrderState Next();",
+          "4: IOrderState Cancel() => throw new InvalidOperationException(\"Too late to cancel.\");"
+        ],
+        [
+          "7: public class Waiting : IOrderState",
+          "8: {",
+          "9: public IOrderState Next() => new Cooking();",
+          "10: public IOrderState Cancel() => new Cancelled();",
+          "11: }"
+        ],
+        [
+          "13: public class Cooking : IOrderState { public IOrderState Next() => new Served(); }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "An order and its state",
+      "code": "Lectures/Lecture_12/assets/samples/Patterns/State.cs#order",
+      "sha256": "cad8af61e85a17a057451af1151da14077619ec3b112b48933aca634fe036dc3",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: public IOrderState State { get; private set; } = new Waiting();"
+        ],
+        [
+          "5: public void Next() => State = State.Next();",
+          "6: public void Cancel() => State = State.Cancel();"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "State as a table",
+      "code": "Lectures/Lecture_12/assets/samples/Patterns/State.cs#switch",
+      "sha256": "178e2dd0804d93af6c839dc0429becce497209c0a5e9bbf0d431ef7658c9c841",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public static Status After(this Status status, Action action) => (status, action) switch"
+        ],
+        [
+          "3: (Status.Waiting, Action.Next)   => Status.Cooking,",
+          "4: (Status.Waiting, Action.Cancel) => Status.Cancelled,",
+          "5: (Status.Cooking, Action.Next)   => Status.Served,"
+        ],
+        [
+          "6: _ => throw new InvalidOperationException($\"{action} is not possible when {status}.\")"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Command",
+      "code": "Lectures/Lecture_12/assets/samples/Patterns/Command.cs#command",
+      "sha256": "39280ccc991d1962c59b442d8cfb5233e0656b42ac27a70d00e0a6022b5c7956",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public interface IEdit",
+          "2: {",
+          "3: void Do();",
+          "4: void Undo();",
+          "5: }"
+        ],
+        [
+          "7: public class AddIngredient(List<string> ingredients, string name) : IEdit"
+        ],
+        [
+          "9: public void Do() => ingredients.Add(name);",
+          "10: public void Undo() => ingredients.RemoveAt(ingredients.Count - 1);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Ctrl+Z",
+      "code": "Lectures/Lecture_12/assets/samples/Patterns/Command.cs#history",
+      "sha256": "d4a08a0de169cd468d0833ac0b29d2cf65f731c4b331489f18ce92759d811f60",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: private readonly Stack<IEdit> _done = new();"
+        ],
+        [
+          "7: edit.Do();",
+          "8: _done.Push(edit);"
+        ],
+        [
+          "11: public void Undo() { if (_done.TryPop(out var edit)) edit.Undo(); }"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Ctrl+Z",
+      "code": "Lectures/Lecture_12/assets/samples/Tests/Behaving.cs#undo",
+      "sha256": "93332294f843df22d729475fec314e9f81d425d4acfbd346c20922e092205e61",
+      "steps": [
+        [
+          "all"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Observer",
+      "code": "inline 1",
+      "sha256": "bcf3c7c3fed901792a91fc86e38d944ba535aa3bdceb906388bf7df6797f84ea",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: public event Action? Finished;"
+        ],
+        [
+          "6: timer.Finished += window.Show;"
+        ],
+        [
+          "7: timer.Finished -= window.Show;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "CookBook: saving at the end of a command",
+      "code": "inline 1",
+      "sha256": "0c85268a9c8d73a0f43d053ef249f323223a9b41e71b4ad46eab4ba5359aa454",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "4: var response = await next(token);"
+        ],
+        [
+          "6: if (response is Result { IsFailure: true })",
+          "7: return response;"
+        ],
+        [
+          "9: await _dbContext.SaveChangesAsync(token);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Your own chain",
+      "code": "Lectures/Lecture_12/assets/samples/Tests/Behaving.cs#pipeline-use",
+      "sha256": "5384dc732505a0be88489ddee8a5ae1f4ade31effeb98b46390459877e7a5f1e",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: Behavior logging = (order, next) =>",
+          "2: {",
+          "3: log.Add(\"before\");",
+          "4: var result = next(order);",
+          "5: log.Add(\"after\");",
+          "6: return result;",
+          "7: };"
+        ],
+        [
+          "8: Behavior checking = (order, next) => order == \"\" ? \"Nothing to cook\" : next(order);"
+        ],
+        [
+          "10: var kitchen = Pipeline.Build(order => $\"{order} is ready\", logging, checking);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Iterator",
+      "code": "Lectures/Lecture_12/assets/samples/Patterns/Composite.cs#walk",
+      "sha256": "b373901a0756871c8da2809e59267e2cd8654647456d62702acbb254dfeca830",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public static IEnumerable<Work> Walk(this IStep step)"
+        ],
+        [
+          "3: if (step is Work work)",
+          "4: yield return work;"
+        ],
+        [
+          "6: if (step is Group group)",
+          "7: foreach (var child in group.Steps)",
+          "8: foreach (var found in child.Walk())",
+          "9: yield return found;"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Visitor: a new operation for the tree",
+      "code": "Lectures/Lecture_12/assets/samples/Patterns/Visitor.cs#elements",
+      "sha256": "b888f2d8d902f89e21d4eb6e4a6229b816a4abfb5ce41ae2534c1e37698593ad",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "1: public interface IVisitor",
+          "2: {",
+          "3: void Visit(Work work);",
+          "4: void Visit(Group group);",
+          "5: }"
+        ],
+        [
+          "7: public interface IStep { void Accept(IVisitor visitor); }"
+        ],
+        [
+          "11: public void Accept(IVisitor visitor) => visitor.Visit(this);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Visitor in code",
+      "code": "Lectures/Lecture_12/assets/samples/Patterns/Visitor.cs#visitor",
+      "sha256": "47f42621741f12ec81c5b5524da9edf9fd647b3307bd17f8c94d073779e46041",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "5: public void Visit(Work work) => Text += $\"- {work.Text}\\n\";",
+          "7: public void Visit(Group group)"
+        ],
+        [
+          "11: step.Accept(this);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "The same with `switch`",
+      "code": "Lectures/Lecture_12/assets/samples/Patterns/Composite.cs#switch",
+      "sha256": "5558376e0228d034a207da8b9a08c0372cc84db5d3e6c0befe0379ad98a0b42d",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: Work work => $\"- {work.Text}\\n\",",
+          "4: Group group => $\"{group.Name}:\\n\" + string.Concat(group.Steps.Select(ToText)),"
+        ],
+        [
+          "5: _ => throw new NotSupportedException(step.GetType().Name)"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "Null Object",
+      "code": "Lectures/Lecture_12/assets/samples/Patterns/NullObject.cs#null-object",
+      "sha256": "f4e0911a32696df5d8224ca5aea94b29415df7b31bd82936364afe09c7a45b8c",
+      "steps": [
+        [
+          "all"
+        ],
+        [
+          "3: private readonly ILogger _logger = logger ?? NullLogger.Instance;"
+        ],
+        [
+          "7: _logger.LogInformation(\"Importing {Count} recipes\", names.Length);"
+        ]
+      ]
+    },
+    {
+      "deck": "Lectures/Lecture_12/slides.md",
+      "slide": "How a chain is made",
+      "code": "Lectures/Lecture_12/assets/samples/Patterns/Pipeline.cs#pipeline",
+      "sha256": "b86cffee10a26cc2c648eb3a6ee6d2f36f6d5d34649d1a904f03994fa7106d2e",
+      "steps": []
     }
   ]
 }

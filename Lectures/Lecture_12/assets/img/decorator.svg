@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" font-family="Arial, sans-serif" font-size="18" fill="#1d2433"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1000" height="330" fill="#fff"/>
+<text x="500" y="28" text-anchor="middle" font-weight="bold" font-size="20">recipes.Find(&quot;Soup&quot;)</text>
+<path d="M500 38V62" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="120" y="66" width="760" height="250" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="500" y="197" text-anchor="middle"></text>
+<text x="145" y="96" font-weight="bold">CachedRecipes: do I remember it?</text>
+<rect x="200" y="116" width="600" height="180" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="500" y="212" text-anchor="middle"></text>
+<text x="225" y="146" font-weight="bold">LoggedRecipes: write a line</text>
+<rect x="280" y="166" width="440" height="110" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="500" y="227" text-anchor="middle">SlowRecipes: read the file</text>
+</svg>

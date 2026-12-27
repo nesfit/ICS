@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" font-family="Arial, sans-serif" font-size="18" fill="#1d2433"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1000" height="300" fill="#fff"/>
+<rect x="380" y="10" width="240" height="64" rx="5" fill="#eceff3" stroke="#333" stroke-width="1.5"/><text x="500" y="37" text-anchor="middle" font-weight="bold">your application</text><text x="500" y="61" text-anchor="middle" font-size="16">needs grams</text>
+<path d="M500 74V108" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="380" y="112" width="240" height="64" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="500" y="139" text-anchor="middle" font-weight="bold">IScale</text><text x="500" y="163" text-anchor="middle" font-size="16">Grams</text>
+<path d="M500 176V210" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="380" y="214" width="240" height="64" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="500" y="241" text-anchor="middle" font-weight="bold">ScaleAdapter</text><text x="500" y="265" text-anchor="middle" font-size="16">ounces × 28.35</text>
+<path d="M620 246H716" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="720" y="214" width="260" height="64" rx="5" fill="#f3b6ad" stroke="#333" stroke-width="1.5"/><text x="850" y="241" text-anchor="middle" font-weight="bold">AmericanScale</text><text x="850" y="265" text-anchor="middle" font-size="16">ReadOunces()</text>
+<text x="640" y="236" >calls</text>
+<text x="515" y="199" >implemented by</text>
+</svg>
