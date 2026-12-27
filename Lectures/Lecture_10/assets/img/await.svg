@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 310" font-family="Arial, sans-serif" font-size="18" fill="#1d2433"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1000" height="310" fill="#fff"/>
+<text x="20" y="60" font-weight="bold">Thread of the window</text>
+<text x="20" y="152" font-weight="bold">Network</text>
+<rect x="250" y="32" width="170" height="46" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="335" y="61" text-anchor="middle">before await</text>
+<rect x="422" y="32" width="276" height="46" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="560" y="61" text-anchor="middle">free: redraw, clicks</text>
+<rect x="700" y="32" width="170" height="46" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="785" y="61" text-anchor="middle">after await</text>
+<path d="M405 78L425 122" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="420" y="126" width="270" height="40" rx="5" fill="#ffd9a0" stroke="#333" stroke-width="1.5"/><text x="555" y="152" text-anchor="middle">downloading: no thread</text>
+<path d="M690 126L712 82" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="335" y="205" text-anchor="middle">1. asks, saves its place</text>
+<text x="335" y="228" text-anchor="middle">and returns</text>
+<text x="555" y="205" text-anchor="middle">2. nobody waits</text>
+<text x="785" y="205" text-anchor="middle">3. the rest of the method</text>
+<text x="785" y="228" text-anchor="middle">went through the queue</text>
+<path d="M250 268H900" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="910" y="274" >time</text>
+</svg>

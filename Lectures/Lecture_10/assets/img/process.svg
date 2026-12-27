@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" font-family="Arial, sans-serif" font-size="18" fill="#1d2433"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1000" height="400" fill="#fff"/>
+<rect x="20" y="10" width="460" height="340" rx="10" fill="#eceff3" stroke="#333" stroke-width="2"/>
+<rect x="520" y="10" width="460" height="340" rx="10" fill="#eceff3" stroke="#333" stroke-width="2"/>
+<text x="250" y="42" text-anchor="middle" font-weight="bold" font-size="20">Process: CookBook</text>
+<text x="750" y="42" text-anchor="middle" font-weight="bold" font-size="20">Process: browser</text>
+<rect x="45" y="62" width="410" height="52" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="250" y="94" text-anchor="middle">heap: objects and static fields, shared by threads</text>
+<rect x="545" y="62" width="410" height="52" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="750" y="94" text-anchor="middle">its own heap</text>
+<rect x="45" y="160" width="130" height="44" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="110" y="188" text-anchor="middle">thread 1</text>
+<rect x="45" y="206" width="130" height="60" rx="5" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="110" y="242" text-anchor="middle">own stack</text>
+<path d="M110 160V118" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="185" y="160" width="130" height="44" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="250" y="188" text-anchor="middle">thread 2</text>
+<rect x="185" y="206" width="130" height="60" rx="5" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="250" y="242" text-anchor="middle">own stack</text>
+<path d="M250 160V118" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="325" y="160" width="130" height="44" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="390" y="188" text-anchor="middle">thread 3</text>
+<rect x="325" y="206" width="130" height="60" rx="5" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="390" y="242" text-anchor="middle">own stack</text>
+<path d="M390 160V118" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="545" y="160" width="200" height="44" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="645" y="188" text-anchor="middle">thread 1</text>
+<rect x="545" y="206" width="200" height="60" rx="5" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="645" y="242" text-anchor="middle">own stack</text>
+<path d="M645 160V118" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="755" y="160" width="200" height="44" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="855" y="188" text-anchor="middle">thread 2</text>
+<rect x="755" y="206" width="200" height="60" rx="5" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="855" y="242" text-anchor="middle">own stack</text>
+<path d="M855 160V118" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="250" y="310" text-anchor="middle">at least one thread, usually more</text>
+<text x="750" y="310" text-anchor="middle">can not see the memory on the left</text>
+<text x="500" y="385" text-anchor="middle" font-weight="bold" font-size="20">Operating system: starts processes, gives threads time on processors</text>
+</svg>

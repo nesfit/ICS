@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Not included yet: samples of lecture 10 and src/CookBook.
+        # Not included yet: src/CookBook.
         include:
           - { name: Lecture 01, dir: Lectures/Lecture_01/assets/sln, target: Lecture01.slnx }
           - { name: Lecture 02, dir: Lectures/Lecture_02/assets/sln, target: Lecture02.slnx }
@@ -31,6 +31,7 @@ jobs:
           - { name: Lecture 07, dir: Lectures/Lecture_07/assets/samples, target: Lecture07.slnx }
           - { name: Lecture 08, dir: Lectures/Lecture_08/assets/samples, target: Lecture08.slnx }
           - { name: Lecture 09, dir: Lectures/Lecture_09/assets/samples, target: Lecture09.slnx }
+          - { name: Lecture 10, dir: Lectures/Lecture_10/assets/samples, target: Lecture10.slnx }
           - { name: Exercise 01, dir: src/Exercise-01-CookBookCli, target: CookBook.slnx }
           - { name: Exercise 02, dir: src/Exercise-02-CookBookExport, target: CookBook.slnx }
           - { name: Exercise 03, dir: src/Exercise-03-Domain, target: CookBook.slnx }

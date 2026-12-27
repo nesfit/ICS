@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 345" font-family="Arial, sans-serif" font-size="18" fill="#1d2433"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1000" height="345" fill="#fff"/>
+<text x="20" y="32" font-weight="bold" font-size="20">Serial: one processor, one after another</text>
+<rect x="150" y="50" width="172" height="42" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="236" y="77" text-anchor="middle">picture 1</text>
+<rect x="330" y="50" width="172" height="42" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="416" y="77" text-anchor="middle">picture 2</text>
+<rect x="510" y="50" width="172" height="42" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="596" y="77" text-anchor="middle">picture 3</text>
+<rect x="690" y="50" width="172" height="42" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="776" y="77" text-anchor="middle">picture 4</text>
+<text x="20" y="77" >processor 1</text>
+<text x="20" y="142" font-weight="bold" font-size="20">Parallel: more processors at the same time</text>
+<rect x="150" y="159" width="172" height="34" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="236" y="182" text-anchor="middle">picture 1</text>
+<text x="20" y="182" >processor 1</text>
+<rect x="150" y="201" width="172" height="34" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="236" y="224" text-anchor="middle">picture 2</text>
+<text x="20" y="224" >processor 2</text>
+<rect x="150" y="243" width="172" height="34" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="236" y="266" text-anchor="middle">picture 3</text>
+<text x="20" y="266" >processor 3</text>
+<rect x="150" y="285" width="172" height="34" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="236" y="308" text-anchor="middle">picture 4</text>
+<text x="20" y="308" >processor 4</text>
+<path d="M150 334H900" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="910" y="340" >time</text>
+</svg>

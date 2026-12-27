@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:import="clr-namespace:Lecture10.Import"
+             x:Class="Lecture10.Import.ImportPage"
+             x:DataType="import:ImportViewModel">
+
+    <Grid Padding="24" RowSpacing="12" ColumnSpacing="12"
+          RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="*,*">
+
+        <Label x:Name="Clock" Grid.ColumnSpan="2" FontSize="40" HorizontalOptions="Center" />
+        <Label Grid.Row="1" Grid.ColumnSpan="2" FontSize="20" HorizontalOptions="Center"
+               Text="{Binding Status}" />
+
+        <Button Grid.Row="2" Text="Download: Result" Command="{Binding DownloadWithResultCommand}" />
+        <Button Grid.Row="2" Grid.Column="1" Text="Download: await" Command="{Binding DownloadCommand}" />
+
+        <Button Grid.Row="3" Text="Shrink: in the window" Command="{Binding ShrinkInWindowCommand}" />
+        <Button Grid.Row="3" Grid.Column="1" Text="Shrink: Task.Run" Command="{Binding ShrinkCommand}" />
+
+        <Button Grid.Row="4" Grid.Column="1" Text="Cancel the download" Command="{Binding DownloadCancelCommand}" />
+    </Grid>
+</ContentPage>

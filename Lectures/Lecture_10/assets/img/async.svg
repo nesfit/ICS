@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" font-family="Arial, sans-serif" font-size="18" fill="#1d2433"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1000" height="330" fill="#fff"/>
+<text x="20" y="32" font-weight="bold" font-size="20">Synchronous: the thread waits</text>
+<text x="20" y="77" >thread</text>
+<rect x="150" y="50" width="50" height="42" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="175" y="77" text-anchor="middle">ask</text>
+<rect x="202" y="50" width="180" height="42" rx="5" fill="#f3b6ad" stroke="#333" stroke-width="1.5"/><text x="292" y="77" text-anchor="middle">waits for soup</text>
+<rect x="390" y="50" width="50" height="42" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="415" y="77" text-anchor="middle">ask</text>
+<rect x="442" y="50" width="180" height="42" rx="5" fill="#f3b6ad" stroke="#333" stroke-width="1.5"/><text x="532" y="77" text-anchor="middle">waits for cake</text>
+<rect x="630" y="50" width="50" height="42" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="655" y="77" text-anchor="middle">ask</text>
+<rect x="682" y="50" width="180" height="42" rx="5" fill="#f3b6ad" stroke="#333" stroke-width="1.5"/><text x="772" y="77" text-anchor="middle">waits for tea</text>
+<text x="20" y="142" font-weight="bold" font-size="20">Asynchronous: the thread only asks and takes the answers</text>
+<text x="20" y="187" >thread</text>
+<text x="20" y="232" >network</text>
+<rect x="150" y="160" width="50" height="42" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="175" y="187" text-anchor="middle">ask</text>
+<rect x="385" y="160" width="50" height="42" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="410" y="187" text-anchor="middle">take</text>
+<rect x="202" y="160" width="50" height="42" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="227" y="187" text-anchor="middle">ask</text>
+<rect x="437" y="160" width="50" height="42" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="462" y="187" text-anchor="middle">take</text>
+<rect x="254" y="160" width="50" height="42" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="279" y="187" text-anchor="middle">ask</text>
+<rect x="489" y="160" width="50" height="42" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="514" y="187" text-anchor="middle">take</text>
+<rect x="306" y="160" width="77" height="42" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="344" y="187" text-anchor="middle">free</text>
+<rect x="541" y="160" width="327" height="42" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="704" y="187" text-anchor="middle">free for other work</text>
+<rect x="175" y="212" width="208" height="24" rx="5" fill="#ffd9a0" stroke="#333" stroke-width="1.5"/><text x="279" y="230" text-anchor="middle">soup</text>
+<rect x="227" y="240" width="208" height="24" rx="5" fill="#ffd9a0" stroke="#333" stroke-width="1.5"/><text x="331" y="258" text-anchor="middle">cake</text>
+<rect x="279" y="268" width="208" height="24" rx="5" fill="#ffd9a0" stroke="#333" stroke-width="1.5"/><text x="383" y="286" text-anchor="middle">tea</text>
+<path d="M150 312H900" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="910" y="318" >time</text>
+</svg>

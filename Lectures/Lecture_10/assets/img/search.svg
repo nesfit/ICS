@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 290" font-family="Arial, sans-serif" font-size="18" fill="#1d2433"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1000" height="290" fill="#fff"/>
+<text x="20" y="55" font-weight="bold">User types</text>
+<rect x="170" y="28" width="70" height="44" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="205" y="56" text-anchor="middle">L</text>
+<rect x="330" y="28" width="70" height="44" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="365" y="56" text-anchor="middle">Le</text>
+<text x="20" y="125" font-weight="bold">Search L</text>
+<rect x="170" y="98" width="560" height="44" rx="5" fill="#f3b6ad" stroke="#333" stroke-width="1.5"/><text x="450" y="126" text-anchor="middle">many recipes, it takes long</text>
+<text x="20" y="195" font-weight="bold">Search Le</text>
+<rect x="330" y="168" width="180" height="44" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="420" y="196" text-anchor="middle">a few recipes</text>
+<path d="M510 190H555" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="563" y="196" >shows recipes with Le</text>
+<path d="M730 120H765" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="773" y="115" fill="#c0392b">shows recipes with L</text>
+<text x="773" y="138" fill="#c0392b">over the new ones</text>
+<path d="M170 258H900" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="910" y="264" >time</text>
+</svg>

@@ -1,0 +1,5 @@
+# One hundred pieces of work, each of them takes one second
+@size 100x20
+! cp "$SESSION/pool.cs" . && dotnet build pool.cs
+> cat -n pool.cs
+> dotnet run pool.cs

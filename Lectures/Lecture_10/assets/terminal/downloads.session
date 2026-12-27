@@ -1,0 +1,5 @@
+# Six downloads, each of them takes half a second
+@size 100x28
+! cp "$SESSION/downloads.cs" . && dotnet build downloads.cs
+> cat -n downloads.cs
+> dotnet run downloads.cs

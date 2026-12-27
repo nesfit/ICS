@@ -1,0 +1,10 @@
+# A million increments from more threads, without a lock and with it
+@size 90x24
+! cp "$SESSION/race.cs" . && dotnet build race.cs
+> cat -n race.cs
+> dotnet run race.cs
+> dotnet run race.cs
+@edit race.cs Only one thread at a time
+- Count++;
++ lock (_lock) { Count++; }
+> dotnet run race.cs

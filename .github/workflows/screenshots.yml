@@ -1,6 +1,6 @@
 name: Screenshots
 
-# Runs the MAUI samples of lectures 8 and 9 in a real window on Windows and saves pictures for the slides.
+# Runs the MAUI samples of lectures 8 to 10 in a real window on Windows and saves pictures for the slides.
 # It also checks that the samples build as applications, the other jobs build them only as libraries.
 on:
   workflow_dispatch:
@@ -11,6 +11,8 @@ on:
       - Lectures/Lecture_08/assets/screenshots.cs
       - Lectures/Lecture_09/assets/samples/**
       - Lectures/Lecture_09/assets/screenshots.cs
+      - Lectures/Lecture_10/assets/samples/**
+      - Lectures/Lecture_10/assets/screenshots.cs
   push:
     branches: [master, "integration/**"]
     paths: *paths
@@ -34,6 +36,7 @@ jobs:
         include:
           - { lecture: "08", configuration: Release }
           - { lecture: "09", configuration: Debug }
+          - { lecture: "10", configuration: Release }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4

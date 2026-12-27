@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" font-family="Arial, sans-serif" font-size="18" fill="#1d2433"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1000" height="320" fill="#fff"/>
+<rect x="340" y="12" width="320" height="46" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="500" y="41" text-anchor="middle">producer: downloads pictures</text>
+<path d="M500 58V92" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="270" y="96" width="108" height="46" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="324" y="125" text-anchor="middle">picture</text>
+<rect x="388" y="96" width="108" height="46" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="442" y="125" text-anchor="middle">picture</text>
+<rect x="506" y="96" width="108" height="46" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="560" y="125" text-anchor="middle">picture</text>
+<rect x="624" y="96" width="108" height="46" rx="5" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="678" y="125" text-anchor="middle">free place</text>
+<text x="20" y="116" font-weight="bold">Channel: a queue</text>
+<text x="20" y="139" font-weight="bold">with a limit</text>
+<path d="M500 142L230 206" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="120" y="210" width="220" height="46" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="230" y="239" text-anchor="middle">consumer 1: shrinks</text>
+<path d="M500 142L500 206" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="390" y="210" width="220" height="46" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="500" y="239" text-anchor="middle">consumer 2: shrinks</text>
+<path d="M500 142L770 206" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="660" y="210" width="220" height="46" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="770" y="239" text-anchor="middle">consumer 3: shrinks</text>
+<text x="500" y="300" text-anchor="middle">full channel: the producer waits, empty channel: the consumers wait</text>
+</svg>

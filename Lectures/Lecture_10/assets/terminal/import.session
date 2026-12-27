@@ -1,0 +1,6 @@
+# Downloading and shrinking at the same time, with a channel between them
+@size 115x31
+! cp "$SESSION/import.cs" . && dotnet build import.cs
+> cat -n import.cs
+@clear
+> dotnet run import.cs

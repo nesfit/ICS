@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 370" font-family="Arial, sans-serif" font-size="18" fill="#1d2433"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1000" height="370" fill="#fff"/>
+<text x="20" y="40" font-weight="bold" font-size="20">Your code</text>
+<rect x="330" y="15" width="340" height="42" rx="5" fill="#b5dcee" stroke="#333" stroke-width="1.5"/><text x="500" y="42" text-anchor="middle">Task.Run(() =&gt; Shrink(picture))</text>
+<path d="M500 57V92" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="20" y="122" font-weight="bold" font-size="20">Queue</text>
+<rect x="240" y="96" width="98" height="42" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="289" y="123" text-anchor="middle">work</text>
+<rect x="345" y="96" width="98" height="42" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="394" y="123" text-anchor="middle">work</text>
+<rect x="450" y="96" width="98" height="42" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="499" y="123" text-anchor="middle">work</text>
+<rect x="555" y="96" width="98" height="42" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="604" y="123" text-anchor="middle">work</text>
+<rect x="660" y="96" width="98" height="42" rx="5" fill="#fefe88" stroke="#333" stroke-width="1.5"/><text x="709" y="123" text-anchor="middle">work</text>
+<path d="M500 138L200 196" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="120" y="200" width="160" height="46" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="200" y="229" text-anchor="middle">thread 1</text>
+<path d="M500 138L400 196" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="320" y="200" width="160" height="46" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="400" y="229" text-anchor="middle">thread 2</text>
+<path d="M500 138L600 196" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="520" y="200" width="160" height="46" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="600" y="229" text-anchor="middle">thread 3</text>
+<path d="M500 138L800 196" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="720" y="200" width="160" height="46" rx="5" fill="#cdea8b" stroke="#333" stroke-width="1.5"/><text x="800" y="229" text-anchor="middle">thread 4</text>
+<text x="20" y="229" font-weight="bold" font-size="20">Pool</text>
+<path d="M200 246V288" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="120" y="292" width="160" height="42" rx="5" fill="#eceff3" stroke="#333" stroke-width="1.5"/><text x="200" y="319" text-anchor="middle">processor 1</text>
+<path d="M400 246V288" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="320" y="292" width="160" height="42" rx="5" fill="#eceff3" stroke="#333" stroke-width="1.5"/><text x="400" y="319" text-anchor="middle">processor 2</text>
+<path d="M600 246V288" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="520" y="292" width="160" height="42" rx="5" fill="#eceff3" stroke="#333" stroke-width="1.5"/><text x="600" y="319" text-anchor="middle">processor 3</text>
+<path d="M800 246V288" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="720" y="292" width="160" height="42" rx="5" fill="#eceff3" stroke="#333" stroke-width="1.5"/><text x="800" y="319" text-anchor="middle">processor 4</text>
+<text x="500" y="360" text-anchor="middle">a thread finishes its work and takes the next one</text>
+</svg>
