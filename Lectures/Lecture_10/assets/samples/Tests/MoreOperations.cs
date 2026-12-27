@@ -118,9 +118,12 @@ public class MoreOperations(ITestOutputHelper output)
 
         var producer = Task.Run(async () =>
         {
-            foreach (var name in names)
-                await channel.Writer.WriteAsync(await DownloadAsync(name));
-            channel.Writer.Complete();
+            try
+            {
+                foreach (var name in names)
+                    await channel.Writer.WriteAsync(await DownloadAsync(name));
+            }
+            finally { channel.Writer.Complete(); }
         });
 
         var consumers = Enumerable.Range(0, 4).Select(_ => Task.Run(async () =>
@@ -134,6 +137,27 @@ public class MoreOperations(ITestOutputHelper output)
         Assert.Equal(40, stored);
 
         void Shrink(string picture) => Interlocked.Increment(ref stored);
+    }
+
+    [Fact]
+    public async Task Failed_producer_does_not_stop_the_consumer()
+    {
+        var channel = Channel.CreateBounded<int>(capacity: 2);
+
+        var producer = Task.Run(async () =>
+        {
+            try
+            {
+                await channel.Writer.WriteAsync(1);
+                throw new HttpRequestException("The server does not respond.");
+            }
+            finally { channel.Writer.Complete(); }
+        });
+        var consumer = Task.Run(async () => await channel.Reader.ReadAllAsync().CountAsync());
+
+        await Assert.ThrowsAsync<HttpRequestException>(
+            () => Task.WhenAll(producer, consumer).WaitAsync(TimeSpan.FromSeconds(10)));
+        Assert.Equal(1, await consumer);
     }
 
     [Fact]

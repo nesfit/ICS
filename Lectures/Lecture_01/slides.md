@@ -1431,7 +1431,7 @@ The same cards, but it **returns a value**:
 </div>
 
 <!--
-Compare the number of lines. This is what you will see in modern code.
+Compare the number of lines. This is what you will see in modern code. One difference from the last slide: it refuses numbers above 13.
 
 [click] No case and no return, only a value.
 

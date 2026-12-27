@@ -400,7 +400,7 @@ class: large-code
 
 <<< ./assets/sln/Examples/Domain/Recipe.cs#is-new {all}
 
-<<< ./assets/sln/Tests/Domain/RecipeTests.cs#is-new {2-3|6-8}{at:1}
+<<< ./assets/sln/Tests/Domain/RecipeTests.cs#is-new {all|2-3}{at:1}
 
 With `DateTimeOffset.Now` inside, the result would depend on the day when the test runs.
 
@@ -998,13 +998,14 @@ class: large-code
 
 # The container builds the objects
 
-```csharp {all|1|2-3|4|6}
+```csharp {all|1|2-3|4|6-7}
 services.AddSingleton(TimeProvider.System);
 services.AddScoped<IRecipeRepository, EfRecipeRepository>();
 services.AddScoped<RecipeService>();
 services.AddTransient<RecipeEditViewModel>();
 
-var service = provider.GetRequiredService<RecipeService>();
+using var scope = provider.CreateScope();
+var service = scope.ServiceProvider.GetRequiredService<RecipeService>();
 ```
 
 | Registration | How many objects | For example |
@@ -1024,7 +1025,7 @@ Dependency injection from lecture 3, now with the lifetime. The container reads 
 
 [click] A new one for every screen.
 
-[click] Only the start of the application asks the container. Anywhere else use a constructor, otherwise the dependencies are hidden again.
+[click] First a scope, one operation, and then the service from it. When the scope ends, the DbContext is disposed. Only the start of the application asks the container. Anywhere else use a constructor, otherwise the dependencies are hidden again.
 -->
 
 ---
@@ -1372,7 +1373,7 @@ class: large-code
 <!--
 The same commands you use at home.
 
-[click] When the build fails, everything stops here.
+[click] When the build fails, the tests are skipped. The last step fails too, because it has no results, so always read the first red one.
 
 [click] The results are saved into a file.
 

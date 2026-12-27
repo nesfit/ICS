@@ -501,7 +501,7 @@ The numbers are measured on the console CookBook.
 |---|---|---|
 | Command | `dotnet publish` | `dotnet publish -r win-x64 --self-contained` |
 | Size of CookBook | 0.1 MB | 84 MB |
-| Runs on | any system with .NET 11 | one system, **.NET is not needed** |
+| Runs on | any system with .NET 11 | one system, **.NET is not needed** (Linux still needs a few libraries, for example ICU) |
 | A security fix of .NET | an update of the computer | **you have to publish again** |
 | When | your server, a container | users, a computer you do not control |
 
@@ -769,7 +769,7 @@ What if we send **the whole environment** together with the application?
 <!--
 So far we have sent the application. Let us look at what is around it.
 
-[click] .NET on Linux needs a library for languages, for example. Without it the program ends right after the start.
+[click] .NET on Linux needs a library for languages, for example. Without it the program ends as soon as it needs a culture, for example to print a decimal number.
 
 [click] Your tests ran with version 18, the server has 14.
 
@@ -943,7 +943,7 @@ import image from './assets/terminal/image.cast?raw'
 
 [click] One command. It took an image with .NET from Microsoft and added a layer with our program.
 
-[click] And it is here.
+[click] And it is here. On Windows or a Mac the SDK can choose another tool than Docker, then add -p:LocalRegistry=Docker.
 
 [click] It runs in Ubuntu, although we did not choose it. It is in the image from Microsoft.
 
@@ -1028,7 +1028,7 @@ The rule: what changes rarely goes first.
 <!--
 The size is not only about the disk. What is not in the image can not have a mistake.
 
-The last one has not even a shell. An attacker has no tools there, but neither have you when you look for a problem. Alpine has no data about languages, so cultures do not work there without more settings.
+The last one has not even a shell. An attacker has no tools there, but neither have you when you look for a problem. Neither of the two small images has data about languages, so cultures do not work there without more settings.
 
 [click] Latest is not a version, it is a name that moves.
 
@@ -1081,7 +1081,7 @@ services:
   db:
     image: postgres:18-alpine
     environment: { POSTGRES_DB: recipes, POSTGRES_USER: app, POSTGRES_PASSWORD: "${DB_PASSWORD:-soup}" }
-    healthcheck: { test: ["CMD", "pg_isready", "--username=app"], interval: 2s }
+    healthcheck: { test: ["CMD", "pg_isready", "--host=127.0.0.1", "--username=app"], interval: 2s }
     volumes:
       - data:/var/lib/postgresql
 volumes: { data: }
@@ -1103,7 +1103,7 @@ Nobody wants to write long commands for every container. Compose writes them int
 
 [click] Containers of one file have their own network and find each other by names. The password comes from a variable, soup is only for your computer.
 
-[click] A database needs a moment after the start. The health check on line 12 asks every two seconds.
+[click] A database needs a moment after the start. The health check on line 12 asks every two seconds. The host is important: at the first start a temporary server creates the database, and it answers only without the network.
 
 [click] Think of the time you needed to install a database server by hand.
 
@@ -1270,7 +1270,7 @@ All of them were in the lecture. Go through the left column and let them say the
 - IL is the same for all systems, **.NET runtime is different**.
 - The TFM says **which types** you can use, the RID **for which computer** the files are.
 - Paths, letters, cultures and time differ. **Test on another system in CI.**
-- Self-contained: nothing to install, but you are responsible for updates of .NET.
+- Self-contained: no .NET to install, but you are responsible for updates of .NET.
 - Trimming and AOT do not see **reflection**.
 - A container is **an isolated process**, an image is a pile of layers.
 - An image is the same everywhere. **Settings come from the outside, data go to a volume.**

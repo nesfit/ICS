@@ -201,7 +201,7 @@ What is the name of the recipe at the end: **Lemonade**, or **Orangeade**?
 
 <div v-click="4" class="callout warning">
 
-**Orangeade.** The refused name was saved by an operation that has nothing to do with recipes.
+**Orangeade**, and two of its three ingredients are gone. The refused change was saved by an operation that has nothing to do with recipes.
 
 </div>
 
@@ -214,7 +214,7 @@ This is a real test from the sample. One scope, as in a window.
 
 [click] The update really failed, the user has seen the error.
 
-[click] And still the new name is in the database. CookBook had exactly this mistake until this December, and nobody noticed.
+[click] And still the new name is in the database, and the ingredients that the user wanted to remove are deleted. CookBook had exactly this mistake until this December, and nobody noticed.
 -->
 
 ---
@@ -254,7 +254,7 @@ before a previous operation completed.
 
 <div v-click class="callout warning">
 
-Your assignment says: *changes from another running application appear at the latest after the list is refreshed*. This is how you lose it.
+A list that selects responses is always fresh. **The object loaded for a change is not:** the user edits data that somebody else has already changed.
 
 </div>
 
@@ -662,7 +662,7 @@ A mistake that everybody makes once.
 <!--
 Resources is a dictionary: a key and a value. A value may be a style, a colour, a converter from lecture 7.
 
-[click] For the whole application.
+[click] For the whole application. That is why App creates the Shell only after InitializeComponent, you know it from lecture 8.
 
 [click] Colours in one file.
 
@@ -1101,7 +1101,7 @@ It is a table: a key and a text, one file for each language. Visual Studio and R
 
 x:Static reads a static property. It is read once, when the page is created.
 
-In the project one language is enough and translations are an extension. But even with one language it helps to have the texts together.
+In the project one language is enough, translations are not required. But even with one language it helps to have the texts together.
 -->
 
 ---

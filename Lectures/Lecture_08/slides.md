@@ -249,16 +249,16 @@ Vote: at build, at start, or when the page is opened?
 
 # From the program to the first page
 
-<<< ./assets/samples/App/App.xaml.cs#app {all|5|11-12}
+<<< ./assets/samples/App/App.xaml.cs#app {all|5,7|11-12}
 
 `App` creates a **window**, and the window contains the **Shell**. The Shell shows the first page.
 
 <!--
 Four steps: MauiProgram, App, Window, Shell.
 
-[click] Shell comes from the container, as everything else.
+[click] App gets the container, and first it loads App.xaml with the resources of the whole application.
 
-[click] On Windows an application may have more windows. We have one.
+[click] Only now it asks for the Shell, because the Shell may use those resources. With the Shell in the constructor it would be created too early, and it would not find them. On Windows an application may have more windows. We have one.
 -->
 
 ---
@@ -800,7 +800,7 @@ The category in the filter and in the form of the project, or the choice of a us
 | `Fill` | is deformed |
 
 <!--
-In the project a picture of the equipment is a bonus. An address in the database is the easiest way, CookBook does the same.
+In the project the equipment has a picture and the user does not have to fill it in. An address in the database is enough, CookBook does the same.
 
 The extension surprises everybody: the file is ingredient.svg, and XAML says ingredient.png.
 -->
@@ -998,7 +998,7 @@ class: large-code
 
 <div v-click="4" class="callout warning">
 
-Without `RegisterRoute` navigation ends with an exception: `unable to figure out route for: //ingredients/detail`.
+Without `RegisterRoute` navigation ends with an exception: `unable to figure out route for: /detail`.
 
 </div>
 
@@ -1154,7 +1154,7 @@ Vote: the old name, or the new one?
 <!--
 From the top. The list sends the id to the detail, the detail to the form.
 
-The form saves through a service, sends a message and returns. The detail always loads again. The list loads only when the message has come, so scrolling back and forth does not ask the database.
+The form saves through a service, sends a message and returns. The detail always loads again. The list loads only when the message has come, so going back and forth between pages does not ask the database.
 -->
 
 ---

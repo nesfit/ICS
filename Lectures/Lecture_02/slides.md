@@ -635,6 +635,12 @@ class: large-code
 
 # Polymorphism
 
+<script setup>
+import program from './assets/online/polymorphism.cs?raw'
+</script>
+
+<RunOnline :code="program" />
+
 <<< ./assets/sln/Tests/Inheritance.cs#polymorphism {all|1|4-5|7}
 
 <div class="callout">
@@ -659,6 +665,12 @@ The most important slide of the chapter. We want the total area of different sha
 ---
 
 # What is in `text`?
+
+<script setup>
+import program from './assets/online/hiding.cs?raw'
+</script>
+
+<RunOnline v-click="1" :code="program" />
 
 <<< ./assets/sln/Tests/Questions.cs#hiding {all}
 
@@ -1086,7 +1098,7 @@ New in C# 15. The result is a shape, or the information that there is none:
 <!--
 Find returns a shape, or it finds nothing. How do we say it in the type? Null does not say why.
 
-[click] One of two types. Nothing else can come.
+[click] One of two types. Nothing else can be put in.
 
 [click] When it is a shape, we have it in a variable.
 
@@ -1109,7 +1121,7 @@ class: dense
 - **If you are not sure, use a class or a record.**
 
 <!--
-Our own type that is copied, like a number.
+Our own type that is copied, like a number. Do not explain Deconstruct now, it comes with tuples.
 
 [click] Readonly: nobody can change it, so nobody can change a copy by mistake.
 
@@ -1192,7 +1204,7 @@ Ask why the garbage collector is not enough. It does not know that somebody else
 
 [click] The file is closed at the brace. The second program can open it now.
 
-[click] The shorter form, you will use it more often. It is closed at the end of the method, even when an exception flies out.
+[click] The shorter form, you will use it more often. It is closed at the end of the block it is in, here the method, even when an exception flies out.
 -->
 
 ---
@@ -1918,6 +1930,12 @@ class: large-code
 
 # What does the loop print?
 
+<script setup>
+import program from './assets/online/loop.cs?raw'
+</script>
+
+<RunOnline v-click="1" :code="program" />
+
 <<< ./assets/sln/Tests/Questions.cs#loop {all}
 
 <v-click>
@@ -2226,7 +2244,7 @@ class: large-code
 
 <<< ./assets/sln/Tests/Delegates.cs#comparison {all|1-3|5|6}{at:1}
 
-- Two delegates are equal if they hold the same methods in the same order.
+- Two delegates are equal if they hold the same methods **of the same objects** in the same order.
 - Two delegate **types** are different even with the same signature. That is why we use `Func` and `Action`.
 
 ---
@@ -2321,7 +2339,7 @@ Until now the child called the parent by base. Here it is the other way round.
 In object-oriented programming, "polymorphism" usually means the first kind.
 
 <!--
-Only the names, you will meet them in books. We have just seen the first row, generics come later today, overloading we already know. Skip this slide when time runs out.
+Only the names, you will meet them in books. All three were in the lecture.
 -->
 
 ---

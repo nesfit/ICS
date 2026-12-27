@@ -431,7 +431,7 @@ So today we look at the SQL all the time. You do not have to write it, **you hav
 <!--
 Three things it does for you, and each has its chapter today.
 
-The warning is the most important sentence of this lecture. In the part about saving and loading you will see three ways to display the SQL.
+The warning is the most important sentence of this lecture. In the part about saving and loading you will see how to display the SQL.
 -->
 
 ---
@@ -940,7 +940,7 @@ The other direction, from the entry to the ingredient.
 
 [click] The type is in the angle brackets, because there is no property to take it from.
 
-[click] You know the reason from exercise 3: who loads a recipe should not be able to change an ingredient. The database still checks that the ingredient exists.
+[click] You know the reason from exercise 3: who loads a recipe should not be able to change an ingredient. The database still checks that the ingredient exists. CookBook has a property for the ingredient here, but only for queries: when the domain touches it, it throws.
 
 [click] The next slide is about this line.
 -->
@@ -954,7 +954,7 @@ class: dense
 | `OnDelete` | When I delete a recipe... | Good for |
 |---|---|---|
 | `Cascade` | its entries are deleted too | parts of one aggregate |
-| `Restrict` | the database refuses it, while it has entries | another aggregate, history |
+| `Restrict` | it is refused while it has entries: by the database, or already by EF when they are loaded | another aggregate, history |
 | `SetNull` | entries stay, with an empty foreign key | an optional relationship |
 
 **When you write nothing:** a required foreign key means **`Cascade`**, an optional one only empties the key, in entities the context has loaded.
@@ -1041,7 +1041,7 @@ A small program: a recipe with two ingredients is already saved. One click plays
 
 ---
 
-# Three ways to see the SQL
+# How to see the SQL
 
 **In the application**, when you create the options:
 
@@ -1238,12 +1238,12 @@ InvalidOperationException: A second operation was started on this context instan
 before a previous operation completed.
 ```
 
-**The usual reason:** a forgotten `await`, or two screens with one context.
+**The usual reason:** one context used from two places at once, for example two screens or `Task.Run`. With a database on a server also a forgotten `await`.
 
 <!--
 Creating a context is cheap, so do not save it for later.
 
-The message in the middle is one of the most common ones in the last phase, when the user interface is added. It is nearly always a missing await: the first query still runs and the second one has already started.
+The message in the middle is one of the most common ones in the last phase, when the user interface is added. The first query still runs and the second one has already started. In books you read that somebody forgot await. SQLite does its work before the method returns, so there look for a context that is used from two threads.
 
 That is why it is registered as scoped. In MAUI you create the scope for each operation yourself, we get to it with the user interface.
 -->
@@ -1381,7 +1381,7 @@ class: dense
 # Commands you need
 
 ```sh
-dotnet tool restore                              # installs dotnet ef from .config/dotnet-tools.json
+dotnet tool restore                              # installs dotnet ef by dotnet-tools.json
 dotnet ef migrations add AddDescription --project src/CookBook.Infrastructure
 dotnet ef database update --project src/CookBook.Infrastructure
 dotnet ef migrations remove --project src/CookBook.Infrastructure      # the last one, not applied yet
@@ -1403,7 +1403,7 @@ public class DesignTimeDbContextFactory : IDesignTimeDbContextFactory<CookBookDb
 <!--
 You do not have to remember them, you will find them here and in exercise 4.
 
-The first line needs a file with the version of the tool in the repository, so the whole team has the same one. Create it once: dotnet new tool-manifest, dotnet tool install dotnet-ef.
+The first line needs a file with the version of the tool in the repository, so the whole team has the same one. Create it once: dotnet new tool-manifest, dotnet tool install dotnet-ef. Older versions of the SDK put the file into the folder .config, it works in both places.
 
 The factory is used only by the tool, never by the application. A MAUI project can not be started by it, so you will need the factory in the project.
 -->
@@ -1659,7 +1659,8 @@ class: dense
 |---|---|
 | `expected to affect 1 row(s), but actually affected 0` | missing `ValueGeneratedNever()` |
 | `cannot be tracked because another instance...` | two objects with the same id in one context, usually after `Update` |
-| `a second operation was started` | a missing `await` |
+| `a second operation was started` | one context used from two threads or screens; a missing `await` |
+| `has been severed` | deleting something with loaded entries and `Restrict` |
 | `could not be translated` | a method that SQL does not know, see lecture 6; or a `DateTimeOffset` in SQLite |
 
 <!--

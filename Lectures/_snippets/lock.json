@@ -3349,10 +3349,10 @@
         ],
         [
           "7: var request = new RecipeUpdateWithIngredientsRequest(",
-          "8: /* form values */);",
-          "9: var updateResult = await recipeService.UpdateAsync(request);"
+          "8: /* form values */);"
         ],
         [
+          "9: var updateResult = await recipeService.UpdateAsync(request);",
           "10: if (updateResult.IsFailure)",
           "11: return;    // and show the error"
         ],
@@ -3876,13 +3876,11 @@
       "sha256": "8629250aa7f35057166278f7bd6d8ae8c6464c34118a2d7a9ad570760b961616",
       "steps": [
         [
-          "2: [InlineData(6, true)]",
-          "3: [InlineData(7, false)]"
+          "all"
         ],
         [
-          "6: var recipe = CreateRecipe();",
-          "7: ",
-          "8: Assert.Equal(expected, recipe.IsNew(Today.AddDays(days)));"
+          "2: [InlineData(6, true)]",
+          "3: [InlineData(7, false)]"
         ]
       ]
     },
@@ -4169,7 +4167,7 @@
       "deck": "Lectures/Lecture_04/slides.md",
       "slide": "The container builds the objects",
       "code": "inline 1",
-      "sha256": "d16d6c4ece8d2e0af9473c4d1629de356ee026677f65c9cd4a7f6941cae02300",
+      "sha256": "aa4631a755d7caf396b064d4253211433ef3c2eeabaea8908b38cdf3603c6424",
       "steps": [
         [
           "all"
@@ -4185,7 +4183,8 @@
           "4: services.AddTransient<RecipeEditViewModel>();"
         ],
         [
-          "6: var service = provider.GetRequiredService<RecipeService>();"
+          "6: using var scope = provider.CreateScope();",
+          "7: var service = scope.ServiceProvider.GetRequiredService<RecipeService>();"
         ]
       ]
     },
@@ -4803,7 +4802,7 @@
     },
     {
       "deck": "Lectures/Lecture_05/slides.md",
-      "slide": "Three ways to see the SQL",
+      "slide": "How to see the SQL",
       "code": "Lectures/Lecture_05/assets/sln/Tests/LoadingTests.cs#to-query-string",
       "sha256": "2fa4a5363426f96cb37407b3c0ecd18ea573833705d32397e883b4fac6ac9e91",
       "steps": []
@@ -6455,17 +6454,18 @@
       "deck": "Lectures/Lecture_08/slides.md",
       "slide": "From the program to the first page",
       "code": "Lectures/Lecture_08/assets/samples/App/App.xaml.cs#app",
-      "sha256": "78a7c2aae0cac8d1203517e323cc600ab22ecb317430d8a989ffc35f83fd122b",
+      "sha256": "f70c715c24c5dbbe765d8ed2e73be94b55de9d528ec8a677ec182a5f82e5501e",
       "steps": [
         [
           "all"
         ],
         [
-          "5: public App(AppShell shell)"
+          "5: public App(IServiceProvider services)",
+          "7: InitializeComponent();"
         ],
         [
           "11: protected override Window CreateWindow(IActivationState? activationState)",
-          "12: => new(_shell);"
+          "12: => new(_services.GetRequiredService<AppShell>());"
         ]
       ]
     },
@@ -8307,7 +8307,7 @@
       "deck": "Lectures/Lecture_10/slides.md",
       "slide": "`Channel<T>`",
       "code": "Lectures/Lecture_10/assets/samples/Tests/MoreOperations.cs#channel",
-      "sha256": "29e01d9022c0e26797a6d59cca7a47f147be129d98f7a8bf79d949b0005b6055",
+      "sha256": "3fdeb39b7505ee4b0c0a2ada18339c47ceac297671ff2510396e39e41c26eb76",
       "steps": [
         [
           "all"
@@ -8316,19 +8316,19 @@
           "1: var channel = Channel.CreateBounded<string>(capacity: 10);"
         ],
         [
-          "6: await channel.Writer.WriteAsync(await DownloadAsync(name));"
+          "8: await channel.Writer.WriteAsync(await DownloadAsync(name));"
         ],
         [
-          "7: channel.Writer.Complete();"
+          "10: finally { channel.Writer.Complete(); }"
         ],
         [
-          "10: var consumers = Enumerable.Range(0, 4).Select(_ => Task.Run(async () =>"
+          "13: var consumers = Enumerable.Range(0, 4).Select(_ => Task.Run(async () =>"
         ],
         [
-          "12: await foreach (var picture in channel.Reader.ReadAllAsync())"
+          "15: await foreach (var picture in channel.Reader.ReadAllAsync())"
         ],
         [
-          "15: await Task.WhenAll([producer, .. consumers]);"
+          "18: await Task.WhenAll([producer, .. consumers]);"
         ]
       ]
     },
@@ -8593,7 +8593,7 @@
       "deck": "Lectures/Lecture_11/slides.md",
       "slide": "More containers: Compose",
       "code": "inline 1",
-      "sha256": "d4fbb0ec702995cadf36471251c3c221319d0d421c26bc92d81b7ed2ff8484a7",
+      "sha256": "06d6da48804327597dbe66948c69e9cd2b400b59365f4ddcb466e88639a9325f",
       "steps": [
         [
           "all"
@@ -8617,7 +8617,7 @@
           "9: db:",
           "10: image: postgres:18-alpine",
           "11: environment: { POSTGRES_DB: recipes, POSTGRES_USER: app, POSTGRES_PASSWORD: \"${DB_PASSWORD:-soup}\" }",
-          "12: healthcheck: { test: [\"CMD\", \"pg_isready\", \"--username=app\"], interval: 2s }",
+          "12: healthcheck: { test: [\"CMD\", \"pg_isready\", \"--host=127.0.0.1\", \"--username=app\"], interval: 2s }",
           "13: volumes:",
           "14: - data:/var/lib/postgresql"
         ],

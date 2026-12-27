@@ -831,7 +831,7 @@ Without a command, two quick clicks on **Save** call the service twice.
 </div>
 
 <!--
-What does the first slide of code do after a double click? It creates two ingredients.
+What does the first slide of code do after a double click? It calls the service twice. The second call returns an error that nobody reads, and the page tries to go back twice.
 
 [click] The command turns the button off by itself. No line of ours.
 
@@ -1374,7 +1374,7 @@ public partial class IngredientListViewModel
 
 - It is an `ObservableObject` with a messenger inside.
 - After `IsActive = true` it subscribes to all messages for which it has `IRecipient<T>`, after `false` it unsubscribes.
-- It does the same as `messenger.Register(this)` in our example.
+- It does the same as `messenger.RegisterAll(this)`. For one type of message, `Register(this)` from our example is enough.
 
 ---
 class: dense

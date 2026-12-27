@@ -114,7 +114,7 @@ class: dense
 They are patterns too, only **not from the GoF book**. Today we do not return to them.
 
 <!--
-The whole architecture of your project is made of patterns. This table is for repeating before the exam, we go on to the smaller ones.
+The whole architecture of your project is made of patterns. This table is for repeating before the defence, we go on to the smaller ones.
 -->
 
 ---
@@ -254,7 +254,7 @@ One object creates **more things that belong together**:
 <!--
 This is a real class from .NET, a part of ADO.NET. Entity Framework uses its connections and commands too.
 
-[click] For PostgreSQL the call would have NpgsqlFactory, and nothing would change here.
+[click] For PostgreSQL the call would have NpgsqlFactory, and the address of the database would change with it. The code around stays.
 
 [click] That is the difference from a factory method: a whole family, not one object.
 
@@ -406,7 +406,7 @@ You know adapters from travelling: the plug does not fit the socket, and you do 
 <!--
 One class translates between two worlds.
 
-[click] This is the D from SOLID. The library depends on us, not we on it.
+[click] This is the D from SOLID. Our application depends only on our interface, and only the adapter knows the library.
 
 [click] It implements our interface and contains the other object.
 
@@ -473,7 +473,7 @@ One simple method over **more objects**:
 <!--
 The upper part is not wrong. Sometimes you need it, for a file with gigabytes.
 
-[click] You have to know four classes and what to call first.
+[click] You have to know three classes and what to call first.
 
 [click] The same is File.ReadAllText, or a service in the application layer: the view model calls one method and does not know about the repository, the domain and saving. An adapter changes an interface, a facade makes it simpler.
 -->
@@ -725,7 +725,7 @@ You can not recognize a pattern by its diagram. Ask **why** it is there.
 </div>
 
 <!--
-A table for the exam, and for conversations.
+A table for the defence, and for conversations.
 
 [click] That is why we started every pattern with its problem.
 -->
@@ -744,7 +744,7 @@ layout: section
 
 <div class="callout">
 <v-switch at="1">
-<template #0>You wrote this in exercise 2.</template>
+<template #0>You have seen this in exercise 2.</template>
 <template #1>One task, and more ways to do it.</template>
 <template #2>Each way is <b>a class</b>. Who uses it does not know which one it has.</template>
 </v-switch>
@@ -987,7 +987,7 @@ Why an object, when we can call Add directly? Because you can not store a call, 
 <template #0>The history does not know what the commands do.</template>
 <template #1>A stack: the last one goes first.</template>
 <template #2>Do it and remember it.</template>
-<template #3>Take the last one and return it. A second stack would give you Ctrl+Y.</template>
+<template #3>Take the last one and undo it. A second stack would give you Ctrl+Y.</template>
 </v-switch>
 
 <!--

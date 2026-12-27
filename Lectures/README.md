@@ -80,6 +80,23 @@ The tool finds out that something has changed. Whether the highlighted lines sti
 - For code with short lines use `class: large-code`, for slides with a lot of text `class: dense`.
 - To show how code changes, use [magic-move](https://sli.dev/features/shiki-magic-move).
 
+## Programs that run in the browser
+
+A short program can be opened in [.NET Lab](https://lab.razor.fyi), where students run it and change it without installing anything:
+
+1. Write a complete program to `assets/online/name.cs`, with all `using` lines. The first line is a comment: .NET Lab opens the tab *C#*, so tell students to choose *Run*, and give them a task. CI runs every program.
+2. Import it on the slide and add the link. On a slide with a question show it together with the answer, by `v-click`:
+
+   ```html
+   <script setup>
+   import program from './assets/online/name.cs?raw'
+   </script>
+
+   <RunOnline :code="program" />
+   ```
+
+The whole program is in the address of the link. New threads (`new Thread`) and files do not work there, `async` and NuGet packages (`#:package`) do.
+
 ## Recordings of the terminal
 
 A recording is played on the slide by [asciinema-player](https://github.com/asciinema/asciinema-player): one click plays one command, it can be paused and its text can be copied. The PDF contains the whole session as text.

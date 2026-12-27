@@ -18,7 +18,7 @@ services:
     volumes:
       - data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD", "pg_isready", "--username=app", "--dbname=recipes"]
+      test: ["CMD", "pg_isready", "--host=127.0.0.1", "--username=app", "--dbname=recipes"]
       interval: 2s
 
   # A web page for the database, only when you ask for it: docker compose --profile tools up

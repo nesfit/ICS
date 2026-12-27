@@ -625,6 +625,8 @@ A key from a toilet at a petrol station: there is one key and the others wait.
 [click] This part is called the critical section.
 
 [click] The compiler makes try and finally of it.
+
+Reading Count does not use the lock here. It is all right only because we read it after all threads have ended.
 -->
 
 ---
@@ -689,7 +691,7 @@ Parallel.For(0, 100_000, i => results.Add(i));
 
 <div v-click class="callout warning">
 
-**16 411 items** instead of 100 000. Sometimes `IndexOutOfRangeException`. A `List` or a `Dictionary` is not made for more threads.
+**16 411 items** instead of 100 000. Sometimes an exception. A `List` or a `Dictionary` is not made for more threads.
 
 </div>
 
@@ -723,8 +725,6 @@ Let them guess. Add writes an item and moves the count: the same story as with t
 
 <!--
 The dictionary is the one you will meet most often. The last but one row has its own slide at the end.
-
-The original version of this lecture had BlockingCollection, today we prefer Channel.
 -->
 
 ---
@@ -806,7 +806,7 @@ class: large-code
 
 <<< ./assets/samples/Tests/SharedData.cs#mutex {all|1|3-4}
 
-The operating system knows the mutex **by its name**, so every process sees it.
+The operating system knows the mutex **by its name**, so every process of the same user sees it.
 
 <!--
 Where do you need a lock between processes? For example when the user starts the application twice and both would write to the same file.
@@ -1237,7 +1237,7 @@ Eleven seconds after the click: **still 10:19:29.9**.
 </div>
 
 <!--
-The left button. Let them vote: three seconds, zero, or something else?
+The left button. The text "Downloaded 8 pictures" in the second picture is from an earlier download, look at the clock. Let them vote: three seconds, zero, or something else?
 
 [click] It waits for the result on the thread of the window.
 
@@ -1657,7 +1657,7 @@ class: dense
 
 # `Channel<T>`
 
-<<< ./assets/samples/Tests/MoreOperations.cs#channel {all|1|6|7|10|12|15}
+<<< ./assets/samples/Tests/MoreOperations.cs#channel {all|1|8|10|13|15|18}
 
 <!--
 The previous picture in code.
@@ -1666,7 +1666,7 @@ The previous picture in code.
 
 [click] When it is full, WriteAsync waits, without a thread.
 
-[click] The producer says: nothing more will come. When you forget it, the consumers wait forever.
+[click] The producer says: nothing more will come. It is in finally, because a download can fail. Without it the consumers wait forever, and nobody sees the exception.
 
 [click] Four consumers. Shrinking computes, so about as many as processors.
 

@@ -75,7 +75,7 @@ We start with the user, not with the code. Ask the last question and collect ans
 ![Layers of the CookBook application](./assets/img/cookbook-layers.svg)
 
 <!--
-Read it from top to bottom, every arrow is a reference between projects and all of them end in the domain. Point at Infrastructure: it is above Application, not below it. We come back to this in a few slides.
+Read it from top to bottom, every full arrow is a reference between projects and all of them end in the domain. The dotted one is only communication with the database. Point at Infrastructure: it is above Application, not below it. We come back to this in a few slides.
 -->
 
 ---
@@ -160,7 +160,7 @@ The user renames a recipe and clicks **Save**:
 ![Sequence of calls when a recipe is saved](./assets/img/save-recipe-flow.svg)
 
 <!--
-One click of the user, seven arrows. We go through them one by one with the real code, so do not explain the picture in detail now.
+One click of the user, seven numbered calls. The next slides show the code layer by layer, their numbers are not the numbers in the picture. Do not explain the picture in detail now.
 -->
 
 ---
@@ -194,7 +194,7 @@ class: large-code
 
 # Step 2: the view model calls a service
 
-```csharp {all|4-5|7-9|10-11|13}
+```csharp {all|4-5|7-8|9-11|13}
 [RelayCommand]
 private async Task SaveRecipeAsync()
 {

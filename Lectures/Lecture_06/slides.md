@@ -279,6 +279,12 @@ class: large-code
 
 # What does it print?
 
+<script setup>
+import program from './assets/online/order-by-twice.cs?raw'
+</script>
+
+<RunOnline v-click="2" :code="program" />
+
 <<< ./assets/samples/Tests/OperatorTests.cs#order-by-twice {all|2-3}
 
 <div v-click="2" class="callout warning">
@@ -483,6 +489,12 @@ class: large-code
 
 # What does it print?
 
+<script setup>
+import program from './assets/online/deferred.cs?raw'
+</script>
+
+<RunOnline v-click="4" :code="program" />
+
 <<< ./assets/samples/Tests/ExecutionTests.cs#deferred {all|2|4|6}
 
 <div v-click="4" class="callout">
@@ -536,6 +548,12 @@ class: large-code
 ---
 
 # How can a method wait? yield
+
+<script setup>
+import program from './assets/online/yield.cs?raw'
+</script>
+
+<RunOnline :code="program" />
 
 <<< ./assets/samples/Tests/ExecutionTests.cs#yield {all|1|6|3}
 
@@ -623,7 +641,7 @@ WHERE "r"."Duration" <= @limit
 <template #0>It looks the same as over a list. Who does the filtering?</template>
 <template #1>We start from a table, not from a list.</template>
 <template #2>EF <b>translates</b> the lambda to SQL. It is not called for any recipe.</template>
-<template #3>The query is sent <b>here</b>. The version with <code>Async</code> does not block the application while it waits.</template>
+<template #3>The query is sent <b>here</b>. Always write the version with <code>Async</code>: with a database on a server the application is not blocked while it waits. SQLite is an exception, see lecture 7.</template>
 </v-switch>
 </div>
 
@@ -1193,6 +1211,8 @@ The item is rented **from the 5th to the 10th**, both days count. When can someb
 | 1st to 5th, 10th to 12th | **yes**, one day is common |
 | 6th to 8th, 1st to 12th | **yes**, inside and around |
 
+**Two things are left for you:** when you change a rental, it must not block itself. And an item that has not been returned in time is not free.
+
 <!--
 This is the most important rule of the project, and it needs other rentals, so it belongs to the service. Let them write the condition first, most people start with four cases and or between them.
 
@@ -1200,7 +1220,7 @@ This is the most important rule of the project, and it needs other rentals, so i
 
 [click] Each of them starts before the other one ends. Less or equal, because the assignment counts the first and the last day. A rental can take one day, with less than two people would get the same item on the same day.
 
-[click] A question about the items of the rental. A returned item does not block anybody, even when the rental has not ended. Test the borders and the returned item.
+[click] A question about the items of the rental. A returned item does not block anybody, even when the rental has not ended. Test the borders and the returned item. The query is not complete on purpose, the last line says what is missing: leave out the rental with the same id, and think about today.
 -->
 
 ---

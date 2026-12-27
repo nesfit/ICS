@@ -24,7 +24,7 @@ By the end of the semester you can write **a whole application in C#** in a team
 - a domain with rules that nobody can go around,
 - a database with Entity Framework Core,
 - a desktop application in .NET MAUI,
-- tests of all layers, and CI that runs them.
+- tests of the domain, the services and the database, and CI that runs them.
 
 You need the basics of programming in any language. You do not need to know C#.
 
@@ -48,10 +48,13 @@ The goal is not the syntax of C#. The goal is an application that somebody else 
 | **Exercise** | Monday 19:00–20:50, D105 | the teacher writes code and explains it, voluntary |
 
 - Exercises are **demonstrations**. You only watch, and you can repeat them at home: every one has instructions and code after each step.
+- **In the first two weeks** the lecture goes on after a break, 19:00–19:50. The exercise follows.
 - There is not an exercise every week, see the plan.
 - Slides, code and instructions are public. Answer the questions for self-study at the end of each lecture before the next one.
 
 <!--
+Weeks 1 and 2 have two hours of lecture and one more after the break. The third hour is not voluntary: the exercise builds on it, and so do the next lectures.
+
 Nobody has to write down code from the slides, everything is on the web. The exercise shows how the topic of the lecture is really written.
 -->
 
@@ -110,7 +113,7 @@ Exercise 7 is three weeks before the last phase. It goes through the list of thi
 
 | Phase | What you submit | Deadline | Points |
 |---|---|---|---|
-| 1 | the domain and its tests | 14 March | 20 |
+| 1 | the domain, its tests, rules and wireframes | 14 March | 20 |
 | 2 | application layer, database, tests, CI | 11 April | 30 |
 | 3 | the application in MAUI, and the defence | 16 May | 50 |
 
@@ -131,7 +134,7 @@ The deadline is always at 23:59. Reviews of phases 1 and 2 come within 14 days, 
 - **Clean Architecture as we teach it.** Another one has to be approved in advance, N-tier is not allowed.
 - **The history in Git** shows the work of the whole team during the semester, not one commit before the deadline.
 - **You fix the remarks** from the previous phase. If you do not, it costs up to 10 points.
-- **Code from the internet or from AI is allowed**, when you give the source, follow its licence and can explain it. Code of other teams is not.
+- **Code from the internet or from AI is allowed**, when you give the source, follow its licence and can explain it. Code of other teams is not. **The domain of the rental has to be your own design.**
 - An automatic check with AI prepares the evaluation. **A teacher goes through all of it and decides.**
 
 <!--
@@ -147,7 +150,7 @@ AI is a tool here as everywhere else. The defence finds out quickly who does not
 3. We sum up the evaluation.
 
 - All members have to be there. An absence has to be excused by the study rules.
-- Some members can join online. At least one is in the room and the team is responsible for the connection.
+- If it is necessary, some members can join online. At least one is in the room and the team is responsible for the connection.
 - Without the basic functions the defence is for 0 points.
 
 <div class="callout">
@@ -172,7 +175,7 @@ You do not have to come in a suit. Somebody who wrote only the screens can not a
 
 <div class="callout">
 
-Phase 1 is due in **five weeks**. It needs no database and no screens, only rules and their tests.
+Phase 1 is due in **five weeks**. It needs no database and no UI code: the domain with its tests, `docs/rules.md`, and wireframes of the screens.
 
 </div>
 
@@ -194,10 +197,10 @@ winget install Microsoft.DotNet.SDK.11
 winget install JetBrains.Toolbox        # Rider and ReSharper
 ```
 
-- **Visual Studio 2026 Enterprise** is free for students: [aka.ms/devtoolsforteaching](https://aka.ms/devtoolsforteaching). Choose the workload *.NET Multi-platform App UI development*.
+- **[Visual Studio 2026](https://visualstudio.microsoft.com/vs/)**, the Community edition is enough. Choose two workloads: *.NET desktop development* and *.NET Multi-platform App UI development*.
 - **Rider** runs on Windows, macOS and Linux, with a [free licence for students](https://www.jetbrains.com/student/).
 
-The Windows version of the MAUI application needs Windows, on a Mac you run the one for macOS. On Linux you can write everything except the screens.
+**The project has to run on Windows**, and somebody in the team needs it. On a Mac you run the version for macOS. On Linux you can write everything except the screens. Tell us now when nobody in the team has Windows, not in May.
 
 <!--
 Lecture 1 compares the IDEs. A team does not have to use the same one.

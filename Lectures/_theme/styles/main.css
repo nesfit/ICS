@@ -133,6 +133,16 @@
   box-shadow: none;
 }
 
+.slidev-layout a.run-online {
+  position: absolute;
+  top: 2.1rem;
+  right: 3.2rem;
+  padding: 0.15rem 0.7rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
 .code-source {
   margin-top: 0.15rem;
   font-size: 0.7rem;
