@@ -693,35 +693,48 @@ And what about the application you write in your project? The same command, only
 
 ---
 
-# One code, two systems
+# One code, three systems
 
-<div class="grid grid-cols-2 gap-6 items-start">
+<div class="flex gap-5 items-start">
 <div>
 
 **Windows**
 
-<img src="./assets/img/cookbook-windows.webp" alt="CookBook on Windows with a list of recipes and the menu File in the title.">
+<img src="./assets/img/cookbook-windows.webp" class="h-49 max-w-none" alt="CookBook on Windows with a list of recipes and the menu File in the title.">
 
 </div>
 <div>
 
-**Android, a tablet**
+**Android**
 
-<img src="./assets/img/cookbook-android.webp" alt="The same list of recipes on an Android tablet, without the menu File.">
+<img src="./assets/img/cookbook-android.webp" class="h-49 max-w-none" alt="The same list of recipes on an Android tablet, without the menu File.">
+
+</div>
+<div>
+
+**iOS**
+
+<img src="./assets/img/cookbook-ipad.webp" class="h-49 max-w-none" alt="The same list on an iPad in portrait. The search field is cut and the numbers of pages are missing.">
 
 </div>
 </div>
 
-<div v-click class="callout">
+<v-clicks>
 
-**Find a difference.** The menu *File* is missing: Android has no menu bar. One code does not mean that you do not have to test.
+- Android: the menu *File* is missing, there is **no menu bar**.
+- iPad: the search field is **cut**, and where are the numbers of pages?
+- **One code does not mean one test.** Look at every system you promise.
 
-</div>
+</v-clicks>
 
 <!--
-Both pictures were made in CI, from the packages on the previous slide. Look at the switches and at the fields for time: every system has its own.
+All pictures were made in CI. The code is the same, the controls belong to the system: look at the switches and at the fields for time.
 
 [click] So on the tablet nobody can get to the ingredients. An application for phones needs another navigation, for example tabs at the bottom.
+
+[click] We asked for landscape, but the iPad did not listen. A page for a wide window needs another layout for a narrow one.
+
+[click] The iOS application is only for a simulator. It is built on a Mac, CI has one, and a real iPhone wants an application signed by a paid account.
 -->
 
 ---
