@@ -73,10 +73,11 @@ Ask: the form has a field for minutes. Which type has the property in the view m
 
 ### 1. List
 
-1. In `RecipeListViewModel` add `ServiceRunner<RecipeService>`, the collection `Recipes` and the command `LoadAsync`.
+1. In `RecipeListViewModel` add `ServiceRunner<RecipeService>`, the collection `Recipes`, the number `TotalItemsCount` and the command `LoadAsync`.
 2. In `RecipeListPage.xaml.cs` load the data in `OnAppearing`.
-3. In `RecipeListPage.xaml` write the `CollectionView`. **First without the template**, and run it: every row shows the record as a text. Then add the template.
+3. In `RecipeListPage.xaml` write the `CollectionView`. **First without the template**, and run it: every row shows the record as a text. Then add the template, `EmptyView` with the text "No recipe found.", and a label with the number of recipes.
 4. Add the button **Refresh**. It is the same command.
+5. Apply step 1 to get the tests and run them.
 
 Ask: why do we load in `OnAppearing` and not in the constructor? A constructor can not wait, and the page appears again after the return from the form.
 
@@ -84,14 +85,15 @@ Show: the list is in the row `*`. In a `VerticalStackLayout` it would not scroll
 
 ### 2. Search and filter
 
-1. Add the properties `SearchText`, `MaximalMinutes` and `SortParameter`. The names come from the drawing.
+1. Add the properties `SearchText`, `MaximalMinutes`, `MaximalMinutesError` and `SortParameter`, and `SortParameters` with the values for the `Picker`. The names come from the drawing.
 2. In `LoadAsync` build a `RecipeFilter`. An empty field means no condition.
-3. In XAML add the fields. `SearchCommand`, `ReturnCommand` and the button run the same command `LoadCommand`.
+3. In XAML add the fields. `SearchCommand`, `ReturnCommand` and the button run the same command `LoadCommand`. The button is now called **Search**.
 4. Write "soon" into the duration. The error is next to the field and the list stays as it was.
+5. Apply step 2 to get the tests and run them.
 
 Ask: who filters the recipes? Not the view model, it only sends the filter. The database does it, as in exercise 5.
 
-Try: why not search after every letter? Two searches would run at the same time, and the slower one could overwrite the newer result.
+Ask: why not search after every letter? With a database on a server two searches would run at the same time, and the slower one could overwrite the newer result.
 
 ### 3. Form with more items
 
@@ -121,10 +123,10 @@ There are three kinds of errors, and each has its place:
 | nobody expected it | the database can not be read | the same sentence everywhere |
 
 1. Add `NameError`, `MinutesError` and `EntryError`, and labels under the fields. Check **all fields at once**, not one after another.
-2. Show the error of the service in `ErrorMessage`, for now a property of the form. The rule about ingredients is in the domain, the form does not repeat it.
-3. Write `throw new InvalidOperationException("Test");` on the first line of `RecipeService.GetListAsync` and run the application **without the debugger**. The page opens with "No recipe found.", which is not true. Press **Search** and the application ends.
-4. Write `ViewModelBase` with `RunSafelyAsync`, move `ErrorMessage` to it and use it in both view models. Run it again: there is a message in both cases and the application works. The exception itself is in the window Output, when you run with the debugger.
-5. Delete the `throw`.
+2. Show the error of the service in `ErrorMessage`, for now a property of the form. `Add` clears it, otherwise an old error stays on the screen. The rule about ingredients is in the domain, the form does not repeat it.
+3. Write `throw new InvalidOperationException("Test");` on the first line of `RecipeService.GetListAsync` and run the application **without the debugger**. The page opens with "No recipe found.", which is not true. Press **Search** and the application ends. (On Windows an exception from the opening of a page is lost, one from a button is not. Both are wrong.)
+4. Write `ViewModelBase` with `RunSafelyAsync`: it catches the exception, writes it to `ILogger` from the constructor and sets `ErrorMessage` to "Something went wrong. Please try it again." Move `ErrorMessage` to it, use it in both view models and add the label to the list too. Run it again: there is a message in both cases and the application works. The exception itself is in the window Output, when you run with the debugger.
+5. **Delete the `throw`.** Then apply step 4 to get the tests and run them.
 
 Ask: why not `ErrorMessage = exception.Message`? The user does not understand it, and it can contain things that the user should not see.
 

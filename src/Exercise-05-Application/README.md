@@ -2,6 +2,8 @@
 
 A demonstration exercise of 50 minutes after lecture 6. The teacher writes the code and comments on it, students watch and can repeat it at home.
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/nesfit/ICS?quickstart=1) runs this exercise in the browser, without installing anything, see [how to start](../README.md).
+
 We continue where [exercise 4](../Exercise-04-Infrastructure/README.md) ended: the domain is saved in a database. Now we write what a screen needs, a list with a filter and pages, and two operations that change data. The result is a smaller version of the project `CookBook.Application` in [CookBook](https://github.com/nesfit/ICS_IW5_CookBook), folder `2-clean-services`.
 
 **Goal:** students know how to write a service for phase 2 of the project, and how to check that the work is done by the database.
@@ -113,6 +115,6 @@ Phase 2 of the [project](../../Project/README.md) needs the same: a list with a 
 Compare your solution with CookBook afterwards.
 
 - Write `GetDetailAsync` that returns a recipe with names of its ingredients. The entry knows only the id, so you need `Join`, or a query inside of `Select`.
-- Write `UpdateAsync`: load the recipe from the repository, let the domain change it, save.
+- Write `UpdateAsync`: load the recipe from the repository, let the domain change it, save. Then change its ingredients too, and compare it with [`Recipe.UpdateIngredients`](https://github.com/nesfit/ICS_IW5_CookBook/blob/main/2-clean-services/src/CookBook.Domain/Recipes/Recipe.cs) in CookBook. It replaces the whole list, so all entries get new ids. Could you do it with items of a rental that already have a date of return?
 - Add a filter "contains the ingredient" to the list. How does the SQL change?
-- Write the query for your project that finds rentals overlapping with a given period. Test the borders: what if one ends on the day when the other one starts?
+- Write the query for your project that finds rentals overlapping with a given period. Test the borders: what if one ends on the day when the other one starts? What if you are changing a rental that is already saved, and what about an item that has not been returned in time?

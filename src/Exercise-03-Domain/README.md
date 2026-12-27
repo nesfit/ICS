@@ -2,6 +2,8 @@
 
 A demonstration exercise of 50 minutes after lecture 3. The teacher writes the code and comments on it, students watch and can repeat it at home.
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/nesfit/ICS?quickstart=1) runs this exercise in the browser, without installing anything, see [how to start](../README.md).
+
 We start with a recipe that accepts every nonsense and end with an aggregate that protects its rules. The result is a smaller version of the domain in [CookBook](https://github.com/nesfit/ICS_IW5_CookBook), folder `2-clean-services`, with the same names. It leaves out images, reviews, recipe types and dates.
 
 **Goal:** students know what the domain for phase 1 of the project looks like and can explain why the rules are in it.

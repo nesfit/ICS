@@ -2,6 +2,8 @@
 
 A demonstration exercise of 50 minutes after lecture 5. The teacher writes the code and comments on it, students watch and can repeat it at home.
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/nesfit/ICS?quickstart=1) runs this exercise in the browser, without installing anything, see [how to start](../README.md).
+
 We take the domain from [exercise 3](../Exercise-03-Domain/README.md) and save it to a database. **We do not change a single line of the domain.** The result is a smaller version of the project `CookBook.Infrastructure` in [CookBook](https://github.com/nesfit/ICS_IW5_CookBook), folder `2-clean-services`.
 
 **Goal:** students know how to write the infrastructure for phase 2 of the project and how to look at what Entity Framework does.

@@ -2,6 +2,8 @@
 
 A demonstration exercise of 50 minutes after lecture 1. The teacher writes the code and comments on it, students watch and can repeat it at home.
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/nesfit/ICS?quickstart=1) runs this exercise in the browser, without installing anything, see [how to start](../README.md).
+
 The domain of CookBook (recipes and ingredients) is finished. We write only `src/CookBook.ConsoleApp/Program.cs` with three commands:
 
 ```sh
@@ -79,7 +81,7 @@ Prepare an organisation under a VUT login with an empty project in advance, and 
 4. Clone the empty repository and create the solution:
 
    ```sh
-   dotnet new gitignore
+   dotnet new gitignore          # then add the line *.db* to it: a database does not belong to Git
    dotnet new sln -n TeamProject
    dotnet new console -o src/TeamProject.ConsoleApp
    dotnet sln add src/TeamProject.ConsoleApp

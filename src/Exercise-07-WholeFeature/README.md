@@ -69,8 +69,8 @@ Before the exercise build and run the application once. The first build takes lo
 
 ### 1. Domain
 
-1. First write the test `MarkCooked_AcceptsOnlyTodayAndThePast`. Three lines of data: yesterday, today, tomorrow.
-2. Write `Cooking` and `Recipe.MarkCooked`. Run the tests of the domain.
+1. Create the file `CookingTests.cs` and first write the test `MarkCooked_AcceptsOnlyTodayAndThePast`. Three lines of data: yesterday, today, tomorrow.
+2. Write `Cooking` with a `Day`, the collection `Recipe.Cookings` and the method `MarkCooked(DateOnly day, DateOnly today)`. Its errors are `Recipes.CookedInTheFuture` and `Recipes.CookedTwice`. Run the tests of the domain.
 3. Write the test for the same day twice, then the condition.
 4. **Run all tests.** The ones with the database fail: EF found the new collection and does not know how to create a `Cooking` ("No suitable constructor was found"). Add `Ignore` to `RecipeConfiguration`, the next step removes it.
 5. Commit.
@@ -79,7 +79,7 @@ Ask: why does `MarkCooked` get `today`, and does not take it from `DateTime.Now`
 
 ### 2. Database
 
-1. Write `CookingConfiguration` and the relationship in `RecipeConfiguration`, remove `Ignore`.
+1. Write `CookingConfiguration`: the id is created in the domain, so `ValueGeneratedNever()`, and `Day` has to be named, because it has no setter. Add the relationship to `RecipeConfiguration` and remove `Ignore`. Keep the default name of the table, `Cooking`.
 2. Add a unique index for the recipe and the day.
 3. Create the migration **and read it**. It only adds a table, so recipes of the user stay.
 
@@ -97,10 +97,10 @@ Show: `SameDay_FromTwoWindows_IsRefusedByTheDatabase`. The domain said yes twice
 
 ### 3. Service
 
-1. Write `RecipeDetailResponse`. Start from the screen: what does the user see?
+1. Write `RecipeDetailResponse`. Start from the screen: what does the user see? The days are in `CookedDays`, the newest one is the first.
 2. Write `GetDetailAsync`. The entry knows only the id of an ingredient, so its name comes from `Join`. It was in the homework of exercise 5. For a recipe that does not exist add the error `RecipeNotFoundError`.
-3. Write `MarkCookedAsync`: load, let the domain decide, save. **There is no rule in it.**
-4. The service needs the time. Add `TimeProvider` to the constructor and to `MauiProgram`. The tests do not compile now, because they create the service by hand.
+3. The next method needs to know what day is today. Add `TimeProvider` as the last parameter of the constructor, and to `MauiProgram`.
+4. Write `MarkCookedAsync`: load, let the domain decide, save. **There is no rule in it.** The tests do not compile now, because they create the service by hand.
 5. Apply step 3 to get the tests. `FixedTime` always returns the same day, and `ServiceTest` and `PresentationTest` give it to the service.
 6. Run the tests and commit.
 
@@ -108,10 +108,12 @@ Ask: why does the first method use the `DbContext` and the second one a reposito
 
 ### 4. Screen
 
-1. Write `RecipeDetailViewModel`. It gets the id in `ApplyQueryAttributes` and loads the detail when the page appears.
-2. Create an empty page and register the page, the view model and the address. A forgotten view model is found at the start in Debug (lecture 9), **a forgotten page or address only when the page opens.**
+The XAML of the page is long and there is nothing new in it, so we do not write it. Everything else is written.
+
+1. Write `RecipeDetailViewModel`. It gets the parameter `Id` in `ApplyQueryAttributes`. It has the properties `Recipe` and `Day` (`DateTime?`, because of `DatePicker`), and the commands `LoadAsync` and `MarkCookedAsync`. Today comes from `TimeProvider`, the same as in the service.
+2. Copy `RecipeDetailPage.xaml` and `RecipeDetailPage.xaml.cs` from [step 4](steps/4/CookBook.Presentation/Recipes) and find the bindings to the view model in them. Register the page, the view model and the address `/detail`. A forgotten view model is found at the start in Debug (lecture 9), **a forgotten page or address only when the page opens.**
 3. In the list, add a tap on a row and the command `GoToDetailAsync`.
-4. Write the page. Start with the name and the ingredients, run it, and then add the part for marking.
+4. Run it and open a recipe.
 5. Mark today, and then once more. The message comes from the domain.
 6. Close the application and start it again. The history is still there.
 7. Apply step 4 to get the tests, run them and commit.

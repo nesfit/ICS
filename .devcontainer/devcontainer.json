@@ -1,0 +1,13 @@
+// The environment for GitHub Codespaces and for Dev Containers in VS Code.
+{
+  "name": "ICS",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:11.0",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csdevkit",
+        "qwtel.sqlite-viewer"
+      ]
+    }
+  }
+}
