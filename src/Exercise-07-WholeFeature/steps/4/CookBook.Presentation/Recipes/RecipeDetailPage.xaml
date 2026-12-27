@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:app="clr-namespace:CookBook.Application.Recipes;assembly=CookBook.Application"
+             xmlns:recipes="clr-namespace:CookBook.Presentation.Recipes"
+             xmlns:system="clr-namespace:System;assembly=System.Runtime"
+             x:Class="CookBook.Presentation.Recipes.RecipeDetailPage"
+             x:DataType="recipes:RecipeDetailViewModel"
+             Title="Recipe">
+    <ScrollView>
+        <VerticalStackLayout Spacing="12">
+            <Label Text="{Binding Recipe.Name}" FontSize="24" />
+            <Label Text="{Binding Recipe.Duration.TotalMinutes, StringFormat='{0} min'}" />
+
+            <Label Text="Ingredients" FontAttributes="Bold" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Recipe.Ingredients}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="app:RecipeDetailIngredientResponse">
+                        <Grid ColumnDefinitions="200,60,*">
+                            <Label Text="{Binding Name}" />
+                            <Label Grid.Column="1" Text="{Binding Amount, StringFormat='{0:0.##}'}" />
+                            <Label Grid.Column="2" Text="{Binding Unit}" />
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Label Text="Cooked" FontAttributes="Bold" />
+            <HorizontalStackLayout Spacing="12">
+                <DatePicker Date="{Binding Day}" VerticalOptions="Center" />
+                <Button Text="Mark as cooked" Command="{Binding MarkCookedCommand}" />
+            </HorizontalStackLayout>
+            <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorText}" />
+
+            <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Recipe.CookedDays}">
+                <BindableLayout.EmptyView>
+                    <Label Text="Not cooked yet." />
+                </BindableLayout.EmptyView>
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="system:DateOnly">
+                        <Label Text="{Binding ., StringFormat='{0:d}'}" />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

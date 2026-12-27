@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:app="clr-namespace:CookBook.Application.Recipes;assembly=CookBook.Application"
+             xmlns:recipes="clr-namespace:CookBook.Presentation.Recipes"
+             x:Class="CookBook.Presentation.Recipes.RecipeListPage"
+             x:DataType="recipes:RecipeListViewModel"
+             Title="Recipes">
+    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
+        <VerticalStackLayout Spacing="8">
+            <Grid ColumnDefinitions="*,150,130,Auto" ColumnSpacing="12">
+                <SearchBar Placeholder="Name" Text="{Binding SearchText}" SearchCommand="{Binding LoadCommand}" />
+                <Entry Grid.Column="1" Placeholder="Longest, minutes" Text="{Binding MaximalMinutes}"
+                       ReturnCommand="{Binding LoadCommand}" VerticalOptions="Center" />
+                <Picker Grid.Column="2" ItemsSource="{Binding SortParameters}" SelectedItem="{Binding SortParameter}"
+                        VerticalOptions="Center" />
+                <Button Grid.Column="3" Text="Search" Command="{Binding LoadCommand}" />
+            </Grid>
+            <Label Text="{Binding MaximalMinutesError}" Style="{StaticResource ErrorText}" />
+            <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorText}" />
+            <Label Text="{Binding TotalItemsCount, StringFormat='Found: {0}'}" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Recipes}">
+            <CollectionView.EmptyView>
+                <Label Text="No recipe found." />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="app:RecipeListResponse">
+                    <Border Style="{StaticResource Card}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer CommandParameter="{Binding Id}"
+                                Command="{Binding GoToDetailCommand,
+                                          Source={RelativeSource AncestorType={x:Type recipes:RecipeListViewModel}},
+                                          x:DataType=recipes:RecipeListViewModel}" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="*,120,120">
+                            <Label Text="{Binding Name}" />
+                            <Label Grid.Column="1" Text="{Binding Duration.TotalMinutes, StringFormat='{0} min'}" />
+                            <Label Grid.Column="2" Text="{Binding IngredientCount, StringFormat='Ingredients: {0}'}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2" Text="New recipe" Command="{Binding CreateCommand}" />
+    </Grid>
+</ContentPage>
