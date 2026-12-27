@@ -1,7 +1,6 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
-    nixpkgs-reveal-md.url = "github:NixOS/nixpkgs/nixos-24.05";
     flake-parts.url = "github:hercules-ci/flake-parts";
     treefmt-nix.url = "github:numtide/treefmt-nix";
     haumea.url = "github:nix-community/haumea";
@@ -58,26 +57,4 @@
           };
         };
     };
-
-  # outputs = {
-  #   self,
-  #   nixpkgs,
-  #   flake-utils,
-  # }:
-  #   flake-utils.lib.eachDefaultSystem (
-  #     system: let
-  #       pkgs = nixpkgs.legacyPackages.${system};
-  #       pkgs-reveal-md = self.inputs.nixpkgs-reveal-md.legacyPackages.${system};
-  #     in {
-  #       devShell = pkgs.mkShell {
-  #         nativeBuildInputs = with pkgs; [
-  #           dotnetCorePackages.dotnet_8.sdk
-  #           nodePackages.mermaid-cli
-  #           nodejs
-  #           http-server
-  #           pkgs-reveal-md.reveal-md
-  #         ];
-  #       };
-  #     }
-  #   );
 }

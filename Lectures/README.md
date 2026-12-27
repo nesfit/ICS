@@ -1,6 +1,6 @@
 # Lectures
 
-New and rewritten lectures use [Slidev](https://sli.dev): the slides are Markdown in `Lecture_XX/slides.md`. Lecture 3 is the model to follow. Older lectures still use `reveal-md` and are moved when they are rewritten, see [_reveal-md/README.md](_reveal-md/README.md). Do not add presentations in PowerPoint.
+The lectures use [Slidev](https://sli.dev): the slides are Markdown in `Lecture_XX/slides.md`. Lecture 3 is the model to follow. Do not add presentations in PowerPoint.
 
 ## Run the slides
 

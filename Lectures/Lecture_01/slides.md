@@ -12,7 +12,7 @@ layout: cover
 Jan Pluskal
 
 <!--
-2 h + 1 h of lecture, then the exercise. Start with the organisation of the course; students install the SDK and the IDE in the meantime.
+2 h + 1 h of lecture, then the exercise. Start with the organisation of the course (lecture 0, about ten minutes); students install the SDK and the IDE in the meantime.
 Break after "C# 101", a longer one before the exercise. Checkpoint: reference types start at 18:27.
 -->
 
