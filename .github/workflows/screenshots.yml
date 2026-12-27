@@ -46,11 +46,13 @@ jobs:
           dotnet-version: 11.0.x
       - name: Install the MAUI workload
         run: dotnet workload install maui-windows
+      - name: Test
+        run: dotnet test Lectures/Lecture_${{ matrix.lecture }}/assets/samples/Lecture${{ matrix.lecture }}.slnx --configuration ${{ matrix.configuration }}
       # The Windows App SDK is not installed on the runner, so the application brings its own copy.
       - name: Build the application
         run: >
           dotnet build Lectures/Lecture_${{ matrix.lecture }}/assets/samples/App
-          --configuration ${{ matrix.configuration }} --runtime win-x64
+          --configuration ${{ matrix.configuration }} --framework net11.0-windows10.0.19041.0 --runtime win-x64
           -p:WindowsAppSDKSelfContained=true --output app
       - name: Take the pictures
         run: dotnet run Lectures/Lecture_${{ matrix.lecture }}/assets/screenshots.cs -- app/Lecture${{ matrix.lecture }}.exe screenshots

@@ -1795,7 +1795,8 @@ The folder [`Lectures/Lecture_10/assets`](https://github.com/nesfit/ICS/tree/mas
 
 ```sh
 dotnet test samples/Lecture10.slnx        # all code from the slides
-dotnet run --project samples/App          # the window, on Windows or macOS
+# the window, on macOS use net11.0-maccatalyst
+dotnet run --project samples/App --framework net11.0-windows10.0.19041.0
 dotnet run terminal/race.cs               # programs from the recordings
 ```
 

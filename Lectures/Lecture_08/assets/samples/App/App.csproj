@@ -1,9 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- On Windows and macOS this is an application. Elsewhere it is only a library: it compiles and can be tested, but there is no window. -->
+  <!-- The project is built twice: as an application for Windows or macOS, and as a library that the tests use.
+       On Linux only the library is built, it compiles and can be tested, but there is no window. -->
   <PropertyGroup>
-    <TargetFramework Condition="$([MSBuild]::IsOSPlatform('Windows'))">net11.0-windows10.0.19041.0</TargetFramework>
-    <TargetFramework Condition="$([MSBuild]::IsOSPlatform('OSX'))">net11.0-maccatalyst</TargetFramework>
+    <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('Windows'))">net11.0-windows10.0.19041.0;net11.0</TargetFrameworks>
+    <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('OSX'))">net11.0-maccatalyst;net11.0</TargetFrameworks>
+    <TargetFramework Condition="'$(TargetFrameworks)' != ''"></TargetFramework>
     <RootNamespace>Lecture08</RootNamespace>
     <AssemblyName>Lecture08</AssemblyName>
     <MauiXamlInflator>SourceGen</MauiXamlInflator>

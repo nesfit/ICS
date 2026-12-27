@@ -1207,9 +1207,11 @@ class: dense
 The folder [`Lectures/Lecture_09/assets/samples`](https://github.com/nesfit/ICS/tree/master/Lectures/Lecture_09/assets/samples) contains the application and its tests.
 
 ```sh
-dotnet run --project App            # Windows or macOS, with the MAUI workload
-dotnet test Lecture09.slnx          # tests, on Linux without the workload
+dotnet test Lecture09.slnx
+dotnet run --project App --framework net11.0-windows10.0.19041.0
 ```
+
+The application needs the MAUI workload. On macOS the framework is `net11.0-maccatalyst`. The tests run also on Linux without the workload.
 
 1. Register `ServiceRunner<>` as before, but let `RunAsync` take the service from one shared scope. Which test fails?
 2. Delete `AddTransient<SettingsViewModel>()` and start the application in Debug. When do you learn about it?

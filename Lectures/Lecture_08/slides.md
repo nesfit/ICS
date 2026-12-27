@@ -1274,9 +1274,11 @@ class: dense
 The folder [`Lectures/Lecture_08/assets/samples`](https://github.com/nesfit/ICS/tree/master/Lectures/Lecture_08/assets/samples) contains the application and its tests.
 
 ```sh
-dotnet run --project App            # Windows or macOS, with the MAUI workload
-dotnet test Lecture08.slnx          # tests, on Linux without the workload
+dotnet test Lecture08.slnx
+dotnet run --project App --framework net11.0-windows10.0.19041.0
 ```
+
+The application needs the MAUI workload. On macOS the framework is `net11.0-maccatalyst`. The tests run also on Linux without the workload.
 
 The tab **Layouts** opens all layouts from the slides. Try it with Hot Reload:
 
