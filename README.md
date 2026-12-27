@@ -23,6 +23,8 @@
 | --------- | --------- | -------------- |
 | Přednáška | **D105**  | Po 17:00-18:50 |
 
+První dva týdny (L01 a L02) přednáška pokračuje po přestávce ještě od 19:00 do 19:50. Cvičení E01 a E02 začínají až po ní.
+
 ## Cvičení
 Cvičení jsou demonstrační. Vyučující píše a vysvětluje kód, vy sledujete. Každé cvičení má návod a kód po jednotlivých krocích, takže si ho můžete doma zopakovat. Kdo si chce kód zkoušet rovnou, potřebuje .NET 11 a Visual Studio 2026, Rider nebo VS Code.
 
@@ -95,7 +97,7 @@ LXY - přednáška | EXY - democvičení | P0X - projekt | (?) - vyučující za
 
 | Nástroj                                                                                            | Typ                | Popis                                                                                                                             |
 | -------------------------------------------------------------------------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
-| [Visual Studio Enterprise 2026](https://aka.ms/devtoolsforteaching)                                | IDE                | Vývojové prostředí pro .NET                                                                                                       |
+| [Visual Studio 2026](https://visualstudio.microsoft.com/vs/)                                       | IDE                | Vývojové prostředí pro .NET                                                                                                       |
 | [ReSharper](https://www.jetbrains.com/resharper/)                                                  | Doplněk VS         | Nástroje na lepší produktivitu, refaktorování. Studentská licence je k dispozici zdarma [zde](https://www.jetbrains.com/student/) |
 | [Jetbrains Rider](https://www.jetbrains.com/rider/)                                                | IDE                | Vývojové prostředí pro .NET                                                                                                       |
 | [LinqPad](https://www.linqpad.net/)                                                                 | Samostatný program | Nástroj na přístup do databáze přes Linq, SQL…                                                                                    |
@@ -105,10 +107,14 @@ LXY - přednáška | EXY - democvičení | P0X - projekt | (?) - vyučující za
 ```pwsh
 winget install Microsoft.DotNet.SDK.11
 
-winget install Microsoft.VisualStudio.Enterprise --override "--add Microsoft.VisualStudio.Workload.NetCrossPlat --add Microsoft.VisualStudio.Workload.Data --add Microsoft.VisualStudio.Workload.ManagedDesktop --add Microsoft.VisualStudio.Workload.NetWeb"
+winget install Microsoft.VisualStudio.Community --override "--add Microsoft.VisualStudio.Workload.NetCrossPlat --add Microsoft.VisualStudio.Workload.ManagedDesktop --includeRecommended"
 
 winget install JetBrains.Toolbox
 ```
+
+---
+
+Stačí edice Community. Studenti mají přes [Azure for Students](https://aka.ms/devtoolsforteaching) zdarma i Enterprise.
 
 ---
 

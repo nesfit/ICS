@@ -4,7 +4,7 @@
 - **Téma:** aplikace pro půjčovnu vybavení (kola, stany, lyže, nářadí...).
 - **Tým:** 5 členů, 100 bodů, tři fáze.
 - **Architektura:** Clean Architecture tak, jak ji učíme. N-tier není přípustný.
-- **Technologie:** .NET 11, MAUI, SQLite, Entity Framework Core (Code First).
+- **Technologie:** .NET 11, MAUI, SQLite, Entity Framework Core (Code First). Aplikace musí běžet na **Windows**, ostatní platformy jsou dobrovolné.
 - **Vzor:** složka `2-clean-services` v ukázkové aplikaci [CookBook](https://github.com/nesfit/ICS_IW5_CookBook).
 
 | Fáze | Odevzdáváte | Termín | Body |
@@ -33,18 +33,29 @@ Výpůjčka obsahuje více kusů a stejný kus se během času objeví ve více 
 | **Výpůjčka** | uživatel, první a poslední den, seznam kusů | poznámka |
 | **Kus ve výpůjčce** | výpůjčka, vybavení, datum vrácení (dokud není vrácen, je prázdné) | stav při vrácení |
 
+**Volitelný údaj** aplikace mít musí, ale uživatel ho nemusí vyplnit. U obrázku stačí uložit jeho adresu.
+
 Rozmyslete si, co ukládat a co spočítat. Je potřeba ukládat stav výpůjčky, když znáte data vrácení?
 
 ### Povinná pravidla
 
 1. Výpůjčka obsahuje 1 až 5 kusů a každý kus nejvýše jednou.
-2. Výpůjčka trvá 1 až 14 dní. První i poslední den se počítají.
-3. Stejný kus nesmí být ve dvou výpůjčkách, jejichž termíny se překrývají. Vrácený kus už termín neblokuje.
-4. Vyřazený kus nejde přidat do výpůjčky.
-5. Vrátit jde jen kus, který ještě vrácený není. Výpůjčka je uzavřená, když jsou vrácené všechny její kusy.
+2. Výpůjčka trvá 1 až 14 dní. První i poslední den se počítají. První den nesmí být v minulosti.
+3. Stejný kus nesmí být ve dvou výpůjčkách, jejichž termíny se překrývají. Vrácený kus už termín neblokuje. Kus, který nebyl vrácen včas, nejde přidat do žádné další výpůjčky, dokud se nevrátí. Dříve vytvořené výpůjčky s ním zůstávají platné.
+4. Vyřazený kus nejde přidat do výpůjčky. Dříve vytvořené výpůjčky s ním zůstávají platné.
+5. Vrátit jde jen kus, který ještě vrácený není, a nejdříve první den výpůjčky. Výpůjčka je uzavřená, když jsou vrácené všechny její kusy.
 6. Uživatel má nejvýše 5 neuzavřených výpůjček.
-7. Změnit nebo smazat jde jen výpůjčka, která ještě nezačala.
+7. Změnit nebo smazat jde jen výpůjčka, která ještě nezačala. Začíná už svým prvním dnem, takže výpůjčku od dneška změnit nejde.
 8. Inventární číslo a uživatelské jméno jsou jedinečné.
+
+### Stavy výpůjčky
+
+| Stav | Kdy |
+|---|---|
+| plánovaná | první den ještě nenastal |
+| probíhající | první den už nastal, poslední neskončil a něco není vrácené |
+| po termínu | poslední den už uplynul a něco není vrácené |
+| uzavřená | všechny kusy jsou vrácené |
 
 ### Vlastní pravidla
 
@@ -89,7 +100,7 @@ Odevzdáváte projekt `Domain` a jeho testy. **Databázi ani UI zatím nepotřeb
 - Očekávaná chyba se vrací jako `Result`, ne jako výjimka.
 - Testy každého pravidla, které hlídá doména: platný i neplatný případ.
 - `docs/rules.md` se všemi pravidly. Pravidla, která potřebují databázi, zde jen popište, naprogramujete je ve 2. fázi.
-- Wireframy povinných obrazovek v `docs` (png, svg nebo pdf). Nejsou závazné, pomohou vám najít chybějící data.
+- Wireframy povinných obrazovek v `docs` (png, svg nebo pdf). Wireframe je jednoduchý náčrt obrazovky: pole, tlačítka, seznamy a co je kde. Nejsou závazné, pomohou vám najít chybějící data.
 - Založený projekt v Azure DevOps a podaná žádost o CI, viz [Azure DevOps](#azure-devops).
 
 | Hodnotíme | Body (orientačně) |
@@ -110,7 +121,7 @@ Přednášky: L02 (OOP), L03 (architektury a doména), L04 (testy, SOLID a CI).
 Odevzdáváte projekty `Application` a `Infrastructure`. UI ještě nemáte, proto funkčnost ověřují testy.
 
 **Požadavky**
-- Služba pro každou operaci, kterou budou potřebovat obrazovky.
+- Metoda služby pro každou operaci, kterou budou potřebovat obrazovky.
 - Z aplikační vrstvy vycházejí odpovědi (DTO), nikdy entity.
 - Rozhraní repozitářů v `Application`, jejich implementace v `Infrastructure`.
 - Pravidla, která potřebují data z databáze.
@@ -148,7 +159,7 @@ Odevzdáváte hotovou aplikaci.
 | Seznam vybavení | hledání podle názvu, filtr podle kategorie a dostupnosti v termínu, řazení |
 | Detail vybavení | údaje a výpůjčky daného kusu |
 | Formulář vybavení | přidání, úprava, vyřazení, smazání kusu bez výpůjček |
-| Seznam výpůjček | výpůjčky vybraného uživatele, filtr podle stavu a termínu, řazení |
+| Seznam výpůjček | výpůjčky vybraného uživatele, filtr podle [stavu](#stavy-výpůjčky) a termínu, řazení |
 | Detail výpůjčky | vypůjčené kusy a jejich vracení |
 | Formulář výpůjčky | vytvoření, změna termínu a kusů, smazání |
 
@@ -158,6 +169,7 @@ Kategorie stačí naplnit počátečními daty. Jejich správa je rozšíření.
 - MVVM a data binding. View modely volají jen aplikační vrstvu. Smí vytvořit value object do požadavku, s entitami nepracují.
 - Porušené pravidlo aplikace oznámí srozumitelnou zprávou. Nespadne ani nezamrzne.
 - Data zůstanou uložená po restartu. Změny z jiné spuštěné instance se projeví nejpozději po obnovení seznamu.
+- Aplikace běží na Windows. Na jiném systému ji opravující nespouští.
 - Přihlašování heslem nedělejte.
 
 | Hodnotíme | Body (orientačně) |
@@ -213,7 +225,7 @@ Společné věci (`Result`, databáze, CI, navigace) si rozdělte zvlášť. Pok
 
 ## Odevzdání a hodnocení
 
-- Hodnotíme poslední commit ve větvi `main` nebo `master` před termínem. Označte ho tagem `review1`, `review2` nebo `review3`.
+- Hodnotíme poslední commit ve větvi `main` nebo `master` před termínem. Označte ho tagem `review1`, `review2` nebo `review3`. Když tag chybí nebo ukazuje jinam, platí poslední commit před termínem.
 - Z historie musí být vidět postupná práce celého týmu.
 - **Body za jednotlivé oblasti uvnitř fáze jsou orientační, o výsledku vždy rozhoduje opravující.** Pevné je jen maximum za celou fázi.
 - Návrh hodnocení připraví automatická kontrola s pomocí AI podle oblastí uvedených u fází. **Každé hodnocení projde a potvrdí vyučující.**
