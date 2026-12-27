@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:app="clr-namespace:CookBook.Application.Ingredients;assembly=CookBook.Application"
+             xmlns:recipes="clr-namespace:CookBook.Presentation.Recipes"
+             x:Class="CookBook.Presentation.Recipes.RecipeFormPage"
+             x:DataType="recipes:RecipeFormViewModel"
+             Title="New recipe">
+    <ScrollView>
+        <VerticalStackLayout Spacing="12">
+            <Label Text="Name" />
+            <Entry Text="{Binding Name}" />
+            <Label Text="{Binding NameError}" Style="{StaticResource ErrorText}" />
+
+            <Label Text="Duration in minutes" />
+            <Entry Text="{Binding Minutes}" Keyboard="Numeric" />
+            <Label Text="{Binding MinutesError}" Style="{StaticResource ErrorText}" />
+
+            <Label Text="Ingredients" />
+            <Grid ColumnDefinitions="*,100,140,Auto" ColumnSpacing="12">
+                <Picker ItemsSource="{Binding Ingredients}" SelectedItem="{Binding SelectedIngredient}"
+                        ItemDisplayBinding="{Binding Name, x:DataType=app:IngredientListResponse}"
+                        VerticalOptions="Center" />
+                <Entry Grid.Column="1" Placeholder="Amount" Text="{Binding Amount}" Keyboard="Numeric"
+                       VerticalOptions="Center" />
+                <Picker Grid.Column="2" ItemsSource="{Binding Units}" SelectedItem="{Binding Unit}"
+                        VerticalOptions="Center" />
+                <Button Grid.Column="3" Text="Add" Command="{Binding AddCommand}" />
+            </Grid>
+            <Label Text="{Binding EntryError}" Style="{StaticResource ErrorText}" />
+
+            <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Entries}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="recipes:RecipeFormEntry">
+                        <Border Style="{StaticResource Card}">
+                            <Grid ColumnDefinitions="*,60,100,Auto" ColumnSpacing="12">
+                                <Label Text="{Binding IngredientName}" VerticalOptions="Center" />
+                                <Label Grid.Column="1" Text="{Binding Amount.Value}" VerticalOptions="Center" />
+                                <Label Grid.Column="2" Text="{Binding Unit}" VerticalOptions="Center" />
+                                <Button Grid.Column="3" Text="Remove" CommandParameter="{Binding}"
+                                        Command="{Binding RemoveCommand,
+                                                  Source={RelativeSource AncestorType={x:Type recipes:RecipeFormViewModel}},
+                                                  x:DataType=recipes:RecipeFormViewModel}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorText}" />
+            <Button Text="Save" Command="{Binding SaveCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

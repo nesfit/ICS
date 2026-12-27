@@ -1,6 +1,6 @@
 name: Screenshots
 
-# Runs the MAUI samples of lectures 8 to 10 in a real window on Windows and saves pictures for the slides.
+# Runs the MAUI samples of lectures 8 to 10 and of exercise 6 in a real window on Windows and saves pictures for the slides and README.
 # It also checks that the samples build as applications, the other jobs build them only as libraries.
 on:
   workflow_dispatch:
@@ -13,6 +13,8 @@ on:
       - Lectures/Lecture_09/assets/screenshots.cs
       - Lectures/Lecture_10/assets/samples/**
       - Lectures/Lecture_10/assets/screenshots.cs
+      - .github/scripts/**
+      - src/Exercise-06-Maui/**
   push:
     branches: [master, "integration/**"]
     paths: *paths
@@ -57,3 +59,35 @@ jobs:
         with:
           name: screenshots-${{ matrix.lecture }}
           path: screenshots
+
+  exercise:
+    name: Exercise 06 on Windows
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: src/Exercise-06-Maui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - name: Install the MAUI workload
+        run: dotnet workload install maui-windows
+      - name: Build the beginning, students start with it
+        run: dotnet build CookBook.slnx
+      - name: Finish the exercise
+        run: dotnet run steps/apply.cs -- 4
+      - name: Test
+        run: dotnet test CookBook.slnx
+      - name: Build the application
+        run: >
+          dotnet build CookBook.Presentation --framework net11.0-windows10.0.19041.0 --runtime win-x64
+          -p:WindowsAppSDKSelfContained=true --output app
+      - name: Take the pictures
+        run: dotnet run ../../.github/scripts/exercise-06.cs -- app/CookBook.Presentation.exe screenshots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots-exercise-06
+          path: src/Exercise-06-Maui/screenshots

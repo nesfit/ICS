@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:recipes="clr-namespace:CookBook.Presentation.Recipes"
+             x:Class="CookBook.Presentation.Recipes.RecipeFormPage"
+             x:DataType="recipes:RecipeFormViewModel"
+             Title="New recipe">
+    <ScrollView>
+        <VerticalStackLayout Spacing="12">
+            <Label Text="Name" />
+            <Entry Text="{Binding Name}" />
+
+            <Label Text="Duration in minutes" />
+            <Entry Text="{Binding Minutes}" Keyboard="Numeric" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

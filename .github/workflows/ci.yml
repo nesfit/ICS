@@ -39,6 +39,7 @@ jobs:
           - { name: Exercise 03, dir: src/Exercise-03-Domain, target: CookBook.slnx }
           - { name: Exercise 04, dir: src/Exercise-04-Infrastructure, target: CookBook.slnx }
           - { name: Exercise 05, dir: src/Exercise-05-Application, target: CookBook.slnx }
+          - { name: Exercise 06, dir: src/Exercise-06-Maui, target: CookBook.slnx }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -60,6 +61,7 @@ jobs:
           - { name: Exercise 03, dir: src/Exercise-03-Domain }
           - { name: Exercise 04, dir: src/Exercise-04-Infrastructure }
           - { name: Exercise 05, dir: src/Exercise-05-Application }
+          - { name: Exercise 06, dir: src/Exercise-06-Maui }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -68,7 +70,7 @@ jobs:
       - name: Build the code after every step, test the last one
         working-directory: ${{ matrix.dir }}
         run: |
-          for step in 1 2 3 4 5; do
+          for step in $(ls steps | grep "^[1-9]$"); do
             dotnet run steps/apply.cs -- $step
             dotnet build CookBook.slnx -warnaserror
           done
