@@ -2,7 +2,7 @@
 
 A demonstration exercise of 50 minutes after lecture 2. The teacher writes the code and comments on it, students watch and can repeat it at home.
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/nesfit/ICS?quickstart=1) runs this exercise in the browser, without installing anything, see [how to start](../README.md).
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/nesfit/ICS?devcontainer_path=.devcontainer%2Fexercise-02%2Fdevcontainer.json&quickstart=1) runs this exercise with its tests and the debugger in the browser, without installing anything, see [how to start](../README.md).
 
 We continue with the command line of CookBook from [exercise 1](../Exercise-01-CookBookCli/README.md). It learns to export recipes to several formats and to import them back:
 

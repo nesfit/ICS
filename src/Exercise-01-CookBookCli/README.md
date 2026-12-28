@@ -2,7 +2,7 @@
 
 A demonstration exercise of 50 minutes after lecture 1. The teacher writes the code and comments on it, students watch and can repeat it at home.
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/nesfit/ICS?quickstart=1) runs this exercise in the browser, without installing anything, see [how to start](../README.md).
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/nesfit/ICS?devcontainer_path=.devcontainer%2Fexercise-01%2Fdevcontainer.json&quickstart=1) runs this exercise with its tests and the debugger in the browser, without installing anything, see [how to start](../README.md).
 
 The domain of CookBook (recipes and ingredients) is finished. We write only `src/CookBook.ConsoleApp/Program.cs` with three commands:
 

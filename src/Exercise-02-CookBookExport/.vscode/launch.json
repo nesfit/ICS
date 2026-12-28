@@ -1,0 +1,74 @@
+// The profiles are the same as in launchSettings.json, which Visual Studio and Rider use.
+// VS Code does not know $(ProjectDir), so the profiles for import have to be written here.
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "list",
+      "type": "dotnet",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/src/CookBook.ConsoleApp/CookBook.ConsoleApp.csproj",
+      "launchConfigurationId": "TargetFramework=;list"
+    },
+    {
+      "name": "export text",
+      "type": "dotnet",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/src/CookBook.ConsoleApp/CookBook.ConsoleApp.csproj",
+      "launchConfigurationId": "TargetFramework=;export text"
+    },
+    {
+      "name": "export json",
+      "type": "dotnet",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/src/CookBook.ConsoleApp/CookBook.ConsoleApp.csproj",
+      "launchConfigurationId": "TargetFramework=;export json"
+    },
+    {
+      "name": "export pdf",
+      "type": "dotnet",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/src/CookBook.ConsoleApp/CookBook.ConsoleApp.csproj",
+      "launchConfigurationId": "TargetFramework=;export pdf"
+    },
+    {
+      "name": "import soup",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/CookBook.ConsoleApp/bin/Debug/net11.0/CookBook.ConsoleApp.dll",
+      "args": [
+        "import",
+        "../../data/soup.json"
+      ],
+      "cwd": "${workspaceFolder}/src/CookBook.ConsoleApp",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "import broken",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/CookBook.ConsoleApp/bin/Debug/net11.0/CookBook.ConsoleApp.dll",
+      "args": [
+        "import",
+        "../../data/broken.json"
+      ],
+      "cwd": "${workspaceFolder}/src/CookBook.ConsoleApp",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "import README",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/CookBook.ConsoleApp/bin/Debug/net11.0/CookBook.ConsoleApp.dll",
+      "args": [
+        "import",
+        "../../README.md"
+      ],
+      "cwd": "${workspaceFolder}/src/CookBook.ConsoleApp",
+      "console": "integratedTerminal"
+    }
+  ]
+}

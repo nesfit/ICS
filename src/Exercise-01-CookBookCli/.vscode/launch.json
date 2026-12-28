@@ -1,0 +1,34 @@
+// The profiles are the same as in launchSettings.json, which Visual Studio and Rider use.
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "no arguments",
+      "type": "dotnet",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/src/CookBook.ConsoleApp/CookBook.ConsoleApp.csproj",
+      "launchConfigurationId": "TargetFramework=;no arguments"
+    },
+    {
+      "name": "list",
+      "type": "dotnet",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/src/CookBook.ConsoleApp/CookBook.ConsoleApp.csproj",
+      "launchConfigurationId": "TargetFramework=;list"
+    },
+    {
+      "name": "show 1",
+      "type": "dotnet",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/src/CookBook.ConsoleApp/CookBook.ConsoleApp.csproj",
+      "launchConfigurationId": "TargetFramework=;show 1"
+    },
+    {
+      "name": "show 3",
+      "type": "dotnet",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/src/CookBook.ConsoleApp/CookBook.ConsoleApp.csproj",
+      "launchConfigurationId": "TargetFramework=;show 3"
+    }
+  ]
+}

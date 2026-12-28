@@ -1,13 +1,19 @@
-// The environment for GitHub Codespaces and for Dev Containers in VS Code.
+// The whole repository, for GitHub Codespaces and for Dev Containers in VS Code.
+// To run and debug tests use the environment of one exercise, from the folders next to this file.
 {
-  "name": "ICS",
+  "name": "ICS: the whole repository",
   "image": "mcr.microsoft.com/devcontainers/dotnet:11.0",
   "customizations": {
     "vscode": {
       "extensions": [
         "ms-dotnettools.csdevkit",
         "qwtel.sqlite-viewer"
-      ]
+      ],
+      "settings": {
+        "csharp.debug.console": "integratedTerminal",
+        "csharp.debug.logging.moduleLoad": false,
+        "workbench.secondarySideBar.defaultVisibility": "hidden"
+      }
     }
   }
 }

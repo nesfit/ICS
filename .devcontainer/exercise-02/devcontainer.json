@@ -1,0 +1,20 @@
+// Opens only the folder of the exercise, so that VS Code loads one solution with its tests.
+{
+  "name": "ICS: exercise 02",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:11.0",
+  "workspaceFolder": "/workspaces/ICS/src/Exercise-02-CookBookExport",
+  "postCreateCommand": "dotnet restore /workspaces/ICS/src/Exercise-02-CookBookExport/CookBook.slnx",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csdevkit",
+        "qwtel.sqlite-viewer"
+      ],
+      "settings": {
+        "csharp.debug.console": "integratedTerminal",
+        "csharp.debug.logging.moduleLoad": false,
+        "workbench.secondarySideBar.defaultVisibility": "hidden"
+      }
+    }
+  }
+}

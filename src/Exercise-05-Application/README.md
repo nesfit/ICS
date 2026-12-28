@@ -2,7 +2,7 @@
 
 A demonstration exercise of 50 minutes after lecture 6. The teacher writes the code and comments on it, students watch and can repeat it at home.
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/nesfit/ICS?quickstart=1) runs this exercise in the browser, without installing anything, see [how to start](../README.md).
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/nesfit/ICS?devcontainer_path=.devcontainer%2Fexercise-05%2Fdevcontainer.json&quickstart=1) runs this exercise with its tests and the debugger in the browser, without installing anything, see [how to start](../README.md).
 
 We continue where [exercise 4](../Exercise-04-Infrastructure/README.md) ended: the domain is saved in a database. Now we write what a screen needs, a list with a filter and pages, and two operations that change data. The result is a smaller version of the project `CookBook.Application` in [CookBook](https://github.com/nesfit/ICS_IW5_CookBook), folder `2-clean-services`.
 
